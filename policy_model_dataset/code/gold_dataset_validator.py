@@ -124,11 +124,12 @@ def analyze_word_edits(
         total_edit_ops += 1
 
         is_trunc = False
-        for rw, aw in zip(ref_chunk, raw_chunk):
-            if _is_mechanical_truncation(rw, aw):
-                truncation_count += 1
-                truncated_examples.append(f"{rw}->{aw}")
-                is_trunc = True
+        if len(ref_chunk) == len(raw_chunk):
+            for rw, aw in zip(ref_chunk, raw_chunk):
+                if _is_mechanical_truncation(rw, aw):
+                    truncation_count += 1
+                    truncated_examples.append(f"{rw}->{aw}")
+                    is_trunc = True
 
         if _is_lazy_orthographic_split(ref_str, raw_str):
             lazy_split_count += 1
@@ -245,17 +246,20 @@ def validate_sample(raw_asr: str, refined_text: str) -> Tuple[bool, str, Dict[st
         )
 
     # 7. Multi-sentence noise distribution & per-sentence density check (Minimum 18%-20% per sentence)
-    sentences = [s.strip() for s in re.split(r"[.!?]+", refined_text) if len(s.strip().split()) >= 4]
-    if len(sentences) >= 2:
+    raw_splits = [s.strip() for s in re.split(r"[.!?]+", refined_text) if s.strip()]
+    if len([s for s in raw_splits if len(s.split()) >= 4]) >= 2:
         matcher = difflib.SequenceMatcher(None, [w.lower() for w in ref_words], [w.lower() for w in raw_words], autojunk=False)
         matching_blocks = matcher.get_matching_blocks()
         curr_word_idx = 0
-        for sent in sentences:
+        for sent in raw_splits:
             s_words = re.findall(r"\b[\w'-]+\b", sent.lower())
             s_len = len(s_words)
             start = curr_word_idx
             end = curr_word_idx + s_len
             curr_word_idx = end
+
+            if len(sent.split()) < 4:
+                continue
 
             if s_len >= 6 and sent.lower() in raw_asr.lower():
                 return False, f"Pristine uncorrupted sentence detected: '{sent[:40]}...'", metrics

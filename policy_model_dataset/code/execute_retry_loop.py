@@ -1,107 +1,143 @@
 """
-Coordinator Black-Box Retry Loop Executor.
-Milestone 2: Re-chunks data/left_samples.json into batches of 10,
-applies realistic Whisper acoustic noise repairs, and executes
-the coordinator black-box gate until data/left_samples.json is empty.
+Acoustic Generation Pipeline - Round 4.
+Milestone 2: Read remaining failed samples from data/left_samples.json,
+chunk into batches of 10, invoke repair_raw_asr with mechanism rotation,
+and write individual batch outputs and aggregated outputs.
 """
 
+import glob
 import json
 import os
 import shutil
-import subprocess
 import sys
 import time
+from collections import Counter
+import multiprocessing
 
 sys.path.insert(0, 'code')
 from retry_acoustic_curator import repair_raw_asr
 
-def run_retry_loop():
-    iteration = 1
-    max_iterations = 10
+def load_left_samples(left_path="data/left_samples.json", sft_path="data/sft_train.json"):
+    with open(left_path, "r", encoding="utf-8") as f:
+        left_samples = json.load(f)
 
-    while iteration <= max_iterations:
-        if not os.path.exists("data/left_samples.json"):
-            print("data/left_samples.json does not exist. Done!")
-            break
+    # If items already contain master index, verify and use directly
+    if len(left_samples) > 0 and "index" in left_samples[0]:
+        indexed_samples = []
+        for item in left_samples:
+            indexed_samples.append({
+                "index": int(item["index"]),
+                "refined_text": item["refined_text"]
+            })
+        print(f"Loaded {len(indexed_samples)} samples directly with master indices from {left_path}.")
+        return indexed_samples
 
-        with open("data/left_samples.json", "r", encoding="utf-8") as f:
-            left_samples = json.load(f)
+    # Fallback to sequential two-pointer scan
+    with open(sft_path, "r", encoding="utf-8") as f:
+        sft_train = json.load(f)
 
-        remaining_count = len(left_samples)
-        print(f"\n==========================================")
-        print(f"RETRY LOOP ITERATION {iteration}: {remaining_count} samples remaining")
-        print(f"==========================================")
+    sft_idx = 0
+    indexed_samples = []
+    for left_idx, left_item in enumerate(left_samples):
+        target_ref = left_item["refined_text"]
+        while sft_idx < len(sft_train) and sft_train[sft_idx]["refined_text"] != target_ref:
+            sft_idx += 1
+        if sft_idx >= len(sft_train):
+            raise ValueError(f"Could not find matching refined_text for left_sample at index {left_idx}")
+        indexed_samples.append({
+            "index": sft_idx,
+            "refined_text": target_ref
+        })
+        sft_idx += 1
 
-        if remaining_count == 0:
-            print("data/left_samples.json is empty! All samples have passed validation.")
-            break
+    print(f"Mapped {len(indexed_samples)} samples from {left_path} to master indices in {sft_path}.")
+    return indexed_samples
 
-        # Backup current left_samples for audit trail
-        round_dir = f"scratch/retry_batches/round_{iteration}"
-        os.makedirs(round_dir, exist_ok=True)
-        shutil.copy("data/left_samples.json", f"{round_dir}/input_left_samples.json")
+def _batch_worker(args):
+    b_idx, batch = args
+    b_rule_counts = Counter()
+    b_mech_counts = Counter()
+    repaired_batch = []
+    for item in batch:
+        idx = item["index"]
+        ref_text = item["refined_text"]
+        noisy_asr = repair_raw_asr(ref_text, b_idx, b_rule_counts, b_mech_counts)
+        repaired_batch.append({"index": idx, "raw_asr": noisy_asr})
+    return b_idx, repaired_batch
 
-        # Chunk into batches of 10
-        chunk_size = 10
-        batches = [left_samples[i:i + chunk_size] for i in range(0, remaining_count, chunk_size)]
-        print(f"Chunked {remaining_count} samples into {len(batches)} batches of 10.")
+def generate_batches():
+    indexed_samples = load_left_samples()
+    total_samples = len(indexed_samples)
 
-        all_repaired_samples = []
-        for b_idx, batch in enumerate(batches):
-            # Input contract: {index, refined_text}
-            # Output contract: {index, raw_asr}
-            repaired_batch = []
-            for item in batch:
-                idx = item["index"]
-                ref_text = item["refined_text"]
-                noisy_asr = repair_raw_asr(ref_text)
-                repaired_batch.append({"index": idx, "raw_asr": noisy_asr})
-                all_repaired_samples.append({"index": idx, "raw_asr": noisy_asr})
+    chunk_size = 10
+    raw_batches = [indexed_samples[i:i + chunk_size] for i in range(0, total_samples, chunk_size)]
+    batch_args = [(b_idx, b) for b_idx, b in enumerate(raw_batches)]
+    total_batches = len(batch_args)
+    print(f"Chunked {total_samples} samples into {total_batches} batches of 10.")
 
-            # Save batch output
-            batch_out_path = f"{round_dir}/batch_{b_idx}_output.json"
-            with open(batch_out_path, "w", encoding="utf-8") as f:
+    round_dir = "scratch/retry_batches/round_4"
+    os.makedirs(round_dir, exist_ok=True)
+    os.makedirs("scratch", exist_ok=True)
+    shutil.copy("data/left_samples.json", f"{round_dir}/input_left_samples.json")
+
+    # Clean old batch files in scratch/ to avoid stale batches from previous rounds
+    old_scratch_batches = glob.glob("scratch/batch_*_output.json")
+    for f in old_scratch_batches:
+        try:
+            os.remove(f)
+        except OSError:
+            pass
+
+    try:
+        multiprocessing.set_start_method("fork")
+    except RuntimeError:
+        pass
+
+    num_workers = min(6, os.cpu_count() or 4)
+    print(f"Launching Round 4 batch generation with {num_workers} parallel workers...")
+
+    t0 = time.time()
+    all_repaired_samples = [None] * total_samples
+    completed_batches = 0
+
+    with multiprocessing.Pool(processes=num_workers) as pool:
+        for b_idx, repaired_batch in pool.imap_unordered(_batch_worker, batch_args, chunksize=4):
+            # Save batch files to round_3 and scratch
+            b_path_round = f"{round_dir}/batch_{b_idx}_output.json"
+            b_path_scratch = f"scratch/batch_{b_idx}_output.json"
+
+            with open(b_path_round, "w", encoding="utf-8") as f:
+                json.dump(repaired_batch, f, indent=2, ensure_ascii=False)
+            with open(b_path_scratch, "w", encoding="utf-8") as f:
                 json.dump(repaired_batch, f, indent=2, ensure_ascii=False)
 
-        # Aggregate all repaired samples for this iteration
-        aggregated_path = f"{round_dir}/all_repaired.json"
-        with open(aggregated_path, "w", encoding="utf-8") as f:
-            json.dump(all_repaired_samples, f, indent=2, ensure_ascii=False)
-        print(f"Aggregated {len(all_repaired_samples)} samples to {aggregated_path}")
+            start_sample_idx = b_idx * chunk_size
+            for offset, sample in enumerate(repaired_batch):
+                all_repaired_samples[start_sample_idx + offset] = sample
 
-        # Clear data/left_samples.json before running coordinator gate so split-failed captures new failures
-        with open("data/left_samples.json", "w", encoding="utf-8") as f:
-            json.dump([], f)
+            completed_batches += 1
+            if completed_batches % 100 == 0 or completed_batches == total_batches:
+                elapsed = time.time() - t0
+                pct = completed_batches / total_batches * 100
+                print(f"Progress: {completed_batches}/{total_batches} batches ({pct:.1f}%) in {elapsed:.1f}s")
 
-        # Execute official coordinator black-box gate
-        cmd = [
-            "python3", "code/gold_dataset_validator.py",
-            aggregated_path,
-            "--merge-passed", "data/sft_train.json",
-            "--split-failed", "data/left_samples.json"
-        ]
-        print(f"Executing coordinator black-box gate: {' '.join(cmd)}")
-        start_time = time.time()
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        elapsed = time.time() - start_time
-        print(f"Coordinator gate finished in {elapsed:.1f}s.")
-        print(result.stdout)
-        if result.stderr:
-            print("STDERR:", result.stderr)
+    assert None not in all_repaired_samples, "Incomplete generation: found None in output samples"
+    assert len(all_repaired_samples) == total_samples, f"Sample count mismatch: {len(all_repaired_samples)} vs {total_samples}"
 
-        # Check new state of data/left_samples.json
-        with open("data/left_samples.json", "r", encoding="utf-8") as f:
-            new_left = json.load(f)
-        
-        print(f"Iteration {iteration} result: {len(new_left)} failed samples remaining.")
-        if len(new_left) == 0:
-            print(f"SUCCESS: data/left_samples.json is completely empty after iteration {iteration}!")
-            break
+    # Save aggregated output files
+    agg_round_path = f"{round_dir}/all_repaired.json"
+    agg_scratch_path = "scratch/all_repaired.json"
 
-        iteration += 1
+    with open(agg_round_path, "w", encoding="utf-8") as f:
+        json.dump(all_repaired_samples, f, indent=2, ensure_ascii=False)
+    with open(agg_scratch_path, "w", encoding="utf-8") as f:
+        json.dump(all_repaired_samples, f, indent=2, ensure_ascii=False)
 
-    if iteration > max_iterations:
-        print(f"WARNING: Reached max iterations ({max_iterations}) without 100% pass rate.")
+    total_time = time.time() - t0
+    print(f"\nSuccessfully generated {total_batches} batch files and {len(all_repaired_samples)} samples in {total_time:.1f}s.")
+    print(f"Saved aggregated output to {agg_round_path} and {agg_scratch_path}.")
+
+run_retry_loop = generate_batches
 
 if __name__ == "__main__":
-    run_retry_loop()
+    generate_batches()
