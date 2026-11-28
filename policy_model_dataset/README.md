@@ -131,14 +131,19 @@ All samples pass strict programmatic audit gates with exit code 0:
 
 ## Quick Start (Loading the Data)
 
-### From Kaggle
+### From Kaggle (Any Environment: Colab, Local, or Kaggle Notebook)
 ```python
+# pip install kagglehub
 import json
+import os
+import kagglehub
 
-with open("/kaggle/input/asr-policy-model-dataset/sft_train.json", "r") as f:
+path = kagglehub.dataset_download("gspeter/asr-policy-model-dataset")
+
+with open(os.path.join(path, "sft_train.json"), "r", encoding="utf-8") as f:
     train_data = json.load(f)
 
-with open("/kaggle/input/asr-policy-model-dataset/sft_eval.json", "r") as f:
+with open(os.path.join(path, "sft_eval.json"), "r", encoding="utf-8") as f:
     eval_data = json.load(f)
 
 print(f"Loaded {len(train_data)} train and {len(eval_data)} eval samples.")
@@ -146,6 +151,7 @@ print(f"Loaded {len(train_data)} train and {len(eval_data)} eval samples.")
 
 ### From Hugging Face Hub
 ```python
+# pip install datasets
 from datasets import load_dataset
 
 dataset = load_dataset("pankaj0/post-asr-text-refinement")
