@@ -1,7 +1,7 @@
 ---
+pretty_name: Post-ASR Text Refinement & Correction Dataset
 license: cc0-1.0
 task_categories:
-  - text2text-generation
   - text-generation
   - automatic-speech-recognition
 language:
@@ -16,6 +16,13 @@ tags:
   - llm-fine-tuning
 size_categories:
   - 10K<n<100K
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: data/sft_train.json
+      - split: test
+        path: data/sft_eval.json
 ---
 
 # Post-ASR Text Refinement & Correction Dataset
@@ -137,17 +144,18 @@ with open("/kaggle/input/asr-policy-model-dataset/sft_eval.json", "r") as f:
 print(f"Loaded {len(train_data)} train and {len(eval_data)} eval samples.")
 ```
 
-### From Hugging Face Datasets
+### From Hugging Face Hub
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("json", data_files={
-    "train": "https://raw.githubusercontent.com/kumar-pankaj0/datasets/main/policy_model_dataset/data/sft_train.json",
-    "test": "https://raw.githubusercontent.com/kumar-pankaj0/datasets/main/policy_model_dataset/data/sft_eval.json"
-})
-
+dataset = load_dataset("pankaj0/post-asr-text-refinement")
 print(dataset)
+print(dataset["train"][0])
 ```
+
+- **Hugging Face Hub**: [`pankaj0/post-asr-text-refinement`](https://huggingface.co/datasets/pankaj0/post-asr-text-refinement)
+- **Kaggle**: [`gspeter/asr-policy-model-dataset`](https://www.kaggle.com/datasets/gspeter/asr-policy-model-dataset)
+- **GitHub**: [`kumar-pankaj0/datasets`](https://github.com/kumar-pankaj0/datasets)
 
 ---
 
