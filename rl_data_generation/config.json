@@ -1,0 +1,288 @@
+{
+  "version": "1.1.0",
+  "project": {
+    "name": "grpo_raw_asr_dataset",
+    "task": "rl_grpo_post_asr_refinement",
+    "consumer_script": "../../src/fine_tuning/policy_model_training/rl_training.py",
+    "scratch_field_order": [
+      "index",
+      "trajectory",
+      "applied_errors",
+      "raw_asr",
+      "refined_text"
+    ],
+    "output_schema_example": {
+      "input": {
+        "raw_asr": "<plain_raw_asr_transcript_string>"
+      }
+    }
+  },
+  "paths": {
+    "taxonomy": "../policy_model_dataset/simula/taxonomy.json",
+    "gold_calibration": "data/gold_calibration.jsonl",
+    "retry_queue": "data/left_samples.json",
+    "final_export": "data/grpo_train.json",
+    "scratch_dir": "scratch",
+    "spot_check_doc": "docs/spot_check_50.md",
+    "dedup_sources": [
+      "../policy_model_dataset/data/sft_eval.json",
+      "../policy_model_dataset/data/sft_train.json"
+    ]
+  },
+  "generation": {
+    "total_samples": 2000,
+    "batch_size": 10,
+    "gold_calibration_target": 45,
+    "gold_shots_per_batch": 3,
+    "max_retry_rounds": 5,
+    "max_attempts_per_index": 3,
+    "human_spot_check_samples": 50
+  },
+  "category_allocation": {
+    "share_basis": "error_occurrence",
+    "core_targets": {
+      "short": {
+        "light": 2,
+        "medium": 4,
+        "hard": 6
+      },
+      "medium": {
+        "light": 3,
+        "medium": 7,
+        "hard": 13
+      },
+      "long": {
+        "light": 6,
+        "medium": 14,
+        "hard": 22
+      }
+    },
+    "max_errors_per_category_per_sample": {
+      "1": 5,
+      "default": 6
+    },
+    "max_subtypes_per_sample": 5
+  },
+  "length_tiers": {
+    "short": {
+      "min_words": 10,
+      "max_words": 24,
+      "target_share": 0.35,
+      "min_error_types": 2,
+      "max_error_types": 4
+    },
+    "medium": {
+      "min_words": 25,
+      "max_words": 90,
+      "target_share": 0.4,
+      "min_error_types": 4,
+      "max_error_types": 6
+    },
+    "long": {
+      "min_words": 91,
+      "max_words": 300,
+      "target_share": 0.25,
+      "min_error_types": 6,
+      "max_error_types": 9
+    }
+  },
+  "difficulty_tiers": {
+    "hard": {
+      "target_share": 0.4,
+      "min_word_distortion_ratio": 0.28,
+      "max_word_distortion_ratio": 0.85,
+      "max_clean_run_words": 6,
+      "core_errors_range": {
+        "short": [
+          3,
+          10
+        ],
+        "medium": [
+          8,
+          28
+        ],
+        "long": [
+          15,
+          50
+        ]
+      }
+    },
+    "medium": {
+      "target_share": 0.4,
+      "min_word_distortion_ratio": 0.15,
+      "max_word_distortion_ratio": 0.279,
+      "max_clean_run_words": 14,
+      "core_errors_range": {
+        "short": [
+          2,
+          6
+        ],
+        "medium": [
+          4,
+          14
+        ],
+        "long": [
+          10,
+          28
+        ]
+      }
+    },
+    "light": {
+      "target_share": 0.15,
+      "min_word_distortion_ratio": 0.05,
+      "max_word_distortion_ratio": 0.149,
+      "max_clean_run_words": null,
+      "core_errors_range": {
+        "short": [
+          1,
+          3
+        ],
+        "medium": [
+          2,
+          5
+        ],
+        "long": [
+          4,
+          12
+        ]
+      }
+    },
+    "clean": {
+      "target_share": 0.05,
+      "min_word_distortion_ratio": 0.0,
+      "max_word_distortion_ratio": 0.0,
+      "max_clean_run_words": null,
+      "core_errors_range": {
+        "short": [
+          0,
+          0
+        ],
+        "medium": [
+          0,
+          0
+        ],
+        "long": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "domains": {
+    "tech_share": 0.75,
+    "everyday_share": 0.25,
+    "everyday_topics": [
+      "daily errands and appointments",
+      "shopping, billing, and customer support",
+      "cooking, recipes, and household tasks",
+      "travel, directions, and transit",
+      "fitness, health tracking, and routines",
+      "personal finance and scheduling",
+      "casual messages and voice notes to friends"
+    ]
+  },
+  "categories": {
+    "1_acoustic_phonetic": {
+      "enabled": true,
+      "target_share": 0.25
+    },
+    "2_proper_noun_accent": {
+      "enabled": true,
+      "target_share": 0.1
+    },
+    "3_numbers_versions_ids": {
+      "enabled": true,
+      "target_share": 0.1
+    },
+    "4_punctuation_casing": {
+      "enabled": true,
+      "target_share": 0.1
+    },
+    "5_speech_disfluencies": {
+      "enabled": true,
+      "target_share": 0.12
+    },
+    "6_self_corrections": {
+      "enabled": true,
+      "target_share": 0.07
+    },
+    "7_vad_artifacts": {
+      "enabled": true,
+      "target_share": 0.03
+    },
+    "8_unrecoverable_speech": {
+      "enabled": true,
+      "target_share": 0.06
+    },
+    "9_formatting_triggers": {
+      "enabled": true,
+      "target_share": 0.1
+    },
+    "10_clean_passthrough": {
+      "enabled": true,
+      "target_share": 0.05
+    },
+    "11_injection_traps": {
+      "enabled": true,
+      "target_share": 0.02
+    },
+    "12_code_switching": {
+      "enabled": false,
+      "target_share": 0.0
+    }
+  },
+  "core_word_error_categories": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "11"
+  ],
+  "surface_trigger_categories": [
+    "4",
+    "9"
+  ],
+  "acoustic_subtypes": [
+    "1a_exact_homophones",
+    "1b_consonant_vowel_swaps",
+    "1c_boundary_splits_merges",
+    "1d_domain_to_everyday",
+    "1e_suffix_ending_drops",
+    "1f_short_function_swaps",
+    "1g_fast_speech_blending"
+  ],
+  "speaker_conditions": [
+    "fast_mumble",
+    "bad_mic_low_hw",
+    "noisy_room",
+    "interrupted_thought",
+    "clean_mic",
+    "dictation"
+  ],
+  "validation": {
+    "max_single_phrase_share": 0.025,
+    "max_phrase_presence_share": 0.06,
+    "phrase_presence_watchlist": [
+      "gonna",
+      "wanna",
+      "gotta",
+      "lemme",
+      "kinda"
+    ],
+    "near_duplicate_similarity": 0.85,
+    "balance_tolerance": 0.03,
+    "category_share_tolerance": 0.03,
+    "max_lazy_split_ratio_per_sample": 0.25,
+    "allow_non_word_truncations": false,
+    "require_real_words_for_1e": true,
+    "forbidden_markdown_tokens": [
+      "`",
+      "**",
+      "#",
+      "\n\n"
+    ]
+  }
+}
