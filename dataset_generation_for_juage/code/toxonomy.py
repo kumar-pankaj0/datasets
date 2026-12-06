@@ -15,19 +15,22 @@ from prompts.toxonomy_prompts import (
 def build_llm(
     model: str,
     dtype: str,
+    tensor_parallel_size: int,
     max_model_len: int,
     gpu_memory_utilization: float,
     quantization: str | None,
+    enforce_eager: bool,
 ) -> LLM:
     """Initialize the vLLM engine once before the retry loop."""
     vllm_kwargs = {
         "model": model,
         "dtype": dtype,
-        "tensor_parallel_size": 1,
+        "tensor_parallel_size": tensor_parallel_size,
         "max_model_len": max_model_len,
         "gpu_memory_utilization": gpu_memory_utilization,
+        "enforce_eager": enforce_eager,
     }
-    if quantization:
+    if quantization and quantization.lower() != "none":
         vllm_kwargs["quantization"] = quantization
     return LLM(**vllm_kwargs)
 
@@ -160,13 +163,20 @@ def main() -> int:
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--max-tokens", type=int, default=6000)
-    parser.add_argument("--max-model-len", type=int, default=16384)
-    parser.add_argument("--gpu-memory-utilization", type=float, default=0.90)
+    parser.add_argument("--tensor-parallel-size", type=int, default=1)
+    parser.add_argument("--max-model-len", type=int, default=8192)
+    parser.add_argument("--gpu-memory-utilization", type=float, default=0.80)
     parser.add_argument(
         "--dtype", default="half", help="half (T4/V100) or bfloat16 (L4/A100)"
     )
     parser.add_argument(
-        "--quantization", default="awq", help="Optional: awq, gptq, bitsandbytes"
+        "--quantization", default="awq", help="Optional: awq, gptq, bitsandbytes, none"
+    )
+    parser.add_argument(
+        "--enforce-eager",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Skip torch.compile and CUDA graph capture to save CPU RAM and startup time.",
     )
     parser.add_argument("--retries", type=int, default=3)
     args = parser.parse_args()
@@ -174,9 +184,11 @@ def main() -> int:
     llm = build_llm(
         model=args.model,
         dtype=args.dtype,
+        tensor_parallel_size=args.tensor_parallel_size,
         max_model_len=args.max_model_len,
         gpu_memory_utilization=args.gpu_memory_utilization,
         quantization=args.quantization,
+        enforce_eager=args.enforce_eager,
     )
 
     past_errors: list[str] = []
