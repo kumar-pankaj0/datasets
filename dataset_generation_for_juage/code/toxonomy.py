@@ -2,6 +2,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+import time
 from vllm import LLM, SamplingParams
 from prompts.toxonomy_prompts import (
     SCORE_DIMS,
@@ -32,18 +33,29 @@ def build_llm(
 
 
 def generate(
-    llm: LLM, messages: list[dict], temperature: float, max_tokens: int
-) -> str:
+    llm: LLM,
+    messages: list[dict],
+    temperature: float,
+    top_p: float,
+    max_tokens: int,
+    seed: int,
+) -> tuple[str, str | None]:
     """Run one chat generation turn on an already-loaded vLLM engine."""
     sampling_params = SamplingParams(
-        temperature=temperature, top_p=0.9, max_tokens=max_tokens
+        temperature=temperature, top_p=top_p, max_tokens=max_tokens, seed=seed
     )
     outputs = llm.chat(
         messages=[messages],
         sampling_params=sampling_params,
         chat_template_kwargs={"enable_thinking": False},
     )
-    return outputs[0].outputs[0].text
+    completion = outputs[0].outputs[0]
+    return completion.text, completion.finish_reason
+
+
+def log_banner(content: str) -> None:
+    """Print a visual divider line around status messages."""
+    print(f"--------------------------{content}---------------------------")
 
 
 def parse_json(raw_taxonomy: str) -> tuple[dict | None, str]:
@@ -145,7 +157,8 @@ def main() -> int:
         help="Hugging Face model ID for the 7B model (or AWQ/GPTQ variant).",
     )
     parser.add_argument("--output", type=Path, default=Path("taxonomy.json"))
-    parser.add_argument("--temperature", type=float, default=0.2)
+    parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--max-tokens", type=int, default=6000)
     parser.add_argument("--max-model-len", type=int, default=16384)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.90)
@@ -166,44 +179,62 @@ def main() -> int:
         quantization=args.quantization,
     )
 
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": USER_PROMPT},
-    ]
-    raw_taxonomy = ""
+    past_errors: list[str] = []
     failure_reason = ""
     taxonomy_content = None
 
     for i in range(1, args.retries + 1):
-        print(f"try : {i}/{args.retries}")
-        if failure_reason:
-            messages.append({"role": "assistant", "content": raw_taxonomy})
-            messages.append(
-                {
-                    "role": "user",
-                    "content": f"Previous JSON failed validation: {failure_reason}. Fix and output ONLY valid JSON.",
-                }
+        log_banner(f"try : {i}/{args.retries}")
+        user_content = USER_PROMPT
+        if past_errors:
+            mistakes = "\n".join(f"- {err}" for err in past_errors)
+            user_content = (
+                f"{USER_PROMPT}\n\n"
+                "IMPORTANT: Previous attempts failed validation with these errors. "
+                "Prevent ALL of these mistakes and output ONLY valid JSON:\n"
+                f"{mistakes}"
             )
 
-        raw_taxonomy = generate(
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_content},
+        ]
+
+        sos = time.perf_counter()
+        raw_taxonomy, finish_reason = generate(
             llm=llm,
             messages=messages,
             temperature=args.temperature,
+            top_p=args.top_p,
             max_tokens=args.max_tokens,
+            seed=i,
         )
-        taxonomy_content, failure_reason = parse_json(raw_taxonomy)
-        if taxonomy_content is None:
-            continue
+        generation_time = time.perf_counter() - sos
+        log_banner(
+            f"try {i} finished in {generation_time:.1f}s (finish_reason={finish_reason})"
+        )
 
-        is_valid, failure_reason = validate_taxonomy_fields(taxonomy_content)
-        if is_valid:
-            break
+        if finish_reason == "length":
+            failure_reason = (
+                f"Output truncated at max_tokens={args.max_tokens}; "
+                "keep string descriptions concise so the full JSON fits."
+            )
+        else:
+            taxonomy_content, failure_reason = parse_json(raw_taxonomy)
+            if taxonomy_content is not None:
+                is_valid, failure_reason = validate_taxonomy_fields(taxonomy_content)
+                if is_valid:
+                    break
+
+        log_banner(f"try {i} failed: {failure_reason}")
+        if failure_reason not in past_errors:
+            past_errors.append(failure_reason)
     else:
-        print(f"Failed after {args.retries} retries. Last error: {failure_reason}")
+        log_banner(f"Failed after {args.retries} retries. Last error: {failure_reason}")
         return 1
 
     save_in_file(args.output, taxonomy_content)
-    print(f"Saved taxonomy to {args.output}")
+    log_banner(f"Saved taxonomy to {args.output}")
     return 0
 
 
