@@ -131,7 +131,7 @@ def generation_and_valijdation_iteration(llm, batch_idx, handoff_prompt, retries
         if not failed_samples:
             break
 
-        batch_information = get_batch_information(batch_idx, "taxonomy.json")
+        batch_information = get_batch_information(batch_idx, "taxonomy/taxonomy.json")
         failed_samples_repire_prompt = build_failure_prompt(
             failed_samples, failure_reason, batch_information
         )
@@ -146,9 +146,11 @@ def generation_and_valijdation_iteration(llm, batch_idx, handoff_prompt, retries
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate judge_dataset.json using taxonomy.json and vLLM."
+        description="Generate judge_dataset.json using taxonomy/taxonomy.json and vLLM."
     )
-    parser.add_argument("--taxonomy", type=Path, default=Path("taxonomy.json"))
+    parser.add_argument(
+        "--taxonomy", type=Path, default=Path("taxonomy/taxonomy.json")
+    )
     parser.add_argument("--output_path", type=Path, default=Path("judge_dataset.json"))
     parser.add_argument("--model", default="Qwen/Qwen3-8B-AWQ")
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
@@ -172,7 +174,7 @@ def main():
     )
 
     handoff_prompts = batch_prompt_handoff(
-        "taxonomy.json",
+        args.taxonomy,
         DATA_GENERATION_SYSTEM_PROMPT,
         DATA_GENERATION_USER_PROMPT,
         batch_size=args.batch_size,

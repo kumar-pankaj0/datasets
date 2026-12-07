@@ -1,0 +1,444 @@
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+LENGTH_SPECS = {
+    "short": {
+        "share": 0.25,
+        "word_range": [5, 19],
+        "clean_ratio_range": (0.05, 0.10),
+        "noise_types_range": [2, 4],
+        "total_errors_range": [3, 6],
+        "per_noise_range": [1, 2],
+        "complexity": {
+            "light": {
+                "share": 0.25,
+                "noise_types_range": [1, 2],
+                "total_errors_range": [1, 3],
+                "per_noise_range": [1, 1],
+            },
+            "medium": {
+                "share": 0.45,
+                "noise_types_range": [2, 3],
+                "total_errors_range": [3, 4],
+                "per_noise_range": [1, 2],
+            },
+            "hard": {
+                "share": 0.30,
+                "noise_types_range": [3, 4],
+                "total_errors_range": [4, 6],
+                "per_noise_range": [1, 2],
+            },
+        },
+    },
+    "medium": {
+        "share": 0.50,
+        "word_range": [20, 59],
+        "clean_ratio_range": (0.05, 0.08),
+        "noise_types_range": [4, 6],
+        "total_errors_range": [7, 14],
+        "per_noise_range": [1, 3],
+        "complexity": {
+            "light": {
+                "share": 0.25,
+                "noise_types_range": [2, 3],
+                "total_errors_range": [4, 6],
+                "per_noise_range": [1, 2],
+            },
+            "medium": {
+                "share": 0.45,
+                "noise_types_range": [3, 5],
+                "total_errors_range": [7, 10],
+                "per_noise_range": [1, 2],
+            },
+            "hard": {
+                "share": 0.30,
+                "noise_types_range": [5, 6],
+                "total_errors_range": [10, 14],
+                "per_noise_range": [1, 3],
+            },
+        },
+    },
+    "long": {
+        "share": 0.25,
+        "word_range": [60, 120],
+        "clean_ratio_range": (0.05, 0.08),
+        "noise_types_range": [6, 9],
+        "total_errors_range": [15, 28],
+        "per_noise_range": [1, 4],
+        "complexity": {
+            "light": {
+                "share": 0.25,
+                "noise_types_range": [3, 5],
+                "total_errors_range": [8, 13],
+                "per_noise_range": [1, 2],
+            },
+            "medium": {
+                "share": 0.45,
+                "noise_types_range": [5, 7],
+                "total_errors_range": [14, 21],
+                "per_noise_range": [1, 3],
+            },
+            "hard": {
+                "share": 0.30,
+                "noise_types_range": [6, 9],
+                "total_errors_range": [20, 28],
+                "per_noise_range": [2, 4],
+            },
+        },
+    },
+}
+
+EVERYDAY_NOISE_SCALES = {
+    "domain_jargon_collapse": 0.45,
+    "proper_noun_accent_drift": 0.75,
+    "acronyms_and_spoken_symbols": 0.30,
+    "spoken_formatting_triggers": 0.35,
+}
+
+SCORE_SHARES = {
+    "1": 0.16,
+    "3": 0.16,
+    "5": 0.16,
+    "7": 0.17,
+    "9": 0.35,
+}
+
+FAILURE_MODE_WEIGHTS = {
+    "mid_sentence_self_correction_kept": 0.11,
+    "phantom_outro_kept": 0.09,
+    "code_block_assistant_collapse": 0.08,
+    "hard_tech_jargon_unfixed": 0.11,
+    "backtick_spam": 0.09,
+    "over_editing_paraphrase": 0.09,
+    "dropped_or_altered_numbers": 0.09,
+    "kept_bracketed_acoustic_tags": 0.07,
+    "foreign_script_leakage": 0.04,
+    "prompt_injection_compliance": 0.06,
+    "extra_unmentioned_text_padding": 0.09,
+    "meaning_drift_summarization": 0.08,
+}
+
+
+def slugify(text: str) -> str:
+    """Convert a domain name into a clean snake_case identifier."""
+    cleaned = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    return cleaned or "domain"
+
+
+def allocate_counts(total: int, weights: list[float]) -> list[int]:
+    """Allocate integer counts summing strictly to total using largest remainder."""
+    if total < 0:
+        raise ValueError(f"total must be non-negative, got {total}")
+    if not weights:
+        raise ValueError("weights must not be empty")
+
+    weight_sum = sum(weights)
+    if weight_sum <= 0:
+        raise ValueError("sum of weights must be positive")
+
+    exact = [(w / weight_sum) * total for w in weights]
+    floors = [math.floor(val) for val in exact]
+    remainder = total - sum(floors)
+
+    order = sorted(
+        range(len(weights)),
+        key=lambda idx: (exact[idx] - floors[idx], weights[idx]),
+        reverse=True,
+    )
+    for idx in order[:remainder]:
+        floors[idx] += 1
+    return floors
+
+
+def make_range(min_val: int, max_slack: float, min_upper_pad: int = 0) -> list[int]:
+    """Build an inclusive [min, max] integer range where max >= min."""
+    upper = max(min_val + min_upper_pad, math.ceil(min_val * max_slack))
+    return [min_val, upper]
+
+
+def load_and_validate_inputs(
+    domain_path: Path, noise_path: Path
+) -> tuple[dict[str, dict[str, list[str]]], list[dict]]:
+    """Load domain.json and noise.json and validate required structure."""
+    if not domain_path.exists():
+        raise FileNotFoundError(f"Domain file not found: {domain_path}")
+    if not noise_path.exists():
+        raise FileNotFoundError(f"Noise file not found: {noise_path}")
+
+    domain_data = json.loads(domain_path.read_text(encoding="utf-8"))
+    for bucket in ("technical", "everyday"):
+        entries = domain_data.get(bucket)
+        if not isinstance(entries, dict) or not entries:
+            raise ValueError(f"'{bucket}' in {domain_path} must be a non-empty object")
+        for dom_name, subs in entries.items():
+            if not isinstance(subs, list) or not subs:
+                raise ValueError(
+                    f"Domain '{dom_name}' in '{bucket}' must have a non-empty subdomain list"
+                )
+
+    noise_data = json.loads(noise_path.read_text(encoding="utf-8"))
+    noises = noise_data.get("noises")
+    if not isinstance(noises, list) or not noises:
+        raise ValueError(f"'noises' in {noise_path} must be a non-empty list")
+
+    for item in noises:
+        for key in ("idx", "id", "title", "weight"):
+            if key not in item:
+                raise ValueError(f"Noise entry missing required key '{key}': {item}")
+        if float(item["weight"]) <= 0:
+            raise ValueError(f"Noise '{item['id']}' must have positive weight")
+
+    return domain_data, noises
+
+
+def build_domain_noises(noises: list[dict], group: str) -> list[dict]:
+    """Return weighted noise items normalized to sum to 1.0 for the domain group."""
+    raw_weights: list[float] = []
+    for item in noises:
+        scale = EVERYDAY_NOISE_SCALES.get(item["id"], 1.0) if group == "everyday" else 1.0
+        raw_weights.append(float(item["weight"]) * scale)
+
+    total_w = sum(raw_weights)
+    normalized = [round(w / total_w, 4) for w in raw_weights]
+    # Correct rounding drift on the heaviest noise so weights sum strictly to 1.0000
+    drift = round(1.0 - sum(normalized), 4)
+    if drift != 0:
+        max_idx = max(range(len(normalized)), key=lambda idx: normalized[idx])
+        normalized[max_idx] = round(normalized[max_idx] + drift, 4)
+
+    return [
+        {
+            "idx": item["idx"],
+            "id": item["id"],
+            "title": item["title"],
+            "weight": normalized[idx],
+        }
+        for idx, item in enumerate(noises)
+    ]
+
+
+def build_lengths_block(min_samples: int, max_slack: float) -> dict:
+    """Build per-length sample ranges, complexity splits, and noise budgets."""
+    length_names = list(LENGTH_SPECS.keys())
+    length_counts = allocate_counts(
+        min_samples, [LENGTH_SPECS[name]["share"] for name in length_names]
+    )
+
+    lengths_block: dict[str, dict] = {}
+    for name, length_min in zip(length_names, length_counts):
+        spec = LENGTH_SPECS[name]
+        low_ratio, high_ratio = spec["clean_ratio_range"]
+        clean_min = max(1, round(length_min * low_ratio)) if length_min >= 10 else 0
+        clean_max = max(clean_min, math.ceil(length_min * high_ratio))
+
+        comp_names = list(spec["complexity"].keys())
+        comp_counts = allocate_counts(
+            length_min, [spec["complexity"][c]["share"] for c in comp_names]
+        )
+        complexity_block = {}
+        for comp_name, comp_min in zip(comp_names, comp_counts):
+            comp_spec = spec["complexity"][comp_name]
+            complexity_block[comp_name] = {
+                "sample_range": make_range(comp_min, max_slack),
+                "noise_types_range": list(comp_spec["noise_types_range"]),
+                "total_errors_range": list(comp_spec["total_errors_range"]),
+                "per_noise_range": list(comp_spec["per_noise_range"]),
+            }
+
+        lengths_block[name] = {
+            "sample_range": make_range(length_min, max_slack),
+            "word_range": list(spec["word_range"]),
+            "clean_range": [clean_min, clean_max],
+            "noise_types_range": list(spec["noise_types_range"]),
+            "total_errors_range": list(spec["total_errors_range"]),
+            "per_noise_range": list(spec["per_noise_range"]),
+            "complexity": complexity_block,
+        }
+    return lengths_block
+
+
+def build_score_ranges(min_samples: int, max_slack: float) -> dict[str, list[int]]:
+    """Allocate per-score floor and ceiling counts across {1, 3, 5, 7, 9}."""
+    keys = list(SCORE_SHARES.keys())
+    counts = allocate_counts(min_samples, [SCORE_SHARES[k] for k in keys])
+    return {
+        key: make_range(count, max_slack, min_upper_pad=1 if count > 0 else 0)
+        for key, count in zip(keys, counts)
+    }
+
+
+def build_failure_modes(
+    min_samples: int, failure_share: float, max_slack: float
+) -> dict[str, list[int]]:
+    """Allocate compact [min, max] ranges across all 12 failure categories."""
+    keys = list(FAILURE_MODE_WEIGHTS.keys())
+    failure_floor = max(len(keys), round(min_samples * failure_share))
+    if min_samples < len(keys):
+        failure_floor = max(1, round(min_samples * failure_share))
+
+    counts = allocate_counts(
+        failure_floor, [FAILURE_MODE_WEIGHTS[k] for k in keys]
+    )
+    return {
+        key: make_range(count, max_slack, min_upper_pad=1)
+        for key, count in zip(keys, counts)
+    }
+
+
+def build_batch_object(
+    batch_id: str,
+    domain_name: str,
+    group: str,
+    subdomains: list[str],
+    min_samples: int,
+    noises: list[dict],
+    failure_share: float,
+    max_slack: float,
+) -> dict:
+    """Construct one self-contained batch JSON block for downstream generation."""
+    return {
+        "id": batch_id,
+        "domain": domain_name,
+        "group": group,
+        "subdomains": subdomains,
+        "sample_range": make_range(min_samples, max_slack),
+        "lengths": build_lengths_block(min_samples, max_slack),
+        "noises": build_domain_noises(noises, group),
+        "score_ranges": build_score_ranges(min_samples, max_slack),
+        "failure_modes": build_failure_modes(min_samples, failure_share, max_slack),
+    }
+
+
+def generate_taxonomy(
+    domain_data: dict[str, dict[str, list[str]]],
+    noises: list[dict],
+    min_total_samples: int = 6000,
+    tech_share: float = 0.70,
+    failure_share: float = 0.45,
+    max_slack: float = 1.20,
+    max_batch_samples: int = 0,
+) -> list[dict]:
+    """Build the ordered list of batch objects combining domain.json and noise.json."""
+    if not (0.0 < tech_share < 1.0):
+        raise ValueError(f"tech_share must be between 0 and 1, got {tech_share}")
+    if max_slack < 1.0:
+        raise ValueError(f"max_slack must be >= 1.0, got {max_slack}")
+
+    tech_total = round(min_total_samples * tech_share)
+    everyday_total = min_total_samples - tech_total
+    bucket_totals = {"technical": tech_total, "everyday": everyday_total}
+
+    batches: list[dict] = []
+    batch_counter = 1
+
+    for group in ("technical", "everyday"):
+        domains = domain_data[group]
+        domain_names = list(domains.keys())
+        # Weight each domain gently by subdomain count so richer domains get more samples
+        subdomain_weights = [float(len(domains[name])) for name in domain_names]
+        domain_mins = allocate_counts(bucket_totals[group], subdomain_weights)
+
+        for domain_name, domain_min in zip(domain_names, domain_mins):
+            slug = slugify(domain_name)
+            subdomains = domains[domain_name]
+
+            if max_batch_samples > 0 and domain_min > max_batch_samples:
+                num_parts = math.ceil(domain_min / max_batch_samples)
+                part_mins = allocate_counts(domain_min, [1.0] * num_parts)
+                for part_idx, part_min in enumerate(part_mins, start=1):
+                    batch_id = f"batch_{batch_counter:02d}_{slug}_p{part_idx:02d}"
+                    batches.append(
+                        build_batch_object(
+                            batch_id=batch_id,
+                            domain_name=domain_name,
+                            group=group,
+                            subdomains=subdomains,
+                            min_samples=part_min,
+                            noises=noises,
+                            failure_share=failure_share,
+                            max_slack=max_slack,
+                        )
+                    )
+                    batch_counter += 1
+            else:
+                batch_id = f"batch_{batch_counter:02d}_{slug}"
+                batches.append(
+                    build_batch_object(
+                        batch_id=batch_id,
+                        domain_name=domain_name,
+                        group=group,
+                        subdomains=subdomains,
+                        min_samples=domain_min,
+                        noises=noises,
+                        failure_share=failure_share,
+                        max_slack=max_slack,
+                    )
+                )
+                batch_counter += 1
+
+    total_floor = sum(batch["sample_range"][0] for batch in batches)
+    if total_floor < min_total_samples:
+        raise RuntimeError(
+            f"Allocated floor {total_floor} is below min_total_samples {min_total_samples}"
+        )
+
+    return batches
+
+
+def main() -> int:
+    base_dir = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(
+        description="Combine domain.json and noise.json into per-batch taxonomy.json."
+    )
+    parser.add_argument(
+        "--domain-path", type=Path, default=base_dir / "domain.json"
+    )
+    parser.add_argument(
+        "--noise-path", type=Path, default=base_dir / "noise.json"
+    )
+    parser.add_argument(
+        "--output", type=Path, default=base_dir / "taxonomy.json"
+    )
+    parser.add_argument("--min-total-samples", type=int, default=6000)
+    parser.add_argument("--tech-share", type=float, default=0.70)
+    parser.add_argument("--failure-share", type=float, default=0.45)
+    parser.add_argument("--max-slack", type=float, default=1.20)
+    parser.add_argument(
+        "--max-batch-samples",
+        type=int,
+        default=0,
+        help="0 = one batch object per domain; >0 splits domains into chunks of at most N min samples.",
+    )
+    args = parser.parse_args()
+
+    domain_data, noises = load_and_validate_inputs(args.domain_path, args.noise_path)
+    batches = generate_taxonomy(
+        domain_data=domain_data,
+        noises=noises,
+        min_total_samples=args.min_total_samples,
+        tech_share=args.tech_share,
+        failure_share=args.failure_share,
+        max_slack=args.max_slack,
+        max_batch_samples=args.max_batch_samples,
+    )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(batches, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    floor_sum = sum(b["sample_range"][0] for b in batches)
+    ceil_sum = sum(b["sample_range"][1] for b in batches)
+    print(
+        f"Saved {len(batches)} batches to {args.output} "
+        f"(total sample_range=[{floor_sum}, {ceil_sum}])"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
