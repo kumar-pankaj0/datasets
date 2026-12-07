@@ -1,0 +1,136 @@
+{
+  "technical": {
+    "Linux/DevOps/CLI": [
+      "CLI command execution",
+      "system monitoring",
+      "log analysis",
+      "package management",
+      "container orchestration",
+      "infrastructure setup",
+      "CI/CD pipeline configuration",
+      "security hardening"
+    ],
+    "Python/Backend/APIs": [
+      "API endpoint testing",
+      "code debugging",
+      "database queries",
+      "microservice communication",
+      "error handling",
+      "performance optimization",
+      "code refactoring",
+      "unit testing"
+    ],
+    "Cloud/Kubernetes/Terraform": [
+      "infrastructure provisioning",
+      "cluster management",
+      "resource scaling",
+      "security policies",
+      "cost optimization",
+      "environment configuration",
+      "CI/CD integration",
+      "backup strategies"
+    ],
+    "Databases/SQL/Data Engineering": [
+      "query optimization",
+      "data pipeline design",
+      "ETL processes",
+      "schema design",
+      "data modeling",
+      "data warehousing",
+      "data governance",
+      "data quality checks"
+    ],
+    "Embedded Systems/Hardware/Networking": [
+      "device configuration",
+      "network troubleshooting",
+      "firmware updates",
+      "hardware diagnostics",
+      "protocol analysis",
+      "power management",
+      "security protocols",
+      "real-time data processing"
+    ],
+    "AI/ML/LLM Engineering": [
+      "model training",
+      "hyperparameter tuning",
+      "data preprocessing",
+      "feature engineering",
+      "model evaluation",
+      "bias detection",
+      "model deployment",
+      "API integration"
+    ],
+    "Frontend/Web/Mobile": [
+      "UI/UX design",
+      "code debugging",
+      "API integration",
+      "performance optimization",
+      "cross-browser compatibility",
+      "mobile responsiveness",
+      "security implementation",
+      "third-party library usage"
+    ],
+    "Cybersecurity/Ops": [
+      "vulnerability scanning",
+      "penetration testing",
+      "incident response",
+      "access control",
+      "log analysis",
+      "threat detection",
+      "security policy enforcement",
+      "data encryption"
+    ],
+    "Git/CI-CD": [
+      "branch management",
+      "code reviews",
+      "automated testing",
+      "build automation",
+      "dependency management",
+      "version control",
+      "release management",
+      "code deployment"
+    ]
+  },
+  "everyday": {
+    "Work/Meetings/Project Management": [
+      "standup updates",
+      "task assignments",
+      "deadline reminders",
+      "project status reports",
+      "resource allocation",
+      "risk assessments",
+      "team coordination",
+      "goal setting"
+    ],
+    "Study/Research/Notes": [
+      "lecture notes",
+      "research summaries",
+      "study schedules",
+      "concept explanations",
+      "problem solving",
+      "data analysis",
+      "reference citations",
+      "journaling"
+    ],
+    "Daily Errands/Shopping/Cooking": [
+      "grocery lists",
+      "recipe instructions",
+      "shopping reminders",
+      "meal planning",
+      "task prioritization",
+      "time management",
+      "household organization",
+      "event planning"
+    ],
+    "Travel/Finance/Health/Admin": [
+      "travel itineraries",
+      "budget tracking",
+      "medical appointments",
+      "insurance claims",
+      "document organization",
+      "appointment reminders",
+      "financial reports",
+      "personal finance management"
+    ]
+  }
+}

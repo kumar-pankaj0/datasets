@@ -17,6 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from prompts.domain_prompts import (
     EVERYDAY_DOMAIN_RANGE,
+    SUBDOMAIN_MIN_WORDS,
     SUBDOMAIN_RANGE,
     SYSTEM_PROMPT,
     TECH_DOMAIN_RANGE,
@@ -177,6 +178,7 @@ def validate_domain_fields(domain_data: dict) -> tuple[bool, str]:
     }
     min_sub, max_sub = SUBDOMAIN_RANGE
     seen_domains: set[str] = set()
+    seen_subs: set[str] = set()
 
     for bucket, (min_dom, max_dom) in bucket_ranges.items():
         domains = domain_data.get(bucket)
@@ -212,13 +214,18 @@ def validate_domain_fields(domain_data: dict) -> tuple[bool, str]:
                     f"Expected {min_sub}..{max_sub} subdomains for '{domain_name}', got {got}",
                 )
 
-            seen_subs: set[str] = set()
             for sub in subdomains:
                 if not isinstance(sub, str) or not sub.strip():
                     return False, f"Invalid empty subdomain under '{domain_name}'"
+                if len(sub.split()) < SUBDOMAIN_MIN_WORDS:
+                    return (
+                        False,
+                        f"Subdomain '{sub}' under '{domain_name}' is too short "
+                        f"(need >= {SUBDOMAIN_MIN_WORDS} words describing a concrete spoken scenario)",
+                    )
                 norm_sub = sub.strip().lower()
                 if norm_sub in seen_subs:
-                    return False, f"Duplicate subdomain '{sub}' under '{domain_name}'"
+                    return False, f"Duplicate subdomain '{sub}' across catalog"
                 seen_subs.add(norm_sub)
 
     return True, ""
@@ -246,10 +253,10 @@ def main() -> int:
         type=Path,
         default=Path(__file__).resolve().parent / "domain.json",
     )
-    parser.add_argument("--temperature", type=float, default=0.0)
-    parser.add_argument("--top-p", type=float, default=1.0)
+    parser.add_argument("--temperature", type=float, default=0.4)
+    parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--cpu_kv_cache_gb", type=float, default=4.0)
-    parser.add_argument("--max-tokens", type=int, default=6000)
+    parser.add_argument("--max-tokens", type=int, default=6500)
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
     parser.add_argument("--max-model-len", type=int, default=8192)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.80)
