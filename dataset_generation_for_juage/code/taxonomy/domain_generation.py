@@ -324,6 +324,9 @@ def main() -> int:
         )
 
         if finish_reason == "length":
+            print(
+                f"[debug] truncated chars={len(raw_domain)}, tail={raw_domain[-300:]!r}"
+            )
             failure_reason = (
                 f"Output truncated at max_tokens={args.max_tokens}; "
                 "keep string descriptions concise so the full JSON fits."

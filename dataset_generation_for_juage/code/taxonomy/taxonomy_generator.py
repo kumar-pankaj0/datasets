@@ -275,18 +275,82 @@ def build_failure_modes(
     min_samples: int, failure_share: float, max_slack: float
 ) -> dict[str, list[int]]:
     """Allocate compact [min, max] ranges across all 12 failure categories."""
-    keys = list(FAILURE_MODE_WEIGHTS.keys())
-    failure_floor = max(len(keys), round(min_samples * failure_share))
-    if min_samples < len(keys):
-        failure_floor = max(1, round(min_samples * failure_share))
+    return allocate_domain_failure_chunks(
+        domain_min=min_samples,
+        part_mins=[min_samples],
+        failure_share=failure_share,
+        max_slack=max_slack,
+    )[0]
 
-    counts = allocate_counts(
-        failure_floor, [FAILURE_MODE_WEIGHTS[k] for k in keys]
+
+def allocate_domain_failure_chunks(
+    domain_min: int,
+    part_mins: list[int],
+    failure_share: float,
+    max_slack: float,
+) -> list[dict[str, list[int]]]:
+    """Allocate weighted failure modes at domain scale, then deal across batch chunks."""
+    keys = list(FAILURE_MODE_WEIGHTS.keys())
+    num_parts = len(part_mins)
+    if num_parts == 0:
+        return []
+    if domain_min <= 0 or failure_share <= 0.0:
+        return [{k: [0, 0] for k in keys} for _ in part_mins]
+
+    domain_failure_total = min(domain_min, max(1, round(domain_min * failure_share)))
+    domain_mode_counts = allocate_counts(
+        domain_failure_total, [FAILURE_MODE_WEIGHTS[k] for k in keys]
     )
-    return {
-        key: make_range(count, max_slack, min_upper_pad=1)
-        for key, count in zip(keys, counts)
-    }
+    chunk_targets = allocate_counts(
+        domain_failure_total, [float(p) for p in part_mins]
+    )
+
+    chunk_counts = [[0] * len(keys) for _ in range(num_parts)]
+    remaining = list(chunk_targets)
+
+    for mode_idx, mode_total in enumerate(domain_mode_counts):
+        for _ in range(mode_total):
+            best_chunk = max(
+                range(num_parts),
+                key=lambda c: (
+                    remaining[c],
+                    -chunk_counts[c][mode_idx],
+                    -((c - mode_idx) % num_parts),
+                ),
+            )
+            chunk_counts[best_chunk][mode_idx] += 1
+            remaining[best_chunk] -= 1
+
+    return [
+        {
+            key: make_range(
+                chunk_counts[c][m],
+                max_slack,
+                min_upper_pad=1 if chunk_counts[c][m] > 0 else 0,
+            )
+            for m, key in enumerate(keys)
+        }
+        for c in range(num_parts)
+    ]
+
+
+def rotate_subdomains_for_chunks(
+    subdomains: list[str], num_chunks: int, window_size: int
+) -> list[list[str]]:
+    """Slice rotated subdomain windows across chunks so every scenario leads evenly."""
+    n = len(subdomains)
+    if num_chunks <= 1 or window_size <= 0 or window_size >= n:
+        return [list(subdomains) for _ in range(max(1, num_chunks))]
+
+    # Choose a step coprime to n so successive chunks cover all starting offsets.
+    step = next(
+        (cand for cand in range(window_size, 0, -1) if math.gcd(cand, n) == 1),
+        1,
+    )
+    return [
+        [subdomains[(chunk_idx * step + offset) % n] for offset in range(window_size)]
+        for chunk_idx in range(num_chunks)
+    ]
 
 
 def build_batch_object(
@@ -298,6 +362,7 @@ def build_batch_object(
     noises: list[dict],
     failure_share: float,
     max_slack: float,
+    failure_modes: dict[str, list[int]] | None = None,
 ) -> dict:
     """Construct one self-contained batch JSON block for downstream generation."""
     return {
@@ -309,7 +374,11 @@ def build_batch_object(
         "lengths": build_lengths_block(min_samples, max_slack),
         "noises": build_domain_noises(noises, group),
         "score_ranges": build_score_ranges(min_samples, max_slack),
-        "failure_modes": build_failure_modes(min_samples, failure_share, max_slack),
+        "failure_modes": (
+            failure_modes
+            if failure_modes is not None
+            else build_failure_modes(min_samples, failure_share, max_slack)
+        ),
     }
 
 
@@ -321,6 +390,7 @@ def generate_taxonomy(
     failure_share: float = 0.45,
     max_slack: float = 1.20,
     max_batch_samples: int = 0,
+    subdomains_per_batch: int = 4,
 ) -> list[dict]:
     """Build the ordered list of batch objects combining domain.json and noise.json."""
     if not (0.0 < tech_share < 1.0):
@@ -349,18 +419,27 @@ def generate_taxonomy(
             if max_batch_samples > 0 and domain_min > max_batch_samples:
                 num_parts = math.ceil(domain_min / max_batch_samples)
                 part_mins = allocate_counts(domain_min, [1.0] * num_parts)
-                for part_idx, part_min in enumerate(part_mins, start=1):
+                part_failures = allocate_domain_failure_chunks(
+                    domain_min, part_mins, failure_share, max_slack
+                )
+                part_subdomains = rotate_subdomains_for_chunks(
+                    subdomains, num_parts, subdomains_per_batch
+                )
+                for part_idx, (part_min, part_subs, part_fail) in enumerate(
+                    zip(part_mins, part_subdomains, part_failures), start=1
+                ):
                     batch_id = f"batch_{batch_counter:02d}_{slug}_p{part_idx:02d}"
                     batches.append(
                         build_batch_object(
                             batch_id=batch_id,
                             domain_name=domain_name,
                             group=group,
-                            subdomains=subdomains,
+                            subdomains=part_subs,
                             min_samples=part_min,
                             noises=noises,
                             failure_share=failure_share,
                             max_slack=max_slack,
+                            failure_modes=part_fail,
                         )
                     )
                     batch_counter += 1
@@ -413,6 +492,12 @@ def main() -> int:
         default=0,
         help="0 = one batch object per domain; >0 splits domains into chunks of at most N min samples.",
     )
+    parser.add_argument(
+        "--subdomains-per-batch",
+        type=int,
+        default=4,
+        help="Rotated scenarios per chunked batch (0 keeps full domain list).",
+    )
     args = parser.parse_args()
 
     domain_data, noises = load_and_validate_inputs(args.domain_path, args.noise_path)
@@ -424,6 +509,7 @@ def main() -> int:
         failure_share=args.failure_share,
         max_slack=args.max_slack,
         max_batch_samples=args.max_batch_samples,
+        subdomains_per_batch=args.subdomains_per_batch,
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

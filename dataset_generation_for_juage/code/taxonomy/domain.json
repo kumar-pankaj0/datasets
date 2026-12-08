@@ -1,136 +1,182 @@
 {
   "technical": {
-    "Linux/DevOps/CLI": [
-      "CLI command execution",
-      "system monitoring",
-      "log analysis",
-      "package management",
-      "container orchestration",
-      "infrastructure setup",
-      "CI/CD pipeline configuration",
-      "security hardening"
+    "OS/CLI": [
+      "system administrator describing a kernel panic on a Ubuntu 22.04 server after a failed apt upgrade",
+      "devops engineer troubleshooting a systemd service failing to start due to missing SELinux context",
+      "linux user explaining how to configure a custom systemd unit file for a Python script running on a Raspberry Pi",
+      "linux administrator explaining how to find large log files under /var/log using du and xargs",
+      "developer troubleshooting a broken bash script failing due to spaces in filenames and unquoted variables",
+      "sysadmin describing a full root partition caused by deleted open log files held by a running daemon",
+      "macOS power user explaining how to configure zsh aliases and PATH exports inside ~/.zshrc",
+      "operator describing how to automate encrypted nightly /home backups using cron and rsync over ssh",
+      "engineer debugging permission denied errors on an NFS mount caused by mismatched UID and chmod flags",
+      "admin explaining how to inspect high disk I/O wait using iostat, vmstat, and lsof commands"
     ],
-    "Python/Backend/APIs": [
-      "API endpoint testing",
-      "code debugging",
-      "database queries",
-      "microservice communication",
-      "error handling",
-      "performance optimization",
-      "code refactoring",
-      "unit testing"
+    "backend APIs": [
+      "backend developer explaining a REST API endpoint returning 500 errors due to a missing validation in the request body",
+      "microservices architect discussing a service mesh configuration issue with Istio causing latency in gRPC calls",
+      "API gateway admin describing a rate limiting configuration problem in Kong that's blocking legitimate traffic",
+      "serverless engineer troubleshooting an AWS Lambda function that's timing out during a heavy database query",
+      "API testing engineer explaining how to use Postman to simulate a failed JWT authentication in an API endpoint",
+      "backend team lead discussing a microservices communication issue between a Node.js service and a Go backend",
+      "API security specialist explaining how to configure OpenAPI to enforce mandatory request headers for a REST API",
+      "backend developer describing a database connection pool exhaustion issue in a Django REST framework service",
+      "API performance engineer discussing a slow response time in a GraphQL API due to inefficient query resolver logic"
     ],
-    "Cloud/Kubernetes/Terraform": [
-      "infrastructure provisioning",
-      "cluster management",
-      "resource scaling",
-      "security policies",
-      "cost optimization",
-      "environment configuration",
-      "CI/CD integration",
-      "backup strategies"
+    "cloud/containers": [
+      "cloud architect explaining how to configure a VPC peering connection between two AWS accounts",
+      "container engineer discussing a Docker Compose setup issue where a service can't reach a Redis instance",
+      "cloud security specialist describing a misconfigured IAM policy allowing unauthorized S3 bucket access",
+      "cloud operations engineer explaining how to monitor Kubernetes cluster CPU usage with Prometheus and Grafana",
+      "container deployment engineer discussing a failed Helm chart installation due to a missing dependency in the values.yaml",
+      "cloud cost optimization specialist explaining how to use AWS Cost Explorer to analyze EC2 instance costs",
+      "container networking engineer describing a problem with Docker overlay networks not routing traffic between containers",
+      "cloud database admin explaining how to configure a PostgreSQL cluster on AWS RDS with multi-AZ failover"
     ],
-    "Databases/SQL/Data Engineering": [
-      "query optimization",
-      "data pipeline design",
-      "ETL processes",
-      "schema design",
-      "data modeling",
-      "data warehousing",
-      "data governance",
-      "data quality checks"
+    "databases": [
+      "database admin describing a PostgreSQL deadlock issue during a batch import operation",
+      "data engineer explaining how to optimize a slow query in MySQL using EXPLAIN and index tuning",
+      "database developer discussing a MongoDB aggregation pipeline that's returning incorrect results due to a $sort stage",
+      "data warehouse specialist explaining how to handle a data pipeline failure in Snowflake due to schema changes",
+      "database security specialist describing a SQL injection vulnerability in a legacy Java web application",
+      "database performance engineer explaining how to use SQL Server Profiler to trace slow queries",
+      "database migration specialist discussing a failed Oracle to PostgreSQL data migration due to data type mismatches",
+      "database replication engineer explaining how to troubleshoot a MySQL master-slave replication delay",
+      "database backup specialist describing a failed AWS RDS snapshot due to insufficient storage space"
     ],
-    "Embedded Systems/Hardware/Networking": [
-      "device configuration",
-      "network troubleshooting",
-      "firmware updates",
-      "hardware diagnostics",
-      "protocol analysis",
-      "power management",
-      "security protocols",
-      "real-time data processing"
+    "hardware/embedded": [
+      "embedded systems engineer explaining how to debug a memory leak in a real-time operating system",
+      "IoT developer discussing a communication issue between a Raspberry Pi and a LoRaWAN gateway",
+      "hardware engineer describing a power supply problem in a custom PCB design causing intermittent resets",
+      "embedded software developer explaining how to use JTAG to debug a firmware issue on an ARM microcontroller",
+      "robotics engineer discussing a sensor calibration problem in a self-driving car's LIDAR system",
+      "embedded systems architect explaining how to design a low-power embedded system for a smart home device",
+      "hardware testing engineer describing a thermal management issue in a high-performance GPU module",
+      "embedded security specialist explaining how to implement secure boot on a microcontroller",
+      "embedded systems developer discussing a communication protocol issue between a Teensy and an Arduino"
     ],
-    "AI/ML/LLM Engineering": [
-      "model training",
-      "hyperparameter tuning",
-      "data preprocessing",
-      "feature engineering",
-      "model evaluation",
-      "bias detection",
-      "model deployment",
-      "API integration"
+    "ML/AI systems": [
+      "ML engineer explaining how to configure a PyTorch model to run on a GPU with CUDA support",
+      "AI researcher discussing a model training issue where the loss function is not decreasing as expected",
+      "NLP engineer describing a tokenization problem in a BERT model using a custom tokenizer",
+      "computer vision engineer explaining how to optimize a deep learning model for inference on a mobile device",
+      "reinforcement learning engineer discussing a reward function design problem in a training environment",
+      "ML pipeline engineer explaining how to set up a Spark-based data preprocessing pipeline for a large dataset",
+      "AI systems architect discussing a model deployment issue with TensorFlow Serving on a Kubernetes cluster",
+      "ML operations engineer describing a model versioning problem in a production environment",
+      "AI ethics specialist explaining how to implement bias detection in a machine learning model"
     ],
-    "Frontend/Web/Mobile": [
-      "UI/UX design",
-      "code debugging",
-      "API integration",
-      "performance optimization",
-      "cross-browser compatibility",
-      "mobile responsiveness",
-      "security implementation",
-      "third-party library usage"
+    "frontend/mobile": [
+      "frontend developer explaining how to debug a React Native app crash on Android due to a memory leak",
+      "mobile app developer discussing a UI layout issue in an iOS app caused by Auto Layout constraints",
+      "frontend team lead describing a performance problem in a Vue.js app due to excessive re-renders",
+      "mobile security specialist explaining how to secure a Flutter app against reverse engineering",
+      "mobile app developer discussing a failed Firebase authentication due to incorrect email verification",
+      "frontend performance engineer explaining how to optimize a web app's load time using Lighthouse",
+      "mobile app developer describing a problem with a React Native module not working on iOS 16",
+      "frontend accessibility specialist explaining how to make a web app compliant with WCAG 2.1",
+      "mobile app developer discussing a failed push notification due to incorrect APNs configuration"
     ],
-    "Cybersecurity/Ops": [
-      "vulnerability scanning",
-      "penetration testing",
-      "incident response",
-      "access control",
-      "log analysis",
-      "threat detection",
-      "security policy enforcement",
-      "data encryption"
+    "security": [
+      "security analyst explaining how to use Wireshark to detect a MITM attack on a corporate network",
+      "cybersecurity specialist discussing a failed SSH key authentication due to incorrect permissions",
+      "network security engineer describing a DDoS attack mitigation strategy using Cloudflare",
+      "security operations center analyst explaining how to analyze a log file for suspicious activity",
+      "penetration tester discussing a vulnerability in a web application's authentication system",
+      "security architect explaining how to configure a firewall to block traffic from a specific IP range",
+      "incident response specialist describing a ransomware attack on a company's file server",
+      "security compliance officer explaining how to audit a system for GDPR compliance",
+      "security researcher discussing a zero-day vulnerability in a popular open-source library"
     ],
-    "Git/CI-CD": [
-      "branch management",
-      "code reviews",
-      "automated testing",
-      "build automation",
-      "dependency management",
-      "version control",
-      "release management",
-      "code deployment"
+    "networking": [
+      "network engineer explaining how to configure a VLAN on a Cisco switch for a new department",
+      "network admin describing a problem with a DNS server not resolving domain names correctly",
+      "network security specialist discussing a firewall rule configuration issue blocking legitimate traffic",
+      "cloud networking engineer explaining how to set up a VPC in AWS with private and public subnets",
+      "network performance engineer describing a latency issue between two data centers",
+      "network automation engineer discussing a failed Ansible playbook due to incorrect SSH key configuration",
+      "network monitoring specialist explaining how to use Nagios to monitor a network's availability",
+      "network troubleshooting specialist describing a problem with a PPPoE connection on a home router",
+      "network design engineer explaining how to plan a campus network with redundant switches"
+    ],
+    "testing": [
+      "QA engineer explaining how to write a test case for a login functionality in a web application",
+      "test automation engineer discussing a failed Selenium test due to a browser compatibility issue",
+      "software testing specialist describing a problem with a test environment not matching production",
+      "performance testing engineer explaining how to use JMeter to simulate high traffic on a web server",
+      "test case design engineer discussing a test scenario for a mobile app's offline functionality",
+      "test management specialist explaining how to track defects in Jira during a software release",
+      "test environment engineer describing a problem with a Docker-based test environment not starting",
+      "test coverage engineer explaining how to measure test coverage in a Python application",
+      "test data management specialist discussing a data setup issue in a test environment"
+    ],
+    "developer tooling": [
+      "developer explaining how to configure a VS Code extension for Python code linting",
+      "devops engineer discussing a failed Jenkins pipeline due to a missing dependency in the build script",
+      "developer describing a problem with a GitHub Actions workflow not triggering on a pull request",
+      "software engineer explaining how to use Git for version control in a team project",
+      "developer tooling specialist discussing a problem with a Dockerfile not building the correct image",
+      "developer explaining how to set up a local development environment with Docker Compose",
+      "developer discussing a problem with a VS Code extension not working on Windows 11",
+      "developer tooling engineer explaining how to configure a CI/CD pipeline with GitHub Actions",
+      "developer discussing a problem with a Node.js project not installing dependencies correctly"
     ]
   },
   "everyday": {
-    "Work/Meetings/Project Management": [
-      "standup updates",
-      "task assignments",
-      "deadline reminders",
-      "project status reports",
-      "resource allocation",
-      "risk assessments",
-      "team coordination",
-      "goal setting"
+    "work meetings": [
+      "project manager explaining a missed deadline in a team meeting due to a miscommunication about task dependencies",
+      "team lead discussing a conflict between two developers over the priority of a bug fix",
+      "product owner describing a new feature request that needs to be prioritized in the next sprint",
+      "designer explaining a UI change that requires backend modifications to support a new layout",
+      "QA engineer discussing a regression issue discovered during a sprint review",
+      "developer explaining a technical debt problem that needs to be addressed in the next iteration",
+      "scrum master describing a sprint planning meeting where the team agreed on the user stories for the next cycle",
+      "business analyst explaining a new business requirement that needs to be incorporated into the product roadmap",
+      "team lead discussing a problem with the current workflow that's slowing down the development process"
     ],
-    "Study/Research/Notes": [
-      "lecture notes",
-      "research summaries",
-      "study schedules",
-      "concept explanations",
-      "problem solving",
-      "data analysis",
-      "reference citations",
-      "journaling"
+    "studying/explanations": [
+      "student explaining a complex math problem in a study group, using an example with real-world applications",
+      "teacher describing a historical event in detail, connecting it to current events and cultural context",
+      "student explaining a physics concept using a simple experiment with everyday materials",
+      "student discussing a programming problem in a coding club, walking through the solution step by step",
+      "student explaining a biology concept using a diagram to illustrate the process",
+      "student describing a chemistry reaction using a simple lab setup and safety precautions",
+      "student explaining a mathematical proof using a visual representation to clarify the logic",
+      "student explaining a language grammar rule with examples from different languages",
+      "student discussing a literature analysis of a novel, highlighting key themes and character development"
     ],
-    "Daily Errands/Shopping/Cooking": [
-      "grocery lists",
-      "recipe instructions",
-      "shopping reminders",
-      "meal planning",
-      "task prioritization",
-      "time management",
-      "household organization",
-      "event planning"
+    "errands/cooking": [
+      "person describing a grocery list while preparing for a family dinner, including specific ingredients and quantities",
+      "person explaining how to cook a complex recipe step by step, including cooking times and temperature settings",
+      "person discussing a problem with a recipe not turning out as expected, including possible solutions",
+      "person describing a shopping trip to the market, including specific items purchased and their uses",
+      "person explaining how to organize a kitchen for efficient cooking, including storage and workflow",
+      "person discussing a meal planning strategy for a week, including dietary restrictions and preferences",
+      "person describing a cooking technique, such as braising or roasting, with specific instructions",
+      "person explaining how to use a kitchen appliance, such as a slow cooker or pressure cooker, safely and effectively",
+      "person discussing a meal prep strategy for a busy week, including batch cooking and storage"
     ],
-    "Travel/Finance/Health/Admin": [
-      "travel itineraries",
-      "budget tracking",
-      "medical appointments",
-      "insurance claims",
-      "document organization",
-      "appointment reminders",
-      "financial reports",
-      "personal finance management"
+    "travel/finance/health": [
+      "person describing a travel itinerary, including flight details, accommodation, and local transportation",
+      "person explaining a financial budget for a trip, including expenses for food, accommodation, and activities",
+      "person discussing a health concern, such as a recent illness or medication schedule",
+      "person describing a travel problem, such as a lost luggage or delayed flight, and the steps taken to resolve it",
+      "person explaining a financial decision, such as investing in a new project or managing a budget",
+      "person discussing a health check-up, including the results and next steps for treatment",
+      "person describing a travel experience, including cultural insights and local attractions",
+      "person explaining a financial plan for retirement, including investment strategies and savings goals",
+      "person discussing a health issue, such as a chronic condition or lifestyle change, and how it affects daily life"
+    ],
+    "casual voice messages/personal stories": [
+      "person sharing a personal story about a recent trip, including highlights and challenges faced",
+      "person describing a daily routine, including morning activities and evening habits",
+      "person sharing a personal achievement, such as completing a project or learning a new skill",
+      "person discussing a recent event, such as a family gathering or a social activity",
+      "person describing a personal experience, such as a memorable day or a significant life change",
+      "person sharing a personal opinion on a current topic, such as technology or social issues",
+      "person describing a personal challenge, such as a work-related problem or a personal goal",
+      "person sharing a personal reflection on a recent experience, including emotions and insights gained",
+      "person discussing a personal relationship, such as a friendship or family dynamic"
     ]
   }
 }
