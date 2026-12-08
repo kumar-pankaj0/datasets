@@ -15,8 +15,8 @@ Features:
 - Exports final clean judge_dataset.json ready for LoRA training.
 """
 
-from torch import multiprocessing
-from vllm import LLM, SamplingParams
+import multiprocessing
+import os
 from prompts.data_generation_prompts import (
     DATA_GENERATION_USER_PROMPT,
     DATA_GENERATION_SYSTEM_PROMPT,
@@ -35,6 +35,8 @@ def build_llm(
     max_model_len,
     quantization,
 ):
+    from vllm import LLM
+
     llm_kwargs = {
         "model": model,
         "dtype": dtype,
@@ -68,8 +70,9 @@ def parse_json(raw_data):
     return data, ""
 
 
-def generate(llm: LLM, batch_idx, messages):
-    print(f"============batch generation {batch_idx}==============")
+def generate(llm, messages):
+    from vllm import SamplingParams
+
     sampling_params = SamplingParams(
         temperature=temperature, top_p=0.9, max_tokens=max_tokens
     )
@@ -79,6 +82,7 @@ def generate(llm: LLM, batch_idx, messages):
         sampling_params=sampling_params,
         chat_template_kwargs={"enable_thinking": False},
     )
+    # TODO : want to update parse_json for vllm batch generation 
     response = parse_json(raw_response)
     return response
 
@@ -91,9 +95,22 @@ def get_batch_information():
     pass
 
 
-def build_failure_prompt():
-    pass
-
+def build_failure_prompt(
+    failed_samples,
+    failure_reason, 
+    each_sample_prompt
+):
+    # TODO correct the variable name and enhacne the prompt that we append 
+    failed_samples_prompts = [] 
+    failed_sample_base_prompt = remove_faild_sample_prompt(each_sample_prompt)
+    for failed_sample , sample_failure_reason, failed_sample_base_prompt in zip(
+        failed_samples, failure_reason, each_sample_prompt
+    ):
+        failed_samples_prompts.append(
+        f"{failed_sample}  \n\n\ {failed_sample_base_promp} \n\n  {failure_reason}"
+    )
+    
+    return failed_samples_prompts 
 
 # Single rule table per failure mode: (severity, primary_dim, max_score, required_noise_id)
 FAILURE_MODE_RULES = {
@@ -375,63 +392,133 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
             f"Batch ID: {batch_object['id']} | Domain: {batch_object['domain']} "
             f"({batch_object['group']}) | Samples: {len(row_slots)}"
         )
-        return (
+        description = (
             header
             + "\n\n### Active Noise Rules & Examples\n"
             + "\n".join(noise_lines)
             + "\n\n### Row-by-Row Plan\n"
             + "\n".join(row_lines)
         )
+        return row_lines, description
 
+    all_samples_prompts = []
     handoff_prompts = []
     for batch_idx, batch_object in enumerate(taxonomy):
-        samples_descriptions = build_samples_description(batch_idx, batch_object)
+        row_lines, samples_descriptions = build_samples_description(
+            batch_idx, batch_object
+        )
         handoff_prompt = SYSTEM_PROMPT + "\n\n" + samples_descriptions
+        all_samples_prompts.append(row_lines)
         handoff_prompts.append(handoff_prompt)
 
-    return handoff_prompts
+    return all_samples_prompts, handoff_prompts
 
 
 def collect_batchs_results():
-    pass
-
+    collect_sample_from_both_gpu_file()
+    save_in_one_file()
+    print_statement() 
+    return None 
 
 def save_in_file():
     pass
 
 
-def generation_and_valijdation_iteration(llm, batch_idx, handoff_prompt, retries):
+def generation_and_validation_iteration(
+    llm,
+    sample_prompts: list[list[str]],
+    wave_prompts: list[str],
+    retries,
+):
 
-    base_messages = [
-        {"role": "system", "content": handoff_prompt},
-        {"role": "user", "content": DATA_GENERATION_USER_PROMPT},
-    ]
-
-    collected_samples = []
-    messages = base_messages
-
-    for i in range(1, retries + 1):
-        print(f"try : {i}/{retries}")
-
-        raw_samples = generate(llm=llm, batch_idx=batch_idx, messages=messages)
-        (failed_samples, failure_reason), pass_samples = validate_batch_samples(
-            raw_samples
-        )
-        collected_samples.extend(pass_samples)
-        if not failed_samples:
-            break
-
-        batch_information = get_batch_information(batch_idx, "taxonomy/taxonomy.json")
-        failed_samples_repire_prompt = build_failure_prompt(
-            failed_samples, failure_reason, batch_information
-        )
-
-        messages = [
-            base_messages[0],
-            {"role": "user", "content": failed_samples_repire_prompt},
+    def get_base_message(handoff_prompt):
+        return [
+            {"role": "system", "content": handoff_prompt},
+            {"role": "user", "content": DATA_GENERATION_USER_PROMPT},
         ]
 
+    remaining_sample_prompts = [list(plans) for plans in sample_prompts]
+    active_wave_indices = list(range(len(wave_prompts)))
+    wave_messages = [
+        get_base_message(handoff_prompt)
+        for handoff_prompt in wave_prompts
+    ]
+
+    collected_samples = {wave_idx: [] for wave_idx in active_wave_indices}
+
+    for i in range(1, retries + 1):
+        if not active_wave_indices:
+            break
+        print(f"try : {i}/{retries} | active batches: {len(active_wave_indices)}")
+
+        result = generate(
+            llm=llm, messages=wave_messages
+        )
+        failed_batches, pass_batches = validate_batch_samples(result)
+
+        next_active_wave_indices = []
+        next_retry_wave_messages = []
+
+        for result_idx, wave_idx in enumerate(active_wave_indices):
+            collected_samples[wave_idx].extend(pass_batches[result_idx])
+
+            failed_batch = failed_batches[result_idx]
+            failed_samples = failed_batch['failed_samples']
+            failure_reason = failed_batch['failure_reason']
+            failed_samples_idx = failed_batch['failed_samples_idx']
+
+            if not failed_samples:
+                continue
+
+            remaining_sample_prompts[wave_idx] = [
+                sample_prompt
+                for sample_idx, sample_prompt in enumerate(remaining_sample_prompts[wave_idx])
+                if sample_idx in failed_samples_idx
+            ]
+
+            repair_prompts = build_failure_prompt(
+                failed_samples,
+                failure_reason,
+                remaining_sample_prompts[wave_idx],
+            )
+            next_active_wave_indices.append(wave_idx)
+            next_retry_wave_messages.append(
+                [
+                    wave_messages[result_idx][0],
+                    {"role": "user", "content": repair_prompts},
+                ]
+            )
+
+        active_wave_indices = next_active_wave_indices
+        wave_messages = next_retry_wave_messages
+
     return collected_samples
+
+def gpu_worker(gpu_id, gpu_batches, gpu_sample_prompts, args):
+    os.environ['CUDA_VISIBLE_DEVICES'] = str(gpu_id)
+
+    llm = build_llm(
+        model=args.model,
+        dtype=args.dtype,
+        tensor_parallel_size=args.tensor_parallel_size,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        max_model_len=args.max_model_len,
+        quantization=args.quantization,
+    )
+
+    for i in range(0, len(gpu_batches), args.batch_size):
+        wave = gpu_batches[i : i + args.batch_size]
+        wave_sample_prompts = gpu_sample_prompts[i : i + args.batch_size]
+        wave_prompts = [prompt for _, prompt in wave]
+
+        wave_samples = generation_and_validation_iteration(
+            llm=llm,
+            sample_prompts=wave_sample_prompts,
+            wave_prompts=wave_prompts,
+            retries=args.retries,
+        )
+        save_in_file(wave_samples, args.output_path, gpu_id)
+
 
 
 def main():
@@ -439,6 +526,7 @@ def main():
         description="Generate judge_dataset.json using taxonomy/taxonomy.json and vLLM."
     )
     parser.add_argument("--taxonomy", type=Path, default=Path("taxonomy/taxonomy.json"))
+    parser.add_argument("--noise-path", type=Path, default=Path("taxonomy/noise.json"))
     parser.add_argument("--output_path", type=Path, default=Path("judge_dataset.json"))
     parser.add_argument("--model", default="Qwen/Qwen3-8B-AWQ")
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
@@ -446,6 +534,7 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--max-tokens", type=int, default=3500)
     parser.add_argument("--n-procs", type=int, default=2)
+
     parser.add_argument("--max-model-len", type=int, default=16384)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.90)
     parser.add_argument("--dtype", default="half")
@@ -453,36 +542,32 @@ def main():
     parser.add_argument("--retries", type=int, default=3)
     args = parser.parse_args()
 
-    llm = build_llm(
-        model=args.model,
-        dtype=args.dtype,
-        max_model_len=args.max_model_len,
-        gpu_memory_utilization=args.gpu_memory_utilization,
-        quantization=args.quantization,
+
+    all_samples_prompts, handoff_prompts = batch_prompt_handoff(
+        taxonomy_path=args.taxonomy,
+        SYSTEM_PROMPT=DATA_GENERATION_SYSTEM_PROMPT,
+        noise_path=args.noise_path,
     )
 
-    handoff_prompts = batch_prompt_handoff(
-        args.taxonomy,
-        DATA_GENERATION_SYSTEM_PROMPT,
-    )
+    all_batchs = list(enumerate(handoff_prompts))
 
-    generation_tasks = [
-        multiprocessing.Process(
-            target=generation_and_validation_iteration,
-            args=(
-                llm,
-                batch_idx,
-                handoff_prompt,
-            ),
+    ctx = multiprocessing.get_context("spawn")
+    workers = [] 
+    for gpu_idx in range(args.n_procs):
+        gpu_batches = all_batchs[gpu_idx::args.n_procs]
+        gpu_sample_prompts = all_samples_prompts[gpu_idx::args.n_procs]
+        worker = ctx.Process(
+            target= gpu_worker, 
+            args = (gpu_idx,gpu_batches,gpu_sample_prompts,args)
         )
-        for batch_idx, handoff_prompt in enumerate(handoff_prompts)
-    ]
-    for i in range(len(generation_tasks), args.n_procs):
-        for task in range(generation_tasks[i : i + args.n_procs]):
-            task.start()
+        worker.start()
+        workers.append(worker)
 
-        batch_samples = collect_batchs_results()
-        save_in_file(batch_samples, args.output_path)
+    for worker in workers:
+        worker.join() 
 
-        for task in range(generation_tasks[i : i + args.n_procs]):
-            task.join()
+    collect_batchs_results(args.output_path, args.n_procs)
+
+
+if __name__ == "__main__":
+    main()
