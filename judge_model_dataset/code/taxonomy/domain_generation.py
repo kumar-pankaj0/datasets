@@ -241,7 +241,7 @@ def save_in_file(output_path: Path, domain_data: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate taxonomy/domain.json using a 7B model via vLLM."
+        description="Generate data/taxonomy/domain.json using a 7B model via vLLM."
     )
     parser.add_argument(
         "--model",
@@ -251,7 +251,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).resolve().parent / "domain.json",
+        default=Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "domain.json",
     )
     parser.add_argument("--temperature", type=float, default=0.4)
     parser.add_argument("--top-p", type=float, default=0.95)

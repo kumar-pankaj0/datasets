@@ -469,18 +469,18 @@ def generate_taxonomy(
 
 
 def main() -> int:
-    base_dir = Path(__file__).resolve().parent
+    data_taxonomy_dir = Path(__file__).resolve().parents[2] / "data" / "taxonomy"
     parser = argparse.ArgumentParser(
         description="Combine domain.json and noise.json into per-batch taxonomy.json."
     )
     parser.add_argument(
-        "--domain-path", type=Path, default=base_dir / "domain.json"
+        "--domain-path", type=Path, default=data_taxonomy_dir / "domain.json"
     )
     parser.add_argument(
-        "--noise-path", type=Path, default=base_dir / "noise.json"
+        "--noise-path", type=Path, default=data_taxonomy_dir / "noise.json"
     )
     parser.add_argument(
-        "--output", type=Path, default=base_dir / "taxonomy.json"
+        "--output", type=Path, default=data_taxonomy_dir / "taxonomy.json"
     )
     parser.add_argument("--min-total-samples", type=int, default=6000)
     parser.add_argument("--tech-share", type=float, default=0.70)

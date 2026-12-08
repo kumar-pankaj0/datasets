@@ -1,8 +1,14 @@
 import json
 import math
+from pathlib import Path
 import sys
 
-with open('data_full.json', 'r') as f:
+data_path = (
+    Path(sys.argv[1])
+    if len(sys.argv) > 1
+    else Path(__file__).resolve().parent.parent / "data" / "output" / "data_full.json"
+)
+with open(data_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 metrics = ['faithfulness', 'noise_removed', 'errors_fixed', 'formatting']
@@ -28,7 +34,7 @@ for i, item in enumerate(data):
 n = len(data)
 print(f"Passed: All {n} samples have perfect JSON schema and valid scores (1,3,5,7,9).\n")
 
-print(f"=== 2. DATASET SIGNAL AUDIT (data_full.json) ===\n")
+print(f"=== 2. DATASET SIGNAL AUDIT ({data_path.name}) ===\n")
 
 # Math helpers
 def calc_mean(arr):
