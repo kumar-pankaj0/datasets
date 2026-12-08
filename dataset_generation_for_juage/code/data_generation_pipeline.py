@@ -57,60 +57,204 @@ def parse_json(raw_data):
     if text.startswith("```"):
         lines = text.splitlines()
         lines = lines[1:]
-        if lines and lines[-1] == "```":
-            lines = lines[-1]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
 
         text = "\n".join(lines)
 
     try:
-        data = json.load(text)
+        data = json.loads(text)
     except json.JSONDecodeError as err:
         return None, f"Invalid JSON: {err}"
 
     return data, ""
 
 
-def generate(llm, messages):
+def generate(llm, messages, args):
     from vllm import SamplingParams
 
     sampling_params = SamplingParams(
-        temperature=temperature, top_p=0.9, max_tokens=max_tokens
+        temperature=args.temperature, top_p=0.9, max_tokens=args.max_tokens
     )
 
     raw_response = llm.chat(
-        messages=[messages],
+        messages=messages,
         sampling_params=sampling_params,
         chat_template_kwargs={"enable_thinking": False},
     )
-    # TODO : want to update parse_json for vllm batch generation 
-    response = parse_json(raw_response)
-    return response
+
+    responses = []
+    for item in raw_response:
+        raw_text = item.outputs[0].text if item.outputs else ""
+        responses.append(parse_json(raw_text))
+    return responses
 
 
-def validate_batch_samples():
-    pass
+def validate_wave_samples(result, attempt_plans):
+    def structure_validation(samples, expected_count):
+        """
+        - number of samples equal to the plans we sent this attempt
+        - every row has the exact input/output shape
+        - raw_asr and refined_text are non-empty strings
+        - every judge score is an integer in {1, 3, 5, 7, 9}
+
+        Returns a dict:
+            fatal   -> True means the whole batch is unusable (retry all rows)
+            reason  -> one message explaining a fatal failure
+            failed  -> list of {"index", "reason", "raw"} for bad rows
+            passed  -> list of good row objects (only when not fatal)
+        """
+
+        def check_row_shape(row):
+            if not isinstance(row, dict):
+                return "row is not a JSON object"
+
+            if set(row.keys()) != {"input", "output"}:
+                return "row must have exactly input and output keys"
+
+            inp, out = row["input"], row["output"]
+
+            if not isinstance(inp, dict) or set(inp.keys()) != {"raw_asr", "refined_text"}:
+                return "input must have exactly raw_asr and refined_text keys"
+
+            score_keys = {"faithfulness", "noise_removed", "errors_fixed", "formatting"}
+            if not isinstance(out, dict) or set(out.keys()) != score_keys:
+                return "output must have exactly the four score keys"
+
+            for name in ("raw_asr", "refined_text"):
+                value = inp[name]
+                if not isinstance(value, str) or not value.strip():
+                    return f"{name} is empty or not a string"
+
+            allowed = {1, 3, 5, 7, 9}
+            for name, value in out.items():
+                if isinstance(value, bool) or not isinstance(value, int):
+                    return f"score {name} is not an integer"
+                if value not in allowed:
+                    return f"score {name}={value} is not in {{1,3,5,7,9}}"
+
+            return ""
+
+        data, parse_error = samples
+
+        if data is None:
+            return {
+                "fatal": True,
+                "reason": parse_error or "model output was not valid JSON",
+                "failed": [
+                    {"index": i, "reason": "no parsed row", "raw": None}
+                    for i in range(expected_count)
+                ],
+                "passed": [],
+            }
+
+        if not isinstance(data, list):
+            return {
+                "fatal": True,
+                "reason": "top level is not a JSON array",
+                "failed": [
+                    {"index": i, "reason": "no parsed row", "raw": None}
+                    for i in range(expected_count)
+                ],
+                "passed": [],
+            }
+
+        if len(data) < expected_count:
+            return {
+                "fatal": True,
+                "reason": f"only {len(data)} rows, expected {expected_count}",
+                "failed": [
+                    {"index": i, "reason": "row count mismatch", "raw": None}
+                    for i in range(expected_count)
+                ],
+                "passed": [],
+            }
+
+        failed, passed = [], []
+        for index, row in enumerate(data):
+            reason = check_row_shape(row)
+            if reason:
+                failed.append({"index": index, "reason": reason, "raw": row})
+            else:
+                passed.append(row)
+
+        return {"fatal": False, "reason": "", "failed": failed, "passed": passed}
+
+    def score_and_plan_validation():
+        pass
+
+    def length_validation():
+        pass
+
+    def noise_error_validation():
+        pass
+
+    def failure_mode_proof_validation():
+        pass
+
+    failed_batches = []
+    pass_batches = []
+
+    for i, plan_list in enumerate(attempt_plans):
+        expected_count = len(plan_list)
+        structure = structure_validation(result[i], expected_count)
+
+        if structure["fatal"]:
+            failed_batches.append(
+                {
+                    "failed_samples": [None] * expected_count,
+                    "failure_reason": [structure["reason"]] * expected_count,
+                    "failed_samples_idx": list(range(expected_count)),
+                }
+            )
+            pass_batches.append([])
+            continue
+
+        failed_batches.append(
+            {
+                "failed_samples": [item["raw"] for item in structure["failed"]],
+                "failure_reason": [item["reason"] for item in structure["failed"]],
+                "failed_samples_idx": [item["index"] for item in structure["failed"]],
+            }
+        )
+        pass_batches.append(structure["passed"])
+
+    return failed_batches, pass_batches
 
 
-def get_batch_information():
-    pass
+def build_failure_prompt(failed_samples, failure_reasons, sample_prompts):
+    blocks = []
+    for idx, sample_prompt in enumerate(sample_prompts):
+        failed_sample = failed_samples[idx] if idx < len(failed_samples) else None
+        if idx < len(failure_reasons):
+            reason = failure_reasons[idx]
+        elif failure_reasons:
+            reason = failure_reasons[0]
+        else:
+            reason = "Missing or broken row output."
 
+        if isinstance(failed_sample, (dict, list)):
+            bad_output = json.dumps(failed_sample, ensure_ascii=False)
+        elif failed_sample is None:
+            bad_output = "[no valid row output]"
+        else:
+            bad_output = str(failed_sample)
 
-def build_failure_prompt(
-    failed_samples,
-    failure_reason, 
-    each_sample_prompt
-):
-    # TODO correct the variable name and enhacne the prompt that we append 
-    failed_samples_prompts = [] 
-    failed_sample_base_prompt = remove_faild_sample_prompt(each_sample_prompt)
-    for failed_sample , sample_failure_reason, failed_sample_base_prompt in zip(
-        failed_samples, failure_reason, each_sample_prompt
-    ):
-        failed_samples_prompts.append(
-        f"{failed_sample}  \n\n\ {failed_sample_base_promp} \n\n  {failure_reason}"
+        blocks.append(
+            f"### Failed Row {idx + 1}\n"
+            f"Target row plan:\n{sample_prompt}\n"
+            f"Error:\n{reason}\n"
+            f"Broken output:\n{bad_output}"
+        )
+
+    joined_blocks = "\n\n".join(blocks)
+    return (
+        f"Regenerate ONLY the {len(sample_prompts)} failed rows below.\n"
+        f"Fix every error and follow each target row plan.\n"
+        f"Return ONLY one valid JSON array with {len(sample_prompts)} objects.\n\n"
+        f"{joined_blocks}"
     )
-    
-    return failed_samples_prompts 
+
 
 # Single rule table per failure mode: (severity, primary_dim, max_score, required_noise_id)
 FAILURE_MODE_RULES = {
@@ -235,7 +379,15 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
             pool.remove(selected)
         return chosen
 
-    def build_samples_description(batch_idx, batch_object):
+    def build_batch_description(batch_idx, batch_object):
+        """
+        Build one batch's prompt text and its answer key.
+
+        Returns three things:
+            row_lines         -> list of text plan lines, one per row
+            row_plans         -> list of dicts, the answer key validation checks against
+            batch_description -> the full prompt page (header + noise rules + row lines)
+        """
         # Keep using the outer none_idx counter across batches instead of resetting to 0 each batch
         nonlocal none_idx
 
@@ -265,11 +417,15 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
         rng.shuffle(row_slots)
         row_slots = row_slots[:total_samples]
 
+        # Flatten the per-score counts into one list of anchor scores (9, 7, 5, 3, 1).
+        # Each count tells how many rows should land on that score.
         score_pool = [
             int(score_str)
             for score_str, bounds in batch_object["score_ranges"].items()
             for _ in range(bounds[0])
         ]
+        # Pad with 9s if the taxonomy asked for fewer scored rows than we built,
+        # then cut to the real row count so every slot gets exactly one anchor.
         while len(score_pool) < len(row_slots):
             score_pool.append(9)
         score_pool = score_pool[: len(row_slots)]
@@ -326,6 +482,7 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
 
         used_noise_ids = set()
         row_lines = []
+        row_plans = []
         for idx, slot in enumerate(row_slots):
             scenario = subdomains[idx % len(subdomains)]
 
@@ -334,11 +491,13 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
             if slot["anchor_score"] < 9 and slot["failure_mode"] == "none":
                 none_dim = none_dims[none_idx % len(none_dims)]
                 none_idx += 1
+            # Turn this row's anchor score and named failure mode into the final four rubric scores.
             scores = _build_row_scores(
                 slot["anchor_score"], slot["failure_mode"], rng, none_dim
             )
 
             if slot["is_clean"]:
+                drawn_ids = []
                 noises_text = "none (clean ASR)"
                 error_count = 0
             else:
@@ -368,6 +527,22 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
                 f"| failure={slot['failure_mode']} | scores=({score_text}) "
                 f"| scenario={scenario}"
             )
+            # Keep the answer key as a dict so validation reads real fields instead of
+            # pulling numbers out of the text line above.
+            row_plans.append(
+                {
+                    "index": idx,
+                    "length": slot["length"],
+                    "complexity": slot["complexity"],
+                    "word_range": [wmin, wmax],
+                    "is_clean": slot["is_clean"],
+                    "noises": list(drawn_ids),
+                    "error_count": error_count,
+                    "failure_mode": slot["failure_mode"],
+                    "scores": dict(scores),
+                    "scenario": scenario,
+                }
+            )
 
         # Add only noise rules used in this batch and change which example is shown
         noise_lines = []
@@ -392,44 +567,92 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
             f"Batch ID: {batch_object['id']} | Domain: {batch_object['domain']} "
             f"({batch_object['group']}) | Samples: {len(row_slots)}"
         )
-        description = (
+        # Assemble the full prompt page: header, then the noise rules, then the row lines.
+        # This is the whole instruction the model reads, not just the row section.
+        batch_description = (
             header
             + "\n\n### Active Noise Rules & Examples\n"
             + "\n".join(noise_lines)
             + "\n\n### Row-by-Row Plan\n"
             + "\n".join(row_lines)
         )
-        return row_lines, description
+        return row_lines, row_plans, batch_description
 
     all_samples_prompts = []
+    all_row_plans = []
     handoff_prompts = []
     for batch_idx, batch_object in enumerate(taxonomy):
-        row_lines, samples_descriptions = build_samples_description(
+        row_lines, row_plans, batch_description = build_batch_description(
             batch_idx, batch_object
         )
-        handoff_prompt = SYSTEM_PROMPT + "\n\n" + samples_descriptions
+        handoff_prompt = SYSTEM_PROMPT + "\n\n" + batch_description
         all_samples_prompts.append(row_lines)
+        all_row_plans.append(row_plans)
         handoff_prompts.append(handoff_prompt)
 
-    return all_samples_prompts, handoff_prompts
+    return all_samples_prompts, all_row_plans, handoff_prompts
 
 
-def collect_batchs_results():
-    collect_sample_from_both_gpu_file()
-    save_in_one_file()
-    print_statement() 
-    return None 
+def _gpu_checkpoint_path(output_path: Path, gpu_id: int) -> Path:
+    return output_path.with_name(f"{output_path.stem}.gpu{gpu_id}.jsonl")
 
-def save_in_file():
-    pass
+
+def collect_batchs_results(output_path, n_procs):
+    output_path = Path(output_path)
+    all_samples = []
+    for gpu_id in range(n_procs):
+        ckpt_path = _gpu_checkpoint_path(output_path, gpu_id)
+        if not ckpt_path.exists():
+            continue
+        with ckpt_path.open("r", encoding="utf-8") as f:
+            for line_num, line in enumerate(f, start=1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    all_samples.append(json.loads(line))
+                except json.JSONDecodeError as err:
+                    print(
+                        f"[WARN] Skipping broken line {line_num} in {ckpt_path}: {err}"
+                    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(all_samples, f, indent=2, ensure_ascii=False)
+
+    print(f"Saved {len(all_samples)} rows to {output_path}")
+    return all_samples
+
+
+def save_in_file(wave_samples, output_path, gpu_id):
+    ckpt_path = _gpu_checkpoint_path(Path(output_path), gpu_id)
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+
+    written = 0
+    with ckpt_path.open("a", encoding="utf-8") as f:
+        for wave_idx in sorted(wave_samples):
+            for sample in wave_samples[wave_idx]:
+                f.write(json.dumps(sample, ensure_ascii=False) + "\n")
+                written += 1
+
+    print(f"[GPU {gpu_id}] Saved {written} rows to {ckpt_path}")
 
 
 def generation_and_validation_iteration(
     llm,
     sample_prompts: list[list[str]],
+    row_plans: list[list[dict]],
     wave_prompts: list[str],
     retries,
+    args,
 ):
+    """
+    Run generation plus repair retries for one wave of batches.
+
+    Two lists are kept in parallel and trimmed together on every retry:
+        remaining_sample_prompts -> text plan lines, used to build repair prompts
+        remaining_row_plans      -> dict answer keys, used by validation
+    """
 
     def get_base_message(handoff_prompt):
         return [
@@ -437,11 +660,12 @@ def generation_and_validation_iteration(
             {"role": "user", "content": DATA_GENERATION_USER_PROMPT},
         ]
 
+    # These two lists stay index-aligned. Each retry trims both down to the same failed rows.
     remaining_sample_prompts = [list(plans) for plans in sample_prompts]
+    remaining_row_plans = [list(plans) for plans in row_plans]
     active_wave_indices = list(range(len(wave_prompts)))
     wave_messages = [
-        get_base_message(handoff_prompt)
-        for handoff_prompt in wave_prompts
+        get_base_message(handoff_prompt) for handoff_prompt in wave_prompts
     ]
 
     collected_samples = {wave_idx: [] for wave_idx in active_wave_indices}
@@ -451,10 +675,12 @@ def generation_and_validation_iteration(
             break
         print(f"try : {i}/{retries} | active batches: {len(active_wave_indices)}")
 
-        result = generate(
-            llm=llm, messages=wave_messages
-        )
-        failed_batches, pass_batches = validate_batch_samples(result)
+        result = generate(llm=llm, messages=wave_messages, args=args)
+        # Plans asked for this attempt: every row on try 1, only the failed rows after that.
+        attempt_row_plans = [
+            remaining_row_plans[wave_idx] for wave_idx in active_wave_indices
+        ]
+        failed_batches, pass_batches = validate_wave_samples(result, attempt_row_plans)
 
         next_active_wave_indices = []
         next_retry_wave_messages = []
@@ -463,20 +689,29 @@ def generation_and_validation_iteration(
             collected_samples[wave_idx].extend(pass_batches[result_idx])
 
             failed_batch = failed_batches[result_idx]
-            failed_samples = failed_batch['failed_samples']
-            failure_reason = failed_batch['failure_reason']
-            failed_samples_idx = failed_batch['failed_samples_idx']
+            failed_samples = failed_batch["failed_samples"]
+            failure_reason = failed_batch["failure_reason"]
+            failed_samples_idx = failed_batch["failed_samples_idx"]
 
             if not failed_samples:
                 continue
 
+            # Keep only the failed rows and apply the same cut to both parallel lists,
+            # so text plans and dict answer keys still line up for the next attempt.
             remaining_sample_prompts[wave_idx] = [
                 sample_prompt
-                for sample_idx, sample_prompt in enumerate(remaining_sample_prompts[wave_idx])
+                for sample_idx, sample_prompt in enumerate(
+                    remaining_sample_prompts[wave_idx]
+                )
+                if sample_idx in failed_samples_idx
+            ]
+            remaining_row_plans[wave_idx] = [
+                row_plan
+                for sample_idx, row_plan in enumerate(remaining_row_plans[wave_idx])
                 if sample_idx in failed_samples_idx
             ]
 
-            repair_prompts = build_failure_prompt(
+            repair_prompt = build_failure_prompt(
                 failed_samples,
                 failure_reason,
                 remaining_sample_prompts[wave_idx],
@@ -485,7 +720,7 @@ def generation_and_validation_iteration(
             next_retry_wave_messages.append(
                 [
                     wave_messages[result_idx][0],
-                    {"role": "user", "content": repair_prompts},
+                    {"role": "user", "content": repair_prompt},
                 ]
             )
 
@@ -494,8 +729,9 @@ def generation_and_validation_iteration(
 
     return collected_samples
 
-def gpu_worker(gpu_id, gpu_batches, gpu_sample_prompts, args):
-    os.environ['CUDA_VISIBLE_DEVICES'] = str(gpu_id)
+
+def gpu_worker(gpu_id, gpu_batches, gpu_sample_prompts, gpu_row_plans, args):
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
 
     llm = build_llm(
         model=args.model,
@@ -509,16 +745,18 @@ def gpu_worker(gpu_id, gpu_batches, gpu_sample_prompts, args):
     for i in range(0, len(gpu_batches), args.batch_size):
         wave = gpu_batches[i : i + args.batch_size]
         wave_sample_prompts = gpu_sample_prompts[i : i + args.batch_size]
+        wave_row_plans = gpu_row_plans[i : i + args.batch_size]
         wave_prompts = [prompt for _, prompt in wave]
 
         wave_samples = generation_and_validation_iteration(
             llm=llm,
             sample_prompts=wave_sample_prompts,
+            row_plans=wave_row_plans,
             wave_prompts=wave_prompts,
             retries=args.retries,
+            args=args,
         )
         save_in_file(wave_samples, args.output_path, gpu_id)
-
 
 
 def main():
@@ -542,8 +780,7 @@ def main():
     parser.add_argument("--retries", type=int, default=3)
     args = parser.parse_args()
 
-
-    all_samples_prompts, handoff_prompts = batch_prompt_handoff(
+    all_samples_prompts, all_row_plans, handoff_prompts = batch_prompt_handoff(
         taxonomy_path=args.taxonomy,
         SYSTEM_PROMPT=DATA_GENERATION_SYSTEM_PROMPT,
         noise_path=args.noise_path,
@@ -552,19 +789,20 @@ def main():
     all_batchs = list(enumerate(handoff_prompts))
 
     ctx = multiprocessing.get_context("spawn")
-    workers = [] 
+    workers = []
     for gpu_idx in range(args.n_procs):
-        gpu_batches = all_batchs[gpu_idx::args.n_procs]
-        gpu_sample_prompts = all_samples_prompts[gpu_idx::args.n_procs]
+        gpu_batches = all_batchs[gpu_idx :: args.n_procs]
+        gpu_sample_prompts = all_samples_prompts[gpu_idx :: args.n_procs]
+        gpu_row_plans = all_row_plans[gpu_idx :: args.n_procs]
         worker = ctx.Process(
-            target= gpu_worker, 
-            args = (gpu_idx,gpu_batches,gpu_sample_prompts,args)
+            target=gpu_worker,
+            args=(gpu_idx, gpu_batches, gpu_sample_prompts, gpu_row_plans, args),
         )
         worker.start()
         workers.append(worker)
 
     for worker in workers:
-        worker.join() 
+        worker.join()
 
     collect_batchs_results(args.output_path, args.n_procs)
 
