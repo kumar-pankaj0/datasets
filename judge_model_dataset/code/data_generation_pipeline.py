@@ -23,9 +23,9 @@ Quick start on Kaggle (GPU T4 x2):
 
 Features:
 - Runs Qwen/Qwen3-8B-AWQ on Kaggle 2x T4 GPUs, one worker per GPU.
-- Generates a whole batch in one pass:
-    It turns each taxonomy batch into about 25 row plans, then generates
-    raw_asr, refined_text, and the four scores together.
+- Generates small 3 to 5 row prompts:
+    It plans about 25 rows per taxonomy batch, splits them into 3 to 5 row prompts,
+    and generates raw_asr, refined_text, and the four scores together.
 - Checks every row strictly. Scores must be 1, 3, 5, 7, or 9. Retries only bad rows.
 - Saves progress to a JSONL file after each wave; each new run clears old save files and starts fresh from batch 0.
 - Writes the final clean judge_dataset.json, ready for LoRA training.
@@ -86,11 +86,54 @@ def parse_json(raw_data):
     return data, ""
 
 
+# Force the model to reply with a JSON list of rows that has exact keys and valid scores.
+PROMPT_OUTPUT_JSON_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["input", "output"],
+        "properties": {
+            "input": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["raw_asr", "refined_text"],
+                "properties": {
+                    "raw_asr": {"type": "string"},
+                    "refined_text": {"type": "string"},
+                },
+            },
+            "output": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": [
+                    "faithfulness",
+                    "noise_removed",
+                    "errors_fixed",
+                    "formatting",
+                ],
+                "properties": {
+                    "faithfulness": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+                    "noise_removed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+                    "errors_fixed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+                    "formatting": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+                },
+            },
+        },
+    },
+}
+
+
 def generate(llm, messages, args):
     from vllm import SamplingParams
+    from vllm.sampling_params import StructuredOutputsParams
 
+    # Keep top_p at 1.0 so vLLM skips extra top-p sorting, and force valid JSON output.
     sampling_params = SamplingParams(
-        temperature=args.temperature, top_p=0.9, max_tokens=args.max_tokens
+        temperature=args.temperature,
+        top_p=1.0,
+        max_tokens=args.max_tokens,
+        structured_outputs=StructuredOutputsParams(json=PROMPT_OUTPUT_JSON_SCHEMA),
     )
 
     raw_response = llm.chat(
@@ -525,8 +568,10 @@ def _build_row_scores(anchor, failure_mode, rng, none_dims="errors_fixed"):
     return scores
 
 
-def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42):
-    """Turn each taxonomy batch into one prompt and a list of row plans.
+def batch_prompt_handoff(
+    taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42, rows_per_prompt=4
+):
+    """Turn each taxonomy batch into small 3 to 5 row prompts and row plans.
 
     A slot is one planned row.
 
@@ -536,7 +581,7 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
         Step 3: Give each slot four scores and a failure mode. Clean rows get 9 first.
                 Failures go only on rows with a score under 9.
         Step 4: For each row, pick a scenario, weighted noises, and the required noise.
-        Step 5: Add a definition and one changing example for each noise used in this batch.
+        Step 5: Split the rows into small 3 to 5 row prompts with only their active noise rules.
     """
     rng = random.Random(seed)
     resolved_noise_path = (
@@ -572,12 +617,12 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
 
     def build_batch_description(batch_idx, batch_object):
         """
-        Build the prompt text and the plan list for one batch.
+        Build small 3 to 5 row prompts and row plans for one taxonomy batch.
 
-        Return three things:
-            row_lines         -> one text plan line for each row
-            row_plans         -> one dict plan for each row, used by validation
-            batch_description -> the full prompt: header, noise rules, and row lines
+        Return a list of tuples, one for each small prompt:
+            prompt_row_lines   -> text plan lines numbered from Row 1 for that prompt
+            prompt_row_plans   -> dict plans for those rows, used by the check functions
+            prompt_description -> the prompt header, active noise rules, and row lines
         """
         # none_idx lives outside this function, so the four columns keep rotating across batches.
         nonlocal none_idx
@@ -668,9 +713,8 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
                 target_slot = imperfect_slots[f_idx % len(imperfect_slots)]
                 target_slot["failure_mode"] = mode
 
-        used_noise_ids = set()
-        row_lines = []
-        row_plans = []
+        row_plan_bodies = []
+        batch_row_plans = []
         for idx, slot in enumerate(row_slots):
             scenario = subdomains[idx % len(subdomains)]
 
@@ -701,7 +745,6 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
                 drawn_ids = pick_weighted_noises(
                     batch_noises, n_types, required_id=required_noise
                 )
-                used_noise_ids.update(drawn_ids)
                 noises_text = ", ".join(drawn_ids)
                 error_count = rng.randint(*slot["comp_cfg"]["total_errors_range"])
 
@@ -710,15 +753,15 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
                 f"faithfulness={scores['faithfulness']}, noise_removed={scores['noise_removed']}, "
                 f"errors_fixed={scores['errors_fixed']}, formatting={scores['formatting']}"
             )
-            row_lines.append(
-                f"Row {idx + 1}: len={slot['length']}({slot['complexity']}, {wmin}-{wmax}w) "
+            row_plan_bodies.append(
+                f"len={slot['length']}({slot['complexity']}, {wmin}-{wmax}w) "
                 f"| clean={slot['is_clean']} | noises=[{noises_text}] (~{error_count} errors) "
                 f"| failure={slot['failure_mode']} | scores=({score_text}) "
                 f"| scenario={scenario}"
             )
             # Store the plan as a dict, so validation reads fields directly
             # instead of parsing the text line above.
-            row_plans.append(
+            batch_row_plans.append(
                 {
                     "index": idx,
                     "length": slot["length"],
@@ -733,52 +776,81 @@ def batch_prompt_handoff(taxonomy_path, SYSTEM_PROMPT, noise_path=None, seed=42)
                 }
             )
 
-        # Add a rule and one example for each noise used in this batch.
-        # The example changes with the batch.
-        noise_lines = []
-        for nid, item in noise_catalog.items():
-            if nid in used_noise_ids:
-                examples = item.get("examples", [])
-                ex = (
-                    examples[(batch_idx + item["idx"]) % len(examples)]
-                    if examples
-                    else None
-                )
-                ex_text = (
-                    f' | Example: raw_asr="{ex["raw_asr"]}" -> refined_text="{ex["refined_text"]}"'
-                    if ex
-                    else ""
-                )
-                noise_lines.append(
-                    f"- {nid} ({item['title']}): {item['description']}{ex_text}"
-                )
+        # Group the batch rows into small 3 to 5 row prompts while keeping all planned rows.
+        row_index_groups = [
+            list(range(group_start, min(group_start + rows_per_prompt, len(batch_row_plans))))
+            for group_start in range(0, len(batch_row_plans), rows_per_prompt)
+        ]
+        # If the last group has fewer than 3 rows, merge it into the group before it.
+        if len(row_index_groups) >= 2 and len(row_index_groups[-1]) < 3:
+            row_index_groups[-2].extend(row_index_groups.pop())
 
-        header = (
-            f"Batch ID: {batch_object['id']} | Domain: {batch_object['domain']} "
-            f"({batch_object['group']}) | Samples: {len(row_slots)}"
-        )
-        # Build the full prompt: header, noise rules, then row lines.
-        # This is everything the model reads for this batch.
-        batch_description = (
-            header
-            + "\n\n### Active Noise Rules & Examples\n"
-            + "\n".join(noise_lines)
-            + "\n\n### Row-by-Row Plan\n"
-            + "\n".join(row_lines)
-        )
-        return row_lines, row_plans, batch_description
+        prompt_items = []
+        for prompt_group_index, group_row_indexes in enumerate(row_index_groups):
+            # Number rows from Row 1 inside each small prompt so the model follows Row 1..N.
+            prompt_row_lines = [
+                f"Row {prompt_row_index + 1}: {row_plan_bodies[batch_row_index]}"
+                for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
+            ]
+            prompt_row_plans = [
+                {**batch_row_plans[batch_row_index], "index": prompt_row_index}
+                for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
+            ]
+            # Keep only the noise rules and examples used by the rows in this small prompt.
+            prompt_noise_ids = {
+                noise_id
+                for row_plan in prompt_row_plans
+                for noise_id in row_plan["noises"]
+            }
+
+            noise_rule_lines = []
+            for noise_id, noise_info in noise_catalog.items():
+                if noise_id in prompt_noise_ids:
+                    noise_examples = noise_info.get("examples", [])
+                    chosen_example = (
+                        noise_examples[(batch_idx + noise_info["idx"]) % len(noise_examples)]
+                        if noise_examples
+                        else None
+                    )
+                    example_text = (
+                        f' | Example: raw_asr="{chosen_example["raw_asr"]}" -> refined_text="{chosen_example["refined_text"]}"'
+                        if chosen_example
+                        else ""
+                    )
+                    noise_rule_lines.append(
+                        f"- {noise_id} ({noise_info['title']}): {noise_info['description']}{example_text}"
+                    )
+            # If every row in this small prompt is clean, write one plain line so the noise section is not empty.
+            if not noise_rule_lines:
+                noise_rule_lines.append("- none (all rows in this prompt are clean)")
+
+            prompt_header = (
+                f"Batch ID: {batch_object['id']}_c{prompt_group_index + 1} | Domain: {batch_object['domain']} "
+                f"({batch_object['group']}) | Samples: {len(prompt_row_plans)}"
+            )
+            prompt_description = (
+                prompt_header
+                + "\n\n### Active Noise Rules & Examples\n"
+                + "\n".join(noise_rule_lines)
+                + "\n\n### Row-by-Row Plan\n"
+                + "\n".join(prompt_row_lines)
+            )
+            prompt_items.append(
+                (prompt_row_lines, prompt_row_plans, prompt_description)
+            )
+        return prompt_items
 
     all_samples_prompts = []
     all_row_plans = []
     handoff_prompts = []
     for batch_idx, batch_object in enumerate(taxonomy):
-        row_lines, row_plans, batch_description = build_batch_description(
+        for prompt_row_lines, prompt_row_plans, prompt_description in build_batch_description(
             batch_idx, batch_object
-        )
-        handoff_prompt = SYSTEM_PROMPT + "\n\n" + batch_description
-        all_samples_prompts.append(row_lines)
-        all_row_plans.append(row_plans)
-        handoff_prompts.append(handoff_prompt)
+        ):
+            handoff_prompt = SYSTEM_PROMPT + "\n\n" + prompt_description
+            all_samples_prompts.append(prompt_row_lines)
+            all_row_plans.append(prompt_row_plans)
+            handoff_prompts.append(handoff_prompt)
 
     return all_samples_prompts, all_row_plans, handoff_prompts
 
