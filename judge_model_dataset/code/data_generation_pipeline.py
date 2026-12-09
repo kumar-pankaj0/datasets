@@ -1,11 +1,16 @@
 """
-Kaggle 2x T4 Batched Synthetic Judge Dataset Generator (vLLM + Qwen3-8B-AWQ)
+Batched Synthetic Judge Dataset Generator (vLLM or API backend).
 
-Quick start on Kaggle (GPU T4 x2):
+Backends:
+- vllm: run a local model on GPU(s), one worker process per GPU.
+- api:  call a hosted OpenAI-compatible API (default Sarvam), no GPU needed.
+
+Quick start with local vLLM on Kaggle (GPU T4 x2):
     !pip install -q vllm
     !git clone https://github.com/kumar-pankaj0/datasets.git /kaggle/working/datasets
     %cd /kaggle/working/datasets/judge_model_dataset
     !python code/data_generation_pipeline.py \
+      --backend vllm \
       --taxonomy data/taxonomy/taxonomy.json \
       --noise-path data/taxonomy/noise.json \
       --output_path /kaggle/working/judge_dataset.json \
@@ -21,16 +26,31 @@ Quick start on Kaggle (GPU T4 x2):
       --temperature 0.7 \
       --retries 3
 
+Quick start with the hosted API:
+    export SARVAM_API_KEY="your-key"
+    python code/data_generation_pipeline.py \
+      --backend api \
+      --taxonomy data/taxonomy/taxonomy.json \
+      --noise-path data/taxonomy/noise.json \
+      --output_path data/output/judge_dataset.json \
+      --model sarvam-105b \
+      --n-procs 2 \
+      --batch-size 12 \
+      --max-tokens 3500 \
+      --temperature 0.7 \
+      --retries 3
+
 Features:
-- Runs Qwen/Qwen3-8B-AWQ on Kaggle 2x T4 GPUs, one worker per GPU.
+- Runs Qwen/Qwen3-8B-AWQ locally or calls the Sarvam API, one worker process per slot.
 - Generates small 3 to 5 row prompts:
     It plans about 25 rows per taxonomy batch, splits them into 3 to 5 row prompts,
     and generates raw_asr, refined_text, and the four scores together.
 - Checks every row strictly. Scores must be 1, 3, 5, 7, or 9. Retries only bad rows.
-- Saves progress to a JSONL file after each wave; each new run clears old save files and starts fresh from batch 0.
+- Saves progress to a per-process JSONL file after each wave; each new run clears old save files and starts fresh from batch 0.
 - Writes the final clean judge_dataset.json, ready for LoRA training.
 """
 
+import asyncio
 import multiprocessing
 import os
 from prompts.data_generation_prompts import (
@@ -39,118 +59,21 @@ from prompts.data_generation_prompts import (
 )
 from pathlib import Path
 import json
+from llm.utilities import build_llm_client
 import argparse
+from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
 import random
-
-
-def build_llm(
-    model,
-    dtype,
-    tensor_parallel_size,
-    gpu_memory_utilization,
-    max_model_len,
-    quantization,
-):
-    from vllm import LLM
-
-    llm_kwargs = {
-        "model": model,
-        "dtype": dtype,
-        "tensor_parallel_size": tensor_parallel_size,
-        "gpu_memory_utilization": gpu_memory_utilization,
-        "max_model_len": max_model_len,
-        "quantization": quantization,
-    }
-
-    return LLM(**llm_kwargs)
-
-
-def parse_json(raw_data):
-    text: str = raw_data.strip()
-    if not text:
-        return None, "Model returned empty output."
-
-    if text.startswith("```"):
-        lines = text.splitlines()
-        lines = lines[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-
-        text = "\n".join(lines)
-
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as err:
-        return None, f"Invalid JSON: {err}"
-
-    return data, ""
-
-
-# Force the model to reply with a JSON list of rows that has exact keys and valid scores.
-PROMPT_OUTPUT_JSON_SCHEMA = {
-    "type": "array",
-    "items": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["input", "output"],
-        "properties": {
-            "input": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["raw_asr", "refined_text"],
-                "properties": {
-                    "raw_asr": {"type": "string"},
-                    "refined_text": {"type": "string"},
-                },
-            },
-            "output": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "faithfulness",
-                    "noise_removed",
-                    "errors_fixed",
-                    "formatting",
-                ],
-                "properties": {
-                    "faithfulness": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "noise_removed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "errors_fixed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "formatting": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                },
-            },
-        },
-    },
-}
-
-
-def generate(llm, messages, args):
-    from vllm import SamplingParams
-    from vllm.sampling_params import StructuredOutputsParams
-
-    # Keep top_p at 1.0 so vLLM skips extra top-p sorting, and force valid JSON output.
-    sampling_params = SamplingParams(
-        temperature=args.temperature,
-        top_p=1.0,
-        max_tokens=args.max_tokens,
-        structured_outputs=StructuredOutputsParams(json=PROMPT_OUTPUT_JSON_SCHEMA),
-    )
-
-    raw_response = llm.chat(
-        messages=messages,
-        sampling_params=sampling_params,
-        chat_template_kwargs={"enable_thinking": False},
-    )
-
-    responses = []
-    for item in raw_response:
-        raw_text = item.outputs[0].text if item.outputs else ""
-        responses.append(parse_json(raw_text))
-    return responses
-
 
 # refined_text may be at most this percent longer than raw_asr. Change 25 when we have test results.
 MAX_PADDING_PERCENT = 25
+
+
+def word_target_band(word_range):
+    """Return the safe target band inside a hard word range, keeping a 25% margin on each side."""
+    wmin, wmax = word_range
+    span = wmax - wmin
+    margin = span // 4
+    return wmin + margin, wmax - margin
 
 
 def structure_validation(parse_result, expected_row_count):
@@ -350,8 +273,12 @@ def length_validation(row, row_plan, tolerance_percent):
     refined_words = len(row["input"]["refined_text"].split())
 
     min_words, max_words = row_plan["word_range"]
+    target_min, target_max = word_target_band(row_plan["word_range"])
     if not (min_words <= raw_words <= max_words):
-        return f"raw has {raw_words} words, plan range is {min_words}-{max_words}"
+        return (
+            f"raw has {raw_words} words, target is {target_min}-{target_max}, "
+            f"allowed range is {min_words}-{max_words}"
+        )
 
     if row_plan["length"] == "short" and raw_words >= 20:
         return f"short row has {raw_words} words, needs under 20"
@@ -496,8 +423,10 @@ def build_failure_prompt(failed_samples, failure_reasons, sample_prompts):
 
     joined_blocks = "\n\n".join(blocks)
     return (
-        f"Regenerate ONLY the {len(sample_prompts)} failed rows below.\n"
-        f"Fix every error and follow each target row plan.\n"
+        f"Fix ONLY the {len(sample_prompts)} failed rows below with the smallest possible edit.\n"
+        f"Keep every passing part of a row unchanged. Do not rewrite a row that is already close.\n"
+        f"For a word-count error, add or remove only the words needed to reach the target band in the row plan.\n"
+        f"Follow each target row plan and its exact scores.\n"
         f"Return ONLY one valid JSON array with {len(sample_prompts)} objects.\n\n"
         f"{joined_blocks}"
     )
@@ -526,9 +455,9 @@ FAILURE_MODE_RULES = {
 }
 
 
-def _build_row_scores(anchor, failure_mode, rng, none_dims="errors_fixed"):
+def _build_row_scores(anchor, failure_mode, rng, bad_row_score_column="errors_fixed"):
     """Turn an anchor score and a failure mode into four scores from {1, 3, 5, 7, 9}.
-    An anchor score is the starting score for one row.
+    An anchor score is the starting score number for one row.
     """
     if anchor == 9 and failure_mode == "none":
         return {
@@ -539,8 +468,9 @@ def _build_row_scores(anchor, failure_mode, rng, none_dims="errors_fixed"):
         }
 
     if failure_mode == "none":
-        # If this bad row has no named mistake, lower the score column named by none_dims.
-        primary_dim, max_score = none_dims, 7
+        # When a bad row has no named mistake, there is no mistake rule to pick which score column to lower.
+        # So lower the score column named by bad_row_score_column, instead of lowering only errors_fixed.
+        primary_dim, max_score = bad_row_score_column, 7
     else:
         _, primary_dim, max_score, _ = FAILURE_MODE_RULES[failure_mode]
 
@@ -593,10 +523,17 @@ def batch_prompt_handoff(
     with open(resolved_noise_path, "r", encoding="utf-8") as f:
         noise_catalog = {item["id"]: item for item in json.load(f)["noises"]}
 
-    # Bad rows with no named mistake use all four score columns in turn.
-    # This keeps the columns balanced across batches.
-    none_dims = ("faithfulness", "errors_fixed", "formatting", "noise_removed")
-    none_idx = 0
+    # An anchor score is the starting score number (1, 3, 5, 7, or 9) for one row.
+    # When a bad row has no named mistake (failure_mode is none), there is no mistake rule to pick which score column to lower.
+    # So batch_prompt_handoff moves through bad_row_score_columns one column at a time with bad_row_column_index,
+    # spreading low anchor scores evenly across these columns instead of lowering only errors_fixed every time.
+    bad_row_score_columns = (
+        "faithfulness",
+        "errors_fixed",
+        "formatting",
+        "noise_removed",
+    )
+    bad_row_column_index = 0
 
     def pick_weighted_noises(noise_items, k, required_id=None):
         pool = list(noise_items)
@@ -624,8 +561,8 @@ def batch_prompt_handoff(
             prompt_row_plans   -> dict plans for those rows, used by the check functions
             prompt_description -> the prompt header, active noise rules, and row lines
         """
-        # none_idx lives outside this function, so the four columns keep rotating across batches.
-        nonlocal none_idx
+        # bad_row_column_index lives outside this function, so the columns keep rotating across batches.
+        nonlocal bad_row_column_index
 
         total_samples = batch_object["sample_range"][0]
         subdomains = batch_object["subdomains"]
@@ -718,15 +655,20 @@ def batch_prompt_handoff(
         for idx, slot in enumerate(row_slots):
             scenario = subdomains[idx % len(subdomains)]
 
-            none_dim = "errors_fixed"
-            # A bad row with no named mistake still needs a low score.
-            # Pick the next column in none_dims so all four columns share these rows.
+            bad_row_score_column = "errors_fixed"
+            # When a bad row has no named mistake, pick the next column from bad_row_score_columns
+            # and pass it into _build_row_scores so these score columns share low scores evenly.
             if slot["anchor_score"] < 9 and slot["failure_mode"] == "none":
-                none_dim = none_dims[none_idx % len(none_dims)]
-                none_idx += 1
+                bad_row_score_column = bad_row_score_columns[
+                    bad_row_column_index % len(bad_row_score_columns)
+                ]
+                bad_row_column_index += 1
             # Turn this row's anchor score and failure mode into the final four scores.
             scores = _build_row_scores(
-                slot["anchor_score"], slot["failure_mode"], rng, none_dim
+                slot["anchor_score"],
+                slot["failure_mode"],
+                rng,
+                bad_row_score_column,
             )
 
             if slot["is_clean"]:
@@ -749,12 +691,14 @@ def batch_prompt_handoff(
                 error_count = rng.randint(*slot["comp_cfg"]["total_errors_range"])
 
             wmin, wmax = slot["word_range"]
+            target_min, target_max = word_target_band(slot["word_range"])
             score_text = (
                 f"faithfulness={scores['faithfulness']}, noise_removed={scores['noise_removed']}, "
                 f"errors_fixed={scores['errors_fixed']}, formatting={scores['formatting']}"
             )
             row_plan_bodies.append(
-                f"len={slot['length']}({slot['complexity']}, {wmin}-{wmax}w) "
+                f"len={slot['length']}({slot['complexity']}, target {target_min}-{target_max}w, "
+                f"range {wmin}-{wmax}w) "
                 f"| clean={slot['is_clean']} | noises=[{noises_text}] (~{error_count} errors) "
                 f"| failure={slot['failure_mode']} | scores=({score_text}) "
                 f"| scenario={scenario}"
@@ -767,6 +711,7 @@ def batch_prompt_handoff(
                     "length": slot["length"],
                     "complexity": slot["complexity"],
                     "word_range": [wmin, wmax],
+                    "target_range": [target_min, target_max],
                     "is_clean": slot["is_clean"],
                     "noises": list(drawn_ids),
                     "error_count": error_count,
@@ -778,7 +723,12 @@ def batch_prompt_handoff(
 
         # Group the batch rows into small 3 to 5 row prompts while keeping all planned rows.
         row_index_groups = [
-            list(range(group_start, min(group_start + rows_per_prompt, len(batch_row_plans))))
+            list(
+                range(
+                    group_start,
+                    min(group_start + rows_per_prompt, len(batch_row_plans)),
+                )
+            )
             for group_start in range(0, len(batch_row_plans), rows_per_prompt)
         ]
         # If the last group has fewer than 3 rows, merge it into the group before it.
@@ -796,7 +746,7 @@ def batch_prompt_handoff(
                 {**batch_row_plans[batch_row_index], "index": prompt_row_index}
                 for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
             ]
-            # Keep only the noise rules and examples used by the rows in this small prompt.
+            # Keep only the noise rules used by the rows in this small prompt.
             prompt_noise_ids = {
                 noise_id
                 for row_plan in prompt_row_plans
@@ -806,19 +756,8 @@ def batch_prompt_handoff(
             noise_rule_lines = []
             for noise_id, noise_info in noise_catalog.items():
                 if noise_id in prompt_noise_ids:
-                    noise_examples = noise_info.get("examples", [])
-                    chosen_example = (
-                        noise_examples[(batch_idx + noise_info["idx"]) % len(noise_examples)]
-                        if noise_examples
-                        else None
-                    )
-                    example_text = (
-                        f' | Example: raw_asr="{chosen_example["raw_asr"]}" -> refined_text="{chosen_example["refined_text"]}"'
-                        if chosen_example
-                        else ""
-                    )
                     noise_rule_lines.append(
-                        f"- {noise_id} ({noise_info['title']}): {noise_info['description']}{example_text}"
+                        f"- {noise_id} ({noise_info['title']}): {noise_info['description']}"
                     )
             # If every row in this small prompt is clean, write one plain line so the noise section is not empty.
             if not noise_rule_lines:
@@ -830,7 +769,7 @@ def batch_prompt_handoff(
             )
             prompt_description = (
                 prompt_header
-                + "\n\n### Active Noise Rules & Examples\n"
+                + "\n\n### Active Noise Rules\n"
                 + "\n".join(noise_rule_lines)
                 + "\n\n### Row-by-Row Plan\n"
                 + "\n".join(prompt_row_lines)
@@ -844,9 +783,11 @@ def batch_prompt_handoff(
     all_row_plans = []
     handoff_prompts = []
     for batch_idx, batch_object in enumerate(taxonomy):
-        for prompt_row_lines, prompt_row_plans, prompt_description in build_batch_description(
-            batch_idx, batch_object
-        ):
+        for (
+            prompt_row_lines,
+            prompt_row_plans,
+            prompt_description,
+        ) in build_batch_description(batch_idx, batch_object):
             handoff_prompt = SYSTEM_PROMPT + "\n\n" + prompt_description
             all_samples_prompts.append(prompt_row_lines)
             all_row_plans.append(prompt_row_plans)
@@ -855,16 +796,16 @@ def batch_prompt_handoff(
     return all_samples_prompts, all_row_plans, handoff_prompts
 
 
-def _gpu_checkpoint_path(output_path: Path, gpu_id: int) -> Path:
-    return output_path.with_name(f"{output_path.stem}.gpu{gpu_id}.jsonl")
+def _procs_checkpoint_path(output_path: Path, procs_id: int) -> Path:
+    return output_path.with_name(f"{output_path.stem}.procs{procs_id}.jsonl")
 
 
 def clear_old_checkpoints(output_path: Path):
-    """Delete old GPU save files so a new run starts fresh from batch 0."""
+    """Delete old per-process save files so a new run starts fresh from batch 0."""
     output_path = Path(output_path)
     if not output_path.parent.exists():
         return
-    for ckpt_path in output_path.parent.glob(f"{output_path.stem}.gpu*.jsonl"):
+    for ckpt_path in output_path.parent.glob(f"{output_path.stem}.procs*.jsonl"):
         ckpt_path.unlink(missing_ok=True)
 
 
@@ -875,12 +816,12 @@ def log_banner(text):
     )
 
 
-def print_sample_preview(wave_samples, gpu_id, wave_num):
+def print_sample_preview(wave_samples, procs_id, wave_num):
     for wave_idx in sorted(wave_samples):
         rows = wave_samples[wave_idx]
         if rows:
             sample = rows[wave_num % len(rows)]
-            log_banner(f"GPU {gpu_id} | WAVE {wave_num} SAMPLE PREVIEW")
+            log_banner(f"PROC {procs_id} | WAVE {wave_num} SAMPLE PREVIEW")
             print(json.dumps(sample, indent=2, ensure_ascii=False), flush=True)
             return
 
@@ -888,8 +829,8 @@ def print_sample_preview(wave_samples, gpu_id, wave_num):
 def collect_batchs_results(output_path, n_procs):
     output_path = Path(output_path)
     all_samples = []
-    for gpu_id in range(n_procs):
-        ckpt_path = _gpu_checkpoint_path(output_path, gpu_id)
+    for procs_id in range(n_procs):
+        ckpt_path = _procs_checkpoint_path(output_path, procs_id)
         if not ckpt_path.exists():
             continue
         with ckpt_path.open("r", encoding="utf-8") as f:
@@ -912,8 +853,8 @@ def collect_batchs_results(output_path, n_procs):
     return all_samples
 
 
-def save_in_file(wave_samples, output_path, gpu_id):
-    ckpt_path = _gpu_checkpoint_path(Path(output_path), gpu_id)
+def save_in_file(wave_samples, output_path, procs_id):
+    ckpt_path = _procs_checkpoint_path(Path(output_path), procs_id)
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
 
     written = 0
@@ -923,17 +864,16 @@ def save_in_file(wave_samples, output_path, gpu_id):
                 f.write(json.dumps(sample, ensure_ascii=False) + "\n")
                 written += 1
 
-    print(f"[GPU {gpu_id}] Saved {written} rows to {ckpt_path}", flush=True)
+    print(f"[PROC {procs_id}] Saved {written} rows to {ckpt_path}", flush=True)
 
 
-def generation_and_validation_iteration(
+async def generation_and_validation_iteration(
     llm,
     sample_prompts: list[list[str]],
     row_plans: list[list[dict]],
     wave_prompts: list[str],
     retries,
-    args,
-    gpu_id=None,
+    procs_id=None,
 ):
     """
     Run generation and repair retries for one wave of batches.
@@ -959,15 +899,15 @@ def generation_and_validation_iteration(
 
     collected_samples = {wave_idx: [] for wave_idx in active_wave_indices}
 
-    gpu_tag = f"GPU {gpu_id}" if gpu_id is not None else "RUN"
+    procs_tag = f"PROC {procs_id}" if procs_id is not None else "RUN"
     for i in range(1, retries + 1):
         if not active_wave_indices:
             break
         log_banner(
-            f"{gpu_tag} | TRY {i}/{retries} | active_batches={len(active_wave_indices)}"
+            f"{procs_tag} | TRY {i}/{retries} | active_batches={len(active_wave_indices)}"
         )
 
-        result = generate(llm=llm, messages=wave_messages, args=args)
+        result = await llm.generate(messages=wave_messages)
         # Plans for this attempt: all rows on try 1, only the failed rows on later tries.
         attempt_row_plans = [
             remaining_row_plans[wave_idx] for wave_idx in active_wave_indices
@@ -979,7 +919,7 @@ def generation_and_validation_iteration(
         failed_count = sum(
             len(report["failed_row_indexes"]) for report in failed_batch_reports
         )
-        print(f"[{gpu_tag}] pass={passed_count} | fail={failed_count}", flush=True)
+        print(f"[{procs_tag}] pass={passed_count} | fail={failed_count}", flush=True)
 
         next_active_wave_indices = []
         next_retry_wave_messages = []
@@ -1029,43 +969,53 @@ def generation_and_validation_iteration(
     return collected_samples
 
 
-def gpu_worker(gpu_id, gpu_batches, gpu_sample_prompts, gpu_row_plans, args):
-    os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
-
-    llm = build_llm(
-        model=args.model,
-        dtype=args.dtype,
-        tensor_parallel_size=args.tensor_parallel_size,
-        gpu_memory_utilization=args.gpu_memory_utilization,
-        max_model_len=args.max_model_len,
-        quantization=args.quantization,
+def worker(procs_id, procs_batches, procs_sample_prompts, procs_row_plans, args):
+    asyncio.run(
+        worker_async(
+            procs_id, procs_batches, procs_sample_prompts, procs_row_plans, args
+        )
     )
 
-    log_banner(f"GPU {gpu_id} READY | batches={len(gpu_batches)}")
-    total_waves = (len(gpu_batches) + args.batch_size - 1) // args.batch_size
 
-    for i in range(0, len(gpu_batches), args.batch_size):
+async def worker_async(
+    procs_id, procs_batches, procs_sample_prompts, procs_row_plans, args
+):
+
+    # build_llm_client is async only to keep one call style for both clients.
+    # Both constructors are blocking, so this await adds no real concurrency.
+    llm_client = await build_llm_client(
+        device_id=procs_id,
+        is_vllm=args.backend == "vllm",
+        args=args,
+        response_format=PROMPT_OUTPUT_JSON_SCHEMA,
+    )
+
+    log_banner(f"PROC {procs_id} READY | batches={len(procs_batches)}")
+    total_waves = (len(procs_batches) + args.batch_size - 1) // args.batch_size
+
+    for i in range(0, len(procs_batches), args.batch_size):
         wave_num = i // args.batch_size + 1
-        wave = gpu_batches[i : i + args.batch_size]
-        wave_sample_prompts = gpu_sample_prompts[i : i + args.batch_size]
-        wave_row_plans = gpu_row_plans[i : i + args.batch_size]
+        wave = procs_batches[i : i + args.batch_size]
+        wave_sample_prompts = procs_sample_prompts[i : i + args.batch_size]
+        wave_row_plans = procs_row_plans[i : i + args.batch_size]
         wave_prompts = [prompt for _, prompt in wave]
 
-        log_banner(f"GPU {gpu_id} | WAVE {wave_num}/{total_waves} | batches={len(wave)}")
-        wave_samples = generation_and_validation_iteration(
-            llm=llm,
+        log_banner(
+            f"PROC {procs_id} | WAVE {wave_num}/{total_waves} | batches={len(wave)}"
+        )
+        wave_samples = await generation_and_validation_iteration(
+            llm=llm_client,
             sample_prompts=wave_sample_prompts,
             row_plans=wave_row_plans,
             wave_prompts=wave_prompts,
             retries=args.retries,
-            args=args,
-            gpu_id=gpu_id,
+            procs_id=procs_id,
         )
-        save_in_file(wave_samples, args.output_path, gpu_id)
-        print_sample_preview(wave_samples, gpu_id, wave_num)
+        save_in_file(wave_samples, args.output_path, procs_id)
+        print_sample_preview(wave_samples, procs_id, wave_num)
 
 
-def main():
+async def main():
     project_root = Path(__file__).resolve().parent.parent
     data_taxonomy_dir = project_root / "data" / "taxonomy"
     parser = argparse.ArgumentParser(
@@ -1083,12 +1033,12 @@ def main():
         default=project_root / "data" / "output" / "judge_dataset.json",
     )
     parser.add_argument("--model", default="Qwen/Qwen3-8B-AWQ")
+    parser.add_argument("--backend", choices=["vllm", "api"], default="api")
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=12)
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--max-tokens", type=int, default=3500)
     parser.add_argument("--n-procs", type=int, default=2)
-
     parser.add_argument("--max-model-len", type=int, default=16384)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.90)
     parser.add_argument("--dtype", default="half")
@@ -1105,27 +1055,33 @@ def main():
     all_batchs = list(enumerate(handoff_prompts))
     clear_old_checkpoints(args.output_path)
     log_banner(
-        f"START | batches={len(all_batchs)} | gpus={args.n_procs} | batch_size={args.batch_size}"
+        f"START | batches={len(all_batchs)} | n_procs={args.n_procs} | batch_size={args.batch_size}"
     )
 
     ctx = multiprocessing.get_context("spawn")
-    workers = []
-    for gpu_idx in range(args.n_procs):
-        gpu_batches = all_batchs[gpu_idx :: args.n_procs]
-        gpu_sample_prompts = all_samples_prompts[gpu_idx :: args.n_procs]
-        gpu_row_plans = all_row_plans[gpu_idx :: args.n_procs]
-        worker = ctx.Process(
-            target=gpu_worker,
-            args=(gpu_idx, gpu_batches, gpu_sample_prompts, gpu_row_plans, args),
+    processes = []
+    for procs_idx in range(args.n_procs):
+        procs_batches = all_batchs[procs_idx :: args.n_procs]
+        procs_sample_prompts = all_samples_prompts[procs_idx :: args.n_procs]
+        procs_row_plans = all_row_plans[procs_idx :: args.n_procs]
+        process = ctx.Process(
+            target=worker,
+            args=(
+                procs_idx,
+                procs_batches,
+                procs_sample_prompts,
+                procs_row_plans,
+                args,
+            ),
         )
-        worker.start()
-        workers.append(worker)
+        process.start()
+        processes.append(process)
 
-    for worker in workers:
-        worker.join()
+    for process in processes:
+        process.join()
 
     collect_batchs_results(args.output_path, args.n_procs)
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
