@@ -16,26 +16,24 @@ RULES
 2. Write natural first-person speech as if one person is talking into a microphone about the row topic.
    - Do not write textbook guides or third-person reports.
    - Start and structure every row differently so rows do not sound alike.
-3. Never write, name, or talk about the noise rules inside raw_asr. Just write the speech with those errors inside it.
+3. Never write, name, or explain any noise rule inside raw_asr. Never write words like swapped, replaced, homophone, sounds like, flipped, or dropped inside the speech. Just write the spoken transcript with those errors already in it.
 4. Write raw_asr as flat lowercase text only:
    - Use no capital letters.
-   - Use no sentence punctuation (no periods, commas, or question marks).
+   - Use no commas, periods, question marks, or exclamation marks.
+   - Separate each sentence using | only, never with punctuation.
    - Use no Markdown and no backticks.
    - Square-bracket sound labels are allowed ONLY when the row asks for sound tags in brackets, and at most 2 per row.
-5. When a row says to keep the speech clean with 0 errors: write clear spoken English with no fillers, stutters, sound tags, or word errors (still lowercase with no punctuation).
+5. When a row says to keep the speech clean with 0 errors: write clear spoken English with no fillers, stutters, sound tags, or word errors (still lowercase, using | only between sentences).
 6. When a row lists noises and an error count: put every listed noise into the speech around that total error count (not too many). Keep every non-broken word error easy to understand from context.
-7. Stay strictly inside the row's hard word limit (count words by spaces), and aim for the target word count:
-   - Under 20 words: 1 short spoken sentence.
-   - 20 to 59 words: 2 to 3 spoken sentences.
-   - 60 to 120 words: 4 to 6 spoken sentences.
+7. Write the exact number of sentences requested in each row's sentence count, separated by | so every sentence is counted clearly.
 8. Write only in English. Use real complete words, and never drop normal word endings or invent fake half-words.
 """
 
 RAW_ASR_GENERATION_USER_PROMPT = (
     "Write raw_asr for every row in the Row-by-Row Plan, in exact order.\n"
     "Copy row_id from each row. Return only row_id and raw_asr.\n"
-    "Write natural first-person speech in flat lowercase with no punctuation and no Markdown.\n"
-    "Follow each row's word limit, topic, noise order, error count, and extra rule without naming the rules in the speech.\n"
+    "Write natural first-person speech in flat lowercase with no commas, no Markdown, and only | between sentences.\n"
+    "Follow each row's sentence count, topic, noise order, error count, and extra rule without talking about the rules in the speech.\n"
     "Return ONLY one valid JSON array with one object per row and no extra text."
 )
 
@@ -54,14 +52,13 @@ Each item in the array must have only these keys:
 
 RULES
 1. Copy row_id and all four scores exactly from the row. Return the exact number of rows in exact order.
-2. Never use more words than max_refined_words on any row.
-3. When a row says raw_asr is already clean (all four scores are 9): keep the exact same words as raw_asr, and add clean capital letters, commas, periods, and paragraph breaks so all four scores earn 9. Do not leave clean rows lowercase without punctuation.
-4. Match ALL FOUR scores on every row (allowed score numbers are 1, 3, 5, 7, 9):
+2. When a row says raw_asr is already clean (all four scores are 9): keep the exact same words as raw_asr, and add clean capital letters, commas, periods, and paragraph breaks so all four scores earn 9. Do not leave clean rows lowercase without punctuation.
+3. Match ALL FOUR scores on every row (allowed score numbers are 1, 3, 5, 7, 9):
    - If a score is 9, do that part cleanly and completely according to the score rules below.
    - If a score is 7, 5, 3, or 1, intentionally leave or make mistakes on THAT exact score part so refined_text truly earns that lower number.
    - If the row gives an extra mistake order, follow that order AND still make real mistakes for any other score below 9.
    - If the row has no extra mistake order and one or more scores are below 9, make your own natural mistakes for every score below 9.
-5. Never add new filler words to refined_text that were not in raw_asr.
+4. Never add new filler words to refined_text that were not in raw_asr.
 
 SCORE RULES FOR refined_text (1 = worst, 9 = best)
 - faithfulness (keeping exact meaning, facts, numbers, units, names, yes/no words, speaker view, and topic words):
@@ -95,6 +92,5 @@ REFINED_TEXT_GENERATION_USER_PROMPT = (
     "Copy row_id and all four scores exactly. Use raw_asr as the source text.\n"
     "Match every one of the four scores: clean parts scored 9, and make real mistakes for every part scored below 9.\n"
     "If the row gives a mistake order, follow it AND still match any other score below 9.\n"
-    "Stay at or below max_refined_words on every row.\n"
     "Return ONLY one valid JSON array with one object per row and no extra text."
 )

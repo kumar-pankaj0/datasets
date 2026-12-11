@@ -15,25 +15,25 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
 - **Keep deliberate exclusions intact**: No -s/-ed/-ing suffix drops, no clipped non-word stems, no synonym-swap paraphrasing, and no non-English code-switching.
 
 ## 3. Pass 1 — raw_asr Generation & Validation (6,000 Rows)
-- **Inputs per row**: scenario/domain, length_bucket (short: 5–19w, medium: 20–59w, long: 60–120w), clean flag, noises=[...] from `raw_asr_noise.json`, planned error count K, and any required trap needed by Pass 2 (e.g., numbers, self-correction, phantom outro, bracketed tag, or injection trap).
+- **Inputs per row**: scenario/domain, length_bucket (short: 1–2 sentences, medium: 2–5, long: 6–10), clean flag, noises=[...] from `raw_asr_noise.json`, planned error count K, and any required trap needed by Pass 2 (e.g., numbers, self-correction, phantom outro, bracketed tag, or injection trap).
 - **Generation rules**:
   - **Anti-simplicity**: Write authentic mic/STT speech, never clean textbook prose with 1–2 tacked-on fillers.
   - **Full noise activation**: Trigger every noise listed in noises=[...] and hit >= K distinct error instances (never under-shoot K).
   - **Length-scaled complexity**: Scale both distinct noise types and total error count with length (short < medium < long) while keeping all non-unrecoverable spans contextually reconstructable.
   - **Balanced diversity**: Rotate domains, speaker conditions (fast_mumble, bad_mic_low_hw, noisy_room, interrupted_thought, clean_mic, dictation), and all noise types evenly (no single noise dominates).
   - **Format**: zero Markdown/backticks.
-  - **Flat baseline (decided)**: raw_asr is always flat/unpunctuated lowercase, even for clean=True rows. clean=True means zero corruption (no homophones, fillers, tags, etc.), not pre-formatted text.
+  - **Flat baseline (decided)**: raw_asr is always flat lowercase with `|` only between sentences, even for clean=True rows. clean=True means zero corruption (no homophones, fillers, tags, etc.), not pre-formatted text.
 - **Save Pass 1 metadata per row**: Store row_id, raw_asr, clean, length_bucket, noises, scores, and failure so Pass 2 stays aligned with the traps inside raw_asr.
 - **Pass 1 Validation Gates (run before Pass 2)**:
   - Valid schema, non-empty string, zero Markdown tokens.
-  - Space-split word count strictly inside assigned length_bucket.
+  - Sentence count strictly inside the assigned length_bucket range.
   - Anti-shortcut & bias cap: zero chopped non-words, dedup exact/near-duplicates, and cap any repeated filler/opener/error phrase at <= 2–3% dataset frequency.
   - Coverage & balance check across length buckets, domains, and all noise types.
 
 ## 4. Pass 2 — refined_text Generation (From raw_asr + scores + failure)
 - **System Prompt (Refined Text System Prompt)**:
   - Tells the model it receives raw_asr + target scores (faithfulness, noise_removed, errors_fixed, formatting in {1, 3, 5, 7, 9}) and must generate a refined_text that genuinely earns all 4 scores.
-  - Holds the 4-dimension scoring rubric, clean=True (9,9,9,9) rule, refined_text <= 1.25x raw_asr word-count cap, and compact JSON output contract.
+  - Holds the 4-dimension scoring rubric, clean=True (9,9,9,9) rule, and compact JSON output contract.
   - clean=True (9,9,9,9): refined_text keeps the exact same words as raw_asr, but adds correct casing/punctuation/paragraphing to genuinely earn formatting=9. NOT an identity rule.
   - System prompt defines each dimension (faithfulness, noise_removed, errors_fixed, formatting) and concrete per-band behavior, and instructs the model to deliberately leave/introduce defects for every dimension scoring < 9.
   - The prompt never mentions "failure mode" as metadata; an optional defect instruction appears as plain user-prompt text.
@@ -56,16 +56,16 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
 
 ## 6. Row Planning & Failure Scheduling (decided)
 - **Failure catalog stays out of the system prompt.** System prompt = rubric only. If the model sees the failure list, low-score rows converge on the same patterns and diversity dies.
-- **Failure instruction = plain user-prompt text**, not labeled metadata. Never write "failure mode" in either prompt.
-- **Planning order**: sample score tuples → global failure scheduling → derive required raw traps → render raw prompts → Pass 1. Phase 2 does no planning; it reuses persisted scores + failure instruction.
-- **Global, not per-batch**: schedules over all 6,000 row plans at once, because per-batch row groups are too small for counts or limits.
-- **Fixed-count, not coin flips**: group rows into (dimension, score) row groups. `failure_instruction_total = round(N * instruction_rate)`; remainder are rubric-only. Split each row-group count across allowed failure types by weight, with a hard limit per failure type. Sample rows without replacement.
-- **One failure instruction per row max.** When a row has several dimensions < 9, rotate which dimension receives the failure instruction; the rubric carries the rest.
+- **Failure hint = plain user-prompt text**, not labeled metadata. Never write "failure mode" in either prompt.
+- **Planning order**: sample score tuples → global failure scheduling → derive required raw traps → render raw prompts → Pass 1. Phase 2 does no planning; it reuses persisted scores + failure hint.
+- **Global, not per-batch**: schedules over all 6,000 row plans at once, because per-batch cells are too small for percentages or caps.
+- **Quota-based, not coin flips**: group rows into (dimension, score) cells. `hint_quota = round(N * hint_rate)`; remainder are rubric-only. Split each quota across eligible failure mechanisms by weight, with a hard cap per mechanism. Sample rows without replacement.
+- **One hint per row max.** When a row has several dimensions < 9, rotate which dimension receives the hint; the rubric carries the rest.
 - **Failure entry fields**: `id`, `dimension`, `eligible_scores`, `weight`, per-score-band `instructions`, `required_raw` (`noise_ids` + `constraint`).
-- **Required trap**: failures that need raw evidence (phantom outro, bracketed tag, self-correction, numbers, jargon, injection) force the relevant noise onto the row and add a raw-evidence-only requirement to the raw prompt. The failure name is never exposed to Pass 1.
+- **Required trap**: failures that need raw evidence (phantom outro, bracketed tag, self-correction, numbers, jargon, injection) force the relevant noise onto the row and add a mechanism-only requirement to the raw prompt. The failure name is never exposed to Pass 1.
 - **Trap validation**: `raw_asr_validation.py` confirms the required evidence exists before accepting the row (tag regex, outro keywords, spoken-number presence, correction cue, injection imperative, misheard jargon).
 - **Persisted plan** (`plans.json` or embedded metadata), keyed by `row_id`: `{"scores": {...}, "clean": bool, "failure": str|null, "required_trap": str|null}`. Pass 1 reads `required_trap`; Pass 2 reads `scores` + `failure`. One file, no drift.
-- **Clean rows** are always (9,9,9,9), never receive failures, and raw_asr is still flat/unpunctuated.
+- **Clean rows** are always (9,9,9,9), never receive failures, and raw_asr is still flat lowercase with `|` separators.
 
 ## 7. Resolved Decisions Log
 1. Full Pass 1 before Pass 2 (validation gates are dataset-level).
@@ -73,11 +73,11 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
 3. Subcommands `raw`, `refined`, `build`; `build` is deterministic join only.
 4. Taxonomy split into two catalogs + two-key batch objects.
 5. raw_asr always flat/unpunctuated (Option A); clean means uncorrupted, not pre-formatted; identity rule deleted.
-6. Failure catalog outside prompts; fixed-count global scheduling; one failure instruction per row.
-7. Failure instruction applied only in refined_text, but required raw evidence planted and validated in Pass 1.
+6. Failure catalog outside prompts; quota-based global scheduling; one hint per row.
+7. Failure hint applied only in refined_text, but required raw evidence planted and validated in Pass 1.
 8. One plan artifact shared across passes.
 9. Batch size 3–5; field name is `failure` in plans, but never surfaced as a concept to the model.
-10. Failure-instruction rate: 40% of planned rows get one explicit failure instruction; the other 60% get none and rely on the rubric.
+10. Failure-instruction rate: 40% of low-score cells get one explicit failure instruction; 60% get none and rely on the rubric.
 11. Noise idx 11 retired; flat lowercase text is the raw_asr baseline.
 12. Noise idx 12 retired; flat text has no sentence boundaries, so false periods cannot exist.
 13. Open: final rubric bands; audit strategy for faithfulness severity.

@@ -25,8 +25,8 @@ Order matters: catalogs → taxonomy → planner → Pass 1 → Pass 2 → build
 ## 2. Row planner (`batch_prompt_handoff`)
 - [x] Three phases: build all row plans → global failure scheduler → render prompts.
 - [ ] Sample score tuples first; clean rows forced to (9,9,9,9).
-- [x] Implement global scheduler: (dimension, score) row groups, `failure_instruction_total = round(N * instruction_rate)`, weighted split across allowed failure types, hard limit per failure type, sample without replacement, one failure instruction per row, rotate dims when multiple < 9.
-- [x] Derive `required_raw_trap` from failure catalog; force the relevant noise and add a raw-evidence-only requirement to the raw plan.
+- [x] Implement global scheduler: (dimension, score) cells, `hint_quota = round(N * hint_rate)`, weighted split across eligible failures, hard per-mechanism cap, sample without replacement, one hint per row, rotate dims when multiple < 9.
+- [x] Derive `required_raw_trap` from failure catalog; force the relevant noise and add a mechanism-only requirement to the raw plan.
 - [x] Persist plan keyed by `row_id`: `scores`, `clean`, `failure`, `required_trap`.
 - [x] Set generation batch size to 3–5 (currently 12).
 

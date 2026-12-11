@@ -8,7 +8,7 @@ from pathlib import Path
 LENGTH_SPECS = {
     "short": {
         "share": 0.25,
-        "word_range": [5, 19],
+        "sentence_range": [1, 2],
         "clean_ratio_range": (0.05, 0.10),
         "noise_types_range": [1, 2],
         "total_errors_range": [1, 3],
@@ -36,10 +36,38 @@ LENGTH_SPECS = {
     },
     "medium": {
         "share": 0.50,
-        "word_range": [20, 59],
+        "sentence_range": [2, 5],
         "clean_ratio_range": (0.05, 0.08),
-        "noise_types_range": [4, 6],
-        "total_errors_range": [7, 14],
+        "noise_types_range": [1, 3],
+        "total_errors_range": [2, 6],
+        "per_noise_range": [1, 2],
+        "complexity": {
+            "light": {
+                "share": 0.25,
+                "noise_types_range": [1, 2],
+                "total_errors_range": [2, 3],
+                "per_noise_range": [1, 2],
+            },
+            "medium": {
+                "share": 0.45,
+                "noise_types_range": [2, 3],
+                "total_errors_range": [3, 5],
+                "per_noise_range": [1, 2],
+            },
+            "hard": {
+                "share": 0.30,
+                "noise_types_range": [2, 3],
+                "total_errors_range": [4, 6],
+                "per_noise_range": [1, 2],
+            },
+        },
+    },
+    "long": {
+        "share": 0.25,
+        "sentence_range": [6, 10],
+        "clean_ratio_range": (0.05, 0.08),
+        "noise_types_range": [2, 4],
+        "total_errors_range": [4, 10],
         "per_noise_range": [1, 3],
         "complexity": {
             "light": {
@@ -50,43 +78,15 @@ LENGTH_SPECS = {
             },
             "medium": {
                 "share": 0.45,
-                "noise_types_range": [3, 5],
-                "total_errors_range": [7, 10],
-                "per_noise_range": [1, 2],
-            },
-            "hard": {
-                "share": 0.30,
-                "noise_types_range": [5, 6],
-                "total_errors_range": [10, 14],
-                "per_noise_range": [1, 3],
-            },
-        },
-    },
-    "long": {
-        "share": 0.25,
-        "word_range": [60, 120],
-        "clean_ratio_range": (0.05, 0.08),
-        "noise_types_range": [6, 9],
-        "total_errors_range": [15, 28],
-        "per_noise_range": [1, 4],
-        "complexity": {
-            "light": {
-                "share": 0.25,
-                "noise_types_range": [3, 5],
-                "total_errors_range": [8, 13],
-                "per_noise_range": [1, 2],
-            },
-            "medium": {
-                "share": 0.45,
-                "noise_types_range": [5, 7],
-                "total_errors_range": [14, 21],
+                "noise_types_range": [2, 4],
+                "total_errors_range": [5, 8],
                 "per_noise_range": [1, 3],
             },
             "hard": {
                 "share": 0.30,
-                "noise_types_range": [6, 9],
-                "total_errors_range": [20, 28],
-                "per_noise_range": [2, 4],
+                "noise_types_range": [3, 4],
+                "total_errors_range": [6, 10],
+                "per_noise_range": [2, 3],
             },
         },
     },
@@ -282,7 +282,7 @@ def build_lengths_block(min_samples: int, max_slack: float) -> dict:
 
         lengths_block[name] = {
             "sample_range": make_range(length_min, max_slack),
-            "word_range": list(spec["word_range"]),
+            "sentence_range": list(spec["sentence_range"]),
             "clean_range": [clean_min, clean_max],
             "noise_types_range": list(spec["noise_types_range"]),
             "total_errors_range": list(spec["total_errors_range"]),

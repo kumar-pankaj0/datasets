@@ -109,8 +109,6 @@ WaveValidator = Callable[
 ]
 
 
-# refined_text may be at most this percent longer than raw_asr. Change 25 when we have test results.
-MAX_PADDING_PERCENT = 25
 # A failure instruction is one sentence that tells Pass 2 which named mistake
 # to add. Only 40% of the 6,000 planned rows receive one: 2,400 rows. The other
 # 3,600 rows get a rubric-only prompt (only the scoring rules, with no named
@@ -121,12 +119,17 @@ FAILURE_INSTRUCTION_PERCENT = 40
 FAILURE_TYPE_MAX_SHARE_PERCENT = 30
 
 
-def word_target_band(word_range):
-    """Return the safe target band inside a hard word range, keeping a 25% margin on each side."""
-    wmin, wmax = word_range
-    span = wmax - wmin
-    margin = span // 4
-    return wmin + margin, wmax - margin
+def count_raw_sentences(raw_text: str) -> int:
+    """Count sentences in raw_asr split by | separators."""
+
+    parts: list[str] = [part.strip() for part in raw_text.split("|") if part.strip()]
+    return len(parts)
+
+
+def clean_raw_separators(raw_text: str) -> str:
+    """Remove sentence separators (|) from validated raw_asr."""
+    parts: list[str] = [part.strip() for part in raw_text.split("|") if part.strip()]
+    return " ".join(parts)
 
 
 def split_row_indexes(
@@ -361,13 +364,16 @@ def raw_row_validation(row: dict, row_plan: dict) -> str:
         return "raw_asr must be lowercase"
     if "`" in raw_text:
         return "raw_asr must not contain Markdown backticks"
+    if "." in raw_text:
+        return "raw_asr must separate sentences with | only, not periods"
 
-    # raw_asr must stay inside the hard word range from the plan.
-    word_count: int = len(raw_text.split())
-    min_words, max_words = row_plan["word_range"]
-    if not (min_words <= word_count <= max_words):
+    # raw_text must match the planned sentence count.
+    sentence_count = count_raw_sentences(raw_text)
+    min_sentence_count, max_sentence_count = row_plan["sentence_range"]
+    if not (min_sentence_count <= sentence_count <= max_sentence_count):
         return (
-            f"raw_asr has {word_count} words, allowed range is {min_words}-{max_words}"
+            f"raw_asr has {sentence_count} sentences, "
+            f"allowed range is {min_sentence_count}-{max_sentence_count}"
         )
     return ""
 
@@ -395,11 +401,6 @@ def refined_row_validation(row: dict, row_plan: dict) -> str:
         if row["refined_text"] == row_plan["raw_asr"]:
             return "clean row must add casing or punctuation, not copy raw_asr"
 
-    # The plan stores the maximum allowed refined word count.
-    word_count: int = len(row["refined_text"].split())
-    word_cap: int = row_plan["word_cap"]
-    if word_count > word_cap:
-        return f"refined_text has {word_count} words, max is {word_cap}"
     return ""
 
 
@@ -510,12 +511,16 @@ def validate_wave(
             print("--------------------  broken output ----------------")
             print(failure["broken_output"])
             print("--------------------------------------------------")
-        passed_rows_per_batch.append(
-            [
-                {**row_record["row"], "row_id": row_record["row_plan"]["row_id"]}
-                for row_record in row_records
-            ]
-        )
+        passed_rows: list[dict] = []
+        for row_record in row_records:
+            row: dict = {
+                **row_record["row"],
+                "row_id": row_record["row_plan"]["row_id"],
+            }
+            if "raw_asr" in row:
+                row["raw_asr"] = clean_raw_separators(row["raw_asr"])
+            passed_rows.append(row)
+        passed_rows_per_batch.append(passed_rows)
 
     return failed_batch_reports, passed_rows_per_batch
 
@@ -569,7 +574,7 @@ def build_failure_prompt(
             "Change only raw_asr. Copy row_id exactly from the row plan and "
             "return only row_id and raw_asr."
         )
-        plan_rule = "Follow each target row plan and its word range."
+        plan_rule = "Follow each target row plan and its sentence range."
     elif phase == "refined-text-generation":
         change_contract = (
             "Keep row_id and scores unchanged. Return only refined_text for "
@@ -1023,7 +1028,7 @@ def build_raw_prompt_batches(
                         {
                             "length": length_name,
                             "complexity": comp_name,
-                            "word_range": length_cfg["word_range"],
+                            "sentence_range": length_cfg["sentence_range"],
                             "comp_cfg": comp_cfg,
                             "is_clean": is_clean,
                         }
@@ -1139,13 +1144,9 @@ def build_raw_prompt_batches(
                     f"(not too many) using these noises: {noise_description}"
                 )
 
-            wmin: int
-            wmax: int
-            wmin, wmax = slot["word_range"]
-            target_min: int
-            target_max: int
-            target_min, target_max = word_target_band(slot["word_range"])
-
+            smin: int
+            smax: int
+            smin, smax = slot["sentence_range"]
             # Required trap is raw-evidence-only text. It tells Pass 1 which raw
             # evidence to plant, without naming the failure mode.
             required_trap: str | None = None
@@ -1153,8 +1154,8 @@ def build_raw_prompt_batches(
                 required_trap = failure_rules[failure_mode][4]
 
             temp_row_text: str = (
-                f"word count: aim to keep word count between "
-                f"{target_min}-{target_max} words (hard limit {wmin}-{wmax} words) "
+                f"sentence count: write {smin} to {smax} sentences, "
+                f"separated by `|` only "
                 f"| topic: {scenario} "
                 f"| {noise_instruction}"
             )
@@ -1171,8 +1172,7 @@ def build_raw_prompt_batches(
                     "domain": raw_batch["domain"],
                     "length_bucket": slot["length"],
                     "complexity": slot["complexity"],
-                    "word_range": [wmin, wmax],
-                    "target_range": [target_min, target_max],
+                    "sentence_range": [smin, smax],
                     "clean": slot["is_clean"],
                     "noises": list(allocated_noise_ids),
                     "error_count": error_count,
@@ -1287,7 +1287,7 @@ def load_row_plans(row_plans_path: str | Path) -> dict[str, dict]:
         "scores",
         "failure",
         "required_trap",
-        "word_range",
+        "sentence_range",
     }
     plans_by_row_id: dict[str, dict] = {}
     for plan in plan_rows:
@@ -1381,10 +1381,6 @@ def build_refined_prompt_batches(
             clean: bool = bool(row_plan["clean"])
             failure: str | None = row_plan["failure"]
 
-            # A word cap is the maximum number of words allowed in refined_text.
-            raw_words: int = len(row["raw_asr"].split())
-            max_refined_words: int = int(raw_words * (1 + MAX_PADDING_PERCENT / 100))
-
             # A defect instruction is a plain sentence that tells the model
             # which mistake to make. Empty means "no named defect".
             defect_instruction: str = ""
@@ -1404,8 +1400,7 @@ def build_refined_prompt_batches(
             prompt_row_id: str = f"r{prompt_row_index + 1}"
             row_context: str = (
                 f"row_id={prompt_row_id} | "
-                f"scores=({score_text}) | raw_words={raw_words} | "
-                f"max_refined_words={max_refined_words} | raw_asr={row['raw_asr']}"
+                f"scores=({score_text}) | raw_asr={row['raw_asr']}"
             )
             if clean:
                 row_context += (
@@ -1426,7 +1421,6 @@ def build_refined_prompt_batches(
                     "prompt_row_id": prompt_row_id,
                     "failure": failure,
                     "index": prompt_row_index,
-                    "word_cap": max_refined_words,
                     "defect_instruction": defect_instruction,
                 }
             )
