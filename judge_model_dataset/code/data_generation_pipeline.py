@@ -364,10 +364,9 @@ def raw_row_validation(row: dict, row_plan: dict) -> str:
         return "raw_asr must be lowercase"
     if "`" in raw_text:
         return "raw_asr must not contain Markdown backticks"
-    if "." in raw_text:
-        return "raw_asr must separate sentences with | only, not periods"
 
-    # raw_text must match the planned sentence count.
+    # raw_text must match the planned sentence count. Sentences are marked
+    # with |, while commas and decimal periods may appear inside sentences.
     sentence_count = count_raw_sentences(raw_text)
     min_sentence_count, max_sentence_count = row_plan["sentence_range"]
     if not (min_sentence_count <= sentence_count <= max_sentence_count):
@@ -1121,8 +1120,8 @@ def build_raw_prompt_batches(
             if slot["is_clean"]:
                 allocated_noise_ids = []
                 noise_instruction = (
-                    "To generate this row, keep the speech (raw_asr) clean with 0 errors "
-                    "(noise free) and no fillers or sound tags."
+                    "transcript error rules for this row: none. "
+                    "Keep the speech clean with 0 errors, no fillers, and no sound tags."
                 )
                 error_count = 0
             else:
@@ -1135,13 +1134,15 @@ def build_raw_prompt_batches(
                     batch_noises, n_types, required_id=required_noise
                 )
                 error_count = rng.randint(*slot["comp_cfg"]["total_errors_range"])
-                noise_description: str = "; ".join(
-                    noise_by_id[noise_id]["gen_rule"]
-                    for noise_id in allocated_noise_ids
+                noise_description: str = "\n".join(
+                    f"{rule_index}. {noise_by_id[noise_id]['gen_rule']}"
+                    for rule_index, noise_id in enumerate(allocated_noise_ids, start=1)
                 )
                 noise_instruction = (
-                    f"To generate this row, add around {error_count} errors total "
-                    f"(not too many) using these noises: {noise_description}"
+                    "transcript error rules for this row: use every rule below in "
+                    "the speech, do not name, quote, or describe these rules, and "
+                    f"add about {error_count} errors in total for this row.\n"
+                    f"{noise_description}"
                 )
 
             smin: int
@@ -1154,13 +1155,14 @@ def build_raw_prompt_batches(
                 required_trap = failure_rules[failure_mode][4]
 
             temp_row_text: str = (
-                f"sentence count: write {smin} to {smax} sentences, "
-                f"separated by `|` only "
-                f"| topic: {scenario} "
-                f"| {noise_instruction}"
+                f"topic: {scenario}\n"
+                f"sentence count: write {smin} to {smax} sentences. "
+                f"Commas and periods are allowed inside a sentence. "
+                f"End every sentence with |.\n"
+                f"{noise_instruction}"
             )
             if required_trap:
-                temp_row_text += f" | extra rule: {required_trap}"
+                temp_row_text += f"\nextra rule: {required_trap}"
 
             row_plan_bodies.append(temp_row_text)
 
@@ -1195,12 +1197,12 @@ def build_raw_prompt_batches(
         for prompt_group_index, group_row_indexes in enumerate(row_index_groups):
             # Number rows from Row 1 inside each small prompt so the model follows Row 1..N.
             group_repair_contexts: list[str] = [
-                f"row_id=r{prompt_row_index + 1} | {row_plan_bodies[batch_row_index]}"
+                f"row_id=r{prompt_row_index + 1}\n{row_plan_bodies[batch_row_index]}"
                 for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
             ]
 
             prompt_row_lines: list[str] = [
-                f"Row {prompt_row_index + 1}: {row_text}"
+                f"Row {prompt_row_index + 1}:\n{row_text}"
                 for prompt_row_index, row_text in enumerate(group_repair_contexts)
             ]
             prompt_row_plans: list[dict] = [
@@ -1220,8 +1222,8 @@ def build_raw_prompt_batches(
             )
             prompt_description: str = (
                 prompt_header
-                + "\n\n### Row-by-Row Plan\n"
-                + "\n".join(prompt_row_lines)
+                + "\n\n### Row-by-Row Plan\n\n"
+                + "\n\n".join(prompt_row_lines)
             )
             prompt_items.append(
                 PromptBatch(
