@@ -708,9 +708,7 @@ def allocate_proportional(
     return counts
 
 
-def failure_spec_fits_row_group(
-    spec: FailureSpec, row_group: tuple[str, int]
-) -> bool:
+def failure_spec_fits_row_group(spec: FailureSpec, row_group: tuple[str, int]) -> bool:
     """Return True when one failure type may fill one row group.
 
     A row group is (score column, score), for example ("faithfulness", 3). A
@@ -759,8 +757,7 @@ def schedule_failures_globally(
             allowed_failures_by_row_group[row_group] = eligible
 
     schedulable_rows: int = sum(
-        len(row_group_rows[row_group])
-        for row_group in allowed_failures_by_row_group
+        len(row_group_rows[row_group]) for row_group in allowed_failures_by_row_group
     )
     if schedulable_rows < target_failure_instruction_total:
         raise ValueError(
@@ -769,22 +766,18 @@ def schedule_failures_globally(
         )
 
     # Bigger row groups get more failure instructions, and the total is exact.
-    instruction_count_by_row_group: dict[tuple[str, int], int] = (
-        allocate_proportional(
-            target_failure_instruction_total,
-            {
-                row_group: float(len(row_group_rows[row_group]))
-                for row_group in allowed_failures_by_row_group
-            },
-        )
+    instruction_count_by_row_group: dict[tuple[str, int], int] = allocate_proportional(
+        target_failure_instruction_total,
+        {
+            row_group: float(len(row_group_rows[row_group]))
+            for row_group in allowed_failures_by_row_group
+        },
     )
 
     # A hard limit prevents one failure type from taking over the dataset.
     failure_type_limit: int = max(
         1,
-        target_failure_instruction_total
-        * FAILURE_TYPE_MAX_SHARE_PERCENT
-        // 100,
+        target_failure_instruction_total * FAILURE_TYPE_MAX_SHARE_PERCENT // 100,
     )
     remaining_limits: dict[str, int] = {
         failure_id: failure_type_limit for failure_id in failure_specs
@@ -803,14 +796,8 @@ def schedule_failures_globally(
         eligible = allowed_failures_by_row_group[row_group]
         failure_type_counts: dict[str, int] = allocate_proportional(
             row_group_instruction_count,
-            {
-                failure_id: failure_specs[failure_id].weight
-                for failure_id in eligible
-            },
-            {
-                failure_id: remaining_limits[failure_id]
-                for failure_id in eligible
-            },
+            {failure_id: failure_specs[failure_id].weight for failure_id in eligible},
+            {failure_id: remaining_limits[failure_id] for failure_id in eligible},
         )
 
         # Shuffle rows so the failure instruction does not always land in the
@@ -851,9 +838,7 @@ def schedule_failures_globally(
                     continue
                 failure_id: str = rng.choices(
                     eligible,
-                    weights=[
-                        failure_specs[item].weight for item in eligible
-                    ],
+                    weights=[failure_specs[item].weight for item in eligible],
                     k=1,
                 )[0]
                 slot["failure_mode"] = failure_id
@@ -1795,12 +1780,10 @@ async def run_generation(
             # wave_batch_indexes while the loop is still using it.
             next_batch_indexes_to_try.append(batch_index)
             next_retry_messages.append(
-                [
-                    # batch_index belongs to the full wave, so it picks the
-                    # system prompt that was used for this batch.
-                    wave_system_prompts[batch_index],
-                    {"role": "user", "content": repair_prompt},
-                ]
+                get_base_message(
+                    system_prompt=wave_system_prompts[batch_index],
+                    user_prompt=repair_prompt,
+                )
             )
 
         # Move to the next attempt with only the batches that still have failures.
