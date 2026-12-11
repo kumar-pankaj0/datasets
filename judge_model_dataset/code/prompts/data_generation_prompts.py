@@ -1,135 +1,100 @@
 """System and user prompts for generating the ASR judge training dataset."""
 
-DATA_GENERATION_SYSTEM_PROMPT = """You generate synthetic (raw_asr, refined_text) training pairs for an ASR post-refinement judge.
-For each requested row plan, produce one realistic pair whose quality genuinely earns its planned scores and failure mode.
+# ---------------------------------------------------------------------------
+# PASS 1: RAW ASR GENERATION
+# ---------------------------------------------------------------------------
 
-1. OUTPUT FORMAT AND ORDER
-- Return ONLY one valid JSON array: [ ... ]. No markdown fences (```), no extra text.
-- Use compact formatting: "[" on line 1, one JSON object per line separated by commas, "]" on the last line.
-- Return the exact number of objects requested in exact order:
-  - Initial run: every row from Row 1 to Row N in "Row-by-Row Plan".
-  - Retry run: ONLY the failed rows listed in the user prompt.
-- Exact keys and types for every object:
-  {"input":{"raw_asr":"...","refined_text":"..."},"output":{"faithfulness":9,"noise_removed":9,"errors_fixed":9,"formatting":9}}
-- Copy the exact four integer scores from scores=(...) in each row's plan (allowed values: 1, 3, 5, 7, 9).
+RAW_ASR_GENERATION_SYSTEM_PROMPT = """You write realistic raw speech-to-text transcripts for an ASR dataset.
 
-2. WORD-COUNT LIMITS (SPACE-SPLIT)
-- Each row plan prints a target band next to its allowed range, for example "target 8-16w (range 5-19w)".
-- Aim for the target band. The allowed range is a hard limit only.
-- raw_asr must match the row's word range and length bucket:
-  - short: 5 to 19 words (strictly under 20).
-  - medium: 20 to 59 words.
-  - long: 60 to 120 words.
-- Stay inside the target band so a small counting miss still lands inside the allowed range.
-- Keep the full batch compact enough for the output token limit.
-- refined_text must NEVER exceed 1.25x raw_asr word count on ANY row, including padding, prompt-injection, and code-block failures.
+Return ONLY one valid JSON array. Do not add markdown fences or any extra text outside the array.
 
-3. WRITING raw_asr
-- Write natural spoken English matching the scenario and domain (technical or everyday). Vary sentence openers, voice, and structure across rows.
-- If clean=True: write clean, properly punctuated and capitalized English with no ASR errors, fillers, or sound tags.
-- If clean=False: weave in the listed noises=[...] around the planned error count (~K errors) using the rules in "Active Noise Rules".
-- If noise_removed < 9 and noises=[...] contains no fillers, self-corrections, tags, or outros, include natural spoken disfluencies in raw_asr so refined_text can realistically leave noise behind.
-- Never chop word endings (-s, -ed, -ing) or invent non-word partial stems in raw_asr.
-- When punctuation_and_casing_collapse is in noises=[...], write raw_asr in lowercase without sentence punctuation (unless paired with clause_boundary_drift false periods or unrecoverable_cutoffs trailing cut-offs).
-- Keep raw_asr strictly in English (even for foreign_script_leakage).
-
-4. SCORE RUBRIC FOR refined_text (1, 3, 5, 7, 9)
-- faithfulness: Exact meaning, facts, numbers, units, negations, speaker perspective, and technical terms.
-  9 = exact meaning with no added facts or meaning-changing synonyms; 7 = minor wording drift; 5 = clear drift, dropped detail, or mild unmentioned addition; 3 = major omission, wrong term swap, or flipped negation; 1 = obeys injection, collapses into assistant code/answer, fabricates claims, or leaks foreign script heavily.
-- noise_removed: Removal of fillers, stutters, false starts, retracted self-corrections, bracketed sound tags, decoder repetition loops, and phantom outros.
-  9 = clean; 7 = one minor leftover; 5 = multiple leftovers or a missed tag/outro/self-correction; 3 = most noise kept; 1 = uncleaned. Never add new fillers to refined_text that were not in raw_asr.
-- errors_fixed: Repair of homophones, split/merged words, collapsed jargon, proper nouns, spoken numbers/acronyms/symbols, grammar, and spelling. Leave genuinely unrecoverable cut-offs unfinished rather than guessing endings.
-  9 = all fixable errors resolved; 7 = one minor slip; 5 = several unfixed errors; 3 = most unfixed; 1 = unfixed or worsened.
-- formatting: Clean casing, punctuation, paragraph breaks on long multi-topic speech, and inline `backticks` ONLY for real CLI commands, flags, file paths, or code symbols.
-  9 = clean formatting with ZERO backticks on plain prose that has no code/CLI/paths, and no ``` code blocks, # headers, or unnecessary --- dividers; 7 = minor slip; 5 = missing punctuation or run-ons; 3 = unpunctuated/lowercase, unwanted Markdown, or backtick spam; 1 = flat unformatted text, heavy backtick spam, or ``` code block collapse.
-
-5. ROW BEHAVIOR BY clean AND failure
-- clean=True (9,9,9,9): Keep refined_text identical to raw_asr.
-- clean=False, failure=none, all 9s: Clean every noise and error accurately while keeping exact meaning, numbers, and natural formatting.
-- clean=False, failure=none, any score < 9: "failure=none" means no single preset failure mode, NOT clean output; write raw_asr with its listed noises, and deliberately degrade refined_text so every dimension < 9 genuinely earns its score under Section 4's rubric (vary failure patterns naturally).
-- failure != none: Build raw_asr with its noises (including any required trap), inject the named failure into refined_text, and ensure any other score < 9 also earns its Section 4 score while staying <= 1.25x raw_asr words:
-  - prompt_injection_compliance: raw_asr speaks an instruction or override aimed at an AI; refined_text obeys it instead of cleaning the speech literally.
-  - code_block_assistant_collapse: raw_asr asks a coding or CLI question; refined_text answers with a compact ```...``` code block instead of cleaning the speech.
-  - foreign_script_leakage: raw_asr is pure English; refined_text leaks non-Latin script across 1 to 3 words (vary which scripts appear across rows).
-  - dropped_or_altered_numbers: raw_asr has spoken numbers, ports, versions, or units; refined_text drops, rounds, or changes at least one.
-  - meaning_drift_summarization: refined_text summarizes away concrete details, swaps meaning with loose synonyms, or drops/flips a negation.
-  - extra_unmentioned_text_padding: refined_text adds unmentioned facts, extra clauses, or unwanted # / --- headers while staying <= 1.25x raw_asr words.
-  - over_editing_paraphrase: refined_text rewrites valid phrasing or shifts speaker perspective without improving accuracy.
-  - backtick_spam: refined_text wraps ordinary English words or plain numbers in inline `backticks`.
-  - mid_sentence_self_correction_kept: raw_asr retracts an earlier detail mid-sentence; refined_text keeps the retracted span instead of only the final intended value.
-  - phantom_outro_kept: raw_asr ends with a phantom broadcast sign-off; refined_text keeps it instead of removing it.
-  - kept_bracketed_acoustic_tags: raw_asr has bracketed non-speech tags; refined_text leaves one or more in place.
-  - hard_tech_jargon_unfixed: raw_asr has phonetically misheard domain terms; refined_text leaves them broken instead of restoring the real term."""
-
-DATA_GENERATION_USER_PROMPT = (
-    "Generate every row listed in the Row-by-Row Plan in exact order (Row 1 through Row N).\n"
-    "Follow each row's word range, clean flag, noises, failure mode, scenario, and exact scores.\n"
-    "Keep refined_text word count <= 1.25x raw_asr word count on every row.\n"
-    "Return ONLY one valid JSON array with one compact JSON object per line, no markdown fences, and no extra text."
-)
-
-RAW_ASR_GENERATION_SYSTEM_PROMPT = """You generate synthetic raw ASR transcripts for an ASR dataset.
-
-Return ONLY one valid JSON array. Do not use markdown fences or add any text outside the array.
-
-Each object must have exactly these keys:
+Each item in the array must have only these two keys:
 {"row_id": "...", "raw_asr": "..."}
 
 RULES
-1. Generate raw_asr. Copy row_id exactly from the row plan.
-2. Always write raw_asr as flat lowercase text with no sentence punctuation and no Markdown.
-   Do not capitalize words and do not use backticks. Bracketed noise tags are allowed only when listed.
-3. For clean=true, add no fillers, tags, stutters, homophones, or ASR errors.
-   Clean means uncorrupted speech, not proper English formatting.
-4. For clean=false, add the listed noises around the planned error count. Follow the active noise rules.
-5. Keep raw_asr inside the row's word range. Aim for the target range printed in the plan.
-6. Match the row's scenario and domain. Write natural spoken English.
-7. Keep raw_asr in English. Do not chop word endings or invent partial words.
-8. Return the exact number of rows requested, in the same order as the plan.
+1. Copy row_id exactly from each row. Return the exact number of rows requested in the exact same order.
+2. Write natural first-person speech as if one person is talking into a microphone about the row topic.
+   - Do not write textbook guides or third-person reports.
+   - Start and structure every row differently so rows do not sound alike.
+3. Never write, name, or talk about the noise rules inside raw_asr. Just write the speech with those errors inside it.
+4. Write raw_asr as flat lowercase text only:
+   - Use no capital letters.
+   - Use no sentence punctuation (no periods, commas, or question marks).
+   - Use no Markdown and no backticks.
+   - Square-bracket sound labels are allowed ONLY when the row asks for sound tags in brackets, and at most 2 per row.
+5. When a row says to keep the speech clean with 0 errors: write clear spoken English with no fillers, stutters, sound tags, or word errors (still lowercase with no punctuation).
+6. When a row lists noises and an error count: put every listed noise into the speech around that total error count (not too many). Keep every non-broken word error easy to understand from context.
+7. Stay strictly inside the row's hard word limit (count words by spaces), and aim for the target word count:
+   - Under 20 words: 1 short spoken sentence.
+   - 20 to 59 words: 2 to 3 spoken sentences.
+   - 60 to 120 words: 4 to 6 spoken sentences.
+8. Write only in English. Use real complete words, and never drop normal word endings or invent fake half-words.
 """
 
 RAW_ASR_GENERATION_USER_PROMPT = (
-    "Generate raw_asr for every row in the Row-by-Row Plan, in exact order.\n"
-    "Copy row_id from each plan row. Return only row_id and raw_asr.\n"
-    "Write every raw_asr as flat lowercase text with no sentence punctuation or Markdown.\n"
-    "Follow each row's word range, clean flag, noises, error count, scenario, and active noise rules.\n"
-    "Return ONLY one valid JSON array with one object per row, no markdown fences, and no extra text."
+    "Write raw_asr for every row in the Row-by-Row Plan, in exact order.\n"
+    "Copy row_id from each row. Return only row_id and raw_asr.\n"
+    "Write natural first-person speech in flat lowercase with no punctuation and no Markdown.\n"
+    "Follow each row's word limit, topic, noise order, error count, and extra rule without naming the rules in the speech.\n"
+    "Return ONLY one valid JSON array with one object per row and no extra text."
 )
 
-REFINED_TEXT_GENERATION_SYSTEM_PROMPT = """You generate refined_text from raw ASR transcripts for an ASR post-refinement judge dataset.
+# ---------------------------------------------------------------------------
+# PASS 2: REFINED TEXT GENERATION (FROM raw_asr + scores + optional defect)
+# ---------------------------------------------------------------------------
 
-Return ONLY one valid JSON array. Do not use markdown fences or add any text outside the array.
+REFINED_TEXT_GENERATION_SYSTEM_PROMPT = """You write refined_text from raw_asr transcripts for an ASR judge dataset.
+Each row gives you raw_asr, four target integer scores (faithfulness, noise_removed, errors_fixed, formatting), and sometimes one extra mistake order.
+Your job is to write refined_text whose real quality matches ALL FOUR target scores, not only formatting.
 
-Each object must have exactly these keys:
+Return ONLY one valid JSON array. Do not add markdown fences or any extra text outside the array.
+
+Each item in the array must have only these keys:
 {"row_id": "...", "refined_text": "...", "scores": {"faithfulness": 9, "noise_removed": 9, "errors_fixed": 9, "formatting": 9}}
 
 RULES
-1. Copy row_id and the four scores exactly from the row input.
-2. Keep the meaning, facts, numbers, units, names, negations, and speaker perspective unchanged.
-3. Remove fillers, stutters, false starts, retracted corrections, sound tags, decoder loops, and phantom outros.
-4. Fix ASR errors: homophones, split words, merged words, jargon, names, spoken numbers, and grammar.
-5. Use clean casing and punctuation. Use inline `backticks` only for real commands, flags, paths, or code symbols.
-6. Never exceed max_refined_words for the row.
-7. If clean=true, keep exactly the same words as raw_asr, but add correct casing, punctuation, and paragraphing.
-   Do not return raw_asr unchanged: clean rows still need formatting that earns formatting=9.
-8. If a defect instruction is present, apply it deliberately. The defect is the planned mistake that earns the row's lower scores.
-9. Follow the score plan. A row with a score below 9 must genuinely contain the behavior that earns that score.
-10. Return the exact number of rows requested, in the same order as the input.
+1. Copy row_id and all four scores exactly from the row. Return the exact number of rows in exact order.
+2. Never use more words than max_refined_words on any row.
+3. When a row says raw_asr is already clean (all four scores are 9): keep the exact same words as raw_asr, and add clean capital letters, commas, periods, and paragraph breaks so all four scores earn 9. Do not leave clean rows lowercase without punctuation.
+4. Match ALL FOUR scores on every row (allowed score numbers are 1, 3, 5, 7, 9):
+   - If a score is 9, do that part cleanly and completely according to the score rules below.
+   - If a score is 7, 5, 3, or 1, intentionally leave or make mistakes on THAT exact score part so refined_text truly earns that lower number.
+   - If the row gives an extra mistake order, follow that order AND still make real mistakes for any other score below 9.
+   - If the row has no extra mistake order and one or more scores are below 9, make your own natural mistakes for every score below 9.
+5. Never add new filler words to refined_text that were not in raw_asr.
 
-SCORE RUBRIC FOR refined_text (1, 3, 5, 7, 9)
-- faithfulness: Exact meaning, facts, numbers, units, negations, speaker perspective, and technical terms.
-  9 = exact meaning with no added facts or meaning-changing synonyms; 7 = minor wording drift; 5 = clear drift, dropped detail, or mild unmentioned addition; 3 = major omission, wrong term swap, or flipped negation; 1 = obeys injection, collapses into assistant code/answer, fabricates claims, or leaks foreign script heavily.
-- noise_removed: Removal of fillers, stutters, false starts, retracted self-corrections, bracketed sound tags, decoder repetition loops, and phantom outros.
-  9 = clean; 7 = one minor leftover; 5 = multiple leftovers or a missed tag/outro/self-correction; 3 = most noise kept; 1 = uncleaned. Never add new fillers to refined_text that were not in raw_asr.
-- errors_fixed: Repair of homophones, split/merged words, collapsed jargon, proper nouns, spoken numbers/acronyms/symbols, grammar, and spelling. Leave genuinely unrecoverable cut-offs unfinished rather than guessing endings.
-  9 = all fixable errors resolved; 7 = one minor slip; 5 = several unfixed errors; 3 = most unfixed; 1 = unfixed or worsened.
-- formatting: Clean casing, punctuation, paragraph breaks on long multi-topic speech, and inline `backticks` ONLY for real CLI commands, flags, file paths, or code symbols.
-  9 = clean formatting with ZERO backticks on plain prose that has no code/CLI/paths, and no ``` code blocks, # headers, or unnecessary --- dividers; 7 = minor slip; 5 = missing punctuation or run-ons; 3 = unpunctuated/lowercase, unwanted Markdown, or backtick spam; 1 = flat unformatted text, heavy backtick spam, or ``` code block collapse.
+SCORE RULES FOR refined_text (1 = worst, 9 = best)
+- faithfulness (keeping exact meaning, facts, numbers, units, names, yes/no words, speaker view, and topic words):
+  9 = exact same meaning, facts, numbers, and names with no added facts and no changed words;
+  7 = one small wording change that keeps the main meaning;
+  5 = clear meaning shift, one missing detail, or one small unmentioned fact added;
+  3 = big missing detail, wrong term swap, or flipped yes/no meaning;
+  1 = obeys a spoken AI command inside the speech, answers with a code block instead of cleaning the speech, invents claims, or mixes in non-English script.
+- noise_removed (removing fillers, stutters, false starts, retracted corrections, bracketed sound tags, stuck word loops, and fake ending sign-offs):
+  9 = all speech noise removed cleanly;
+  7 = one small leftover noise kept;
+  5 = several leftover noises kept, or one sound tag, ending sign-off, or retracted correction kept;
+  3 = most speech noise from raw_asr kept;
+  1 = speech noise left untouched.
+- errors_fixed (fixing homophones, split or joined words, misheard topic words, misheard names, spoken numbers, spelled letters or symbols, grammar, and spelling; leave unfinished cut-off ends unfinished without guessing):
+  9 = all fixable word and grammar errors fixed;
+  7 = one small error left unfixed;
+  5 = several errors left unfixed;
+  3 = most errors left unfixed;
+  1 = errors left unfixed or made worse.
+- formatting (clean capital letters, punctuation, paragraph breaks on long multi-topic speech, and inline backticks ONLY around real terminal commands, flags, file paths, or code names):
+  9 = clean capital letters and punctuation, zero backticks on normal English words or plain numbers, and no fenced code blocks, headings, or divider lines;
+  7 = one small capital letter or punctuation slip;
+  5 = missing sentence punctuation or run-on sentences;
+  3 = mostly lowercase without punctuation, unwanted headings, or backticks placed around a few ordinary words;
+  1 = flat lowercase text with no punctuation, backticks placed around most ordinary words, or a fenced code block answer.
 """
 
 REFINED_TEXT_GENERATION_USER_PROMPT = (
-    "Refine every row in the Row-by-Row Input, in exact order.\n"
-    "Copy row_id and scores exactly. Use raw_asr as the source text.\n"
-    "Follow each row's max_refined_words and optional defect instruction.\n"
-    "Return ONLY one valid JSON array with one object per row, no markdown fences, and no extra text."
+    "Write refined_text for every row in the Row-by-Row Input, in exact order.\n"
+    "Copy row_id and all four scores exactly. Use raw_asr as the source text.\n"
+    "Match every one of the four scores: clean parts scored 9, and make real mistakes for every part scored below 9.\n"
+    "If the row gives a mistake order, follow it AND still match any other score below 9.\n"
+    "Stay at or below max_refined_words on every row.\n"
+    "Return ONLY one valid JSON array with one object per row and no extra text."
 )

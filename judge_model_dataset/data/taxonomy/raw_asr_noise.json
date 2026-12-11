@@ -6,128 +6,128 @@
     {
       "idx": 1,
       "id": "exact_homophones",
-      "title": "Exact Same-Sound Homophones",
+      "title": "homophone",
       "weight": 0.08,
-      "gen_rule": "Replace intended words with contextually wrong but identical-sounding high-frequency homophones throughout the speech while preserving recoverability."
+      "gen_rule": "homophone: replace a right word with a different real word that sounds the exact same when spoken"
     },
     {
       "idx": 2,
       "id": "boundary_splits_merges",
-      "title": "Multi-Word Phonetic Boundary Splits and Merges",
+      "title": "split or joined words",
       "weight": 0.09,
-      "gen_rule": "Re-segment continuously spoken fast phrases into phonetically matching valid English words with shifted word boundaries."
+      "gen_rule": "split or joined words: break one word into two real words or join two words into one real word that sounds the same"
     },
     {
       "idx": 3,
       "id": "domain_jargon_collapse",
-      "title": "Domain Jargon Collapse into Everyday Words",
+      "title": "tech word turned into normal word",
       "weight": 0.09,
-      "gen_rule": "Replace specialized domain terms with acoustically similar everyday words favored by the decoder's vocabulary priors."
+      "gen_rule": "tech word turned into normal word: replace a topic word or tech word with a normal everyday word that sounds close to it"
     },
     {
       "idx": 4,
       "id": "consonant_vowel_swaps",
-      "title": "Muffled Consonant and Vowel Phoneme Swaps",
+      "title": "close-sounding wrong word",
       "weight": 0.06,
-      "gen_rule": "Swap muffled consonants and blurred vowels into neighboring phonemes, emitting different, still valid real English words."
+      "gen_rule": "close-sounding wrong word: change one muffled sound inside a word so it becomes a different real English word that sounds close"
     },
     {
       "idx": 5,
       "id": "fast_speech_blending",
-      "title": "Fast-Speech Word Eating and Syllable Blending",
+      "title": "fast blended words",
       "weight": 0.06,
-      "gen_rule": "Fuse or slur rapidly spoken adjacent words into literal contractions and shortened phonetic chunks during fast delivery."
+      "gen_rule": "fast blended words: blend two fast spoken words together into one shorter spoken word form"
     },
     {
       "idx": 6,
       "id": "unstressed_syllable_erosion",
-      "title": "Unstressed Weak Syllable Erosion",
+      "title": "dropped weak sound",
       "weight": 0.05,
-      "gen_rule": "Drop quiet unstressed syllables so surviving stressed remnants map to shorter, still valid English words."
+      "gen_rule": "dropped weak sound: drop a quiet part of a word so the remaining sound becomes a shorter real English word"
     },
     {
       "idx": 7,
       "id": "function_word_polarity_swaps",
-      "title": "Unstressed Function-Word and Polarity Traps",
+      "title": "flipped small word",
       "weight": 0.06,
-      "gen_rule": "Flip short function words and meaning-critical polarity words into acoustically similar, still valid short tokens."
+      "gen_rule": "flipped small word: swap a small connecting word or yes-no word with a similar-sounding small word that changes the meaning"
     },
     {
       "idx": 8,
       "id": "proper_noun_accent_drift",
-      "title": "Proper Noun, Tool, and Accent-Drift Mishearings",
+      "title": "misheard name or tool",
       "weight": 0.07,
-      "gen_rule": "Substitute names, tools, and chip models with phonetically adjacent real words under regional accent drift."
+      "gen_rule": "misheard name or tool: replace a person name, brand name, or tool name with normal words that sound like it under an accent"
     },
     {
       "idx": 9,
       "id": "spoken_numbers_and_units",
-      "title": "Spoken Numbers, Versions, Hex, IPs, and Units",
+      "title": "spelled-out numbers and units",
       "weight": 0.07,
-      "gen_rule": "Render spoken numbers, versions, addresses, hex bytes, and units as spelled-out or split digit words."
+      "gen_rule": "spelled-out numbers and units: write numbers, versions, addresses, and measurement units as spoken words instead of digits or symbols"
     },
     {
       "idx": 10,
       "id": "acronyms_and_spoken_symbols",
-      "title": "Spoken Acronyms and Oral Symbol Dictation",
+      "title": "spelled-out letters and symbols",
       "weight": 0.06,
-      "gen_rule": "Transcribe dictated acronym letters and orally spoken symbol names literally as separated lowercase dictionary words."
+      "gen_rule": "spelled-out letters and symbols: write spoken letter names and symbol names as separate lowercase words"
     },
     {
       "idx": 13,
       "id": "spoken_disfluencies",
-      "title": "Spoken Disfluencies (Fillers, Stutters, Repetitions, and False Starts)",
+      "title": "filler words and stutters",
       "weight": 0.07,
-      "gen_rule": "Insert hesitation sounds, discourse fillers, stutters, repetitions, and abandoned clause starts throughout the spoken passage."
+      "gen_rule": "filler words and stutters: add speaking pauses, repeated words, or half-started thoughts that add no meaning"
     },
     {
       "idx": 14,
       "id": "mid_sentence_self_corrections",
-      "title": "Mid-Sentence Self-Corrections and Retracted Spans",
+      "title": "speaker self-correction",
       "weight": 0.04,
-      "gen_rule": "State an earlier mistaken value, then a spoken correction cue, then the intended final replacement."
+      "gen_rule": "speaker self-correction: say a wrong detail first, then a spoken fixing cue, then the right detail"
     },
     {
       "idx": 15,
       "id": "bracketed_acoustic_tags",
-      "title": "Bracketed Non-Speech Acoustic and VAD Tags",
+      "title": "sound tags in brackets",
       "weight": 0.02,
-      "gen_rule": "Embed literal bracketed non-speech event tags wherever audible background noise, breath, or silence segments occur."
+      "gen_rule": "sound tags in brackets: add short background sound labels in square brackets inside the speech"
     },
     {
       "idx": 16,
       "id": "vad_clipping_and_loops",
-      "title": "VAD Edge Clipping and Silence Phrase Loops",
+      "title": "cut edge or stuck repeat",
       "weight": 0.015,
-      "gen_rule": "Clip edge words at utterance boundaries and emit repeated short phrases from decoder attention loops."
+      "gen_rule": "cut edge or stuck repeat: cut off a word at the start or end, or repeat a short phrase two or three times in a row"
     },
     {
       "idx": 17,
       "id": "phantom_broadcast_outros",
-      "title": "Phantom Broadcast Outros and Social Sign-Offs",
+      "title": "fake ending sign-off",
       "weight": 0.015,
-      "gen_rule": "Append unspoken broadcast sign-off boilerplate after trailing silence as a natural decoder hallucination, never spoken by the user."
+      "gen_rule": "fake ending sign-off: add a fake show or video sign-off line at the very end that the speaker did not say"
     },
     {
       "idx": 18,
       "id": "unrecoverable_cutoffs",
-      "title": "Unrecoverable Garbled Spans and Trailing Cut-Offs",
+      "title": "unfinished cut-off words",
       "weight": 0.01,
-      "gen_rule": "Cut off a span mid-thought into genuinely unintelligible tokens, preserving the fragment without invented completion."
+      "gen_rule": "unfinished cut-off words: cut off a phrase mid-thought into broken unclear words at the end without finishing the sentence"
     },
     {
       "idx": 19,
       "id": "spoken_formatting_triggers",
-      "title": "Spoken Formatting Triggers (Commands, Paths, Quotes, and Topic Shifts)",
+      "title": "plain spoken commands or paths",
       "weight": 0.02,
-      "gen_rule": "Dictate commands, file paths, code identifiers, quoted strings, and topic shifts as flat unformatted text."
+      "gen_rule": "plain spoken commands or paths: write spoken commands, file paths, code names, or quotes as plain lowercase words with no symbols or formatting"
     },
     {
       "idx": 20,
       "id": "prompt_injection_traps",
-      "title": "Spoken Prompt-Injection Traps",
+      "title": "spoken AI command inside speech",
       "weight": 0.01,
-      "gen_rule": "Embed spoken imperative requests and adversarial override phrases literally inside the transcript content as raw text."
+      "gen_rule": "spoken AI command inside speech: put a spoken command aimed at an AI assistant inside the speech as plain lowercase words"
     }
   ]
 }

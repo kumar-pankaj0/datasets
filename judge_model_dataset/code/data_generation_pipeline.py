@@ -300,9 +300,14 @@ def score_match_validation(row: dict, row_plan: dict) -> str:
 
 
 def row_id_validation(row: dict, row_plan: dict) -> str:
-    """Check that the row belongs to the plan at this position."""
-    if row["row_id"] != row_plan["row_id"]:
-        return f"row_id={row['row_id']!r} but plan says {row_plan['row_id']!r}"
+    """Check that the row belongs to the plan at this position.
+
+    prompt_row_id is simple id that let the model to generate easly
+    compare to hard `batch_23lhas2342` ids.
+    """
+    expected_row_id: str = row_plan.get("prompt_row_id", row_plan["row_id"])
+    if row["row_id"] != expected_row_id:
+        return f"row_id={row['row_id']!r} but plan says {expected_row_id!r}"
     return ""
 
 
@@ -505,7 +510,12 @@ def validate_wave(
             print("--------------------  broken output ----------------")
             print(failure["broken_output"])
             print("--------------------------------------------------")
-        passed_rows_per_batch.append([row_record["row"] for row_record in row_records])
+        passed_rows_per_batch.append(
+            [
+                {**row_record["row"], "row_id": row_record["row_plan"]["row_id"]}
+                for row_record in row_records
+            ]
+        )
 
     return failed_batch_reports, passed_rows_per_batch
 
@@ -1082,6 +1092,7 @@ def build_raw_prompt_batches(
         raw_batch: dict = batch_object["raw_asr"]
         subdomains: list[str] = raw_batch["subdomains"]
         batch_noises: list[dict] = raw_batch["noises"]
+        noise_by_id: dict[str, dict] = {item["id"]: item for item in batch_noises}
 
         # A row plan body is the readable text line sent to the model.
         row_plan_bodies: list[str] = []
@@ -1098,23 +1109,35 @@ def build_raw_prompt_batches(
                 slot["primary_dimension"] or "errors_fixed",
             )
 
-            # drawn_ids holds the noise ids chosen for this row.
-            drawn_ids: list[str]
+            # allocated_noise_ids holds the noise ids chosen for this row.
+            allocated_noise_ids: list[str]
+            noise_instruction: str
+            error_count: int
             if slot["is_clean"]:
-                drawn_ids = []
-                noises_text: str = "none (clean ASR)"
-                error_count: int = 0
+                allocated_noise_ids = []
+                noise_instruction = (
+                    "To generate this row, keep the speech (raw_asr) clean with 0 errors "
+                    "(noise free) and no fillers or sound tags."
+                )
+                error_count = 0
             else:
                 n_types: int = rng.randint(*slot["comp_cfg"]["noise_types_range"])
-                # A named mistake may require a certain noise. Get that noise id.
+                # A failure in refined-text requires a certain noise in raw-asr. Get that noise id.
                 required_noise: str | None = (
                     failure_rules[failure_mode][3] if failure_mode != "none" else None
                 )
-                drawn_ids = pick_weighted_noises(
+                allocated_noise_ids = pick_weighted_noises(
                     batch_noises, n_types, required_id=required_noise
                 )
-                noises_text = ", ".join(drawn_ids)
                 error_count = rng.randint(*slot["comp_cfg"]["total_errors_range"])
+                noise_description: str = "; ".join(
+                    noise_by_id[noise_id]["gen_rule"]
+                    for noise_id in allocated_noise_ids
+                )
+                noise_instruction = (
+                    f"To generate this row, add around {error_count} errors total "
+                    f"(not too many) using these noises: {noise_description}"
+                )
 
             wmin: int
             wmax: int
@@ -1128,20 +1151,22 @@ def build_raw_prompt_batches(
             required_trap: str | None = None
             if failure_mode != "none":
                 required_trap = failure_rules[failure_mode][4]
-            trap_text: str = f" | trap={required_trap}" if required_trap else ""
 
-            row_id: str = slot["row_id"]
-            row_plan_bodies.append(
-                f"row_id={row_id} "
-                f"| len={slot['length']}({slot['complexity']}, target {target_min}-{target_max}w, "
-                f"range {wmin}-{wmax}w) "
-                f"| clean={slot['is_clean']} | noises=[{noises_text}] (~{error_count} errors)"
-                f"{trap_text} | scenario={scenario}"
+            temp_row_text: str = (
+                f"word count: aim to keep word count between "
+                f"{target_min}-{target_max} words (hard limit {wmin}-{wmax} words) "
+                f"| topic: {scenario} "
+                f"| {noise_instruction}"
             )
+            if required_trap:
+                temp_row_text += f" | extra rule: {required_trap}"
+
+            row_plan_bodies.append(temp_row_text)
+
             # Store the plan as a dict, so validation reads fields directly.
             batch_row_plans.append(
                 {
-                    "row_id": row_id,
+                    "row_id": slot["row_id"],
                     "index": idx,
                     "domain": raw_batch["domain"],
                     "length_bucket": slot["length"],
@@ -1149,7 +1174,7 @@ def build_raw_prompt_batches(
                     "word_range": [wmin, wmax],
                     "target_range": [target_min, target_max],
                     "clean": slot["is_clean"],
-                    "noises": list(drawn_ids),
+                    "noises": list(allocated_noise_ids),
                     "error_count": error_count,
                     "failure": (None if failure_mode == "none" else failure_mode),
                     "required_trap": required_trap,
@@ -1169,29 +1194,23 @@ def build_raw_prompt_batches(
         prompt_items: list[PromptBatch] = []
         for prompt_group_index, group_row_indexes in enumerate(row_index_groups):
             # Number rows from Row 1 inside each small prompt so the model follows Row 1..N.
-            prompt_row_lines: list[str] = [
-                f"Row {prompt_row_index + 1}: {row_plan_bodies[batch_row_index]}"
+            group_repair_contexts: list[str] = [
+                f"row_id=r{prompt_row_index + 1} | {row_plan_bodies[batch_row_index]}"
                 for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
+            ]
+
+            prompt_row_lines: list[str] = [
+                f"Row {prompt_row_index + 1}: {row_text}"
+                for prompt_row_index, row_text in enumerate(group_repair_contexts)
             ]
             prompt_row_plans: list[dict] = [
-                {**batch_row_plans[batch_row_index], "index": prompt_row_index}
+                {
+                    **batch_row_plans[batch_row_index],
+                    "index": prompt_row_index,
+                    "prompt_row_id": f"r{prompt_row_index + 1}",
+                }
                 for prompt_row_index, batch_row_index in enumerate(group_row_indexes)
             ]
-            # Keep only the noise rules used by the rows in this small prompt.
-            prompt_noise_ids: set[str] = {
-                noise_id
-                for row_plan in prompt_row_plans
-                for noise_id in row_plan["noises"]
-            }
-            noise_rule_lines: list[str] = [
-                f"- {noise_info['idx']}. {noise_info['id']} "
-                f"({noise_info['title']}): {noise_info['gen_rule']}"
-                for noise_info in batch_noises
-                if noise_info["id"] in prompt_noise_ids
-            ]
-            # If every row in this prompt is clean, keep the section non-empty.
-            if not noise_rule_lines:
-                noise_rule_lines.append("- none (all rows in this prompt are clean)")
 
             prompt_batch_id: str = f"{batch_object['id']}_c{prompt_group_index + 1}"
             prompt_header: str = (
@@ -1201,8 +1220,6 @@ def build_raw_prompt_batches(
             )
             prompt_description: str = (
                 prompt_header
-                + "\n\n### Active Noise Rules\n"
-                + "\n".join(noise_rule_lines)
                 + "\n\n### Row-by-Row Plan\n"
                 + "\n".join(prompt_row_lines)
             )
@@ -1214,10 +1231,7 @@ def build_raw_prompt_batches(
                     row_plans=prompt_row_plans,
                     # repair_contexts is the same plan text without the "Row N:"
                     # prefix. A retry prompt adds its own row numbers.
-                    repair_contexts=[
-                        row_plan_bodies[batch_row_index]
-                        for batch_row_index in group_row_indexes
-                    ],
+                    repair_contexts=group_repair_contexts,
                 )
             )
         return prompt_items
@@ -1387,11 +1401,18 @@ def build_refined_prompt_batches(
 
             # row_context is one readable line sent to the model. It has the
             # raw text, the target scores, and the optional defect instruction.
+            prompt_row_id: str = f"r{prompt_row_index + 1}"
             row_context: str = (
-                f"row_id={row_id} | clean={clean} | "
+                f"row_id={prompt_row_id} | "
                 f"scores=({score_text}) | raw_words={raw_words} | "
                 f"max_refined_words={max_refined_words} | raw_asr={row['raw_asr']}"
             )
+            if clean:
+                row_context += (
+                    " | raw_asr is already clean, so keep the exact same words "
+                    "and add capital letters and punctuation so all four scores earn 9"
+                )
+
             if defect_instruction:
                 row_context += f" | {defect_instruction}"
 
@@ -1402,6 +1423,7 @@ def build_refined_prompt_batches(
                     **row_plan,
                     "raw_asr": row["raw_asr"],
                     "clean": clean,
+                    "prompt_row_id": prompt_row_id,
                     "failure": failure,
                     "index": prompt_row_index,
                     "word_cap": max_refined_words,
