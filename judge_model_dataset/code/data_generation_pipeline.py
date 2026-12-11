@@ -499,6 +499,12 @@ def validate_wave(
                 "failed_row_indexes": [failure["row_index"] for failure in failures],
             }
         )
+        for failure in failures:
+            print("--------------------------------------------------")
+            print(failure["failure_message"])
+            print("--------------------  broken output ----------------")
+            print(failure["broken_output"])
+            print("--------------------------------------------------")
         passed_rows_per_batch.append([row_record["row"] for row_record in row_records])
 
     return failed_batch_reports, passed_rows_per_batch
