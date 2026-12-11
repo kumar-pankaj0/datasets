@@ -107,21 +107,6 @@ SCORE_SHARES = {
     "9": 0.35,
 }
 
-FAILURE_MODE_WEIGHTS = {
-    "mid_sentence_self_correction_kept": 0.11,
-    "phantom_outro_kept": 0.09,
-    "code_block_assistant_collapse": 0.08,
-    "hard_tech_jargon_unfixed": 0.11,
-    "backtick_spam": 0.09,
-    "over_editing_paraphrase": 0.09,
-    "dropped_or_altered_numbers": 0.09,
-    "kept_bracketed_acoustic_tags": 0.07,
-    "foreign_script_leakage": 0.04,
-    "prompt_injection_compliance": 0.06,
-    "extra_unmentioned_text_padding": 0.09,
-    "meaning_drift_summarization": 0.08,
-}
-
 
 def slugify(text: str) -> str:
     """Convert a domain name into a clean snake_case identifier."""
@@ -161,13 +146,15 @@ def make_range(min_val: int, max_slack: float, min_upper_pad: int = 0) -> list[i
 
 
 def load_and_validate_inputs(
-    domain_path: Path, noise_path: Path
-) -> tuple[dict[str, dict[str, list[str]]], list[dict]]:
-    """Load domain.json and noise.json and validate required structure."""
+    domain_path: Path, raw_noise_path: Path, failure_path: Path
+) -> tuple[dict[str, dict[str, list[str]]], list[dict], list[dict]]:
+    """Load domain, raw_asr noise, and refined_text failure catalogs."""
     if not domain_path.exists():
         raise FileNotFoundError(f"Domain file not found: {domain_path}")
-    if not noise_path.exists():
-        raise FileNotFoundError(f"Noise file not found: {noise_path}")
+    if not raw_noise_path.exists():
+        raise FileNotFoundError(f"Raw ASR noise file not found: {raw_noise_path}")
+    if not failure_path.exists():
+        raise FileNotFoundError(f"Failure file not found: {failure_path}")
 
     domain_data = json.loads(domain_path.read_text(encoding="utf-8"))
     for bucket in ("technical", "everyday"):
@@ -180,19 +167,62 @@ def load_and_validate_inputs(
                     f"Domain '{dom_name}' in '{bucket}' must have a non-empty subdomain list"
                 )
 
-    noise_data = json.loads(noise_path.read_text(encoding="utf-8"))
+    noise_data = json.loads(raw_noise_path.read_text(encoding="utf-8"))
     noises = noise_data.get("noises")
     if not isinstance(noises, list) or not noises:
-        raise ValueError(f"'noises' in {noise_path} must be a non-empty list")
+        raise ValueError(f"'noises' in {raw_noise_path} must be a non-empty list")
 
+    noise_ids: set[str] = set()
     for item in noises:
-        for key in ("idx", "id", "title", "weight"):
+        for key in ("idx", "id", "title", "weight", "gen_rule"):
             if key not in item:
                 raise ValueError(f"Noise entry missing required key '{key}': {item}")
         if float(item["weight"]) <= 0:
             raise ValueError(f"Noise '{item['id']}' must have positive weight")
+        if item["id"] in noise_ids:
+            raise ValueError(f"Duplicate noise id '{item['id']}'")
+        if "refiner" in item["gen_rule"].lower():
+            raise ValueError(f"Noise '{item['id']}' gen_rule mentions the refiner")
+        noise_ids.add(item["id"])
 
-    return domain_data, noises
+    failure_data = json.loads(failure_path.read_text(encoding="utf-8"))
+    failures = failure_data.get("failures")
+    if not isinstance(failures, list) or not failures:
+        raise ValueError(f"'failures' in {failure_path} must be a non-empty list")
+
+    dimensions = {"faithfulness", "noise_removed", "errors_fixed", "formatting"}
+    failure_ids: set[str] = set()
+    for item in failures:
+        for key in ("id", "dimension", "eligible_scores", "weight", "instructions"):
+            if key not in item:
+                raise ValueError(f"Failure entry missing required key '{key}': {item}")
+        if item["id"] in failure_ids:
+            raise ValueError(f"Duplicate failure id '{item['id']}'")
+        if item["dimension"] not in dimensions:
+            raise ValueError(
+                f"Failure '{item['id']}' has invalid dimension '{item['dimension']}'"
+            )
+        if float(item["weight"]) <= 0:
+            raise ValueError(f"Failure '{item['id']}' must have positive weight")
+        eligible = item["eligible_scores"]
+        if not eligible or any(score not in (1, 3, 5, 7) for score in eligible):
+            raise ValueError(
+                f"Failure '{item['id']}' eligible_scores must be drawn from 1, 3, 5, 7"
+            )
+        if set(map(str, eligible)) != set(item["instructions"]):
+            raise ValueError(
+                f"Failure '{item['id']}' instructions must cover exactly {eligible}"
+            )
+        required_raw = item.get("required_raw")
+        if required_raw:
+            for noise_id in required_raw.get("noise_ids", []):
+                if noise_id not in noise_ids:
+                    raise ValueError(
+                        f"Failure '{item['id']}' references unknown noise '{noise_id}'"
+                    )
+        failure_ids.add(item["id"])
+
+    return domain_data, noises, failures
 
 
 def build_domain_noises(noises: list[dict], group: str) -> list[dict]:
@@ -216,6 +246,7 @@ def build_domain_noises(noises: list[dict], group: str) -> list[dict]:
             "id": item["id"],
             "title": item["title"],
             "weight": normalized[idx],
+            "gen_rule": item["gen_rule"],
         }
         for idx, item in enumerate(noises)
     ]
@@ -272,14 +303,18 @@ def build_score_ranges(min_samples: int, max_slack: float) -> dict[str, list[int
 
 
 def build_failure_modes(
-    min_samples: int, failure_share: float, max_slack: float
+    min_samples: int,
+    failure_share: float,
+    max_slack: float,
+    failure_weights: dict[str, float],
 ) -> dict[str, list[int]]:
-    """Allocate compact [min, max] ranges across all 12 failure categories."""
+    """Allocate compact [min, max] ranges across all failure categories."""
     return allocate_domain_failure_chunks(
         domain_min=min_samples,
         part_mins=[min_samples],
         failure_share=failure_share,
         max_slack=max_slack,
+        failure_weights=failure_weights,
     )[0]
 
 
@@ -288,9 +323,10 @@ def allocate_domain_failure_chunks(
     part_mins: list[int],
     failure_share: float,
     max_slack: float,
+    failure_weights: dict[str, float],
 ) -> list[dict[str, list[int]]]:
     """Allocate weighted failure modes at domain scale, then deal across batch chunks."""
-    keys = list(FAILURE_MODE_WEIGHTS.keys())
+    keys = list(failure_weights.keys())
     num_parts = len(part_mins)
     if num_parts == 0:
         return []
@@ -299,7 +335,7 @@ def allocate_domain_failure_chunks(
 
     domain_failure_total = min(domain_min, max(1, round(domain_min * failure_share)))
     domain_mode_counts = allocate_counts(
-        domain_failure_total, [FAILURE_MODE_WEIGHTS[k] for k in keys]
+        domain_failure_total, [failure_weights[k] for k in keys]
     )
     chunk_targets = allocate_counts(
         domain_failure_total, [float(p) for p in part_mins]
@@ -362,29 +398,35 @@ def build_batch_object(
     noises: list[dict],
     failure_share: float,
     max_slack: float,
+    failure_weights: dict[str, float],
     failure_modes: dict[str, list[int]] | None = None,
 ) -> dict:
-    """Construct one self-contained batch JSON block for downstream generation."""
+    """Construct one self-contained two-pass batch JSON block."""
+    if failure_modes is None:
+        failure_modes = build_failure_modes(
+            min_samples, failure_share, max_slack, failure_weights
+        )
     return {
         "id": batch_id,
-        "domain": domain_name,
-        "group": group,
-        "subdomains": subdomains,
-        "sample_range": make_range(min_samples, max_slack),
-        "lengths": build_lengths_block(min_samples, max_slack),
-        "noises": build_domain_noises(noises, group),
-        "score_ranges": build_score_ranges(min_samples, max_slack),
-        "failure_modes": (
-            failure_modes
-            if failure_modes is not None
-            else build_failure_modes(min_samples, failure_share, max_slack)
-        ),
+        "raw_asr": {
+            "domain": domain_name,
+            "group": group,
+            "subdomains": subdomains,
+            "sample_range": make_range(min_samples, max_slack),
+            "lengths": build_lengths_block(min_samples, max_slack),
+            "noises": build_domain_noises(noises, group),
+        },
+        "refined_text": {
+            "score_ranges": build_score_ranges(min_samples, max_slack),
+            "failure_modes": failure_modes,
+        },
     }
 
 
 def generate_taxonomy(
     domain_data: dict[str, dict[str, list[str]]],
     noises: list[dict],
+    failures: list[dict],
     min_total_samples: int = 6000,
     tech_share: float = 0.70,
     failure_share: float = 0.45,
@@ -392,12 +434,13 @@ def generate_taxonomy(
     max_batch_samples: int = 0,
     subdomains_per_batch: int = 4,
 ) -> list[dict]:
-    """Build the ordered list of batch objects combining domain.json and noise.json."""
+    """Build the ordered list of two-pass batch objects from all catalogs."""
     if not (0.0 < tech_share < 1.0):
         raise ValueError(f"tech_share must be between 0 and 1, got {tech_share}")
     if max_slack < 1.0:
         raise ValueError(f"max_slack must be >= 1.0, got {max_slack}")
 
+    failure_weights = {item["id"]: float(item["weight"]) for item in failures}
     tech_total = round(min_total_samples * tech_share)
     everyday_total = min_total_samples - tech_total
     bucket_totals = {"technical": tech_total, "everyday": everyday_total}
@@ -420,7 +463,7 @@ def generate_taxonomy(
                 num_parts = math.ceil(domain_min / max_batch_samples)
                 part_mins = allocate_counts(domain_min, [1.0] * num_parts)
                 part_failures = allocate_domain_failure_chunks(
-                    domain_min, part_mins, failure_share, max_slack
+                    domain_min, part_mins, failure_share, max_slack, failure_weights
                 )
                 part_subdomains = rotate_subdomains_for_chunks(
                     subdomains, num_parts, subdomains_per_batch
@@ -439,6 +482,7 @@ def generate_taxonomy(
                             noises=noises,
                             failure_share=failure_share,
                             max_slack=max_slack,
+                            failure_weights=failure_weights,
                             failure_modes=part_fail,
                         )
                     )
@@ -455,11 +499,12 @@ def generate_taxonomy(
                         noises=noises,
                         failure_share=failure_share,
                         max_slack=max_slack,
+                        failure_weights=failure_weights,
                     )
                 )
                 batch_counter += 1
 
-    total_floor = sum(batch["sample_range"][0] for batch in batches)
+    total_floor = sum(batch["raw_asr"]["sample_range"][0] for batch in batches)
     if total_floor < min_total_samples:
         raise RuntimeError(
             f"Allocated floor {total_floor} is below min_total_samples {min_total_samples}"
@@ -471,13 +516,20 @@ def generate_taxonomy(
 def main() -> int:
     data_taxonomy_dir = Path(__file__).resolve().parents[2] / "data" / "taxonomy"
     parser = argparse.ArgumentParser(
-        description="Combine domain.json and noise.json into per-batch taxonomy.json."
+        description="Combine domain and catalog files into per-batch taxonomy.json."
     )
     parser.add_argument(
         "--domain-path", type=Path, default=data_taxonomy_dir / "domain.json"
     )
     parser.add_argument(
-        "--noise-path", type=Path, default=data_taxonomy_dir / "noise.json"
+        "--raw-noise-path",
+        type=Path,
+        default=data_taxonomy_dir / "raw_asr_noise.json",
+    )
+    parser.add_argument(
+        "--failure-path",
+        type=Path,
+        default=data_taxonomy_dir / "refined_text_failure.json",
     )
     parser.add_argument(
         "--output", type=Path, default=data_taxonomy_dir / "taxonomy.json"
@@ -500,10 +552,13 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    domain_data, noises = load_and_validate_inputs(args.domain_path, args.noise_path)
+    domain_data, noises, failures = load_and_validate_inputs(
+        args.domain_path, args.raw_noise_path, args.failure_path
+    )
     batches = generate_taxonomy(
         domain_data=domain_data,
         noises=noises,
+        failures=failures,
         min_total_samples=args.min_total_samples,
         tech_share=args.tech_share,
         failure_share=args.failure_share,
@@ -517,8 +572,8 @@ def main() -> int:
         json.dumps(batches, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    floor_sum = sum(b["sample_range"][0] for b in batches)
-    ceil_sum = sum(b["sample_range"][1] for b in batches)
+    floor_sum = sum(b["raw_asr"]["sample_range"][0] for b in batches)
+    ceil_sum = sum(b["raw_asr"]["sample_range"][1] for b in batches)
     print(
         f"Saved {len(batches)} batches to {args.output} "
         f"(total sample_range=[{floor_sum}, {ceil_sum}])"

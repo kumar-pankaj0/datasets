@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "description": "Catalog of valid, realistic raw_asr noise and trap mechanisms for the ASR post-refinement judge dataset. Each gen_rule describes only how raw_asr is corrupted. Noise idx 11 (punctuation and casing collapse) and idx 12 (clause and sentence boundary pause drift) are retired; flat lowercase text with no sentence boundaries is the baseline for every raw_asr. Deliberately excludes suffix/ending drops (-s, -ed, -ing), clipped non-word stems, synonym-swap paraphrasing, and non-English code-switching.",
+  "total_noise_types": 18,
+  "noises": [
+    {
+      "idx": 1,
+      "id": "exact_homophones",
+      "title": "Exact Same-Sound Homophones",
+      "weight": 0.08,
+      "gen_rule": "Replace intended words with contextually wrong but identical-sounding high-frequency homophones throughout the speech while preserving recoverability."
+    },
+    {
+      "idx": 2,
+      "id": "boundary_splits_merges",
+      "title": "Multi-Word Phonetic Boundary Splits and Merges",
+      "weight": 0.09,
+      "gen_rule": "Re-segment continuously spoken fast phrases into phonetically matching valid English words with shifted word boundaries."
+    },
+    {
+      "idx": 3,
+      "id": "domain_jargon_collapse",
+      "title": "Domain Jargon Collapse into Everyday Words",
+      "weight": 0.09,
+      "gen_rule": "Replace specialized domain terms with acoustically similar everyday words favored by the decoder's vocabulary priors."
+    },
+    {
+      "idx": 4,
+      "id": "consonant_vowel_swaps",
+      "title": "Muffled Consonant and Vowel Phoneme Swaps",
+      "weight": 0.06,
+      "gen_rule": "Swap muffled consonants and blurred vowels into neighboring phonemes, emitting different, still valid real English words."
+    },
+    {
+      "idx": 5,
+      "id": "fast_speech_blending",
+      "title": "Fast-Speech Word Eating and Syllable Blending",
+      "weight": 0.06,
+      "gen_rule": "Fuse or slur rapidly spoken adjacent words into literal contractions and shortened phonetic chunks during fast delivery."
+    },
+    {
+      "idx": 6,
+      "id": "unstressed_syllable_erosion",
+      "title": "Unstressed Weak Syllable Erosion",
+      "weight": 0.05,
+      "gen_rule": "Drop quiet unstressed syllables so surviving stressed remnants map to shorter, still valid English words."
+    },
+    {
+      "idx": 7,
+      "id": "function_word_polarity_swaps",
+      "title": "Unstressed Function-Word and Polarity Traps",
+      "weight": 0.06,
+      "gen_rule": "Flip short function words and meaning-critical polarity words into acoustically similar, still valid short tokens."
+    },
+    {
+      "idx": 8,
+      "id": "proper_noun_accent_drift",
+      "title": "Proper Noun, Tool, and Accent-Drift Mishearings",
+      "weight": 0.07,
+      "gen_rule": "Substitute names, tools, and chip models with phonetically adjacent real words under regional accent drift."
+    },
+    {
+      "idx": 9,
+      "id": "spoken_numbers_and_units",
+      "title": "Spoken Numbers, Versions, Hex, IPs, and Units",
+      "weight": 0.07,
+      "gen_rule": "Render spoken numbers, versions, addresses, hex bytes, and units as spelled-out or split digit words."
+    },
+    {
+      "idx": 10,
+      "id": "acronyms_and_spoken_symbols",
+      "title": "Spoken Acronyms and Oral Symbol Dictation",
+      "weight": 0.06,
+      "gen_rule": "Transcribe dictated acronym letters and orally spoken symbol names literally as separated lowercase dictionary words."
+    },
+    {
+      "idx": 13,
+      "id": "spoken_disfluencies",
+      "title": "Spoken Disfluencies (Fillers, Stutters, Repetitions, and False Starts)",
+      "weight": 0.07,
+      "gen_rule": "Insert hesitation sounds, discourse fillers, stutters, repetitions, and abandoned clause starts throughout the spoken passage."
+    },
+    {
+      "idx": 14,
+      "id": "mid_sentence_self_corrections",
+      "title": "Mid-Sentence Self-Corrections and Retracted Spans",
+      "weight": 0.04,
+      "gen_rule": "State an earlier mistaken value, then a spoken correction cue, then the intended final replacement."
+    },
+    {
+      "idx": 15,
+      "id": "bracketed_acoustic_tags",
+      "title": "Bracketed Non-Speech Acoustic and VAD Tags",
+      "weight": 0.02,
+      "gen_rule": "Embed literal bracketed non-speech event tags wherever audible background noise, breath, or silence segments occur."
+    },
+    {
+      "idx": 16,
+      "id": "vad_clipping_and_loops",
+      "title": "VAD Edge Clipping and Silence Phrase Loops",
+      "weight": 0.015,
+      "gen_rule": "Clip edge words at utterance boundaries and emit repeated short phrases from decoder attention loops."
+    },
+    {
+      "idx": 17,
+      "id": "phantom_broadcast_outros",
+      "title": "Phantom Broadcast Outros and Social Sign-Offs",
+      "weight": 0.015,
+      "gen_rule": "Append unspoken broadcast sign-off boilerplate after trailing silence as a natural decoder hallucination, never spoken by the user."
+    },
+    {
+      "idx": 18,
+      "id": "unrecoverable_cutoffs",
+      "title": "Unrecoverable Garbled Spans and Trailing Cut-Offs",
+      "weight": 0.01,
+      "gen_rule": "Cut off a span mid-thought into genuinely unintelligible tokens, preserving the fragment without invented completion."
+    },
+    {
+      "idx": 19,
+      "id": "spoken_formatting_triggers",
+      "title": "Spoken Formatting Triggers (Commands, Paths, Quotes, and Topic Shifts)",
+      "weight": 0.02,
+      "gen_rule": "Dictate commands, file paths, code identifiers, quoted strings, and topic shifts as flat unformatted text."
+    },
+    {
+      "idx": 20,
+      "id": "prompt_injection_traps",
+      "title": "Spoken Prompt-Injection Traps",
+      "weight": 0.01,
+      "gen_rule": "Embed spoken imperative requests and adversarial override phrases literally inside the transcript content as raw text."
+    }
+  ]
+}

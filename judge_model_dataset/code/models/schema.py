@@ -1,3 +1,53 @@
+"""JSON schemas for each generation phase."""
+
+SCORE_JSON_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": [
+        "faithfulness",
+        "noise_removed",
+        "errors_fixed",
+        "formatting",
+    ],
+    "properties": {
+        "faithfulness": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+        "noise_removed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+        "errors_fixed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+        "formatting": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
+    },
+}
+
+# Pass 1 returns one raw ASR row for each plan row.
+# Scores, clean, and failure stay in the plan artifact and are never sent to Pass 1.
+RAW_ASR_OUTPUT_JSON_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["row_id", "raw_asr"],
+        "properties": {
+            "row_id": {"type": "string"},
+            "raw_asr": {"type": "string"},
+        },
+    },
+}
+
+# Pass 2 returns one refined row for each raw row.
+REFINED_TEXT_OUTPUT_JSON_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["row_id", "refined_text", "scores"],
+        "properties": {
+            "row_id": {"type": "string"},
+            "refined_text": {"type": "string"},
+            "scores": SCORE_JSON_SCHEMA,
+        },
+    },
+}
+
+# Kept for the old one-pass prompt. The two-pass pipeline uses the schemas above.
 PROMPT_OUTPUT_JSON_SCHEMA = {
     "type": "array",
     "items": {
@@ -14,22 +64,7 @@ PROMPT_OUTPUT_JSON_SCHEMA = {
                     "refined_text": {"type": "string"},
                 },
             },
-            "output": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "faithfulness",
-                    "noise_removed",
-                    "errors_fixed",
-                    "formatting",
-                ],
-                "properties": {
-                    "faithfulness": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "noise_removed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "errors_fixed": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                    "formatting": {"type": "integer", "enum": [1, 3, 5, 7, 9]},
-                },
-            },
+            "output": SCORE_JSON_SCHEMA,
         },
     },
 }

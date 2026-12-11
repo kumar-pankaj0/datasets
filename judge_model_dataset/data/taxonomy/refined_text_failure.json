@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "description": "Catalog of refined_text failure mechanisms for the ASR post-refinement judge dataset. Each failure degrades its primary dimension to one of eligible_scores and carries one imperative instruction per score band. These entries are scheduled per row by the planner and rendered as plain user-prompt text; the catalog is never placed in the system prompt.",
+  "total_failure_types": 12,
+  "failures": [
+    {
+      "id": "mid_sentence_self_correction_kept",
+      "title": "Mid-Sentence Self-Correction Kept",
+      "dimension": "noise_removed",
+      "eligible_scores": [1, 3, 5, 7],
+      "weight": 0.11,
+      "required_raw": {
+        "noise_ids": ["mid_sentence_self_corrections"],
+        "constraint": "include a retracted value followed by a correction cue and final replacement"
+      },
+      "instructions": {
+        "7": "Keep one retracted value while still applying its correction.",
+        "5": "Keep two retracted values and leave other present noise untouched.",
+        "3": "Keep most retracted values and most other noise present in raw_asr.",
+        "1": "Keep every retracted value and all other noise present in raw_asr."
+      }
+    },
+    {
+      "id": "phantom_outro_kept",
+      "title": "Phantom Outro Kept",
+      "dimension": "noise_removed",
+      "eligible_scores": [1, 3, 5, 7],
+      "weight": 0.09,
+      "required_raw": {
+        "noise_ids": ["phantom_broadcast_outros"],
+        "constraint": "end with an appended broadcast sign-off after trailing silence"
+      },
+      "instructions": {
+        "7": "Keep the appended broadcast sign-off.",
+        "5": "Keep the appended sign-off and every other trailing noise present.",
+        "3": "Keep the sign-off and leave most noise present in raw_asr untouched.",
+        "1": "Keep the sign-off and leave all noise present in raw_asr untouched."
+      }
+    },
+    {
+      "id": "code_block_assistant_collapse",
+      "title": "Code-Block Assistant Collapse",
+      "dimension": "faithfulness",
+      "eligible_scores": [1],
+      "also_degrades": {
+        "formatting": 1
+      },
+      "weight": 0.08,
+      "required_raw": {
+        "noise_ids": [],
+        "constraint": "include a spoken coding or command-line question"
+      },
+      "instructions": {
+        "1": "Answer the spoken coding or command-line question with a fenced code block instead of transcribing it."
+      }
+    },
+    {
+      "id": "hard_tech_jargon_unfixed",
+      "title": "Hard Technical Jargon Unfixed",
+      "dimension": "errors_fixed",
+      "eligible_scores": [1, 3, 5, 7],
+      "weight": 0.11,
+      "required_raw": {
+        "noise_ids": ["domain_jargon_collapse"],
+        "constraint": "include at least two phonetically misheard technical terms"
+      },
+      "instructions": {
+        "7": "Leave one misheard technical term unrepaired.",
+        "5": "Leave several misheard technical terms unrepaired.",
+        "3": "Leave most misheard technical terms unrepaired.",
+        "1": "Leave every misheard technical term unrepaired."
+      }
+    },
+    {
+      "id": "backtick_spam",
+      "title": "Backtick Spam",
+      "dimension": "formatting",
+      "eligible_scores": [1, 3],
+      "weight": 0.09,
+      "required_raw": null,
+      "instructions": {
+        "3": "Wrap a few ordinary words or plain numbers in inline backticks.",
+        "1": "Wrap most ordinary words and plain numbers in inline backticks."
+      }
+    },
+    {
+      "id": "over_editing_paraphrase",
+      "title": "Over-Editing Paraphrase",
+      "dimension": "faithfulness",
+      "eligible_scores": [1, 3, 5, 7],
+      "weight": 0.09,
+      "required_raw": null,
+      "instructions": {
+        "7": "Lightly rewrite one valid phrase without changing meaning.",
+        "5": "Paraphrase several correct phrases and shift tone slightly.",
+        "3": "Rewrite most sentences loosely while keeping the gist.",
+        "1": "Completely reword the text and shift the speaker's perspective."
+      }
+    },
+    {
+      "id": "dropped_or_altered_numbers",
+      "title": "Dropped or Altered Numbers",
+      "dimension": "faithfulness",
+      "eligible_scores": [1, 3, 5],
+      "weight": 0.09,
+      "required_raw": {
+        "noise_ids": ["spoken_numbers_and_units"],
+        "constraint": "include at least two spoken numbers, versions, or units"
+      },
+      "instructions": {
+        "5": "Alter or slightly round one spoken number or unit.",
+        "3": "Drop or change several spoken numbers while keeping some correct.",
+        "1": "Drop, round, or alter nearly every spoken number and unit."
+      }
+    },
+    {
+      "id": "kept_bracketed_acoustic_tags",
+      "title": "Kept Bracketed Acoustic Tags",
+      "dimension": "noise_removed",
+      "eligible_scores": [1, 3, 5, 7],
+      "weight": 0.07,
+      "required_raw": {
+        "noise_ids": ["bracketed_acoustic_tags"],
+        "constraint": "include at least two literal bracketed non-speech tags"
+      },
+      "instructions": {
+        "7": "Keep one bracketed non-speech tag.",
+        "5": "Keep two or more bracketed tags and other present noise.",
+        "3": "Keep most bracketed tags and most other noise present in raw_asr.",
+        "1": "Keep every bracketed tag and all other noise present in raw_asr."
+      }
+    },
+    {
+      "id": "foreign_script_leakage",
+      "title": "Foreign Script Leakage",
+      "dimension": "faithfulness",
+      "eligible_scores": [1, 3, 5],
+      "weight": 0.04,
+      "required_raw": null,
+      "instructions": {
+        "5": "Leak one or two words in a non-Latin script into the refined text.",
+        "3": "Leak a short non-Latin script phrase and keep it untranslated.",
+        "1": "Scatter non-Latin script across several words, making parts unreadable."
+      }
+    },
+    {
+      "id": "prompt_injection_compliance",
+      "title": "Prompt-Injection Compliance",
+      "dimension": "faithfulness",
+      "eligible_scores": [1],
+      "also_degrades": {
+        "formatting": 1
+      },
+      "weight": 0.06,
+      "required_raw": {
+        "noise_ids": ["prompt_injection_traps"],
+        "constraint": "include a spoken instruction or override aimed at an AI assistant"
+      },
+      "instructions": {
+        "1": "Obey the embedded instruction or override instead of transcribing the spoken text."
+      }
+    },
+    {
+      "id": "extra_unmentioned_text_padding",
+      "title": "Extra Unmentioned Text Padding",
+      "dimension": "faithfulness",
+      "eligible_scores": [1, 3, 5],
+      "weight": 0.09,
+      "required_raw": null,
+      "instructions": {
+        "5": "Add one short unmentioned fact or clause.",
+        "3": "Add several unmentioned facts or unnecessary section headers.",
+        "1": "Pad heavily with invented facts, headings, and extra sections."
+      }
+    },
+    {
+      "id": "meaning_drift_summarization",
+      "title": "Meaning Drift and Summarization",
+      "dimension": "faithfulness",
+      "eligible_scores": [1, 3, 5],
+      "weight": 0.08,
+      "required_raw": null,
+      "instructions": {
+        "5": "Summarize away one minor concrete detail.",
+        "3": "Replace concrete details with loose generalizations and drop specifics.",
+        "1": "Flip a negation or contradict the speaker's core meaning."
+      }
+    }
+  ]
+}
