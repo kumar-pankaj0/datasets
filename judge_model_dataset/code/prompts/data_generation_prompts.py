@@ -19,7 +19,7 @@ RULES
    - Use no capital letters.
    - Use no question marks or exclamation marks.
    - Use no pipe symbols.
-   - A period may appear only when a letter or number is right before it and right after it. Never put a period at the end of a sentence item.
+   - Do not end a sentence item with a period.
    - Use no Markdown and no backticks.
    - Square-bracket sound tags are allowed only when the row asks for them, and at most 2 in a row.
 5. When a row asks for clean speech with 0 errors, write clear English with no fillers, stutters, sound tags, or word errors. All other rules still apply.

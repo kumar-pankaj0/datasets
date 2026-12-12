@@ -22,11 +22,11 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
   - **Length-scaled complexity**: Scale both distinct noise types and total error count with length (short < medium < long) while keeping all non-unrecoverable spans contextually reconstructable.
   - **Balanced diversity**: Rotate domains, speaker conditions (fast_mumble, bad_mic_low_hw, noisy_room, interrupted_thought, clean_mic, dictation), and all noise types evenly (no single noise dominates).
   - **Format**: zero Markdown/backticks.
-  - **Flat baseline (decided)**: raw_asr is always flat lowercase, even for clean=True rows. Commas and periods are allowed inside a sentence, and | marks the end of every sentence. clean=True means zero corruption (no homophones, fillers, tags, etc.), not pre-formatted text.
-- **Save Pass 1 metadata per row**: Store row_id, raw_asr, clean, length_bucket, noises, scores, and failure so Pass 2 stays aligned with the traps inside raw_asr.
+  - **Flat baseline (decided)**: raw_asr is always flat lowercase, even for clean=True rows. The model returns one sentence per item in the sentences list, and the pipeline joins the list with spaces into raw_asr. The prompt asks the model not to end a sentence item with a period, but the validator does not check period position. clean=True means zero corruption (no homophones, fillers, tags, etc.), not pre-formatted text.
+- **Save Pass 1 metadata per row**: Store row_id, raw_asr (joined from the sentences list), clean, length_bucket, noises, scores, and failure so Pass 2 stays aligned with the traps inside raw_asr.
 - **Pass 1 Validation Gates (run before Pass 2)**:
-  - Valid schema, non-empty string, zero Markdown tokens.
-  - Sentence count strictly inside the assigned length_bucket range.
+  - Valid schema, non-empty sentences list, flat lowercase, zero Markdown tokens, no pipe symbols, and no question marks or exclamation marks.
+  - Sentence count (number of list items) strictly inside the assigned length_bucket range.
   - Anti-shortcut & bias cap: zero chopped non-words, dedup exact/near-duplicates, and cap any repeated filler/opener/error phrase at <= 2–3% dataset frequency.
   - Coverage & balance check across length buckets, domains, and all noise types.
 
@@ -65,19 +65,19 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
 - **Required trap**: failures that need raw evidence (phantom outro, bracketed tag, self-correction, numbers, jargon, injection) force the relevant noise onto the row and add a mechanism-only requirement to the raw prompt. The failure name is never exposed to Pass 1.
 - **Trap validation**: `raw_asr_validation.py` confirms the required evidence exists before accepting the row (tag regex, outro keywords, spoken-number presence, correction cue, injection imperative, misheard jargon).
 - **Persisted plan** (`plans.json` or embedded metadata), keyed by `row_id`: `{"scores": {...}, "clean": bool, "failure": str|null, "required_trap": str|null}`. Pass 1 reads `required_trap`; Pass 2 reads `scores` + `failure`. One file, no drift.
-- **Clean rows** are always (9,9,9,9), never receive failures, and raw_asr is still flat lowercase with | after every sentence.
+- **Clean rows** are always (9,9,9,9), never receive failures, and raw_asr is still flat lowercase; each sentence is one item in the list, joined with spaces.
 
 ## 7. Resolved Decisions Log
 1. Full Pass 1 before Pass 2 (validation gates are dataset-level).
 2. scores/failure planned once and persisted; never re-sampled in Pass 2.
 3. Subcommands `raw`, `refined`, `build`; `build` is deterministic join only.
 4. Taxonomy split into two catalogs + two-key batch objects.
-5. raw_asr always flat lowercase (Option A); commas and periods allowed inside sentences; | marks sentence ends; clean means uncorrupted, not pre-formatted; identity rule deleted.
+5. Pass 1 returns a list of sentences; raw_asr is joined flat lowercase; the prompt asks for no sentence-ending period, but the validator does not check period position; clean means uncorrupted, not pre-formatted; identity rule deleted.
 6. Failure catalog outside prompts; quota-based global scheduling; one hint per row.
 7. Failure hint applied only in refined_text, but required raw evidence planted and validated in Pass 1.
 8. One plan artifact shared across passes.
 9. Batch size 3–5; field name is `failure` in plans, but never surfaced as a concept to the model.
 10. Failure-instruction rate: 40% of low-score cells get one explicit failure instruction; 60% get none and rely on the rubric.
 11. Noise idx 11 retired; flat lowercase text is the raw_asr baseline.
-12. Noise idx 12 retired; sentence ends are marked with | and are not a noise target.
+12. Noise idx 12 retired; sentence ends come from the sentences list and are not a noise target.
 13. Open: final rubric bands; audit strategy for faithfulness severity.

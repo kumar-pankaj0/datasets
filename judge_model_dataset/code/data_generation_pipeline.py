@@ -124,11 +124,6 @@ def join_sentences(sentences: list[str]) -> str:
     return " ".join(sentence.strip() for sentence in sentences if sentence.strip())
 
 
-def periods_are_inside_tokens(sentence: str) -> bool:
-    """Return True when every period has a letter or number on both sides."""
-    return re.search(r"(?<![A-Za-z0-9])\.|\.(?![A-Za-z0-9])", sentence) is None
-
-
 def split_row_indexes(
     total_rows: int, preferred_group_size: int = 4
 ) -> list[list[int]]:
@@ -390,11 +385,6 @@ def raw_row_validation(row: dict, row_plan: dict) -> str:
             return (
                 f"sentence {sentence_index} must not contain question marks "
                 "or exclamation marks"
-            )
-        if not periods_are_inside_tokens(sentence):
-            return (
-                f"sentence {sentence_index}: a period is allowed only when a "
-                "letter or number is right before it and right after it"
             )
 
     sentence_count: int = len(sentences)
