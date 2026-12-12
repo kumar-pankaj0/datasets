@@ -10,7 +10,7 @@ from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
 class APIClient:
     def __init__(
         self,
-        model="glm5.3",
+        model="sarvam-105b",
         max_tokens=32768,
         reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,

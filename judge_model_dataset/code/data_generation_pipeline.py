@@ -1948,7 +1948,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     def add_generation_args(command_parser: argparse.ArgumentParser) -> None:
         """Add model and process flags shared by both generation commands."""
         command_parser.add_argument(
-            "--model", type=str, default="glm5.3"
+            "--model", type=str, default="sarvam-105b"
         )
         command_parser.add_argument("--backend", choices=["vllm", "api"], default="api")
         command_parser.add_argument("--tensor-parallel-size", type=int, default=1)
@@ -1970,7 +1970,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         command_parser.add_argument(
             "--reasoning-effort",
             type=str.lower,
-            choices=["none", "low", "medium", "high", "max"],
+            choices=["none", "low", "medium", "high"],
             default="high",
             help="thinking level for the API model; use none when the model supports it",
         )
