@@ -1965,7 +1965,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         )
         command_parser.add_argument("--seed", type=int, default=42)
         command_parser.add_argument("--temperature", type=float, default=0.7)
-        command_parser.add_argument("--max-tokens", type=int, default=3500)
+        command_parser.add_argument("--max-tokens", type=int, default=6000)
         command_parser.add_argument("--n-procs", type=int, default=2)
         command_parser.add_argument("--max-model-len", type=int, default=16384)
         command_parser.add_argument(

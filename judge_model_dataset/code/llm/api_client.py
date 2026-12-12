@@ -11,7 +11,7 @@ class APIClient:
     def __init__(
         self,
         model="sarvam-105b",
-        max_tokens=2048,
+        max_tokens=6000,
         reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,
         temperature=0.7,
@@ -52,7 +52,7 @@ class APIClient:
             seed=42,
             temperature=self.temperature,
             top_p=1.0,
-            timeout=30,
+            timeout=120,
         )
         content = completion.choices[0].message.content if completion.choices else ""
         return self.parse_json(content or "")
