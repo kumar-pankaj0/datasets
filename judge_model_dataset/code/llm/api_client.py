@@ -12,7 +12,7 @@ class APIClient:
         self,
         model="sarvam-105b",
         max_tokens=2048,
-        reasoning_effort="none",
+        reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,
         temperature=0.7,
         api_key=None,
