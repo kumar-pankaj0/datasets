@@ -1947,7 +1947,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     def add_generation_args(command_parser: argparse.ArgumentParser) -> None:
         """Add model and process flags shared by both generation commands."""
-        command_parser.add_argument("--model", type=str, default="Qwen/Qwen3-8B-AWQ")
+        command_parser.add_argument(
+            "--model", type=str, default="deepseekv4.1-flash-1017"
+        )
         command_parser.add_argument("--backend", choices=["vllm", "api"], default="api")
         command_parser.add_argument("--tensor-parallel-size", type=int, default=1)
         command_parser.add_argument(
@@ -1965,7 +1967,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         )
         command_parser.add_argument("--seed", type=int, default=42)
         command_parser.add_argument("--temperature", type=float, default=0.7)
-        command_parser.add_argument("--max-tokens", type=int, default=6000)
+        command_parser.add_argument("--max-tokens", type=int, default=8192)
         command_parser.add_argument("--n-procs", type=int, default=2)
         command_parser.add_argument("--max-model-len", type=int, default=16384)
         command_parser.add_argument(

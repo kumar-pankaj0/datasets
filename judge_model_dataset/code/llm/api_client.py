@@ -10,8 +10,8 @@ from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
 class APIClient:
     def __init__(
         self,
-        model="sarvam-105b",
-        max_tokens=6000,
+        model="deepseekv4.1-flash-1017",
+        max_tokens=8192,
         reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,
         temperature=0.7,
