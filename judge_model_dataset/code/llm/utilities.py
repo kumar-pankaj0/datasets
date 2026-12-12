@@ -25,6 +25,7 @@ async def build_llm_client(
     return APIClient(
         model=args.model,
         max_tokens=args.max_tokens,
+        reasoning_effort=args.reasoning_effort,
         temperature=args.temperature,
         response_format=response_format,
     )
