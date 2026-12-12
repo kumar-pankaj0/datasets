@@ -10,16 +10,16 @@ from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
 class APIClient:
     def __init__(
         self,
-        model="deepseekv4.1-flash-1017",
+        model="gemini-4-hydrogen",
         max_tokens=8192,
         reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,
         temperature=0.7,
         api_key=None,
-        base_url="https://api.sarvam.ai/v2",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     ):
         self.client = AsyncClient(
-            api_key=api_key or os.environ.get("SARVAM_API_KEY"),
+            api_key=api_key or os.environ.get("GEMINI_API_KEY"),
             base_url=base_url,
         )
         self.model = model
