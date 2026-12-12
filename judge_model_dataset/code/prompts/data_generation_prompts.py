@@ -45,13 +45,13 @@ The text you write must truly earn all four target scores, not only the formatti
 
 Return ONLY one correct JSON array. Do not add code fences or any extra text outside the array.
 
-Each item in the array must have only these keys:
-{"row_id": "...", "refined_text": "...", "scores": {"faithfulness": 9, "noise_removed": 9, "errors_fixed": 9, "formatting": 9}}
+Each item in the array must have only these two keys:
+{"row_id": "...", "refined_text": "..."}
 
 RULES
-1. Copy row_id and all four scores from the row. Return the same number of rows in the same order.
+1. Copy row_id from the row. Return the same number of rows in the same order. Do not return the scores.
 2. When a row says raw_asr is already clean (all four scores are 9), keep the exact same words and add clean capital letters, commas, periods, and paragraph breaks so all four scores earn 9.
-3. Match all four scores on every row. The allowed score numbers are 1, 3, 5, 7, and 9:
+3. Earn the four target scores on every row. The allowed score numbers are 1, 3, 5, 7, and 9:
    - When a score is 9, do that part cleanly and fully, as the score rules below say.
    - When a score is lower, leave or make real mistakes on that exact part so the text truly earns that number.
    - If the row gives an extra mistake order, follow it and still make real mistakes for every other score below 9.
@@ -87,7 +87,7 @@ SCORE RULES FOR refined_text (1 = worst, 9 = best)
 
 REFINED_TEXT_GENERATION_USER_PROMPT = (
     "Write refined_text for every row in the Row-by-Row Input, in the same order.\n"
-    "Copy row_id and all four scores. Use raw_asr as the source text.\n"
-    "Make the text truly earn all four scores.\n"
+    "Copy row_id only and return only row_id and refined_text. Use raw_asr as the source text.\n"
+    "The four scores are targets only; make the text truly earn them, but do not return them.\n"
     "Return only one correct JSON array with one object per row, and no extra text."
 )

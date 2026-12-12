@@ -42,11 +42,10 @@ REFINED_TEXT_OUTPUT_JSON_SCHEMA = {
     "items": {
         "type": "object",
         "additionalProperties": False,
-        "required": ["row_id", "refined_text", "scores"],
+        "required": ["row_id", "refined_text"],
         "properties": {
             "row_id": {"type": "string"},
             "refined_text": {"type": "string"},
-            "scores": SCORE_JSON_SCHEMA,
         },
     },
 }

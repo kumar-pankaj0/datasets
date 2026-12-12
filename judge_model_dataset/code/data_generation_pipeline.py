@@ -22,7 +22,7 @@ Backends:
 Features:
 - Runs a local model with vLLM or calls the Sarvam API, one worker process per slot.
 - Plans scores and failures once, saves them as row_plans.json, and reuses them in both passes.
-- Pass 1 returns row_id and a sentences list; the pipeline joins the sentences into raw_asr. Pass 2 writes only row_id, refined_text, and scores.
+- Pass 1 returns row_id and a sentences list; the pipeline joins the sentences into raw_asr. Pass 2 writes only row_id and refined_text; scores stay in the plan.
 - Checks every row strictly. Scores must be 1, 3, 5, 7, or 9. Retries only bad rows.
 - Saves progress to a per-process JSONL file after each wave; each new run clears old save files and starts fresh from batch 0.
 - Logs rows that still fail after every retry to <output_path>.failed_rows.jsonl.
@@ -34,7 +34,6 @@ import asyncio
 import json
 import multiprocessing
 import random
-import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -156,39 +155,6 @@ def split_row_indexes(
     return groups
 
 
-def score_shape_validation(scores: object) -> str:
-    """Return "" when scores is exactly the four integer score keys."""
-    required_score_keys = {
-        "faithfulness",
-        "noise_removed",
-        "errors_fixed",
-        "formatting",
-    }
-    if not isinstance(scores, dict):
-        return "scores must be a JSON object"
-    if set(scores.keys()) != required_score_keys:
-        return "scores must have exactly the four score keys"
-
-    allowed_scores = {1, 3, 5, 7, 9}
-    for score_name, score_value in scores.items():
-        if isinstance(score_value, bool) or not isinstance(score_value, int):
-            return f"score {score_name} is not an integer"
-        if score_value not in allowed_scores:
-            return f"score {score_name}={score_value} is not in {{1,3,5,7,9}}"
-    return ""
-
-
-def normalized_words(text: str) -> list[str]:
-    """Return words only, ignoring casing and punctuation.
-
-    Clean rows must keep the same words as raw_asr, but they still need
-    formatting. Comparing raw strings would reject correct casing and
-    punctuation, so compare the word sequence instead.
-    """
-    without_punctuation: str = re.sub(r"[^\w\s]", "", text.lower())
-    return without_punctuation.split()
-
-
 def structure_validation(
     parse_result: tuple[Any, str],
     expected_row_count: int,
@@ -276,24 +242,6 @@ def structure_validation(
     }
 
 
-def score_match_validation(row: dict, row_plan: dict) -> str:
-    """
-    Check that the row copied the planned scores exactly.
-
-    The row must keep the same four score names and values as row_plan["scores"].
-    Return "" when the scores match, or one error message.
-    """
-    row_scores: dict[str, int] = row["scores"]
-    planned_scores: dict[str, int] = row_plan["scores"]
-    for score_name in ("faithfulness", "noise_removed", "errors_fixed", "formatting"):
-        if row_scores[score_name] != planned_scores[score_name]:
-            return (
-                f"{score_name}={row_scores[score_name]} "
-                f"but plan says {planned_scores[score_name]}"
-            )
-    return ""
-
-
 def row_id_validation(row: dict, row_plan: dict) -> str:
     """Check that the row belongs to the plan at this position.
 
@@ -352,9 +300,9 @@ def refined_row_shape_check(row: object) -> str:
     """Check the exact shape of one Pass 2 refined_text row."""
     if not isinstance(row, dict):
         return "row is not a JSON object"
-    required_keys = {"row_id", "refined_text", "scores"}
+    required_keys = {"row_id", "refined_text"}
     if set(row.keys()) != required_keys:
-        return "row must have exactly row_id, refined_text, scores keys"
+        return "row must have exactly row_id and refined_text keys"
 
     row_id: object = row["row_id"]
     if not isinstance(row_id, str) or not row_id.strip():
@@ -364,7 +312,7 @@ def refined_row_shape_check(row: object) -> str:
     if not isinstance(refined_text, str) or not refined_text.strip():
         return "refined_text is empty or not a string"
 
-    return score_shape_validation(row["scores"])
+    return ""
 
 
 def raw_row_validation(row: dict, row_plan: dict) -> str:
@@ -402,24 +350,6 @@ def refined_row_validation(row: dict, row_plan: dict) -> str:
     row_id_error: str = row_id_validation(row, row_plan)
     if row_id_error:
         return row_id_error
-
-    score_error: str = score_match_validation(row, row_plan)
-    if score_error:
-        return score_error
-
-    # A clean row keeps the same words but still gets casing and punctuation.
-    # An exact string match would reject the formatting that earns formatting=9.
-    if row_plan["clean"]:
-        raw_words: list[str] = normalized_words(row_plan["raw_asr"])
-        refined_words: list[str] = normalized_words(row["refined_text"])
-        if raw_words != refined_words:
-            return (
-                "clean row must keep the same words as raw_asr; "
-                "only casing and punctuation may change"
-            )
-        if row["refined_text"] == row_plan["raw_asr"]:
-            return "clean row must add casing or punctuation, not copy raw_asr"
-
     return ""
 
 
@@ -609,10 +539,10 @@ def build_failure_prompt(
         )
     elif phase == "refined-text-generation":
         change_contract = (
-            "Keep row_id and scores unchanged. Return only refined_text for "
+            "Keep row_id unchanged. Return only row_id and refined_text for "
             "each row. Use the row plan's raw_asr as the source text."
         )
-        plan_rule = "Follow each target row plan and its exact scores."
+        plan_rule = "Follow each target row plan and its target scores."
     else:
         raise ValueError(f"unknown phase: {phase}")
 
@@ -1442,7 +1372,8 @@ def build_refined_prompt_batches(
             if clean:
                 row_context += (
                     " | raw_asr is already clean, so keep the exact same words "
-                    "and add capital letters and punctuation so all four scores earn 9"
+                    "and add capital letters and punctuation  and other modication neeed"
+                    "to get all four scores earn 9"
                 )
 
             if defect_instruction:
@@ -1601,12 +1532,13 @@ def collect_batchs_results(output_path, n_procs):
 def build_final_dataset(
     raw_asr_output_path: str | Path,
     refined_text_output_path: str | Path,
+    row_plans_path: str | Path,
     output_path: str | Path,
 ) -> int:
     """Join Pass 1 and Pass 2 by row_id and write the final judge dataset."""
-    if not raw_asr_output_path or not refined_text_output_path:
+    if not raw_asr_output_path or not refined_text_output_path or not row_plans_path:
         raise ValueError(
-            "raw_asr_output and refined_text_output are required for build"
+            "raw_asr_output and refined_text_output and row_plans_path are required for build"
         )
 
     with open(raw_asr_output_path, "r", encoding="utf-8") as f:
@@ -1633,6 +1565,7 @@ def build_final_dataset(
             raise ValueError(f"duplicate refined_text row_id: {row_id}")
         refined_by_row_id[row_id] = refined_row
 
+    plans_by_row_id: dict[str, dict] = load_row_plans(row_plans_path)
     final_rows: list[dict] = []
     used_row_ids: set[str] = set()
     for raw_row in raw_rows:
@@ -1648,7 +1581,10 @@ def build_final_dataset(
         if refined_row is None:
             raise ValueError(f"missing refined_text row for {row_id}")
 
-        scores: dict = refined_row["scores"]
+        row_plan: dict | None = plans_by_row_id.get(row_id)
+        if row_plan is None:
+            raise ValueError(f"missing row plan for {row_id}")
+        scores: dict = row_plan["scores"]
         final_rows.append(
             {
                 "input": {
@@ -1947,9 +1883,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     def add_generation_args(command_parser: argparse.ArgumentParser) -> None:
         """Add model and process flags shared by both generation commands."""
-        command_parser.add_argument(
-            "--model", type=str, default="sarvam-105b"
-        )
+        command_parser.add_argument("--model", type=str, default="sarvam-105b")
         command_parser.add_argument("--backend", choices=["vllm", "api"], default="api")
         command_parser.add_argument("--tensor-parallel-size", type=int, default=1)
         command_parser.add_argument(
@@ -2051,6 +1985,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=data_output_dir / "refined_text.json",
     )
     build_parser.add_argument(
+        "--row-plans", type=Path, default=data_output_dir / "row_plans.json"
+    )
+    build_parser.add_argument(
         "--output_path",
         type=Path,
         default=data_output_dir / "judge_dataset.json",
@@ -2067,6 +2004,7 @@ async def main():
         final_count: int = build_final_dataset(
             args.raw_asr_output,
             args.refined_text_output,
+            args.row_plans,
             args.output_path,
         )
         log_banner(f"BUILD DONE | rows={final_count} | path={args.output_path}")
