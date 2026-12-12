@@ -18,16 +18,20 @@ SCORE_JSON_SCHEMA = {
 }
 
 # Pass 1 returns one raw ASR row for each plan row.
+# The model returns a list of sentences, so the sentence count is the list length.
 # Scores, clean, and failure stay in the plan artifact and are never sent to Pass 1.
 RAW_ASR_OUTPUT_JSON_SCHEMA = {
     "type": "array",
     "items": {
         "type": "object",
         "additionalProperties": False,
-        "required": ["row_id", "raw_asr"],
+        "required": ["row_id", "sentences"],
         "properties": {
             "row_id": {"type": "string"},
-            "raw_asr": {"type": "string"},
+            "sentences": {
+                "type": "array",
+                "items": {"type": "string"},
+            },
         },
     },
 }

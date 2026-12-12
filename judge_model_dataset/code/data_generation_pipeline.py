@@ -22,7 +22,7 @@ Backends:
 Features:
 - Runs Qwen/Qwen3-8B-AWQ locally or calls the Sarvam API, one worker process per slot.
 - Plans scores and failures once, saves them as row_plans.json, and reuses them in both passes.
-- Pass 1 writes only row_id and raw_asr. Pass 2 writes only row_id, refined_text, and scores.
+- Pass 1 returns row_id and a sentences list; the pipeline joins the sentences into raw_asr. Pass 2 writes only row_id, refined_text, and scores.
 - Checks every row strictly. Scores must be 1, 3, 5, 7, or 9. Retries only bad rows.
 - Saves progress to a per-process JSONL file after each wave; each new run clears old save files and starts fresh from batch 0.
 - Logs rows that still fail after every retry to <output_path>.failed_rows.jsonl.
@@ -119,17 +119,14 @@ FAILURE_INSTRUCTION_PERCENT = 40
 FAILURE_TYPE_MAX_SHARE_PERCENT = 30
 
 
-def count_raw_sentences(raw_text: str) -> int:
-    """Count sentences in raw_asr split by | separators."""
-
-    parts: list[str] = [part.strip() for part in raw_text.split("|") if part.strip()]
-    return len(parts)
+def join_sentences(sentences: list[str]) -> str:
+    """Join a valid sentence list into one flat raw_asr string."""
+    return " ".join(sentence.strip() for sentence in sentences if sentence.strip())
 
 
-def clean_raw_separators(raw_text: str) -> str:
-    """Remove sentence separators (|) from validated raw_asr."""
-    parts: list[str] = [part.strip() for part in raw_text.split("|") if part.strip()]
-    return " ".join(parts)
+def periods_are_inside_tokens(sentence: str) -> bool:
+    """Return True when every period has a letter or number on both sides."""
+    return re.search(r"(?<![A-Za-z0-9])\.|\.(?![A-Za-z0-9])", sentence) is None
 
 
 def split_row_indexes(
@@ -314,8 +311,31 @@ def row_id_validation(row: dict, row_plan: dict) -> str:
     return ""
 
 
-def raw_row_shape_check(row: object) -> str:
-    """Check the exact shape of one Pass 1 raw_asr row."""
+def raw_model_row_shape_check(row: object) -> str:
+    """Check the exact shape of one Pass 1 model row."""
+    if not isinstance(row, dict):
+        return "row is not a JSON object"
+    required_keys = {"row_id", "sentences"}
+    if set(row.keys()) != required_keys:
+        return "row must have exactly row_id and sentences keys"
+
+    row_id: object = row["row_id"]
+    if not isinstance(row_id, str) or not row_id.strip():
+        return "row_id is empty or not a string"
+
+    sentences: object = row["sentences"]
+    if not isinstance(sentences, list) or not sentences:
+        return "sentences is empty or not a list"
+
+    for sentence_index, sentence in enumerate(sentences, start=1):
+        if not isinstance(sentence, str) or not sentence.strip():
+            return f"sentence {sentence_index} is empty or not a string"
+
+    return ""
+
+
+def raw_saved_row_shape_check(row: object) -> str:
+    """Check the exact shape of one saved raw_asr row."""
     if not isinstance(row, dict):
         return "row is not a JSON object"
     required_keys = {"row_id", "raw_asr"}
@@ -353,25 +373,35 @@ def refined_row_shape_check(row: object) -> str:
 
 
 def raw_row_validation(row: dict, row_plan: dict) -> str:
-    """Check one Pass 1 raw_asr row against its plan."""
+    """Check one Pass 1 model row against its plan."""
     row_id_error: str = row_id_validation(row, row_plan)
     if row_id_error:
         return row_id_error
 
-    # raw_asr is always flat lowercase, even for clean rows.
-    raw_text: str = row["raw_asr"]
-    if raw_text != raw_text.lower():
-        return "raw_asr must be lowercase"
-    if "`" in raw_text:
-        return "raw_asr must not contain Markdown backticks"
+    sentences: list[str] = row["sentences"]
+    for sentence_index, sentence in enumerate(sentences, start=1):
+        if sentence != sentence.lower():
+            return f"sentence {sentence_index} must be lowercase"
+        if "`" in sentence:
+            return f"sentence {sentence_index} must not contain Markdown backticks"
+        if "|" in sentence:
+            return f"sentence {sentence_index} must not contain a pipe symbol"
+        if "?" in sentence or "!" in sentence:
+            return (
+                f"sentence {sentence_index} must not contain question marks "
+                "or exclamation marks"
+            )
+        if not periods_are_inside_tokens(sentence):
+            return (
+                f"sentence {sentence_index}: a period is allowed only when a "
+                "letter or number is right before it and right after it"
+            )
 
-    # raw_text must match the planned sentence count. Sentences are marked
-    # with |, while commas and decimal periods may appear inside sentences.
-    sentence_count = count_raw_sentences(raw_text)
+    sentence_count: int = len(sentences)
     min_sentence_count, max_sentence_count = row_plan["sentence_range"]
     if not (min_sentence_count <= sentence_count <= max_sentence_count):
         return (
-            f"raw_asr has {sentence_count} sentences, "
+            f"sentences list has {sentence_count} items, "
             f"allowed range is {min_sentence_count}-{max_sentence_count}"
         )
     return ""
@@ -516,8 +546,6 @@ def validate_wave(
                 **row_record["row"],
                 "row_id": row_record["row_plan"]["row_id"],
             }
-            if "raw_asr" in row:
-                row["raw_asr"] = clean_raw_separators(row["raw_asr"])
             passed_rows.append(row)
         passed_rows_per_batch.append(passed_rows)
 
@@ -528,13 +556,24 @@ def validate_raw_wave(
     parse_results: list[tuple[Any, str]],
     attempt_row_plans: list[list[dict]],
 ) -> tuple[list[dict], list[list[dict]]]:
-    """Validate Pass 1: raw_asr rows."""
-    return validate_wave(
+    """Validate Pass 1 model rows and save row_id with joined raw_asr."""
+    failed_batch_reports, passed_rows_per_batch = validate_wave(
         parse_results,
         attempt_row_plans,
-        raw_row_shape_check,
+        raw_model_row_shape_check,
         raw_row_validation,
     )
+    saved_rows_per_batch: list[list[dict]] = [
+        [
+            {
+                "row_id": row["row_id"],
+                "raw_asr": join_sentences(row["sentences"]),
+            }
+            for row in passed_rows
+        ]
+        for passed_rows in passed_rows_per_batch
+    ]
+    return failed_batch_reports, saved_rows_per_batch
 
 
 def validate_refined_wave(
@@ -570,10 +609,14 @@ def build_failure_prompt(
 
     if phase == "raw-asr-generation":
         change_contract = (
-            "Change only raw_asr. Copy row_id exactly from the row plan and "
-            "return only row_id and raw_asr."
+            "Change only the sentences list. Copy row_id exactly from the row "
+            "plan and return only row_id and sentences."
         )
-        plan_rule = "Follow each target row plan and its sentence range."
+        plan_rule = (
+            "Follow each target row plan and its sentence range. If the error "
+            "is about the sentence count, add or remove whole sentences in the "
+            "list until the count is inside the range."
+        )
     elif phase == "refined-text-generation":
         change_contract = (
             "Keep row_id and scores unchanged. Return only refined_text for "
@@ -1157,8 +1200,8 @@ def build_raw_prompt_batches(
             temp_row_text: str = (
                 f"topic: {scenario}\n"
                 f"sentence count: write {smin} to {smax} sentences. "
-                f"Commas and periods are allowed inside a sentence. "
-                f"End every sentence with |.\n"
+                f"Put one sentence in each item of the sentences list. "
+                f"Do not end a sentence item with a period.\n"
                 f"{noise_instruction}"
             )
             if required_trap:
@@ -1216,8 +1259,8 @@ def build_raw_prompt_batches(
 
             prompt_batch_id: str = f"{batch_object['id']}_c{prompt_group_index + 1}"
             prompt_header: str = (
-                f"Batch ID: {prompt_batch_id} | "
-                f"Domain: {raw_batch['domain']} ({raw_batch['group']}) | "
+                f"Batch ID: {prompt_batch_id}\n"
+                f"Domain: {raw_batch['domain']} ({raw_batch['group']})\n"
                 f"Samples: {len(prompt_row_plans)}"
             )
             prompt_description: str = (
@@ -1249,8 +1292,9 @@ def save_row_plans(
 ) -> int:
     """Save every planned row to one JSON file and return the row count.
 
-    Pass 1 only returns row_id and raw_asr. The plan file is the only place
-    where scores, clean, and failure survive between Pass 1 and Pass 2.
+    Pass 1 returns row_id and raw_asr after joining the sentences list. The
+    plan file is the only place where scores, clean, and failure survive
+    between Pass 1 and Pass 2.
     """
     plans_by_row_id: dict[str, dict] = {}
     for prompt_batch in prompt_batches:
@@ -1319,8 +1363,9 @@ def build_refined_prompt_batches(
 ) -> list[PromptBatch]:
     """Build refined-text prompts from Pass 1 rows joined with their plan file.
 
-    Pass 1 only returns row_id and raw_asr. The plan file is the saved row plan
-    from Pass 1, so Pass 2 does not pick scores or failures again.
+    Pass 1 returns row_id and raw_asr after joining the sentences list. The
+    plan file is the saved row plan from Pass 1, so Pass 2 does not pick
+    scores or failures again.
     """
     if not raw_asr_output_path:
         raise ValueError("raw_asr_output_path is required for refined-text-generation")
@@ -1601,7 +1646,7 @@ def build_final_dataset(
     final_rows: list[dict] = []
     used_row_ids: set[str] = set()
     for raw_row in raw_rows:
-        shape_error: str = raw_row_shape_check(raw_row)
+        shape_error: str = raw_saved_row_shape_check(raw_row)
         if shape_error:
             raise ValueError(f"bad raw_asr row: {shape_error}")
         row_id: str = raw_row["row_id"]

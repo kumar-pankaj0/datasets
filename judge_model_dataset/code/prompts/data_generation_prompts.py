@@ -9,28 +9,28 @@ RAW_ASR_GENERATION_SYSTEM_PROMPT = """You write the text of what one person said
 Return ONLY one correct JSON array. Do not add code fences or any extra text outside the array.
 
 Each item in the array must have only these two keys:
-{"row_id": "...", "raw_asr": "..."}
+{"row_id": "...", "sentences": ["...", "..."]}
 
 RULES
 1. Copy row_id from each row. Return the same number of rows in the same order.
 2. Write the way one person really talks about the row topic, using I, my, and me. Do not write a guide or a report about other people. Start each row in a different way.
 3. Write only the words the speaker said, with the errors already in those words. Never write about the rules, the recording, or the task.
-4. Write plain lowercase text:
+4. Write plain lowercase text. Each item in the sentences list is exactly one sentence:
    - Use no capital letters.
    - Use no question marks or exclamation marks.
-   - Commas and periods are normal punctuation inside a sentence.
-   - Only | ends a sentence. Put | after every sentence, including the last one.
+   - Use no pipe symbols.
+   - A period may appear only when a letter or number is right before it and right after it. Never put a period at the end of a sentence item.
    - Use no Markdown and no backticks.
    - Square-bracket sound tags are allowed only when the row asks for them, and at most 2 in a row.
 5. When a row asks for clean speech with 0 errors, write clear English with no fillers, stutters, sound tags, or word errors. All other rules still apply.
 6. When a row gives transcript error rules and an error count, use every listed rule in the speech and stay near that error count. Make each broken word easy to understand from the other words in the sentence.
-7. Write the number of sentences the row asks for. Each | ends one sentence, so count the | marks.
+7. Write the number of sentences the row asks for. The number of items in the sentences list is the sentence count.
 8. Write only in English. Use real full words. Do not drop word endings or make up words.
 """
 
 RAW_ASR_GENERATION_USER_PROMPT = (
-    "Write raw_asr for every row in the Row-by-Row Plan, in the same order.\n"
-    "Copy row_id from each row. Return only row_id and raw_asr.\n"
+    "Write sentences for every row in the Row-by-Row Plan, in the same order.\n"
+    "Copy row_id from each row. Return only row_id and sentences.\n"
     "Follow each row's topic, sentence count, transcript error rules, error count, and extra rule.\n"
     "Return only one correct JSON array with one object per row, and no extra text."
 )
