@@ -4,8 +4,6 @@ import os
 
 from openai import AsyncClient
 
-from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
-
 
 class APIClient:
     def __init__(
@@ -13,7 +11,7 @@ class APIClient:
         model="sarvam-105b",
         max_tokens=32768,
         reasoning_effort="high",
-        response_format=PROMPT_OUTPUT_JSON_SCHEMA,
+        response_format=None,
         temperature=0.7,
         api_key=None,
         base_url="https://api.sarvam.ai/v2",
@@ -27,14 +25,18 @@ class APIClient:
         self.reasoning_effort = reasoning_effort
         self.temperature = temperature
         # OpenAI wants the schema wrapped; vLLM gets the raw schema instead.
-        self.response_format = {
-            "type": "json_schema",
-            "json_schema": {
-                "name": "prompt_rows",
-                "strict": True,
-                "schema": response_format,
-            },
-        }
+        self.response_format = (
+            None
+            if response_format is None
+            else {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "prompt_rows",
+                    "strict": True,
+                    "schema": response_format,
+                },
+            }
+        )
 
     async def generate(self, messages):
         """Run one completion per conversation, all concurrently."""
@@ -75,4 +77,8 @@ class APIClient:
         except json.JSONDecodeError as err:
             return None, f"Invalid JSON: {err}"
 
+        if isinstance(data, dict):
+            data = data.get("rows")
+        if not isinstance(data, list):
+            return None, "Model output is not a rows array."
         return data, ""

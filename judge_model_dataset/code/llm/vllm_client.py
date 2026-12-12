@@ -1,6 +1,6 @@
 import asyncio
-import os
 import json
+import os
 
 
 class vLLMClient:
@@ -73,4 +73,8 @@ class vLLMClient:
         except json.JSONDecodeError as err:
             return None, f"Invalid JSON: {err}"
 
+        if isinstance(data, dict):
+            data = data.get("rows")
+        if not isinstance(data, list):
+            return None, "Model output is not a rows array."
         return data, ""
