@@ -17,10 +17,10 @@ Both generation commands share the same model flags. Run any command with
 
 Backends:
 - vllm: run a local model on GPU(s), one worker process per GPU.
-- api:  call a hosted OpenAI-compatible API (default Gemini), no GPU needed.
+- api:  call a hosted OpenAI-compatible API (default Sarvam), no GPU needed.
 
 Features:
-- Runs a local model with vLLM or calls the Gemini API, one worker process per slot.
+- Runs a local model with vLLM or calls the Sarvam API, one worker process per slot.
 - Plans scores and failures once, saves them as row_plans.json, and reuses them in both passes.
 - Pass 1 returns row_id and a sentences list; the pipeline joins the sentences into raw_asr. Pass 2 writes only row_id, refined_text, and scores.
 - Checks every row strictly. Scores must be 1, 3, 5, 7, or 9. Retries only bad rows.
@@ -1948,7 +1948,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     def add_generation_args(command_parser: argparse.ArgumentParser) -> None:
         """Add model and process flags shared by both generation commands."""
         command_parser.add_argument(
-            "--model", type=str, default="gemini-4-hydrogen"
+            "--model", type=str, default="glm5.3"
         )
         command_parser.add_argument("--backend", choices=["vllm", "api"], default="api")
         command_parser.add_argument("--tensor-parallel-size", type=int, default=1)
@@ -1970,11 +1970,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         command_parser.add_argument(
             "--reasoning-effort",
             type=str.lower,
-            choices=["none", "low", "medium", "high"],
+            choices=["none", "low", "medium", "high", "max"],
             default="high",
-            help="thinking level for the API; use none to stop thinking",
+            help="thinking level for the API model; use none when the model supports it",
         )
-        command_parser.add_argument("--max-tokens", type=int, default=8192)
+        command_parser.add_argument("--max-tokens", type=int, default=32768)
         command_parser.add_argument("--n-procs", type=int, default=2)
         command_parser.add_argument("--max-model-len", type=int, default=16384)
         command_parser.add_argument(

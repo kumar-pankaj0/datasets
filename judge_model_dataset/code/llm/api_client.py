@@ -10,16 +10,16 @@ from models.schema import PROMPT_OUTPUT_JSON_SCHEMA
 class APIClient:
     def __init__(
         self,
-        model="gemini-4-hydrogen",
-        max_tokens=8192,
+        model="glm5.3",
+        max_tokens=32768,
         reasoning_effort="high",
         response_format=PROMPT_OUTPUT_JSON_SCHEMA,
         temperature=0.7,
         api_key=None,
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        base_url="https://api.sarvam.ai/v2",
     ):
         self.client = AsyncClient(
-            api_key=api_key or os.environ.get("GEMINI_API_KEY"),
+            api_key=api_key or os.environ.get("SARVAM_API_KEY"),
             base_url=base_url,
         )
         self.model = model
@@ -52,7 +52,7 @@ class APIClient:
             seed=42,
             temperature=self.temperature,
             top_p=1.0,
-            timeout=120,
+            timeout=300,
         )
         content = completion.choices[0].message.content if completion.choices else ""
         return self.parse_json(content or "")
