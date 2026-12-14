@@ -46,7 +46,7 @@ Original `noise.json` is deleted after conversion; `raw_asr_noise.json` is the s
    - output: `{"faithfulness": <int>, "noise_removed": <int>, "errors_fixed": <int>, "formatting": <int>}`
 
 ## 5. Taxonomy Restructuring (decided)
-- Two catalogs (source of truth): `data/taxonomy/raw_asr_noise.json` (noise mechanisms only) and `../refined_text_failure.json` (failure mechanisms, target dimension, allowed score bands, required raw_asr trap). Move hardcoded `FAILURE_MODE_RULES` here.
+- Two catalogs (source of truth): `data/taxonomy/raw_asr_noise.json` (noise mechanisms only) and `../shared/refined_text_failure.json` (failure mechanisms, target dimension, allowed score bands, required raw_asr trap). Move hardcoded `FAILURE_MODE_RULES` here.
 - Rebuild `taxonomy.json` batch objects with two keys, referencing catalog ids (do not copy rule text into every batch):
   `{"id": ..., "raw_asr": {domain, group, subdomains, sample_range, lengths (per-length clean_range), noises}, "refined_text": {score_ranges, failure_modes}}`.
 - Pass 1 consumes `batch["raw_asr"]`; Pass 2 consumes `batch["refined_text"]` plus the persisted per-row plan.

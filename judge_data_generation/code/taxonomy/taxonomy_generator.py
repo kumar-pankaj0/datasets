@@ -514,13 +514,13 @@ def generate_taxonomy(
 
 
 def main() -> int:
-    datasets_dir = Path(__file__).resolve().parents[3]
+    shared_dir = Path(__file__).resolve().parents[3] / "shared"
     data_taxonomy_dir = Path(__file__).resolve().parents[2] / "data" / "taxonomy"
     parser = argparse.ArgumentParser(
         description="Combine domain and catalog files into per-batch taxonomy.json."
     )
     parser.add_argument(
-        "--domain-path", type=Path, default=datasets_dir / "domain.json"
+        "--domain-path", type=Path, default=shared_dir / "domain" / "domain.json"
     )
     parser.add_argument(
         "--raw-noise-path",
@@ -530,7 +530,7 @@ def main() -> int:
     parser.add_argument(
         "--failure-path",
         type=Path,
-        default=datasets_dir / "refined_text_failure.json",
+        default=shared_dir / "refined_text_failure.json",
     )
     parser.add_argument(
         "--output", type=Path, default=data_taxonomy_dir / "taxonomy.json"

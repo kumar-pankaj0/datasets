@@ -11,11 +11,11 @@ except ImportError:
     StructuredOutputsParams = None
     from vllm.sampling_params import GuidedDecodingParams
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+DOMAIN_DIR = Path(__file__).resolve().parent
+if str(DOMAIN_DIR) not in sys.path:
+    sys.path.insert(0, str(DOMAIN_DIR))
 
-from prompts.domain_prompts import (
+from domain_prompts import (
     EVERYDAY_DOMAIN_RANGE,
     SUBDOMAIN_MIN_WORDS,
     SUBDOMAIN_RANGE,
@@ -241,7 +241,7 @@ def save_in_file(output_path: Path, domain_data: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate datasets/domain.json using a 7B model via vLLM."
+        description="Generate shared/domain/domain.json using a 7B model via vLLM."
     )
     parser.add_argument(
         "--model",
@@ -251,7 +251,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).resolve().parents[3] / "domain.json",
+        default=Path(__file__).resolve().parent / "domain.json",
     )
     parser.add_argument("--temperature", type=float, default=0.4)
     parser.add_argument("--top-p", type=float, default=0.95)

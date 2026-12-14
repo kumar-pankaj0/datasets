@@ -926,7 +926,7 @@ def build_raw_prompt_batches(
     resolved_failure_path: Path = (
         Path(failure_catalog_path)
         if failure_catalog_path
-        else Path(__file__).resolve().parents[2] / "refined_text_failure.json"
+        else Path(__file__).resolve().parents[2] / "shared" / "refined_text_failure.json"
     )
     with open(resolved_failure_path, "r", encoding="utf-8") as f:
         failure_entries: list[dict] = json.load(f)["failures"]
@@ -1878,7 +1878,7 @@ GENERATION_PHASE_BY_COMMAND: dict[str, str] = {
 def build_arg_parser() -> argparse.ArgumentParser:
     """Build the command-line parser with raw, refined, and build subcommands."""
     project_root = Path(__file__).resolve().parent.parent
-    datasets_dir = project_root.parent
+    shared_dir = project_root.parent / "shared"
     data_taxonomy_dir = project_root / "data" / "taxonomy"
     data_output_dir = project_root / "data" / "output"
 
@@ -1933,7 +1933,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     raw_parser.add_argument(
         "--refined_text_failure",
         type=Path,
-        default=datasets_dir / "refined_text_failure.json",
+        default=shared_dir / "refined_text_failure.json",
     )
     raw_parser.add_argument(
         "--raw-asr-output",
@@ -1953,7 +1953,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     refined_parser.add_argument(
         "--refined_text_failure",
         type=Path,
-        default=datasets_dir / "refined_text_failure.json",
+        default=shared_dir / "refined_text_failure.json",
     )
     refined_parser.add_argument(
         "--raw-asr-output",
