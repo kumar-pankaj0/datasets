@@ -158,7 +158,7 @@ Assign an explicit trajectory tuple to every sample **before** generation:
 (domain, length_tier, difficulty, error_budget, error_mix, acoustic_subtypes, speaker_condition)
 ```
 
-- **Domains & Entities:** `75%` technical domains/entities sampled from `../policy_model_dataset/simula/taxonomy.json` + `25%` everyday spoken life topics (defined in `config.json`).
+- **Domains & Entities:** `75%` technical domains/entities sampled from `../sft_data_generation/simula/taxonomy.json` + `25%` everyday spoken life topics (defined in `config.json`).
 - **Length Tier, Difficulty & Error Budget:** Lock `(length_tier, difficulty, min_types..max_types, min_errors..max_errors)` from Section 4 before prompting.
 - **Error Mix & Acoustic Subtypes:** Sample balanced combinations across `1–11` matching the locked error budget; whenever Category 1 is included, pick `1–3` child trajectories from `1a–1g` (`Category 10` Clean Pass-Throughs stay strictly `0` errors).
 - **Speaker Conditions:** Rotate across `fast_mumble`, `bad_mic_low_hw`, `noisy_room`, `interrupted_thought`, `clean_mic`, and `dictation`.
@@ -176,7 +176,7 @@ Every generated sample must pass all 6 gates before `export_grpo.py` writes `dat
 | **2. Anti-Shortcut & Bias Cap** | Detect chopped non-words, lazy space splits, near-duplicates, and over-used n-grams/fillers/openers | Zero non-word chops; lazy splits `< 25%` of sample edits; max `2.5%` single phrase share; `< 0.85` similarity to other samples |
 | **3. Length-Complexity Fit** | Check word count against `length_tier`; measure real word distortion % against `difficulty`; cross-check `applied_errors` spans | Inside tier bounds and difficulty distortion range; `hard` has no clean run `> 6` words; every claimed `applied_errors` span verified |
 | **4. Coverage & Balance** | Aggregate counts across length tiers, difficulty tiers (`40/40/15/5`), domains (`75/25`), speaker conditions, category occurrence (`1–11`), acoustic subtypes (`1a–1g`), and sample-level phrase presence | Within `+-3.0%` tolerance of `config.json` target weights; no watchlist phrase above `max_phrase_presence_share` |
-| **5. Leakage Check** | Compare against `../policy_model_dataset/data/sft_eval.json` and `../policy_model_dataset/data/sft_train.json` | Zero exact matches and zero `>= 0.85` near-duplicate collisions |
+| **5. Leakage Check** | Compare against `../sft_data_generation/data/sft_eval.json` and `../sft_data_generation/data/sft_train.json` | Zero exact matches and zero `>= 0.85` near-duplicate collisions |
 | **6. Human Spot Check** | Manual review of **50 random samples** logged in `docs/spot_check_50.md` | Realistic mixed-difficulty ASR noise, diverse problems, `left_samples.json` is empty `[]` |
 
 ---

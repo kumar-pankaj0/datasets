@@ -18,15 +18,15 @@
     }
   },
   "paths": {
-    "taxonomy": "../policy_model_dataset/simula/taxonomy.json",
+    "taxonomy": "../sft_data_generation/simula/taxonomy.json",
     "gold_calibration": "data/gold_calibration.jsonl",
     "retry_queue": "data/left_samples.json",
     "final_export": "data/grpo_train.json",
     "scratch_dir": "scratch",
     "spot_check_doc": "docs/spot_check_50.md",
     "dedup_sources": [
-      "../policy_model_dataset/data/sft_eval.json",
-      "../policy_model_dataset/data/sft_train.json"
+      "../sft_data_generation/data/sft_eval.json",
+      "../sft_data_generation/data/sft_train.json"
     ]
   },
   "generation": {
