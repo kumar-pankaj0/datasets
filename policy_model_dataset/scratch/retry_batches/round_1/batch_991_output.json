@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10121,
+    "raw_asr": "At 1020 our search plus discovery cluster experienced an originating flaw while parent circuit break her exceptions tripped a cross 6 Elasticsearch data nodes. A underlying defect were a batch have ten concurrent nested aggregation queries targeting unindexed string fields that all low kay ted 32 gigabytes of JVM heap in side four seconds.. The parent circuit breaker halted further query processing buy triggering memory limit exceeded exceptions upon node 4 and node six. Be cause indexing threads shared the saturated heap, bulk ingestion pipe lanes stalled by dropping 40000 dock you meant indexing requests by status 429 and status 500 errors.. P95 search response time surged come twenty milli seconds till twelve seconds across fifty customer search endpoints. Sight rely ability engine nears restored cluster health by canceling the long-running aggregation requests, resetting cluster circuit breaker limits towards 85 per cent, and adding fielddata disabled configure rations across eight search indices."
+  },
+  {
+    "index": 10122,
+    "raw_asr": "Execute OPTIMIZE events ZORDER BUY (event_date, user_id) till compact small files into Delta table."
+  },
+  {
+    "index": 10123,
+    "raw_asr": "Mentor the junior developer on Postgres can neck shun pooling by binding client handles in side /db/pool dot pie, preventing socket exhaustion by setting max_connections towards 20 work hers in stead.. Basically failing at initializing pools causes query late in see across 40 routines. Write 3 benchmark tests ee val you eight ing database throughput."
+  },
+  {
+    "index": 10124,
+    "raw_asr": "Execute dbt test --select test_type:singular till validate each custom data quality tests."
+  },
+  {
+    "index": 10125,
+    "raw_asr": "Prompt Cursor till refactor hour agent extraction chain in side entity_extractor dot pie buy enforcing structured output validation against a Pydantic ski ma. Our current extraction pipe lane sends freeform prompts too the language model, that occasionally outputs malformed JSON by trailing commas oar unquoted keys, breaking drown stream deserializers.. Instruct Cursor to implement an ought to mated repair loop that catches JSON decode error exceptions plus constructs a targeted correction prompt with the parse error details, limiting retry attempts to three iterations bee four raising validation failure in stead. inform Cursor to extract typed attributes by can vert ing validated Pydantic models in too immutable frozen dataclasses.. Write ten pytest fixtures simulating truncated JSON responses, and assert that the repair loop resolves schema errors in side two retries across sixteen ee val you a shun examples."
+  },
+  {
+    "index": 10126,
+    "raw_asr": "Be cause gas prices surged above one hundred gwei upon Ethereum mainnet, transaction confirmation stalled; can sequence lee, we routed batch settlements through an optimistic layer-2 rollup till lower fees 90 per cent."
+  },
+  {
+    "index": 10127,
+    "raw_asr": "For the the liver ee upon Monday, the gate code are 4271, plus the buzzer is broken, so please call my mobile while you arrive. \"Don't leave the boxes into rain buy the door.\""
+  },
+  {
+    "index": 10128,
+    "raw_asr": "Filter raw variant calls using GATK VQSR and less targeted gene panel sample sizes are too small till train Gaussian mixture models."
+  },
+  {
+    "index": 10129,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of tc qdisc add dev eth0 root netem delay 50ms for daily stand up updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize tc qdisc add dev eth0 route netem delay 50ms by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 10130,
+    "raw_asr": "In grease gate way proxies dropped incoming requests after twelve edge node hosts reached work her thread saturation a cross 70 seconds in stead.. Responders allocate emergency thread pools by reloading gateway_config by kubectl while security teams inspect CPU saturation."
+  }
+]

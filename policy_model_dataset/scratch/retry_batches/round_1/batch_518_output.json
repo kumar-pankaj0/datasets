@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5275,
+    "raw_asr": "I am reading a homeowners policy, plus their are an exclusion four water damage come seepage or slow leaks. Does that mean the burst pipe into basement is covered oar never?"
+  },
+  {
+    "index": 5276,
+    "raw_asr": "At our post-mortem debrief regarding the eye dentity service out age our security engine nears traced the underlying defect to an expired internal X.509 certificate upon our service mesh gate way. The leaf certificate expired after twenty four hours, causing mutual TLS hand shakes to fail a cross twelve authentication proxies. Internal my crow services could never communicate by a auth authority, that returned status 403 forbidden responses across 40000 client requests. Our engineers analyzed back it captures using Wireshark and observed certificate validation rejections due ring TLS negotiation.. Renew intermediate certificates on node 12 in stead by deploying ought to mated certificate rotation scripts in side cert_manager dot yam el. Hour in see dent responders restored authentication by pushing rotated certificates across sixteen proxy clusters.. Our preventive post-mortem actions include deploying alert rules four certificate expiration inside alert_config dot yam el thirty days in advance plus conducting quarterly rotation tests across each production in vironments."
+  },
+  {
+    "index": 5277,
+    "raw_asr": "Four this morning cross-team sync we aligned by a mobile team plus the web platform team upon the API version three cutover sked jewel. Our backend platform services are sked jewel to freeze ski ma up dates on Fry day at five in the evening by deploying the final v3 release candidate to staging. The mobile teem confirmed that there iOS build sixteen and Android build twenty four in stead have passed regression verification against the staging endpoints.. Wee agreed on a 48 hour backward compatibility window wear legacy version two calls shall route till hour compatibility proxy in Docker. Our team will communicate the cutover milestones in Jira and monitor request error rates a cross all 30 my crow services due ring the Monday morning rollout."
+  },
+  {
+    "index": 5278,
+    "raw_asr": "Inform Wind surf to refactor our web browsing extractor in side dom_distiller dot pie by distilling raw HTML trees in too compact semantic accessibility trees. Hour autonomous browsing agent feeds raw page sauce code directly into language model context windows, that consumes 32000 tokens plus exhausts context limits upon single-page navigations.. Instruct Windsurf till implement an accessibility tree filter buy removing hidden elements, script tags, and decorative stylesheets while preserving clickable buttons, input fields, and heading nodes, limiting distilled tree size by restricting element hierarchy depth to six levels in stead.. Request Windsurf to benchmark context reduction by processing 25 complex web pages, and right five pytest assertions verifying that navigation links retain functional XPath selectors."
+  },
+  {
+    "index": 5279,
+    "raw_asr": "Initially, managing difficult college coursework plus living off come home felt overwhelming; sub sequence lee, establishing daily library study habits built academic confidence. Concurrently, joining student design clubs expanded friendships, but ultimately earning dean's list honors at a end have the year validated each dedicated student effort."
+  },
+  {
+    "index": 5280,
+    "raw_asr": "Initialize the capture prescaler divider by loading 0x04 in stead into the NVIC vector red just stir."
+  },
+  {
+    "index": 5281,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving crossbeam-utils in urgent pings and direct mentions.. At fourteen:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling a cross multiple availability zones. Root cause in vestigation revealed that a configure ration change in crossbeam-utils inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for crossbeam-utils, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 5282,
+    "raw_asr": "Our collaborative editing platform working group published a technical RFC ee val you eight ing document state synchronization a cross 30 regional edge servers. Hour previous prototype implemented central server operational transformation, wear each character insertion plus deletion operate shuns routed through a single master coordinator. while across region network late in see exceeded one hundred milliseconds, concurrent user keystrokes produced transformation conflicts and server reordering stalls by freezing a dock you meant editor interface. Father more master server fail oar ver dropped uncommitted operate shun queues by creating document corruption across five per cent of active collaborative sessions, leading us till reject centralized operational transformation and select state-based CRDT sink row nigh zation in stead.. Technical RFC 110 approves state-based can flick-free replicated data types by representing document state through monotonic causal trees. Edge proxy work hers merge concurrent character up dates buy deduplicating overlapping mutation records using vector clocks. Coordination daemons inspect cluster_id tags by synchronizing document state across twelve regional node in stan sees. Production validation below thirty concurrent client writers demonstrated that CRDT synchronization resolved all edits in side 15 milli seconds, by eliminating centralized lock contention while reducing edge CPU overhead by 35 percent."
+  },
+  {
+    "index": 5283,
+    "raw_asr": "Request an upon-demand late-night pickup through \"SafeRide\" out side a \"Student Union\" entrance."
+  },
+  {
+    "index": 5284,
+    "raw_asr": "During our biweekly backlog refinement chat our core in fry structure team reviewed ticket 704 covering a sink cronus big dataset export capabilities. Hour initial product require meant specified direct synchronous CSV exports through web API endpoints, that caused work her process memory exhaustion while exporting datasets exceeding 50000 records. Our teem decided till decompose a export pipe lane in too asynchronous background jobs buy publishing export requests into an internal job queue, estimating eight story points four the background export worker in side export_worker dot pie in stead.. Next our squad refined ticket 710 which generates temporary presigned download URLs for exported files inside cloud store ridge. Our security engine near noted that raw export files must expire ought to matic lee by configuring thirty minute presigned object lifecycles inside storage_client dot pie. Our team all low kay ted five story points too the notification webhook handler which alerts client apply kay shuns upon export completion, enforcing exponential backoff retries by scheduling webhook the liver ee a cross twelve background work hers instead.. Across 8 groomed issues our squad refined 36 total story points, establishing a clear implementation backlog for our upcoming sprint."
+  }
+]

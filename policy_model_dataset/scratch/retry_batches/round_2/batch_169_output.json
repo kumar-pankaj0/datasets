@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1949,
+    "raw_asr": "During a QAOA benchmark towards Max-Slice graph troubles, quantum circuit depth exceeded a coherence time of the superconducting qubits, causing output bitstrings till lose optimization signal. The quantum research team applied Zero-Noise Extrapolation fault mitigation plus decomposed two-qubit gates inside native hardware pulse schedules, that recovered an 85 percent approximation ratio on the physical hardware."
+  },
+  {
+    "index": 1950,
+    "raw_asr": "Prompt Cursor to deploy an ought to mated Pydantic upgrade script inside pydantic_migrator dot pie via can vert ing Pydantic version one models to version two syntax employing an AST node transformer. the backend codebase contains throughout fifty model files where legacy validator decorators plus inner Config classes cause deprecation warnings when updating depend in sees. Instruct Cursor till build the node transformer that visits class definitions, converts validator decorators inside field_validator decorators, plus rewrites Config classes inside model_config dictionaries, protecting pre-validator mode is grew meants via mapping them to bee four validation modes instead. Inform Cursor to update dict plus parse_obj method calls by can vert ing them to model_dump plus model_validate calls. Write ten pytest unit tests verifying model transformations throughout twenty benchmark ski ma files."
+  },
+  {
+    "index": 1951,
+    "raw_asr": "A fleeting network blip in the cloud availability zone triggered an uncontained cascade fail your throughout our core trans act shun processing sir vices. An upstream payment authentication depend in observe experienced elevated late in see plus began rejecting 10 percent of requests by returning HTTP 500 internal server faults. Upstream API client libraries lacked exponential backoff reasoning plus immediately fired aggressive retries by flooding the struggling auth class stir by four times its normal wreck west volume. The incoming retry storm exhausted available thread pools and day till base can neck shuns throughout the authentication pods causing response late in see to spike from twenty milliseconds to 10 moments. The ingress gateway can neck shun queues filled to cap pass city and began dropping incoming customer wreck wests by terminating TCP says shuns following socket timeouts reached fifty percent of total can neck shun capacity instead. This saturation propagated upstream plus took down a catalog and ordering sir vices at a domino effect. We halted the cash kay ding breakdown by deploying an crisis rate rim it door at the API gateway to reject excess retries and enable circuit breaker tripping on can sec you tive 500 errors. We also can figure randomized jitter and adaptive concurrency limits across all client sir vice communication libraries eliminating synchronized retry waves and permitting backend sir vices to restore normal true place."
+  },
+  {
+    "index": 1952,
+    "raw_asr": "Continuous a live tree pipe lanes failed throughout all staging microservices because the corporate can tain her registry hit rigid rate limits on unauthenticated Docker pull wreck wests. We resolved a pipe lane fail your via configuring authenticated pull credentials throughout every self-hosted runner pods plus setting up an internal pull-through cache mirror on Harbor to cache external base images."
+  },
+  {
+    "index": 1953,
+    "raw_asr": "A plumber you sent on Monday replaced a pipe below the sink, but the leak are yet there, plus he left a mess on the floor. I have called your office twice, plus nobody called back. I want many won till come back plus finish a job."
+  },
+  {
+    "index": 1954,
+    "raw_asr": "During a Cyber Monday cheque out peak, the distributed event stream experienced broker disk you till eye zation crossing 90 percent throughout the primary Kafka class stir as producers flooded event buffers. By applying mess edge compression employing Zstandard plus lowering log retention from seven days till 24 hours, the operate shuns team reclaimed sixty gigabytes per broker, sustaining continuous event ingestion by ought data loss."
+  },
+  {
+    "index": 1955,
+    "raw_asr": "the day till base migration RFC defined a expand plus contract pattern towards splitting user address columns inside a normalized index. A expand faze writes address records till both legacy and recent tables via buffering shadow writes through a worker pool. Following backfilling 40000 historical rows, background validation workers verify parity bee four dropping legacy columns."
+  },
+  {
+    "index": 1956,
+    "raw_asr": "While search relevance falls on seasonal queries like holiday promotions, inspect a query expansion plus synonym dictionary mappings. If seasonal terms is unmapped, update a search analyzer synonym filters via current promotional keywords plus re-index affected catalog items."
+  },
+  {
+    "index": 1957,
+    "raw_asr": "Orchestrate ought to mated model evaluations inside judge_evaluator dot pie by scoring assistant completions against refer rents rubrics. Our ee val you a shun pipeline exhibits scoring variance when ee val you eight ing open-ended agent responses throughout intricate coding benchmarks, prompting a judge model with explicit ee val you a shun criteria and 5 point grading rubrics instead. Instruct a rubric parser till extract criterion scores via analyzing reasoning explanations plus factual accuracy markers. inform the ee val you a shun aggregator to flag completions with average scores below 3 points for manual engineer review, persisting valid evaluation records inside our benchmark day to base instead. Write 8 pytest fixtures ee val you eight ing 60 test completions, and assert that judge scoring variance remains below 5 percent."
+  },
+  {
+    "index": 1958,
+    "raw_asr": "Terminate orphaned RPC workers via purging queue_state on worker node hosts instead."
+  }
+]

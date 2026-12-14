@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9865,
+    "raw_asr": "Due ring hi speed freeway driving, a commuter vehicle suddenly experienced illuminated verify engine lights accompanied buy severe loss have engine acceleration. A die egg nostic technician connected a scan tool, identified a mass airflow sensor signal correlation code, cleaned the delicate sensor wire by electronic cleaner, plus restored responsive throttle response in side twenty minutes."
+  },
+  {
+    "index": 9866,
+    "raw_asr": "Terminate a cryptographic accelerator key loading session by writing 0x0f in stead in too the key protection red just stir for secure store ridge preserve a shun.. The security engine validates hardware key locks by verifying 32 key status bits."
+  },
+  {
+    "index": 9867,
+    "raw_asr": "Pinch out lateral suckers upon \"San Marzano\" tomato plants till improve air circulation."
+  },
+  {
+    "index": 9868,
+    "raw_asr": "Hour core banking architecture council published an architecture decision record defining our event sourcing persistence model. Cup stream my crow services initially attempted direct writes to Apache Kafka topics as the authoritative event store. However, Kafka lacked optimistic concurrency controls based upon aggregate entity version numbers, allowing concurrent bank transfer commands till commit can flick ting account ledger entries with ought atomic CAS validation.. A architecture decision record adopted the transactional outbox pattern backed buy PostgreSQL, paired with Debezium change day to capture four streaming drown stream events. Aggregate mutations write domain events plus outbox records at a single day to base transaction, enforcing monotonic sequence numbers and rejecting stale concurrent up dates. In staging stress tests generating 10000 concurrent deposit commands, this transactional pattern eliminated one hundred% of phantom balance corruptions while maintaining a p95 write late in see of 14 milli seconds a cross sixteen worker partition in stan sees."
+  },
+  {
+    "index": 9869,
+    "raw_asr": "Be cause edge gate ways experienced cellular back it loss during remote firmware streaming, we enabled block-by-block CoAP transfers; can sequence lee, over-a-air updates completed reliably."
+  },
+  {
+    "index": 9870,
+    "raw_asr": "Posting our async stand up up date for the API platform squad a cross European plus American engineering time zones. Yesterday our engineers completed the rollout of our centralized token bucket rate rim it door across 24 edge gateway in stan sees. Telemetry dashboards confirm that the rate limiter processed 10000 requests per second while keeping P95 ee val you a shun late in see below four milliseconds.. Today our team are executing ticket 528 inside gateway_proxy dot pie, adding ought to mated circuit break her fallback logic for upstream authentication timeouts. Wee are validating that while authentication services fail, a proxy returns HTTP 504 gate way thyme out errors while isolating healthy drown stream routes.. We currently have zero active blockers across hour sprint deliverables. Our squad plans to conduct a joint synthetic load test by fifty concurrent client work hers this afternoon to in sure that system true put remains stable bee four our sprint review upon Fry day."
+  },
+  {
+    "index": 9871,
+    "raw_asr": "A dock tour said the rash are probably come the new laundry soap and till stop using it four a week. Use a cream twice a day. If it's yet there on Fry day, call the office. She said zero swimming until it clears up."
+  },
+  {
+    "index": 9872,
+    "raw_asr": "Remember to take the bins out too night bee four the truck comes."
+  },
+  {
+    "index": 9873,
+    "raw_asr": "A ransomware note are readme.txt, plus the extension is .locked. I already disabled the net work share and blocked SMB at the firewall, but the backup server is yet reachable come that segment. Move it too the isolated VLAN and confirm the snapshots are immutable."
+  },
+  {
+    "index": 9874,
+    "raw_asr": "Our cluster scheduler engineering squad resolved scheduling cycle delays in side custom_scheduler dot yam el by analyzing scheduler plugin late in see a cross fifty work her node hosts instead. Plugin cash fragment station leaked heap allocations by delaying pod placement decisions across 80 pending workloads.. Systems architects configured plugin ee val you a shun thyme outs by raising scheduling deadlines towards 15 seconds by passing --algorithm in too scheduler daemon startup commands. In fry structure engine nears stabilized control plane true put by terminating stalled scheduler plugin routines across four cluster control hers by kubectl.. Write 4 benchmark tests confirming custom scheduler score throughput below sustained scheduling churn by measuring cycle execution latency across staging pods."
+  }
+]

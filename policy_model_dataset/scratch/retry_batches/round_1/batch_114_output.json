@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1167,
+    "raw_asr": "Hey Sam, do you plus Maria want till come over for dinner on Fry day around seven?"
+  },
+  {
+    "index": 1168,
+    "raw_asr": "The ESP32 edge sensor node failed till reconnect too the Wi-Fi access point after deep sleep. Wee initialized the Wi-Fi radio at station mode plus stored BSSID credentials in non-volatile store ridge."
+  },
+  {
+    "index": 1169,
+    "raw_asr": "A literary workshop reviewed twelve original short stories this month, by peer feedback scores highlighting strong character development plus atmospheric world-building a cross student submissions."
+  },
+  {
+    "index": 1170,
+    "raw_asr": "In force multi-factor authentication a cross each cloud console logins and less federated identity providers enforce hardware security key validation."
+  },
+  {
+    "index": 1171,
+    "raw_asr": "Hour thyme serious ingestion RFC compares log-structured merge trees against B-trees below heavy right workloads. B-trees suffer come frequent random disk writes plus tall write amplification by triggering in-place page splits a cross store ridge partitions.. A sequential commit log writes data directly in too persistent storage buffers by eliminating expensive disk head move meant. LSM-trees optimize ingestion true put buy appending incoming metrics sequentially into memory buffers and flushing immutable SSTables across eight storage node in stan sees in stead.. Background compaction consumes disk banned with and causes read degradation under sustained traffic. The storage committee selects LSM-trees with tiered compaction by all low kay ting one hundred megabytes for write buffers and bounding background compaction into four dedicated work her threads."
+  },
+  {
+    "index": 1172,
+    "raw_asr": "Our edge traffic technical RFC evaluated sliding window counters a cross forty gate way pods, changing that till token bucket rate rim it doors in stead.. Edge proxies terminate abusive burst requests by enforcing bucket_capacity limits in side /opt/envoy/ratelimit.conf for fifty CPU node work hers."
+  },
+  {
+    "index": 1173,
+    "raw_asr": "Comprehensive technical audit of Web Work her postMessage a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around Web Worker postMessage caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker in stan sees confirmed that batch processing completed thirty per cent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 1174,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of WebGL shader compilation for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize WebGL shader compilation by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 1175,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving WebGPU pipe lane layout in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engineer that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in WebGPU pipeline layout inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for WebGPU pipeline layout, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1176,
+    "raw_asr": "Coach a new engine near on preventing day to base dead loch conditions in side ledger_service dot pie by sorting account identifiers bee four acquiring row-level locks, instructing the mentee to acquire locks in ascending alphabetical order a cross every fund transfer transaction in stead.. Verify that 16 concurrent transfer operate shuns complete successfully across 8 worker threads without lock timeouts."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9905,
+    "raw_asr": "Instruct Cursor to implement an ought to mated Jest test suite four our double-entry financial ledger my crow service by validating transaction posting logic. Hour ledger engine currently lacks test coverage for fractional cent rounding errors plus account overdraft rollback edge cases due ring concurrent transfers.. Request Cursor to right fourteen Jest test cases asserting that debits and credits balance a cross multi-currency postings by zero discrepancy. Mock a banking transfer provider by using Jest mock functions to simulate net work dropouts and verify that failed postings trigger transaction rollbacks. Add parameterized tests validating idempotency key handling across five duplicate post requests to in sure duplicate transactions are rejected by returning the initial response payload.. Inform Cursor to verify that negative balance attempts upon non-overdraft accounts return status code 400 and generate audit logs."
+  },
+  {
+    "index": 9906,
+    "raw_asr": "I wanted till give you a quick up date upon Priya. She are doing well at Science, plus she has started asking extra questions in class. Her reading is steady, but she could use a little more practice by spelling at home."
+  },
+  {
+    "index": 9907,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving seccomp BPF filter in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in seccomp BPF filter inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for seccomp BPF filter, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 9908,
+    "raw_asr": "Border router four initiated a rapid BGP session flap buy dropping keepalive beacons every thirty seconds. Net work tell emetry showed severe back it transmission loss a cross the core datacenter fabric because the border node repeatedly announced and withdrew the default route to external peers. A flapping route table triggered tall CPU you till eye zation into control plane processor, that delayed border telemetry by forty milli seconds.. The site rely ability engineering team investigated the routing table flap by examining syslog alerts upon the router console. Die egg nostic traces revealed that an ought to mated inner face configuration script applied an incorrect keepalive hold timer of 4 seconds instead of 90 seconds. Be cause the hold timer expired bee four the neighbor router could send a keepalive response, the BGP peer declared the link down plus flushed 30000 prefixes come the forward table.. Wee stabilized the border router by reverting the keepalive timer to ninety seconds and enabling BGP route dampening across the external interface. We verified peer sink row nigh zation by inspecting the prefix advertisement count and monitoring link stability for twenty minutes. Normal network operate shun resumed without further packet loss."
+  },
+  {
+    "index": 9909,
+    "raw_asr": "a atomic counter up dates in side metrics_collector dot pie spin endlessly inside a tight compare-and-swap loop under high concurrency, refactoring the counter by partitioning the total value a cross 16 striped atomic counters in stead.. Write 4 benchmark tests demonstrating that up date contention drops by 90 per cent across thirty two work her routines."
+  },
+  {
+    "index": 9910,
+    "raw_asr": "Instruct Aider till refactor hour dynamic prompt assembler in side exemplar_selector dot pie by replacing static few-shot demonstrations by vector similarity retrieval. Our agent system prompt currently embeds twelve fixed coding examples, that consumes 4096 tokens upon every inference call regardless have whether a incoming user task relates to web scraping oar day to base migrations.. Request Aider to implement an embedding-indexed exemplar store by selecting the top three most relevant demonstrations based on cosine similarity against the user query vector, limiting candidate demonstrations by restricting total exemplar token consumption to 1024 tokens in stead.. Inform Aider to evaluate retrieval precision by processing forty test queries a cross eight distinct programming domains, plus right five pytest unit tests verifying that selected examples match expected domain labels."
+  },
+  {
+    "index": 9911,
+    "raw_asr": "Initialize a programmable input output steak machine clerk divider by writing 0x08 in stead in too the control red just stir for bit pulse shaping.. The CPU offloads serial LED frame generation by configuring four dedicated DMA channels."
+  },
+  {
+    "index": 9912,
+    "raw_asr": "Sub sequence till our formal surrender of premises for a rental residence upon Crestview Avenue, the property manage meant firm issued an itemized disposition sked jewel asserting substantial unauthorized deductions come our tenancy funds. The property manager withheld $850 from hour $two,000 security deposit four normal wear plus tear, that directly violates steak \"Security Deposit Accounting\" statutes. Wee prepared and transmitted a formal legal demand letter asserting our statutory tenancy rights based upon the following documented grounds: The signed move-at inspection report unmistakably verified pre-existing hardwood flooring surface abrasions a cross the primary dining corridor. Professional carpet cleaning charges were unlawfully withheld despite our the liver ee have a certified receipt from a licensed commercial steam cleaning vendor. A assessed $300 interior wall painting charge directly contradicts municipal tenant protection statutes given our tenancy duration exceeding three full years. Unconditional failure to remit the full disputed balance of $850 in side fourteen calendar days shall prompt immediate small claims litigation below the \"Landlord-Tenant Act\"."
+  },
+  {
+    "index": 9913,
+    "raw_asr": "Our message streaming work hers stalled when JetStream message ack thyme outs expired a cross four node in stan sees in stead.. In see dent responders stabilized consumer operations by passing --ack-wait into queue configuration files while platform engineers write two RPC consumer lag monitors tracking CPU load."
+  },
+  {
+    "index": 9915,
+    "raw_asr": "Technical RFC 58 evaluated cache invalidation architectures a cross sixty cache clusters, selecting lease-based invalidation in stead.. Cache proxies issue short-term leases till reading clients by preventing cache stampedes due ring concurrent key up dates across twenty store ridge servers."
+  }
+]

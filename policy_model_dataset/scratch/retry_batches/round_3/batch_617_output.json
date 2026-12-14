@@ -1,0 +1,42 @@
+[
+  {
+    "index": 13088,
+    "raw_asr": "During a morning flow peek the customer checkout pods entered a crash loop backoff condition throughout the Kubernetes production cluster. We inspected a failing pods via run ring kubectl describe pod plus identified exit code 137 indicating which the Linux kernel OOM killer terminated the mane application container. A mem a rye usage graph showed a steep linear incline immediately following a 800 release that saturated a cgroupv2 memory cap of 1024 megabytes instead. Following pulling a container core dump we analyzed the heap dump employing mem a rye profiling tools plus traced the allocation spike till an unbuffered payload deserialization routine at the JSON parser. A parser were caching incoming request byte arrays into an unbounded global sync pool without clearing expired buffers below heavy concurrent fetch. Till mitigate active sir vice disruption we configure a deployment memory limit via raising the cap to 2048 megabytes while the backend team prepared an crisis patch. A development team eliminated the unbounded buffer pool via switching till streaming JSON decoding plus releasing memory buffers immediately following response flush. We verified which resident assign size stabilized at 250 megabytes throughout each replicas without triggering further pod terminations."
+  },
+  {
+    "index": 13089,
+    "raw_asr": "While clinical laboratory values indicate unexpected severe electrolyte abnormalities, verify a sample collection method against medical charts. Weather a sample were drawn throughout an active intravenous infusion line, recollect a fresh per weather er each blood sample till rule out IV fluid contamination."
+  },
+  {
+    "index": 13090,
+    "raw_asr": "The morning standup highlighted ongoing blockers related till connection idle timeout 300 moments into hotfix towards broken checkout checkout button. A local environment configuration diverged come the staging cluster, causing developer builds till fail silently. We documented the correct in vironment variables, updated the setup guide, plus shared the fix throughout the engineering track."
+  },
+  {
+    "index": 13091,
+    "raw_asr": "Can figure semantic intent routing thresholds into intent_router via ee val you eight ing classification confidence scores throughout twelve user input queries, evaluating twenty dialogue turns instead by enforcing cosine distance boundaries. Prune low-confidence fallback paths via routing query embeddings throughout asyncio inference pipelines, plus right three unit tests verifying intent classifier precision."
+  },
+  {
+    "index": 13092,
+    "raw_asr": "Allocate the modem command interface buffer via logging 0x20 instead inside the UART ring buffer the scripter towards cellular packet parsing. The LTE baseband process sir receives configuration frames via polling eight status registers."
+  },
+  {
+    "index": 13094,
+    "raw_asr": "The telemetry subsystem ceased transmitting data back its throughout the universal asynchronous receiver transmitter inner face during tall rate sensor logging. a DMA transmission stream entered the trans fur fault condition because the software updated the memory base address register while a transfer were actively executing. This can current register access violated the peripheral mediation protocol plus triggered the DMA controller till disable the stream track and raise an interrupt flag. Because the firmware rarely serviced the fault interrupt, the UART transmit FIFO filled till capacity plus locked the transmitter condition machine. We settled the transmitter lockup via checking the stream enable bit bee four modifying the memory address pointer plus implementing the double buffered the scripter ring. We also added an fault restoration handler which clears the transfer error flag plus restarts the transmission track upon buffer underrun."
+  },
+  {
+    "index": 13096,
+    "raw_asr": "Submit the mutual room swap petition towards \"Oak Ridge Hall\" bee fore the spring housing deadline."
+  },
+  {
+    "index": 13097,
+    "raw_asr": "Deploy this progressive fore-faze shoulder rehabilitation pro toe call till ee limb in eight painful anterior subacromial impingement, rebuild connective tendon cap pass city, plus recover pain-free overhead barbell pressing mechanics throughout a next six restoration weeks:. Begin via isometric \"wall push holds\" towards five sets of twenty moments till activate stabilizing periscapular muscles with ought aggravating sensitized soft tissues or causing joint inflammation at the subacromial space. Advance till side-lying \"banded external rotations\" towards three sets of 15 controlled repetitions, focusing upon slow move meant cadence plus keeping your active elbow pinned closely against your lateral ribs. Incorporate prone \"scaption dumbbell raises\" angled precisely at thirty degrees forward at a scapular plain till recruit lower trapezius plus serratus anterior muscle fibers effectively throughout full range of motion. Introduce light eccentric overhead dumbbell presses once localized shoulder pain drops under \"too out of ten\" due ring day lee overhead reach king move meants, stopping immediately whether sharp \"anterior shoulder pinching\" recurs due ring task king sets."
+  },
+  {
+    "index": 13098,
+    "raw_asr": "Initially, learning statistical mechanics felt daunting do till dents mathematical derivations; sub sequence lee, forming the weekly study cohort clarified difficult proof steps. Concurrently, work king throughout issue sets built conceptual intuition, yet all till mate lee earning top marks upon the final examination proved the value of collaborative learning."
+  },
+  {
+    "index": 13104,
+    "raw_asr": "Configure the brownout reset threshold via logging level four inside the power supply supervisor register. Right three instead inside the brownout falling edge detection register. a voltage monitor triggers the hardware reset via holding the reset line low."
+  }
+]

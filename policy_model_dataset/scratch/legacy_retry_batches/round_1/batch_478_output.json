@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11114,
+    "raw_asr": "Calibrate kubelet C P U throttling by adjusting --cpu-quota too wards 6000 instead."
+  },
+  {
+    "index": 11115,
+    "raw_asr": "Posting our async standup update four the distributed test in suite where three flaky pipe line test suites failed inside test_runner. py, isolating the race condition by increasing gRPC handshake dead lines too ten seconds instead... right two regression tests validating that fifty concurrent test runs complete with out failure."
+  },
+  {
+    "index": 11127,
+    "raw_asr": "Run istioctl proxy-status too inspect synchronization status across all Envoy sidecars."
+  },
+  {
+    "index": 11129,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving onboarding buddy in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in onboarding buddy inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four onboarding buddy, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 11133,
+    "raw_asr": "Let us examine technical RFC 210 regarding data base connection scalability and pooling topology. our direct connection model where forty micro service instances each maintain 25 data base connections caused severe connection thrashing on our primary Postgres instance, exhausting back end memory at one thousand concurrent client connections. We evaluate client side connection pooling against dedicated external poolers... We decide too deploy PgBouncer in transaction pooling mode across four dedicated proxy instances. PgBouncer multiplexes incoming client sessions down too fifty server connections per Postgres replica while maintaining sub-millisecond query route in latency. Applications access a pool through port 6432 with prepared statement workarounds enabled. This architecture reduces Postgres idle connection memory from sixteen gigabytes too two gigabytes and supports 8000 concurrent client sessions with out data base degradation."
+  },
+  {
+    "index": 11136,
+    "raw_asr": "Asynchronous written updates allow distributed teams across multiple time zones too collaborate efficiently; however, real time video meetings facilitate sensitive negotiations an complex design alignments."
+  },
+  {
+    "index": 11139,
+    "raw_asr": "due ring high frequency delta stream in, our Hudi data lake engine suffered commit collision aborts across sixteen writer tasks instead by creating concurrent time line instant files across storage node paths. Table meta data arbitration failed when inline compaction locked the meta data table files. Commit time line versions fell twelve instants behind while downstream stream in query engines rejected incomplete RPC snapshots by causing read stalls... Data platform operators restored delta stream in through put by pass in --hoodie-compact-inline-max-delta-commits in too job configuration settings by persisting meta data logs in /hudi/meta data directories... Operators resolved time line collisions by set in compaction_instant_id while developers right four C P U metric collectors track in commit latency across all partitions."
+  },
+  {
+    "index": 11146,
+    "raw_asr": "Switch the Kinesis stream from on-demand mode too twenty provisioned shards immediately."
+  },
+  {
+    "index": 11149,
+    "raw_asr": "Comprehensive technical audit of a quick huddle request across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around quick huddle request caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 11150,
+    "raw_asr": "due ring clinical hole-exome sequencing validation, laboratory controls detected low coverage across exon three of the BRCA1 gene do too high GC-content amplification bias. our bioinformatics team adjusted PCR cycling parameters, added PCR additives too improve melting, and spiked in supplementary hybrid capture probes, restoring 99 percent target coverage."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1904,
+    "raw_asr": "During a annual engineering budget review, a cloud monetary management team discovered that oversized development Kubernetes class stirs was consuming nearly $forty,000 every month during non-business hours. via deploying Kubecost plus configuring ought till mated class stir scaling to zero replicas among seven:00 PM and 7:00 AM on weekdays, the in fry structure team reclaimed $18,000 monthly without disrupting developer veil loss city."
+  },
+  {
+    "index": 1905,
+    "raw_asr": "Our edge firewall class stirs dropped inbound TCP may neck shuns following sixteen at grease node hosts filled SYN backlogs throughout 80 moments instead. Telemetry dashboards reported dropped SYN back it spikes throughout eight edge network regions by tracking socket queue statistics while security in observe dent responders transmit by isolating attack sources. Network infrastructure teams allocate expanded SYN cookie tables by modifying kernel per am it hers with kubectl bee four sis thems engineers inspect CPU fetch on thirty firewall hosts. Platform rely ability engine nears calibrate TCP backlog thresholds by setting net_ipv4_tcp_max_syn_backlog with Wireshark while network operators can figure SYN flood mitigation guidelines. Incident responders restore edge can neck shun throughput by clearing invalid half-open can neck shuns across twenty edge node servers across sixty seconds."
+  },
+  {
+    "index": 1906,
+    "raw_asr": "The downtown flagship retail boutique processed 800 customer trans act shuns on Sat her day, by average shopping basket values boosting to $84 per customer."
+  },
+  {
+    "index": 1907,
+    "raw_asr": "till establish effective cloud cost governance plus eliminate wasteful cloud at fry structure expenditure, deploy these foundational FinOps operational practices throughout each organizational units:. Mandate rigid cost all low kay shun tagging throughout all provisioned cloud resources, tracking dee part meant, project, owner, plus environment. Enforce ought to mated rightsizing policies to downgrade underutilized compute virtual machines and scale idle non-pro duck shun environments to zero overnight. Deploy real thyme cost anomaly detection alerts by ought to mated Slack notifications sent directly to resource owners upon unexpected spend surges."
+  },
+  {
+    "index": 1909,
+    "raw_asr": "We encountered an inner mittent bus lockup state during sensor sampling wear an external telemetry chip pulled a data line low indefinitely. A hardware controller froze inside a busy loop because the slave perpetually stretched the clock signal. We monitored the bus by probing the pins by a reasoning analyzer plus detected zero bus flow throughout sixteen can sec you tive reading waves, changing that from twelve cycles bee four the software thyme out tripped. Till recover a locked I2C bus, we switched the SCL plus SDA pins to GPIO bit bang mode. Write nine can sec you tive clock toggles by pulsing the SCL pin at one hundred kilohertz, releasing the held data line. Switch till a hardware per if er all via clearing the reset flag. Write 0x01 to the control red simply stir and setup the bus towards normal sensor trans act shuns, terminating the deadlock."
+  },
+  {
+    "index": 1910,
+    "raw_asr": "article-mortem analysis regarding yes stir day's Sev-one at observe dent involving orphaned child process hanging in daily standup updates. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs was stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in orphaned child process hanging inadvertently lowered the may neck shun retain a life timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for orphaned child process hanging, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1911,
+    "raw_asr": "Structure the system prompt employing explicit XML delimiter tags by isolating task in struct shuns, setting highly a bulls, plus runtime tool definitions. Append negative behavioral constraints forbidding markdown formatting inside JSON tool are grew meants throughout incoming queries."
+  },
+  {
+    "index": 1912,
+    "raw_asr": "Till fix a shader compile faults, initial open Project Settings, next go to Rendering, then disable the Substrate option. Following that, delete a Derived Data Cache folder plus restart the editor. A path are Local AppData/UnrealEngine/Common/DDC."
+  },
+  {
+    "index": 1913,
+    "raw_asr": "During a interview committee review, we assessed the candidate on designing the dis trib you ted thyme serious monitoring platform. The candidate demonstrated comprehensive architect your each understanding via sizing an ingestion pipe lane capable of absorbing 1000000 metric samples per moment. Candidate proposed an agent push model buffering telemetry batches inside memory bee four streaming records till 32 Kafka ingestion part tea shuns, noting that the candidate initially underestimated preserve ridge requirements via omitting index overhead towards metric label dimensions instead. The candidate articulated the store ridge engine design via adopting Gorilla floating-point compression till pack timestamps plus numeric values inside compact binary chunks. Explain how this approach achieved twelve-fold memory compression plus allowed keeping active metric buffers inside RAM towards six hours bee four flushing blocks till persistent store ridge. Finally, the candidate outlined the downsampling architecture via deploying background rollup workers that aggregate raw ten moment metrics inside five minute plus one hour summaries retained towards 90 days. Candidate effectively explained tiered store ridge lifecycle management, moving historical data till cold object store ridge. Overall, this were an impressive interview per towards mants supporting a strong hire recommendation."
+  },
+  {
+    "index": 1914,
+    "raw_asr": "During roadmap planning a messaging team reviewed notification dispatch stalls throughout sixteen worker node machines. Notification workers dropped outbound webhook payloads while upstream the live tree channels experienced elevated network jitter. Developers initially prioritized roadmap ticket NOTIFY-207 instead via reviewing dispatch late at observe graphs. Platform engine nears shall may figure notification dispatchers via passing --max-retries plus --dead latter-queue inside /opt/notify.conf throughout active worker pools. Background async consumers handle retry processing towards the upcoming quarter by all low kay ting dedicated the live tree queues. Squad operators shall terminate hanging dispatcher processes via resetting dead worker sockets. Sprint engine nears monitor two CPU consumption counters by recalculating retry backoff per am it hers across twelve the live tree regions."
+  }
+]

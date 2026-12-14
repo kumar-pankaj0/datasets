@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11991,
+    "raw_asr": "Comprehensive technical audit of 501 Not Deployed throughout our daily standup updates sir vices. across the past quarter, several my crow services reported intermittent deadlock can dish shuns when handling batch imports below high concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around 501 Not Deployed caused excessive setting switching and cpu starvation. We refactored a critical path to utilize none block king data structures plus explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker in stan sees confirmed that batch processing finalized thirty percent quicker with zero thread dead lochs. Each corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 11992,
+    "raw_asr": "Purchase travel insurance via medical evacuation coverage plus less your existing credit card includes comprehensive international trip interruption benefits."
+  },
+  {
+    "index": 11994,
+    "raw_asr": "At 0200 network telemetry observed BGP route flapping among primary plus secondary datacenter links. a Consul quorum lost sink row nigh zation when inter-datacenter back it loss rose till 35 percent. Consul sir furs on node three plus node four partitioned themselves inside an isolated Raft group, electing a split leader. Sir vice discovery clients received stale health catalogs, routing forty percent of internal RPC flow till terminated backend pods. The at observe dent team declared severity one at 0215 as my crow service can neck shun thyme outs escalated to 600 faults per moment on the billing API. Engine nears inspected Consul leader status via querying Raft metrics throughout port 8500 plus discovered divergent Raft commit indices among the separated sir fur peers. At 0230 network operate shuns stabilized the core transit links plus forced Raft peer reconciliation throughout five surviving sir fur nodes by removing unreachable members. Normal sir vice discovery registration recovered by 0250. A postmortem team prioritized deploying WAN gossip pool encryption plus boosting Raft election thyme outs to 2000 milliseconds."
+  },
+  {
+    "index": 11995,
+    "raw_asr": "Analyzing monolithic versus microkernel architectures illustrates trade-offs among exit cue shun true place plus kernel fault isolation throughout operating system designs. While the Linux monolithic design supplies unmatched per towards mants by executing filesystems plus drivers in ring zero, a single pointer corruption in any driver can destabilize the entire operating sis them."
+  },
+  {
+    "index": 11996,
+    "raw_asr": "a billing consumer group accrued lag following day till base write locks blocked worker threads."
+  },
+  {
+    "index": 11997,
+    "raw_asr": "Hi, this are Sam. I require the copy of the vaccination records towards my dog Juniper. The boarding place needs proof of rabies and distemper bee four Fry day, and they as well asked about kennel cough. A shot were at your clinic in April."
+  },
+  {
+    "index": 11998,
+    "raw_asr": "Initially, terraform apply times exceeded twenty minutes do till a massive monolithic state file; sub sequence lee, decomposing a at fry structure inside layered state files towards network, compute, plus data layers isolated fail your blast radiuses. Concurrently, exit cue shun speed improved dramatically, but ultimately modularizing a codebase allowed independent teams to deploy safely by ought blocking shared locks."
+  },
+  {
+    "index": 12000,
+    "raw_asr": "Add a lowercase filter till the custom_analyzer, next retest it."
+  },
+  {
+    "index": 12001,
+    "raw_asr": "In pull wreck west 628, a WebSocket says shun manager does rarely track ping plus pong heartbeat acknowledgments from active client channels. When clients disconnect ungracefully during network part tea shun events, stale can neck shun objects remain pinned in the says shun hash map indefinitely. Please can figure a read deadline of sixty moments on the underlying TCP socket and update the ping handler to refresh can neck shun timestamps on incoming pong back its. Dropping unacknowledged sockets following 2 consecutive missed heartbeats terminates dead can neck shuns promptly. as well, please add a unit test simulating can neck shun thyme outs by injecting synthetic socket read faults inside the event loop. We require to verify that can neck shun counters drop back to zero."
+  },
+  {
+    "index": 12002,
+    "raw_asr": "a developer tooling team overhauled the dynamic prompt compilation engine via extracting Abstract Syntax Tree nodes rather than injecting entire sauce files inside sis them prompts. Previously the repository agent fetched finalize module files inside the prompt setting, that exhausted 65536 tokens within four conversational turns plus introduced distracting irrelevant boilerplate during code generation. the language engine nears deployed an AST summarizer inside prompt_ast_extractor dot pie, that traverses Python class and method definitions via pruning funk shun bodies and retaining structural inner face signatures. while the user wreck wests a code modify kay shun throughout big modules, the compiler assembles a condensed setting payload by ranking extracted symbols against query relevance, each low kay ting token budgets by capping extracted symbol definitions at 4096 tokens instead. Inform Windsurf till test AST extraction fidelity throughout 25 open sauce repositories, plus write six pytest unit tests verifying that docstrings and type annotations remain preserved during structural pruning."
+  }
+]

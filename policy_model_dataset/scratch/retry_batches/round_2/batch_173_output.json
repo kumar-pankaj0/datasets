@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1994,
+    "raw_asr": "In today standup our team resolved a day to base query late in see blocker by adding a composite index on the orders index, updating query exit cue shun plans inside db_stats.sql instead. Write three unit tests till validate frontend cache invalidation throughout four customer endpoints."
+  },
+  {
+    "index": 1996,
+    "raw_asr": "Outbound internet wreck wests come private subnets failed because a NAT gateway ran out of available sauce ports. We provisioned the secondary NAT gateway plus dis trib you ted private route tables throughout availability zones."
+  },
+  {
+    "index": 1997,
+    "raw_asr": "During tall-concurrency analytical streaming queries, the Arrow Flight sir fur class stir experienced client query starvation throughout sixteen query node in stan sees instead via exhausting zero poppy IPC record batch buffers. Streaming Flight executors failed memory each low kay shun when concurrent record batches consumed 80 gigabytes throughout worker heap allocations. Flight data stream endpoints rejected incoming socket calls while streaming consumer apply kay shuns timed out following thirty moments by causing query pipe lane backpressure. Data systems architects stabilized Flight streaming by passing --arrow-ipc-staging area-size inside sir fur configuration per am it hers by spooling intermediate Flight batches inside /opt/arrow/ipc dye wreck trees. Operators eliminated record batch memory leaks by tracking batch_stream_id while platform developers write three DMA staging area monitors ee val you eight ing RPC transfer speed across all analytical queries."
+  },
+  {
+    "index": 1998,
+    "raw_asr": "The search platform developers upgraded dock you meant retrieval by constructing a hybrid sparse-dense index towards enterprise knowledge bases. Our previous pure vector retriever missed exact keyword matches on technical fault codes, which degraded downstream response accuracy throughout forty pro duck shun queries. The retrieval team built the hybrid search engine inside hybrid_retriever dot pie, that combines sparse BM25 scoring by dense vector embeddings throughout 1536 dimensions by aggregating search outcomes through reciprocal rank fusion. When the retriever fetches candidate dock you meants, it cal cue lates reciprocal rank scores employing a smoothing constant of sixty by merging lexical plus semantic ranks, reranking top passages by scoring thirty candidate chunks by a localized cross-encoder model instead. Request Aider to evaluate retrieval recall by testing fifty technical support dock you meants, plus write 5 unit tests verifying that exact keywords rank within top outcomes."
+  },
+  {
+    "index": 1999,
+    "raw_asr": "Edge border routers terminated Border Gateway Pro toe contact peering says shuns via detecting repeated route flapping events."
+  },
+  {
+    "index": 2000,
+    "raw_asr": "a device firmware locks up during hi speed log king across the virtual cereal port because the USB device controller enters an endpoint stall may dish shun. while the host stops polling the bulk at endpoint, the per if er each transmission FIFO fills up plus triggers continuous staging area full interrupts. The communication stack handles the full FIFO by asserting a NAK handshake, but the apply kay shun layer continues pushing back its inside the queue by ought checking the transmission finalize callback. This continuous queue insertion exhausts the heap memory and overwrites the active back it the scripter block. We addressed a lockup via introducing a software flow control flag that pauses the logger when the USB transmission staging area exceeds 75% cap pass city. We as well added an endpoint reset routine that clears a stall flag plus resets the data toggle sequence upon host bus enumeration."
+  },
+  {
+    "index": 2001,
+    "raw_asr": "A I2C bus is hanging because a per if er each device pulled a data line low during a read trans act shun. Clock a bus nine times manually on the cereal clock line plus till the slave releases the bus."
+  },
+  {
+    "index": 2002,
+    "raw_asr": "Initially, speaking bee four big executive crowds triggered severe per towards mants anxiety plus dry-throat sensations; sub sequence lee, practicing vocal warm-ups and mental rehearsal built physical poise. Concurrently, mastering intentional pauses deepened audience engagement, but ultimately receiving enthusiastic audience applause validated a transformative civic speaking journey."
+  },
+  {
+    "index": 2003,
+    "raw_asr": "a legal counsel finalized the comprehensive contract audit of Section twelve governing indemnity procedures below the \"Master Sir vices Agreement\" plus established four binding may dish shuns regarding third-party intellectual property claims plus formal defense management:. A indemnifying supplier shall defend, indemnify, plus hold harmless the corporate customer against every third-party lawsuits, monetary damages, statutory panel tees, and reasonable attorney fees alleging that delivered enterprise software infringes registered patents, copyrights, or trade secrets. Express indemnification protections explicitly exclude each third-party claims arising come unauthorized codebase modify kay shuns by internal developers, unsupported integration by external cloud software stacks, or rigid can ply ants with client technical at struct shuns. Statutory indemnity obligations shall rarely apply till damages caused via a indemnified customer's adjudicated \"Gross Negligence\", intentional willful misconduct, or fail your till apply mandatory security sections within thirty business days. The customer must deliver write ten zero this of any won won asserted claim within twenty calendar days, grant exclusive defense authority, plus preserve each relevant documentation below the \"Defense of Claims\" procedural guidelines."
+  },
+  {
+    "index": 2004,
+    "raw_asr": "During our morning peak ingest wave, a network part tea shun isolated three KRaft med a day to controllers throughout 9 broker node at stan sees. The quorum voters failed leader election mediation when heartbeat packet drops reached thirty moments instead by causing med a day to split-brain warnings across 24 streaming part tea shuns. Metadata logs fell 6000 records behind while downstream part tea shun leaders rejected client RPC wreck wests via triggering severe ingest backpressure. Site reliability engineers stabilized the KRaft class stir by passing --controller-quorum-voters into broker configuration files by sink row nigh zation of med a day to log files inside /data kraft storage volumes. Operators resolved election flapping by setting broker_id mapping while developers write 3 CPU health probes tracking election late in observe throughout the class stir."
+  }
+]

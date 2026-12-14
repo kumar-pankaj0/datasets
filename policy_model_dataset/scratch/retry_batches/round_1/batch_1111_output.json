@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11348,
+    "raw_asr": "Hour core banking engineering board evaluated change day to capture against transactional outbox patterns for our he vent driven ledger services. Dual-right patterns directly publishing events to Kafka after updating PostgreSQL caused silent data inconsistencies while net work failures occurred between day to base commits plus broke her acknowledgements.. We implemented a transactional outbox pattern by persisting outbound event records in too a dedicated PostgreSQL outbox table in side the same local database transaction. An a sink cronus Debezium work her tails the PostgreSQL right a head log by streaming committed outbox rows to Kafka by at-least-once the liver ee guarantees.. This outbox architecture eliminated distributed two faze commit overhead while guaranteeing zero message loss across fifty downstream accounting services."
+  },
+  {
+    "index": 11349,
+    "raw_asr": "Hour cloud platform architecture committee authored an architecture decision record selecting Linkerd over Istio four our unified service mesh a cross 200 K8s pods. Our previous ee val you a shun of Istio with Envoy sidecars demonstrated tall resource footprints wear every Envoy can tain her consumed 120 megabytes of memory and twenty per cent of a CPU core, causing severe cluster overhead across sixty work her node hosts. A architecture decision record mandated Linkerd based upon its purpose-built Rust micro-proxy Linkerd two proxy, that provides mutual TLS plus traffic routing with less than thirty megabytes of memory per pod.. While the apply kay shun container emits outbound net work traffic, the lightweight Linkerd sidecar intercepts the can neck shun through iptables by establishing encrypted HTTP 2 streams towards destination pods with ought injecting complex control plane tell emetry daemons.. Our per for mants benchmarking across forty my crow services confirmed that Linkerd maintained sub-milli second P99 late in see overhead while decreasing cluster memory consumption by 75 percent compared till Istio Envoy sidecars."
+  },
+  {
+    "index": 11350,
+    "raw_asr": "Comparing server-driven UI architectures with traditional client-bundled UI layouts shows that server-driven UI allows instant dynamic layout modify kay shuns with ought app store release delays. Conversely, client-bundled layouts provide offline functionality, smoother animations, plus immediate responsive touch interactions without depending upon real thyme net work connectivity."
+  },
+  {
+    "index": 11351,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving refactoring tech debt on tech sprint in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a on-call engine near that background processing jobs were stalling a cross multiple availability zones. Root cause in vestigation revealed that a configure ration change in refactoring tech debt on tech sprint inadvertently lowered the can neck shun keep a life thyme out below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for refactoring tech debt upon tech sprint, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 11352,
+    "raw_asr": "Our in fry structure architecture working group published a technical RFC ee val you eight ing service mesh sidecar proxies against proxyless gRPC communication across 80 backend microservices. Our previous deployment injected Envoy sidecar can tain hers into every pod, that added three milliseconds of network late in see plus consumed sixteen gigabytes of memory across sixty node in stan sees. Running dedicated proxy processes increased can tain her memory all low kay shun by forty per cent, while sidecar restarts dropped active RPC can neck shun streams, leading us till reject universal sidecar injection and select proxyless gRPC direct routing in stead.. Technical RFC 118 standardizes proxyless gRPC communication by compiling xDS control plane client libraries directly in too service binaries. Routing control hers inspect cluster_id tags by communicating route configure rations through centralized management servers. Benchmark testing a cross 40 work her servers demonstrated that proxyless gRPC reduced P99 request latency come eight milliseconds down into two milliseconds, while reducing CPU you till eye zation by 25 percent across 2000 concurrent my crow service requests."
+  },
+  {
+    "index": 11353,
+    "raw_asr": "Due ring tall-concurrency batch ingestion, our ClickHouse distributed cluster experienced heavy insertion lag a cross 24 store ridge node in stan sees instead by saturating ZooKeeper coordination queues. Distributed table right threats failed partition communication while incoming ingestion bursts reached thirty megabytes per second. Postgres staging catalogs accumulated forty gigabytes behind while streaming loader work hers dropped socket can neck shuns by triggering critical ingestion pipeline delays.. Day to base platform engineers mitigated coordination bought all necks by passing --max-insert-block-size into server configuration parameters by persisting distributed buffer files inside /var/lib/clickhouse directories.. Operators eliminated replica sync stalls by tracking part_mutation_id while developers write two CPU per for mants monitors ee val you eight ing RPC merge late in see across all analytical shards."
+  },
+  {
+    "index": 11354,
+    "raw_asr": "Our distributed day to base architecture decision record evaluated ScyllaDB against Cassandra for real thyme event ingestion below tall write volume, selecting ScyllaDB by shard-per-core architecture in stead.. Configure 64 store ridge nodes by pinning IO threads to dedicated CPU cores for sub-milli second P99 late in see."
+  },
+  {
+    "index": 11355,
+    "raw_asr": "Hour monthly financial recomputation workflow \"regional_sales_dag\" takes over sixteen hours till complete be cause it iterates a cross to hundred international territory partitions sequentially using a single PythonOperator. A sequential architecture underutilizes our distributed Celery work her cluster, leaving hundreds have CPU cores idle across worker nodes while creating a critical bought all neck four end-of-month financial closing deadlines plus reporting schedules. Refactor the sequential workflow at \"regional_sales_dag\" by replacing loops by dynamic task mapping using the expand() method across partition country codes generated by an cup stream med a day to extract task. Configure celery.worker_autoscale to dynamic limits between eight and 32 worker processes upon Kubernetes to ought to matic lee handle parallel task bursts with ought manual cluster intervention. Create a dedicated Airflow execution boundary named \"analytics_worker_pool\" with sixty concurrency slots to prevent partitioned tasks come starving critical operational DAGs and real thyme alerts. Set max_active_tis_per_dag=forty on the DAG definition to control drown stream day to base can neck shun concurrency until all mapped task instances complete with status \"success\"."
+  },
+  {
+    "index": 11356,
+    "raw_asr": "Due ring environmental chamber testing, the embedded medical device reset unpredictably when ambient temp per a sures dropped to -twenty degrees Celsius. Oscilloscope measurements revealed that a external crystal oscillator failed till begin at low temperatures, that wee resolved by adjusting oscillator drive strength red just stirs plus adding ceramic load capacitors upon the PCB."
+  },
+  {
+    "index": 11357,
+    "raw_asr": "My knee hurts while I go up a stairs at home."
+  }
+]

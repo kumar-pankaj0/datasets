@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6137,
+    "raw_asr": "A sofa I ordered at charcoal arrived at beige. a the live tree team already left, plus the label on the box says charcoal, so I believe the warehouse packed the wrong one. I would like a correct colour delivered plus the beige one collected."
+  },
+  {
+    "index": 6138,
+    "raw_asr": "wreck west Cursor till optimize a slow Postgres order fulfillment query that takes 5000 milliseconds till execute throughout 400000 orders at the fulfillment ledger. A query plan generated via EXPLAIN ANALYZE shows that Postgres performs two sequential scans on the shipments index by filtering on status pending plus updated at timestamp by ought an index. Request Cursor to refactor the slow query by re place sing the correlated subquery with a common index expression that joins the customer accounts table by customer ID plus cal cue lates total item counts by employing window funk shuns. Generate an Alembic day to base migration script adding the composite B-tree index on status plus updated at columns. produce that the partial index wear status equals pending to minimize index preserve ridge footprint by forty%. Inform Cursor to verify that Postgres switches come sequential scan to bitmap index scan via write ting six pytest query test cases asserting exit cue shun duration drops below forty milliseconds."
+  },
+  {
+    "index": 6139,
+    "raw_asr": "a AI quality assurance team established an ought to mated prompt benchmarking harness throughout 48 candidate sis them prompts via implementing pairwise LLM-as-a-judge scoring. the prompt development cycle previously suffered come substantial ee val you a shun late at observe plus position bias, because human evaluations took days to grade multi-turn conversations while naive model judges favored whichever response appeared starting in the prompt. The ought to mated ee val you a shun harness jogs pairwise comparisons throughout 80 multi-turn benchmark questions by ee val you eight ing answer quality employing bidirectional position swapping. While a evaluator model grades candidate outputs, the harness averages scores throughout both presentation orders via eliminating position bias, while asserting inter-annotator agreement employing Cohen kappa coefficients. Validation metrics throughout 24 release waves confirmed that ought to mated pairwise ee val you a shun caught 36 prompt regression defects, while compressing our prompt iteration lifecycle from five days down inside four hours."
+  },
+  {
+    "index": 6140,
+    "raw_asr": "I paired with the store ridge engine near to diagnose write stalls inside storage_engine dot pie. Our embedded RocksDB day to base halted incoming telemetry ingestion when background level zero compactions failed to retain pace by burst writes by driving write amplification beyond forty times normal levels, mentoring the engine near to boost write staging area size from 64 megabytes up inside 256 megabytes by averting early memtable stalls instead. We as well evaluated dynamic compaction leveling by adjusting the target file size multiplier throughout 4 store ridge tiers. Guide a mentee to can figure eight background compaction threads via isolating flush jobs from compaction jobs. Lastly, write four fetch tests inside engine_test dot pie simulating 30000 sequential writes per moment. Verify that write late in see percentiles remain below 10 milliseconds throughout 16 worker routines."
+  },
+  {
+    "index": 6141,
+    "raw_asr": "Do rarely forget a credit card payment of 120 dollars on Fry day."
+  },
+  {
+    "index": 6142,
+    "raw_asr": "A eBPF tracepoint program recorded 42,000 socket staging area allocations per moment, by setting switches remaining steady at one,500 per CPU core."
+  },
+  {
+    "index": 6143,
+    "raw_asr": "A RISC-V core missed periodic timer interrupts because a firmware updated MTIMECMP by ought masking the timer interrupt enable bit at the MIE red simply stir. Write 64 till the machine timer red just stir by clearing the interrupt flag bee four reloading the counter."
+  },
+  {
+    "index": 6144,
+    "raw_asr": "Orchestrate multi-agent debate inside consensus_arbitrator dot pie via coordinating independent reasoning workers on intricate code review tasks. a single-agent pipe lane produces hallucinated vulnerability reports while inspecting dis trib you ted sis them architectures, dispatching identical code snippets till three distinct reviewer agents instead. Instruct a peer agents till critique every other's findings via exchanging reasoning logs plus confidence ratings. inform the arbitrator agent till synthesize final conclusions via identifying unanimous points plus ee val you eight ing dissenting is grew meants, rejecting findings supported by fewer than two reviewer agents instead. Write six pytest unit tests validating arbitrator consensus throughout 25 intricate pull wreck wests, plus verify false positive reductions."
+  },
+  {
+    "index": 6145,
+    "raw_asr": "This database infrastructure RFC mandates trans act shun pooling mode in PgBouncer instead of says shun pooling towards our core API services. Transaction pooling reallocates backend server can neck shuns immediately following each transaction block finishes. This design limits total active can neck shuns to Postgres at 200 while serve wing over 3000 client can neck shuns."
+  },
+  {
+    "index": 6146,
+    "raw_asr": "Detailed design proposal towards enhancing k8s MutatingWebhookConfiguration during closed bug ticket on auth token refresh. the current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. via introducing k8s MutatingWebhookConfiguration inside our distributed processing topology, we decouple read operate shuns come write trans act shuns plus guarantee rigid ordering throughout concurrent exit cue shun threads. Starting fetch tests indicate that true place increased via forty percent while fault rates dropped till zero during synthetic spike scenarios. at addition, a modular bound a rye makes it straightforward towards engineers to mock depend in sees and write comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitoring plus day to base migration steps."
+  }
+]

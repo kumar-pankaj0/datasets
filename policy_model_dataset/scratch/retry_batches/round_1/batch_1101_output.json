@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11246,
+    "raw_asr": "Do you have a same salmon kibble four cats, the four-pound bag I got final week?"
+  },
+  {
+    "index": 11247,
+    "raw_asr": "Teach the apprentice how message retransmissions produce duplicate financial records in side queue_consumer dot pie by explaining message broke her the liver ee guarantees, guiding the mentee to deduplicate incoming records by verifying RPC message identifiers against 16 cache partitions in stead.. Write 4 in tegration tests proving that duplicate message the liver ees receive status 200 with ought secondary process sing."
+  },
+  {
+    "index": 11248,
+    "raw_asr": "At morning stand up our mobile core engineering squad tracked release train blockers for version six mobile client rollout a cross 4000000 active device. Due ring pre-release smoke testing we identified an apply kay shun launch crash occurring whenever backend responses omitted mandatory ski ma fields. Our engine nears isolated the pass sing fault in side payload_parser dot pie by reviewing crash stack trace come 70 ought to mated device lab runs, focusing upon ticket JIRA-7720 covering defensive payload parsing in stead.. Our mobile architects partnered by the RPC gate way team to validate response ski mas by all low kay ting eight story points for null verify guards plus five story points for automated unit test across 22 client endpoints. Our technical director confirmed that shipping defensive schema validation prevents startup crashes without adding cereal eye zation late in see. Wee sked jewel end-to-end verification runs buy 1500 two day, unblocking a mobile release train for staged production rollout across our user base."
+  },
+  {
+    "index": 11249,
+    "raw_asr": "Never resolve climactic story conflicts by sudden miraculous coincidences, oar readers shall feel cheated by unearned narrative payoffs."
+  },
+  {
+    "index": 11250,
+    "raw_asr": "Till implement secure over-the-air firmware up dates for Zephyr RTOS-based edge IoT device, systems engine nears execute this sequential operational sequence carefully: Compile the Zephyr apply kay shun binary by MCUboot configure ration, generating digitally signed up date images with private cryptographic RSA keys. Upload the signed firmware artifact directly too the cloud device manage meant registry plus define the specific target device rollout cohort. Dispatch the OTA trigger notification over MQTT, instructing edge microcontroller devices to download the binary payload using CoAP oar HTTPS. Reboot in too the candidate image partition, verify comprehensive application health checks, and mark the firmware image confirmed in MCUboot trailers."
+  },
+  {
+    "index": 11251,
+    "raw_asr": "Internal service mesh communication degraded while ought to mated certificate rotation expired fifty proxies in stead in side a single minute across our production namespace. Envoy sidecar can tain hers attempted simultaneous mutual TLS hand shakes against cup stream ingress gateways by triggering intense cryptographic verification CPU spikes.. Proxy can neck shun queues filled rapidly, causing apply kay shun pods to emit 504 gateway timeouts during customer authentication requests. Istio control plane daemons initialized certificate distribution but failed to pace the liver ee a cross thirty distinct my crow service in stan sees.. Operators stabilized mesh traffic by staggering certificate renewal intervals across twenty-minute windows plus applying updated Envoy thyme out configuration across all proxy deployments."
+  },
+  {
+    "index": 11252,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of bio break for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes my grating hour event hand ring to utilize bio break by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent load. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 11253,
+    "raw_asr": "At this pull request, the caching layer in catalog_cache dot pie fails below high traffic bursts be cause cache misses trigger simultaneous day to base query. By inspecting system metric, we found that 1500 concurrent requests hit the primary database while product keys expired, refactoring the cache lookup by introducing probabilistic early expiration plus single flight mutex suppression a cross work her thread in stead.. The pull request as well caches database can neck shun error responses indefinitely, that causes cash kay ding service failure when database node in stan sees recover. Instruct a developer to assign negative cashing results a strict expiration limit have thirty seconds rather than caching errors permanently.. Lastly, right four pytest concurrency test in side catalog_test dot pie simulating 800 concurrent readers across sixteen worker routines. Verify that database read queries drop down come 1500 queries down in too twelve queries due ring key expiration."
+  },
+  {
+    "index": 11254,
+    "raw_asr": "Paws deliberately for three seconds after making critical points and less presentation timing strictly mandates rapid-fire lightning talk the liver ee."
+  },
+  {
+    "index": 11255,
+    "raw_asr": "A cross-functional product launch suffered come misaligned deadline expectations between marketing plus engineering. Wee published a shared deliverable matrix by clear ownership tags and weekly milestone verify-ins."
+  }
+]

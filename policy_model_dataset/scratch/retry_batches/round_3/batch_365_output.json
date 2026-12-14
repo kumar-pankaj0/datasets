@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7518,
+    "raw_asr": "Due ring cold winter bakery shifts, ambient room temperatures dropped till sixty degrees Fahrenheit, causing dough bulk fermentation times till stall passed ate hours. The head baker built the simple proofing box by a thermostatically controlled heating mat sustaining 78 degrees Fahrenheit, that restored predictable four-hour bulk fermentation waves throughout all sourdough batches."
+  },
+  {
+    "index": 7519,
+    "raw_asr": "Before a interview on Thursday, I want to practice talking about our final job plus why I want to shift fields. I also require to inspect up the company's hours plus what there actually do. I printed our resume, plus I am going till pick the clean shirt tonight. I should also leave early because a bus are slow at the morning."
+  },
+  {
+    "index": 7520,
+    "raw_asr": "The sis them prompt engineering group improved agent in struct shun grounding via replacing static hardcoded prompt demonstrations by dynamic few-shot example selection. Previously the sis them prompt included six fixed code transformation examples, that consumed 8192 tokens upon every inference contact regardless of weather the user prompt related till database migrations, frontend layouts, or backend endpoints. The prompt architects developed an example selector into dynamic_fewshot dot pie, that embeds incoming user queries plus queries the curated bank of 120 verified prompt-completion pairs. While a model compiler builds a agent prompt, a selector identifies the top three semantically closest task demonstrations via computing cosine similarity scores, ranking can did date examples via prioritizing matching programming language tags instead. Inform Claude to measure prompt token reserves throughout sixty diverse engineering tasks, plus write five pytest test cases verifying which dynamic demonstrations match target domain syntax without exceeding allocated token limits."
+  },
+  {
+    "index": 7521,
+    "raw_asr": "A automated container vulnerability scanner flagged twenty critical CVEs at legacy base images which might rarely be updated immediately by ought breaking legacy apply kay shun dependencies. We mitigated a exposure via attaching restrictive AppArmor profiles block king execution of the vulnerable binaries plus enforcing network policies which restricted container egress flow strictly till internal database endpoints."
+  },
+  {
+    "index": 7523,
+    "raw_asr": "I placed an order this morning towards the desk chair, yet I picked the wrong color. It are graphite, plus I wanted the sand one. May you cancel it plus let me reorder a same chair in sand, or simply shift the color bee four it ships? A order number are 558213."
+  },
+  {
+    "index": 7524,
+    "raw_asr": "Our suitcase didn't come out at a baggage demand at Rome, plus the desk said it might be upon the next flight. There gave me a form, yet I don't possess a phone number towards the courier. Can you locate out when it shall arrive?"
+  },
+  {
+    "index": 7525,
+    "raw_asr": "Resolve Postgres operating staging area pressure via draining 15 idle transaction says shuns."
+  },
+  {
+    "index": 7526,
+    "raw_asr": "The internal service mesh experienced widespread communication breakdowns while inter service wreck wests failed throughout 32 backend microservices wear API gateways returned status 502 plus status 503. We analyzed Envoy proxy can neck shun traces wear mutual TLS handshakes aborted by certificate very fie kay shun alerts. A primary trigger were an expired intermediate certificate authority certificate which was omitted come the automated certificate renewal pipe lane. We inspected sir vice mesh proxy logs into mesh_tls.log wear 64 proxy sidecars rejected cup stream endpoints, inspecting certificate rotation can figure a shuns into cert_manager dot yam el instead. Configure a certificate renewal threshold via setting 24 hours on cluster node one. Write seven inside the renewal retry schedule on mesh node six. A underlying defect were hardcoded leaf certificate validation paths into legacy sidecar injection templates which bypassed ought to mated secret sync jobs. Following issuing updated X.509 certificate bundles plus restarting proxy instances, the service mesh handled 20000 authenticated calls per moment throughout forty class stirs without handshake failures or authorization faults."
+  },
+  {
+    "index": 7529,
+    "raw_asr": "Detailed design proposal towards enhancing contrastive loss due ring merged payment gait way webhook handler pr. The current implementation relies upon monolithic condition synchronization, that creates severe contention during peak customer activity. Via introducing contrastive loss inside our distributed processing topology, we decouple read operations from write transactions plus guarantee rigid ordering throughout concurrent execution threads. Starting fetch tests indicate which throughput increased by forty percent while fault rates dropped to none during synthetic spike scenarios. At addition, the modular boundary makes it straightforward towards engineers till mock dependencies and right comprehensive unit tests. We invite feedback come a platform engineering team regarding operational monitor ring plus database migration steps."
+  },
+  {
+    "index": 7532,
+    "raw_asr": "Till optimize Linux kernel network performance towards ultra low-latency monetary trading systems, tune these core parameters throughout each host interfaces:. Assign net.ipv4.tcp_low_latency = one till bypass fair queueing delays throughout operating system network interfaces and lower frame processing overhead. Boost net.core.rmem_max to 16MB towards larger socket receive buffers below high volume burst flow can dish shuns throughout active network connections. Disable net.ipv4.tcp_slow_start_after_idle till sustain tall congestion windows throughout established long-lived connections without throttling throughput."
+  }
+]

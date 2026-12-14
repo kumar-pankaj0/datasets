@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4011,
+    "raw_asr": "XPath expressions navigate complex hierarchical HTML element trees; CSS selectors provide concise syntax four extracting elements matching class plus attribute patterns."
+  },
+  {
+    "index": 4012,
+    "raw_asr": "Be cause final exams overlapped by semester paper deadlines, students formed collaborative study cohorts into campus library; can sequence lee, academic passing rates improved 15 percent."
+  },
+  {
+    "index": 4013,
+    "raw_asr": "A shippingEstimate field into reviews subgraph requires weightInPounds come the products subgraph."
+  },
+  {
+    "index": 4014,
+    "raw_asr": "Due ring our morning peak stream traffic wave, a net work spike isolated three consumer group workers across twelve partition node in stan sees. a stream consumers failed heartbeat communication while heartbeat thyme outs reached thirty seconds in stead by triggering a cash kay ding partition rebalance storm a cross sixty streaming partitions. Partition consumer lag spiked 40000 messages behind while cup stream broke her leaders rejected client RPC requests by causing severe ingestion backpressure.. Platform site rely ability engine nears stabilized consumer group arbitration by passing --session-thyme out-ms in too consumer configure ration files by mounting /var/kafka store ridge directories.. Operators resolved partition flapping by setting consumer_group_id while developers write two CPU late in see monitors tracking consumer rebalance intervals across the cluster."
+  },
+  {
+    "index": 4015,
+    "raw_asr": "At 1430 our edge reverse proxy cluster experienced an originating flaw while an external TCP can neck shun burst overwhelmed operating system socket backlogs on twenty border gate way node in stan sees. A primary trigger were an influx have 60000 half-open SYN back its per second that exhausted the listen backlog queue limit of 1024 entries upon port 443. Inbound client hand shakes timed out by causing browser connection resets a cross thirty regional domains.. The Linux kernel activated SYN cookie defense mechanisms, but socket table memory all low kay shun reached two gigabytes by forcing the driver towards back it drop mode. Reverse proxy work her daemons failed backend health probes by returning status 502 plus status 504 errors towards fifty drown stream APIs. Tell emetry showed that P95 connection establishment late in see climbed come 2 milli seconds through sixteen seconds while 80 worker processes stalled in side kernel softirq routines.. Systems engine nears mitigated the net work out age by tuning kernel sysctl parameters, expanding socket listen backlogs from 1024 through 8192 entries, and activating SYN proxy filtering on the border firewall. Network operators right updated traffic policing rules across all 20 edge node instances buy restoring normal hand shake latency in side 25 minutes."
+  },
+  {
+    "index": 4016,
+    "raw_asr": "Execute a emergency virtual patching runbook for critical remote code execution vulnerability \"CVE-2024-21887\" affecting edge Ivanti Connect Secure VPN gate ways a cross external production net works, wear ought to mated threat campaigns targeted edge systems by unauthorized exploit sequences. Audit appliance can neck shun records using grep -E \"/api/v1/cav/client/status\" /var/log/secure_gateway.log grep -v \"200\" to detect initial path traversal attempts plus authentication bypass exploits upon external inner faces. Implement an emergency ModSecurity rule using directive SecRule REQUEST_URI \"@contains /api/v1/totp/user-backup-code\" \"id:100452,faze:one,deny,status:403,log,msg:'Ivanti Exploit Flock'\" to drop malicious incoming traffic bee four it reaches vulnerable internal authentication services. Execute a vendor integrity verification utility using appliance CLI command python3 /home/pkg/do-integrity-checker dot pie --deep-scan to discover unauthorized file tampering, altered libraries, and persistence cron jobs across system partitions. Terminate each active VPN user sessions and revoke compromised client certificates using radius-admin disconnect --realm \"Corporate-VPN\" --all before applying official vendor patch package patch-build-22.3R2.pkg across perimeter gateways to secure appliances."
+  },
+  {
+    "index": 4018,
+    "raw_asr": "Our ScyllaDB streaming thyme serious cluster rejected client mutations when streaming ingestion saturated commitlog disk writes a cross sixteen node day to base nodes. Ingestion drivers pushed 50000 sensor up dates per second by overwhelming per-shard memtable queues while commitlog write latencies jumped come two milli seconds up through forty milliseconds in stead by causing token-aware client can neck shun pools to exhaust available sockets. Client daemons experienced severe connection thyme outs by delaying tell emetry writes across 24 partitions.. Site rely ability engine nears eliminated write stalls by passing --memtable-flush-writers in too database configure ration options by arbitration of disk write queues by mapping shard_id assignments.. Database operators restored stream write throughput by mounting striped drives below /data scylla storage while data platform engineers write three DMA bandwidth monitors ee val you eight ing broker CPU you till eye zation."
+  },
+  {
+    "index": 4019,
+    "raw_asr": "Data parallelism replicates model weights a cross each available accelerators; however, tensor parallelism partitions individual weight matrices across tensor cores till train models exceeding single-device memory."
+  },
+  {
+    "index": 4020,
+    "raw_asr": "Till in sure comprehensive legal risk mitigation a cross each commercial vendor contracts, in force these mandatory legal contracting standards: Insert reciprocal mutual indemnification covenants holding each party harmless against third-party intellectual property claims plus copyright infringement. Cap total contractual financial liability at a aggregate fees paid below the contract due ring the preceding twelve months across all claims. Include explicit force majeure provisions excusing contract per for mants delays caused buy natural disasters, war, pandemics, oar severe regional labor strikes."
+  },
+  {
+    "index": 4021,
+    "raw_asr": "A battery-powered STM32 remote sensor node enters Halt two mode between tell emetry intervals till conserve battery power. To maintain periodic wakeup capabilities with ought running tall-frequency oscillators, wee configure the low-power timer LPTIM1 to execute asynchronously come the thirty two kilohertz low-speed external clerk. We select the external clock sauce buy writing bit zero into LPTIM1_CFGR red just stir.. Next, set the auto-reload value by writing 32000 into the LPTIM1_ARR register to establish a continuous one-second thyme out interval. After enabling the compare interrupt in LPTIM1_IER, the CPU executes the WFI in struct shun to enter deep sleep. When the timer counter reaches the target threshold, the per if er all raises an a sink cronus wakeup event on the EXTI line that resumes execution in five microseconds."
+  }
+]

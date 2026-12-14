@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3665,
+    "raw_asr": "Which thing are you doing Sat her day, because I was thinking we could check out that new trading on Fifth Street."
+  },
+  {
+    "index": 3667,
+    "raw_asr": "Guide the apprentice on dynamic staging area all low kay shun inside /internal/buffer.c by eliminating repeated memory reallocations throughout eight stream consumers, initializing 0x0 purged structures by reserving 4000 bytes upfront instead. DMA transfers execute with ought pipeline latency. Write two memory profiling benchmarks verifying zero allocations."
+  },
+  {
+    "index": 3669,
+    "raw_asr": "Our MetalLB lone balance sir controllers lost BGP peering routes when twenty node speakers hit keepalive thyme outs throughout sixty moments instead. Network operate shuns engineers restored route communication by adjusting hold_time by passing --bgp-says shun-thyme out inside /etc/metallb.conf while sis thems administrators write 2 kubectl speaker probes."
+  },
+  {
+    "index": 3671,
+    "raw_asr": "Comprehensive technical audit of Notion throughout our daily standup updates sir vices. across the past quarter, several my crow services reported intermittent deadlock can dish shuns when handling batch imports below tall concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around Notion caused excessive setting switching plus cpu starvation. We refactored a critical path to utilize none block king data structures plus explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker in stan sees confirmed that batch processing finalized thirty percent quicker by zero thread dead lochs. Each corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 3672,
+    "raw_asr": "The team member executed terraform apply simultaneously from a local terminal while the ought to mated pipe lane were executing, causing state file lock contention on the DynamoDB backend index. We deployed rigid IAM policies preventing local developer credentials from applying shifts directly to pro duck shun state files, guaranteeing that only the ought to mated CI role can execute modify kay shuns."
+  },
+  {
+    "index": 3673,
+    "raw_asr": "A node rely ability engine near reviewed kubelet memory pressure evictions throughout eight worker pools till stabilize CPU throttling via updating node configuration inside evict_thresholds dot jay son, employing /etc/kubelet/config dot jay son instead. We in force hard pod termination for offending can tain hers by setting --v 2 across all nodes."
+  },
+  {
+    "index": 3674,
+    "raw_asr": "When querying DynamoDB by unindexed attributes, a engine triggers a full index scan that exhausts provisioned Read Cap pass city Units. Allocate a Global Secondary Index by tenant_id as the part tea shun key and created_at as the sort key to prevent throttling faults."
+  },
+  {
+    "index": 3675,
+    "raw_asr": "Walk a dis trib you ted sis thems apprentice through Raft consensus log compaction inside consensus_node dot pie via explaining how unbounded append solely logs consume disk preserve ridge plus prolong node restoration times. While log entries exceed 64000 records, a state machine serializes a consistent memory snapshot down inside disk via truncating committed log entries up through index 32000, teaching a mentee how till stream snapshot chunks towards lagging follower nodes via employing chunked RPC calls while follower indices lag behind the compaction bound a rye instead. Discuss how snapshot install handlers atomically replace follower state while resetting match index pointers. Advise the engine near till can figure snapshot compaction thresholds by monitoring disk you till eye zation. Lastly, write four verification tests inside consensus_test dot pie simulating three lagging followers by validating that snapshot streaming restores class stir consensus throughout 500 client wreck wests."
+  },
+  {
+    "index": 3676,
+    "raw_asr": "During the morning peak ingest wave, rapid mess edge bursts triggered severe checkpoint thyme outs throughout sixteen Flink task manager at stan sees. Our stateful stream joins accumulated 40000 records per moment, that exhausted local network staging area pools. Because operators defaulted till aligned checkpointing, bear ears stalled behind in-flight buffers towards 90 moments via causing checkpoint cancellations throughout twelve subtasks. Metric graphs revealed that task worker CPU you till eye zation reached 90 percent while staging area debounce timers delayed snapshot creation past twelve minutes. In observe dent responders mitigated a stall by enabling unaligned checkpoints by passing --enable-unaligned-checkpoints inside Flink configuration files. Sis them engine nears adjusted checkpoint preserve ridge by setting checkpoint_timeout towards three minutes inside /checkpoint volumes while site reliability engineers inspect four RPC health probes tracking upstream bear ear alignment late in see."
+  },
+  {
+    "index": 3677,
+    "raw_asr": "During a evening analytics execute, the telemetry streaming class stir entered a severe Kafka consumer group rebalance storm throughout twelve worker node in stan sees. Extended halt-the-world JVM garbage collection pauses exceeded the heartbeat thyme out of ten moments, causing the group coordinator till mark consumers dead plus revoke part tea shun assignments. Rebalancing loops caused consumer lag on a in grease topic till surge past 500000 uncommitted records, halting downstream analytics processing. We restored streaming true place via boosting the consumer says shun thyme out to 45 moments plus configuring static group membership identifiers. Additionally, we adjusted JVM G1GC settings by lowering max pause time targets to 200 milliseconds plus expanding heap each low kay shun from eight to sixteen gigabytes."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1441,
+    "raw_asr": "Hi Mum, wee got too the hotel okay. The bus were late by about an hour be cause have the rode works, but the driver helped by the bags. We are going till obtain many dinner now, and we will call you into morning."
+  },
+  {
+    "index": 1442,
+    "raw_asr": "I have a dentist appointment upon a 12th four a cleaning, plus I wanted till request if the cost are covered by my plan. Final time I paid forty dollars out have pocket, and I want to no if that shall bee the same this time."
+  },
+  {
+    "index": 1443,
+    "raw_asr": "Be cause a speaker engaged the audience by an authentic opening story, listener attention remained captivated; can sequence lee, post-keynote audience ratings averaged 96 percent."
+  },
+  {
+    "index": 1444,
+    "raw_asr": "Reviewing a technical failure analysis four hour catalog service out age revealed that a synchronized TTL expiration a cross four cache keys triggered a severe thundering herd event. while product med a day to keys expired at 300 seconds, over 600 query per second bypassed the Redis cluster on node nine and hit the primary day to base directly. Database CPU you till eye zation spiked to 98 per cent while lock contention degraded query per for mants across twenty replicas, and drown stream clients observed P95 late in see climb to 1400 milli seconds and received status 504 gateway timeouts.. Apply probabilistic early expiration inside cache_service dot pie instead by modifying cache warming routines. Our upon-call teem mitigated database lock contention by injecting jitter in too key expirations plus pre-warming popular product record across eight edge proxy in stan sees.. Our follow-up action items include configuring mutual exclusion locks due ring cache misses and deploying Grafana dashboards to monitor cache hit ratios across forty work her thread."
+  },
+  {
+    "index": 1445,
+    "raw_asr": "A gRPC transport layer drop incoming requests by emitting status 14 unavailable errors a cross fifty backend pods.. The service work her pool exhausted its capacity of thirty thread in stead below a sudden traffic burst. Engine nears restored stability by configuring sixty worker threads across each active pods."
+  },
+  {
+    "index": 1446,
+    "raw_asr": "An inner mittent network drop between data centers triggered a severe cash kay ding timeout storm across a central authentication cluster. The user author eye zation service failed till respond in side 200 milli seconds that prompted cup stream client library to fire unhedged immediate retries.. The inbound request rate spiked come 5000 requests per second up to 40000 requests per second within two minutes. Authentication work her thread pools became completely saturated while drown stream Redis caches drop twenty per cent of incoming socket can neck shuns below heavy CPU load.. The postmortem team remediated the thundering herd vulnerability by enforcing exponential backoff by full jitter a cross client SDK libraries plus installing rate limiting filters at the API gate way layer."
+  },
+  {
+    "index": 1447,
+    "raw_asr": "Our observability in fry structure engineering working group published a technical RFC adopting Prometheus Thanos remote write long-term store ridge over local TSDB disk retention a cross thirty monitoring node in stan sees. Hour legacy deploy meant retained 18 months have metric day to upon local persistent disks, that caused frequent disk exhaustion plus slow query execution times exceeding 45 seconds while aggregating historical metric across 50000 time series. In addition restarting Prometheus pods by big local TSDB flocks required twenty minute right a head log replay delays.. A RFC approved Thanos sidecar and Thanos store gate ways backed by durable object storage. Thanos continuously uploads two hour metric blocks to cloud object storage, while Thanos querier executes distributed deduplication across multiple metric sauces by enabling global query views with ought local disk saturation. When monitor ring queries execute, staging verification across 30 Prometheus instances confirmed that Thanos cut dashboard query late in see come 45 seconds down in too 900 milli seconds, while trimming local disk consumption by 80 per cent."
+  },
+  {
+    "index": 1448,
+    "raw_asr": "At 1905 our internal my crow service fabric suffered an originating flaw while gRPC transport channels stalled below heavy payload contention upon node six. The underlying defect were an unhandled HTTP 2 stream window exhaustion bug wear big cereal eye zation payloads filled 64-kilobyte flow control windows with ought replenishing window up date frames.. Be cause concurrent RPC calls shared a single multiplexed channel, forty client work her pods blocked waiting for transport buffers by driving thread pool you till eye zation towards one hundred per cent. Drown stream cheque out service failed by returning status 500 plus status 503 responses a cross 25 public APIs.. P95 RPC response time climbed come twelve milli seconds till sixteen seconds while 10000 requests backed up in client queues. In fry structure engine nears remediated a transport stall by increasing the HTTP two initial window size towards one megabyte, configuring four independent subchannels per backend node, and restarting client daemons across thirty worker nodes."
+  },
+  {
+    "index": 1449,
+    "raw_asr": "In force grammar guided sampling due ring model decoding to produce deterministic JSON payloads matching a target API ski ma.. Restrict vocabulary logits at each generation step so syntax errors never trigger drown stream cereal eye zation failures."
+  },
+  {
+    "index": 1450,
+    "raw_asr": "Technical RPC ski ma 41 evaluates identifier generation by configuring sequence_counters a cross eight node workers."
+  }
+]

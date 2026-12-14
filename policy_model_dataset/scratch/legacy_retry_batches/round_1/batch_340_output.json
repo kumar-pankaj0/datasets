@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7758,
+    "raw_asr": "our storage infrastructure squad diagnosed persistent volume snapshot time outs across 15 data base work loads by reviewing csi_snapshot.log. The CSI snapshot controller failed too cut consistent volume snapshots be cause the underlying Ceph block pool IO latency spiked above 1500 milliseconds due ring concurrent backup tasks. We inspected volume attachment states inside /var/log/csi.json, switch in too storage_quota.yaml instead too evaluate snapshot class parameters. state full work loads encountered persistent volume claim bind in delays across six storage name spaces... Stabilizing dynamic volume operations four state full applications, we executed kube control apply --file name snapshot_class.yaml by set in deletionPolicy too Retain. We restricted concurrent volume snapshot creation across eight storage pools, configuring volume snapshot time out limits too synchronize storage lease locks across four storage controllers."
+  },
+  {
+    "index": 7760,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving pipe line parallelism PP size two in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in pipe line parallelism PP size two inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four pipe line parallelism PP size two, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 7761,
+    "raw_asr": "Detailed design proposal four improve in retro action item due ring completed performance profile in on read is cache keys... our current implementation relies on monolithic state synchronization, which creates severe contention due ring peak customer activity. By introducing retro action item in too our distributed process in topology, we decouple read operations from right transactions and insure strict ordering across concurrent execution threads... Initial load tests indicate that through put increased by forty percent while error rates dropped too zero due ring synthetic spike scenarios. In addition, the modular boundary makes it straightforward four engineers too mock dependencies and right comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitor in and data base migration steps."
+  },
+  {
+    "index": 7765,
+    "raw_asr": "in too debrief session, we evaluated the candidate on designing a real time collaborative doc you meant editor. a candidate demonstrated excellent architectural judgment by contrasting operational transformation against conflict-free replicated data types. Candidate selected operation-based CRDTs too allow peer-too-peer state merge in with out relying on a centralized sequencing coordinator, noting that the candidate initially struggled too explain tombstone garbage collection four deleted characters instead... The candidate detailed the networking layer by utilizing persistent WebSocket connections terminated at a fleet of twenty edge proxy servers. Explain how the candidate managed socket state by storing room membership inside Redis sets and utilizing Redis pub/sub too broadcast character insertions across 50000 active user sessions... Finally, the candidate formulated a durable persistence strategy by capturing doc you meant snapshots every one hundred doc you meant edits, and righting delta logs too object storage. Candidate demonstrated deep comprehension of vector clocks an causal ordering across distributed nodes. Overall, the candidate performed exceptionally well and exceeds the bar from senior soft ware engineer position."
+  },
+  {
+    "index": 7766,
+    "raw_asr": "our Redpanda stream cluster encountered segment upload time outs when cloud tiering saturated network band width across sixteen node brokers... Engineers stabilized archive communication by pass in --cloud-storage-max-connections in too broker configuration parameters by track in segment_id offsets while operators weight 400 seconds instead too deduplicate archived manifests before clearing C P U queues."
+  },
+  {
+    "index": 7769,
+    "raw_asr": "In systems architecture mentoring sessions, walk engineers through tri-color marking algorithms too demystify concurrent garbage collection. Objects start marked white, meaning unvisited. Gray objects have been visited but retain white references, an black objects have no outgoing white pointers... due ring concurrent marking, the application mutator continues run in and modifying object references by creating edges from black objects too white objects, which risks sweeping live data. The collector deploys a right barrier that intercepts reference modifications and colors modified targets gray, using a SATB right barrier four incremental update instead... Explaining right barrier overhead clarifies why concurrent collectors trade slight C P U through put penalties too keep stop-the-world pauses below one millisecond across 32 gigabytes of live heap."
+  },
+  {
+    "index": 7772,
+    "raw_asr": "Trunk-based develop meant requires small frequent code integrations by automated tests; however, GitFlow utilizes long-lived feature branches that often result in complex merge conflicts."
+  },
+  {
+    "index": 7777,
+    "raw_asr": "Check a logs four rotary position embedding RoPE too see why the connection dropped earlier too day."
+  },
+  {
+    "index": 7784,
+    "raw_asr": "due ring peak morning trading the A P I gate weigh registered over 400 failed requests per second with 504 gate weigh time out errors. The core account balance micro service exhausted it's thread pool of one hundred workers be cause downstream ledger data base calls stalled on row locks... Incoming requests accumulated in too servlet queue until worker pods ran out of native thread handles. The resulting connection backlog propagated upstream in too edge reverse proxies which dropped client connections after five seconds of inactivity... The incident team stabilized the micro service by restricting incoming connection concurrency too fifty active sessions and enabling immediate circuit breaker sheds four downstream ledger operations."
+  },
+  {
+    "index": 7786,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of screen share invite four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize screen share invite with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  }
+]

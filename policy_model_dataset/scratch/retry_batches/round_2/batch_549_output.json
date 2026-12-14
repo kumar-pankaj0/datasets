@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6329,
+    "raw_asr": "a platform architecture team published an RFC defining the transactional outbox pattern throughout the order processing our crow sir vices. Dual-write ting directly to both the Postgres day to base plus Kafka brokers created dual-write inconsistencies whenever network part tea shuns caused Kafka publish calls to fail following day to base commits succeeded. The RFC evaluated day to base polling workers against Debezium shift data capture. The legacy polling worker scanned the outbox index every 200 milliseconds employing relational select queries, that created index lock contention and consumed 25% of day to base CPU cap pass city. A team selected Debezium to stream committed events directly come the Postgres right a head log inside Kafka topics. This CDC design eliminated day to base query polling overhead completely, guaranteed at-least-once mess edge the live tree, and reduced end-to-end event propagation late at observe from 350 milliseconds down to 15 milliseconds."
+  },
+  {
+    "index": 6330,
+    "raw_asr": "Because tall-interest credit card balances compounded monthly interest fees, we applied a debt-avalanche method; may sequence lee, total debt were eliminated eighteen months ahead of sked jewel."
+  },
+  {
+    "index": 6332,
+    "raw_asr": "Calibrate a brown-out detector voltage threshold via write ting four instead inside the power control red simply stir towards battery operated sensor nodes. A power management unit executes a reset sequence via asserting the brown-out interrupt flag."
+  },
+  {
+    "index": 6334,
+    "raw_asr": "Our sprint retrospective identified pull wreck west review delays as our main a live tree bought each neck via tracking average merge late at observe, targeting a 24 hour review window instead. Monitor four flaky CI/CD staging tests inside retro_summary.md towards the neck sprint."
+  },
+  {
+    "index": 6335,
+    "raw_asr": "request the coding assistant to write a concurrent goroutine worker pool inside our pipe lane sir vice. The pool must setup 32 worker goroutines consuming ingestion payloads from a buffered job track by cap pass city assign to 256. Every worker should execute the continuous select loop listening on the incoming job track, a setting cancellation track, plus a rate-limiting ticker channel via checking ticker ticks every ten milliseconds. Can figure worker lifecycle hand ring so when the setting cancellation signal fires, workers stop accepting fresh tasks, drain remaining buffered jobs up to a grace period of five moments, plus terminate cleanly by calling done on a sync.WaitGroup sink row nigh zation. Handle batch processing failures by forwarding fault in stan sees to a dedicated error channel with 32 staging area slots without blocking worker exit cue shun."
+  },
+  {
+    "index": 6336,
+    "raw_asr": "Technical RFC 72 reviews Envoy sidecar proxies against Cilium eBPF mesh route king towards sir vice communication, selecting Cilium eBPF routing instead. Cilium kernel hooks filter RPC flow inside mesh_router modules throughout 48 node in stan sees via eliminating sidecar memory each low kay shun."
+  },
+  {
+    "index": 6337,
+    "raw_asr": "When navigating our service architecture, place core business reasoning inside domain handlers while isolating day till base per sis tents logic into separate repository modules. We isolate raw database queries by employing prepared statements throughout each trans act shun setting."
+  },
+  {
+    "index": 6338,
+    "raw_asr": "Our initial day is Monday the 6th, plus the manager said to arrive at eight:thirty because there is a short orientation bee four the shift. She said to utilize the staff entrance on the side of the bill ding plus request towards Luis at the front desk. He will provide me a badge plus a locker."
+  },
+  {
+    "index": 6339,
+    "raw_asr": "article-mortem analysis regarding yes stir day's Sev-one at observe dent involving 451 Unavailable towards Legal Reasons in daily standup updates. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs was stalling throughout multiple availability zones. route cause investigation revealed that a configuration shift in 451 Unavailable For Legal Reasons inadvertently lowered the may neck shun retain a life timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests for socket thyme outs, updating documentation for 451 Unavailable For Legal Reasons, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 6341,
+    "raw_asr": "a prompt ee val you a shun team investigated inconsistent scoring patterns inside judge_evaluator dot pie while comparing ought to mated judge outputs against human ratings. A evaluator graded prompt outputs throughout five rubrics on a scale come one through five, but judge ratings diverged significantly throughout 32 candidate prompts. Till address this grading drift, we tightened rubric definitions via embedding few-shot calibration exemplars inside a judge sis them prompt. The evaluator cal cue lates inter-annotator consistency employing Cohen kappa metrics by comparing model ratings against expert annotations across one hundred ee val you a shun jogs. Via enforcing explicit chain of thought rationales bee four scoring, a evaluator improved agreement metrics substantially. The calibrated judge pipe lane reached consistent alignment towards four independent evaluators by ought score saturation or grading variance."
+  }
+]

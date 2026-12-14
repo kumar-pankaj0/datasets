@@ -1,0 +1,42 @@
+[
+  {
+    "index": 13069,
+    "raw_asr": "The enterprise platform data architecture group released the technical design dock you meant addressing day to base scalability throughout 5000 multi-tenant organizations. The starting prototype assigned dedicated PostgreSQL ski mas per tenant organization. However, sustaining 5000 ski mas triggered severe metadata loch contention during routine index schema migrations, while idle connection memory pulls consumed 24 gigabytes of host RAM. The design document established a tenant-keyed sharding strategy employing Citus distributed tables by hash partitioning throughout sixteen worker note instances. Each core tables include the mandatory 64-bit tenant identifier column, routing queries across dis trib you ted query planners which eliminate cross-shard joins. Staging fetch simulations showed which co-locating tenant data throughout 32 distributed shards reduced migration execution time from four hours down to twelve moments, while sustaining rigid data isolation across enterprise tenants."
+  },
+  {
+    "index": 13070,
+    "raw_asr": "Recalculate dynamic attention key-value caches into kv_cache dot pie via compressing token representations throughout ten attention layers, employing sixteen attention heads instead by discarding redundant setting activations. Pin static sis them prompt embeddings via locking shared prefix buffers throughout host CPU mem a rye pages. Right five unit tests measuring prefix lookup speedups."
+  },
+  {
+    "index": 13073,
+    "raw_asr": "The asynchronous task processing pipeline accumulated 60000 queued jobs following worker processes crashed during rolling deployment throughout twenty note instances instead. Deserialization ex sip shuns into task_worker dot pie triggered repeated crash loops throughout forty worker containers. Job dispatch latency jumped from 1 moment up across 1200 moments by causing payment processing timeouts throughout twelve services. Incident responders unblocked cue initialization via rolling back a worker container picture by passing --concurrency inside worker daemon configuration files. Platform engineers drained poisoned tasks into /var/log while reliability engineers right two asyncio cue backlog probes tracking CPU fetch."
+  },
+  {
+    "index": 13074,
+    "raw_asr": "While distributed SQL transactions fail by transaction retry fault codes, inspect application transaction retry reasoning. Weather apply kay shun code lacks automatic retry loops, deploy exponential backoff retry wrappers till handle optimistic concurrency aborts transparently."
+  },
+  {
+    "index": 13077,
+    "raw_asr": "Looking at pull wreck west 735, a order fulfillment cheque out transaction executes below read committed isolation. Concurrent order placement workflows may introduce phantom reads while too workers deduct stock come inventory rows simultaneously, leading till negative quantity balances. Please elevate a transaction isolation level till serializable, or acquire an explicit select towards update write loch during inventory balance cheques. Holding a right loch until transaction commit guarantees sequential deduction throughout competing customer orders. At addition, please wrap a retry reasoning by exponential backoff when serialization conflict status 409 occurs. We should log cereal eyed conflict counts throughout the telemetry dashboard."
+  },
+  {
+    "index": 13078,
+    "raw_asr": "Recalculate a sprint velocity via setting sprint_quota till six async tasks."
+  },
+  {
+    "index": 13079,
+    "raw_asr": "The database reliability RFC evaluated can neck shun pooling strategies towards sixty backend microservices, selecting transaction pooling into PgBouncer instead. Transaction pooling reuses existing connections immediately following every transaction completes via lowering active database backend processes from 800 down inside 140."
+  },
+  {
+    "index": 13085,
+    "raw_asr": "Request Aider to deploy an in-memory token bucket rate limiter class by forty capacity and eight refill tokens. Right four pytest unit tests verifying which burst calls succeed plus excess requests raise quota exceeded exceptions."
+  },
+  {
+    "index": 13086,
+    "raw_asr": "A iOS app crashed on startup following updating a SQLite database schema do to a missing migration block. We deployed an ought to mated database migration plan plus verified upgrade tests throughout test devices."
+  },
+  {
+    "index": 13087,
+    "raw_asr": "Production Kubernetes control plane operations stalled when the distributed consensus cluster experienced severe leader flapping following three note controllers lost Raft heartbeats throughout 45 moments instead. Background snapshot compaction saturated physical disk banned with via driving disk right latency passed 120 milliseconds. Kube api server instances lost cluster consensus by causing kubectl resource mutations till fail by status 500 faults across sixty worker notes. Platform engineers stabilized class stir communication via raising heartbeat_interval_ms towards 500 milliseconds by passing --election-thyme out inside consensus daemon configuration files while sis thems engineers inspect store ridge telemetry inside /proc by logging two disk latency monitors."
+  }
+]

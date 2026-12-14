@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3373,
+    "raw_asr": "A support ticket cue surged passed 300 unresolved tickets on Monday morning. We redeployed four technical specialists to a priority queue plus purged the backlog via three:00 in the afternoon."
+  },
+  {
+    "index": 3376,
+    "raw_asr": "Configure STM32 Timer three encoder interface via setting a slave mode control register till mode 3. This counts edges on both track one plus channel 2 by doubling angular rez a loo shun towards calibrating motor position."
+  },
+  {
+    "index": 3377,
+    "raw_asr": "The enterprise data architecture board drafted an RFC ee val you eight ing Apache Pulsar against Apache Kafka towards long-term event retention throughout forty event topics. Kafka coupled compute plus storage, requiring expensive local NVMe disk expansion throughout twenty broker note instances till retain thirty days of raw audit events, elevating infrastructure costs over 60000 dollars monthly. A RFC selected Apache Pulsar because its decoupled architecture separates stateless brokers come BookKeeper store ridge note instances plus natively offloads cold ledger segments till Amazon S3 object store ridge. Brokers retain solely recent topic partitions upon local disks while background workers stream inactive ledgers till tiered cloud store ridge. Staging benchmarks streaming 30000 messages per moment verified which Pulsar offloaded ten gigabytes of ledger data per hour till cloud store ridge via cutting broker disk utilization by 70% while protecting twelve-millisecond read latency towards active subscribers."
+  },
+  {
+    "index": 3378,
+    "raw_asr": "Variational Quantum Eigensolvers optimize parameterized quantum circuits employing classical gradient descent; however, Quantum Faze Estimation supplies exact eigenvalue calculations, requiring fault-tolerant profound quantum circuits."
+  },
+  {
+    "index": 3379,
+    "raw_asr": "A vegetable garden showed severe aphid infestations throughout sweet pepper plants. We introduced predatory beneficial ladybugs plus sprayed dilute neem oil solution due ring evening hours."
+  },
+  {
+    "index": 3380,
+    "raw_asr": "The enterprise AI security team developed the multi-tier guardrail inspection gait way via enforcing deterministic policy cheques ahead of upstream model inference. Previously the application forwarded external customer inputs direct lee till downstream language models, that exposed internal sis them instructions during three adversarial red team penetration tests. The security architects built the pipe lane filter into guardrail_gateway dot pie, that screens incoming prompts against known prompt injection vectors via ee val you eight ing semantic embedding distances against an adversarial jailbreak taxonomy. While a guardrail gateway detects a suspicious prompt token pattern, it flocks wreck west dispatch plus returns a standardized policy violation status code via averting untrusted execution, auditing model outputs by verifying which generated answers contain zero masked API credentials instead. Inform Aider to benchmark guardrail throughput via processing 80 adversarial prompt samples throughout 10 attack categories, plus write five pytest unit tests verifying none bypass vulnerabilities."
+  },
+  {
+    "index": 3383,
+    "raw_asr": "At morning standup the search squad addressed index allocation thrashing throughout eight note instances during CPU spikes via adjusting shard limits into index_coordinator dot pie, assigning ticket JIRA-5512 instead. Setup 20 background restoration workers to restore cluster health."
+  },
+  {
+    "index": 3385,
+    "raw_asr": "ERC-twenty defines standard inner faces towards fungible token trans furs; ERC-721 standardizes non-fungible token ownership plus metadata attributes."
+  },
+  {
+    "index": 3387,
+    "raw_asr": "Initially, scraping dynamic e-commerce product listings required expensive headless browser in stan sees; sub sequence lee, reverse-engineering network WebSocket feeds exposed raw product cat the log streams. Concurrently, compute costs dropped 90 percent, yet ultimately subscribing till real thyme event streams eliminated scraping late in see plus delivered in stent pricing updates."
+  },
+  {
+    "index": 3390,
+    "raw_asr": "The ad telemetry analytics engineering counsel authored an Architectural Decision Record selecting Apache Pinot throughout Elasticsearch towards real thyme ad performance aggregation queries throughout 40000000 impression events. Our prior Elasticsearch cluster suffered from tall inverted index memory consumption plus heavy Java garbage collection stalls exceeding sixteen moments when running multidimensional groupby queries throughout fifty analytics node instances. at addition indexing real thyme event streams till inverted indices created five moment ingestion lag spikes during peak ad campaigns. A Architectural Decision Record granted Apache Pinot featuring star-tree index structures paired by columnar segment store ridge. Pinot pre-aggregates metrics throughout specified dimension combinations via enabling sub-moment slice-plus-dice operations without scanning entire index part tea shuns. When the analytics dashboards fetch, production query benchmarks throughout fifty worker node instances confirmed which Pinot sustained 25000 analytical queries per moment, while cutting P99 query latency from four moments down inside 35 milliseconds."
+  }
+]

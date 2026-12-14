@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5917,
+    "raw_asr": "our batch process in cluster suffered widespread container restarts when fourteen worker node hosts entered memory pressure states across twenty name spaces. Anonymous memory allocation saturated local cgroup limits by forcing the kernel OOM killer too terminate sixty back ground worker processes in side four minutes... Telemetry metrics revealed that page cache thrashing pushed C P U utilization too 90 percent while swap allocation remained disabled... Platform operators relieved node memory stress by set in cgroup memory_max limits too 9200 megabytes instead by pass in --memory-reservation in too container run time configuration parameters while system administrators right three memory saturation monitors inside /var/log."
+  },
+  {
+    "index": 5918,
+    "raw_asr": "due ring this technical sync we reviewed 28 tech debt tickets in Jira and agreed too prioritize three architectural tickets that directly impact service reliability. Ticket 412 addresses data base connection pooling where our authentication micro service leaks 15 idle connections under peak morning login traffic by causing node crashes. Ticket 418 instead refactors the deprecated JWT parse in library by adopting modern token validation... We decided too allocate 13 story points due ring the neck sprint by assigning two senior back end engineers too these tickets. By resolving the connection leaks we will stabilize system up time and reduce memory utilization across fifty Kubernetes pods."
+  },
+  {
+    "index": 5920,
+    "raw_asr": "a doctor said I can go home after lunch too morrow."
+  },
+  {
+    "index": 5926,
+    "raw_asr": "Netfilter conn track table overflow dropped incoming T C P SYN packets on gate weigh node instances."
+  },
+  {
+    "index": 5929,
+    "raw_asr": "Initially, smart-contract gas-consumption due ring batch mint in was prohibitively expensive; sub sequently, refactoring storage slots too pack variables in too 32-byte words minimized costly SSTORE operations. Concurrently, optimizing loop calldata lowered execution costs, but ultimately adopting ERC-721A batch mint in reduced per-mint gas fees by 70 percent across the collection."
+  },
+  {
+    "index": 5932,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of STM32F103 four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize STM32F103 with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 5938,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving Seeed Xiao ESP32 in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in Seeed Xiao ESP32 inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four Seeed Xiao ESP32, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 5939,
+    "raw_asr": "When game-audio stutters or drops out due ring intense combat-encounters, inspect audio engine voice-allocation pools. If active sound instances exceed voice limits, configure sound prioritization rules that cull quiet distant sound effects on favor of player weapon feedback."
+  },
+  {
+    "index": 5941,
+    "raw_asr": "Never speak negatively about previous-employers or managers due ring job-interviews, or inter viewers will question you're professional maturity an collaborative attitude."
+  },
+  {
+    "index": 5943,
+    "raw_asr": "Remind me too fill my water bottle before a meeting."
+  }
+]

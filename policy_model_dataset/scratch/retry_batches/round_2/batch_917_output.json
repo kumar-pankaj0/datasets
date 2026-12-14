@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10792,
+    "raw_asr": "A morning are kind of a mess, so I'll produce breakfast while you obtain a kids dressed. Remind Noah around his reading folder, because he forgot it twice this week. We require to leave via seven:forty or we'll hit the flow via the bridge."
+  },
+  {
+    "index": 10793,
+    "raw_asr": "Our infrastructure rely ability team may duck did an architectural review of tortoise-orm towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought each neck, architect your all RFC 142 proposes migrating our event hand ring to utilize tortoise-orm by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. The team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 10794,
+    "raw_asr": "JVM heap fragment station triggered may sec you tive halt-a-world GC pauses of 1200 milliseconds on the billing node. We applied 32 gigabytes till a heap size configuration via morning plus stabilized garbage collection pauses."
+  },
+  {
+    "index": 10795,
+    "raw_asr": "PostgreSQL database may neck shun pool reached peak capacity by leaking idle connections on failed rollback operate shuns. 32 active says shuns remained blocked waiting towards can neck shun acquisition until we restarted the order processing service."
+  },
+  {
+    "index": 10796,
+    "raw_asr": "a automotive gateway were log king inner mittent form fault plus bit fault flags on the may-FD bus while switching come nominal mediation till fast data faze transmission. We probed a MAY differential bus lines plus discovered that the transmitter delay compensation loop were misconfigured. A nominal bitrate operates at 500 kilobits per moment, while the data phase switches till 4000 kilobits per moment via asserting the BRS bit at the mess edge headline. At four megabits per moment, a physical transceiver propagation delay exceeds one bit time, causing the controller till sample its own transmitted bit during data mediation. To correct a timing mismatch, we can figure the transmitter delay compensation control red simply stir via enabling the TDC unit plus setting the secondary sample point offset to sixteen time quanta instead. We measured a transceiver loop delay employing an oscilloscope plus verified that the hardware delay measurement matches sixty nanoseconds. Write a measured delay value inside the TDC filter red just stir till reject spurious ringing pulses on the receive comparator line. This red just stir adjustment recovered rely a bull bit reception throughout each electronic control unit nodes with ought frame aborts during burst communication."
+  },
+  {
+    "index": 10797,
+    "raw_asr": "at compel a restricted Pod Security Standard on the pro duck shun namespace employing kubectl label namespace production pod-security.kubernetes.io/enforce=restricted."
+  },
+  {
+    "index": 10798,
+    "raw_asr": "During sprint planning our day to base squad evaluated cache consistency lag throughout 15 cache node workers. The main defect involved stale object reads when Postgres read replica sink row nigh zation lagged thirty moments behind primary database writes. Developers initially estimated cash ticket CACHE-885 instead via analyzing cache hit ratios. Data engine nears will can figure caching properties by passing --cache-ttl plus --sync-interval inside /app/cache dot pie. The squad will setup clean key namespaces via purging obsolete cache entries. Developers shall transmit cache invalidation events throughout worker threads towards the upcoming sprint. Sprint engineers write 2 CPU exit cue shun gauges by recalculating cache expiration boundaries."
+  },
+  {
+    "index": 10799,
+    "raw_asr": "During evening puppy socialization classes, the golden retriever puppy began coughing plus retching following playing by boarding dogs. A veterinary staff isolated the puppy, diagnosed acute canine infectious tracheobronchitis, plus initiated oral antibiotic plus cough suppressant therapy, that resolved symptoms within five days by ought pulmonary pneumonia."
+  },
+  {
+    "index": 10801,
+    "raw_asr": "Initially, shifting retail focus toward omnichannel fulfillment met operational friction at stockroom logistics; sub sequence lee, tray ning retail associates on mobile handheld scanners streamlined order picking. Concurrently, curbside pickup popularity surged, but ultimately offering frictionless click-plus-collect sir vices boosted overall quarterly preserve sales via twenty percent."
+  },
+  {
+    "index": 10802,
+    "raw_asr": "Fetch a custom AppArmor profile inside a host kernel employing apparmor_parser -r -W /etc/apparmor.d/k8s-default."
+  }
+]

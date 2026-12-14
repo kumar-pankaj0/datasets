@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12201,
+    "raw_asr": "Due ring the peak lunch traffic spike, the edge Envoy proxy cluster started returning 504 gate way thyme out errors to mobile clients. We investigated a Envoy access log lines plus observed that cup stream response flags indicated can neck shun timeout events while communicating by the inventory backend. The cluster configure ration had a connect timeout of 500 milli seconds, that were too aggressive during tall backend day to base contention.. Additionally, the circuit break her max pending requests limit was reached, causing Envoy to shed load prematurely. Right the cluster configuration buy setting the connection timeout to two seconds and increase the maximum pending requests limit come 1024 requests to 4096 requests in envoy dot yam el.. After reloading the proxy process by triggering the configuration dynamic reload, the 504 errors dropped to zero and upstream late in see stabilized a cross each node endpoints."
+  },
+  {
+    "index": 12202,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving gRPC ABORTED (10) in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in gRPC ABORTED (10) inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for gRPC ABORTED (ten), plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12203,
+    "raw_asr": "Our streaming event processing tier suffered repeated consumer rebalance storms while two Kafka broke hers experienced tall disk late in see after local store ridge reached 96 per cent capacity. As disk right queues backed up, broke her heartbeat responses stalled beyond a 45-second session thyme out threshold.. The consumer coordinator triggered rolling rebalances a cross six consumer groups, freezing event consumption four 150000 queued messages over 25 minutes. Due ring rebalance pauses, memory you till eye zation in cup stream producer buffers spiked come thirty percent up through 88 percent, forcing producers till drop 8000 non-critical analytics events.. The data platform team mitigated the in see dent by expanding broker disk volume allocations from 500 gigabytes up through 1000 gigabytes in stead, clearing write bought all necks in side twenty minutes. Engine nears rebalanced topic partitions across eight underutilized brokers while platform developers write health verify probes monitoring Kafka session heartbeat latencies."
+  },
+  {
+    "index": 12204,
+    "raw_asr": "In this pull request review, hour order retrieval handler triggers N+one query storms a cross 32 customer records by executing separate selects in side loops, replacing individual lookups by joined batch queries in stead.. Please deduplicate sixteen eager loading lookups four a Postgres day to base driver inside order_repository dot pie."
+  },
+  {
+    "index": 12205,
+    "raw_asr": "Recover exhausted disk store ridge volumes by purging stale segment logs across 12 day to base partitions."
+  },
+  {
+    "index": 12206,
+    "raw_asr": "Re mind me till take a rest day on Sunday."
+  },
+  {
+    "index": 12207,
+    "raw_asr": "A observability RFC specifies an OpenTelemetry head-based sampling rate of ten per cent."
+  },
+  {
+    "index": 12208,
+    "raw_asr": "Initiate Ceph OSD reweight operate shuns gradually unless client I/O late in see increases past a fifty-millisecond operational threshold."
+  },
+  {
+    "index": 12209,
+    "raw_asr": "Initially, security monitoring flagged an unexpected spike at failed API calls come a development roll; sub sequence lee, CloudTrail logs identified attempted access till restricted financial data stores. Concurrently, ought to mated guardrails quarantined a role, but ultimately review confirmed a misconfigured test script rather than an active breach."
+  },
+  {
+    "index": 12210,
+    "raw_asr": "Wee're moving come a second-flaw walk-up till a house upon Pine Road on the 22nd. We have a couch, two beds, plus a lot have boxes. May you give us a quote four 2 movers and a truck for the morning?"
+  }
+]

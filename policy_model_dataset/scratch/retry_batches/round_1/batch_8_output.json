@@ -1,0 +1,42 @@
+[
+  {
+    "index": 88,
+    "raw_asr": "Our RP2040 industrial control her experienced unrecoverable boot loops after interrupted over-the-air firmware up dates in remote field deploy meants. We analyzed a flash memory layout using a JTAG debugger plus discovered that the system jumped in too partially erased apply kay shun partitions be cause the bootloader lacked atomic staging verification. The prior bootloader checked solely a sixteen-bite header word rather than computing a full image checksum over the binary payload.. Wee eliminated firmware corruption by implementing dual-bank flash partitioning by hardware CRC validation. Configure the bootloader staging table by defining to separate 256-kilobyte application banks in external flash. Right 32 in stead into the hardware CRC polynomial red just stir to select 32-bit CRC computation.. We as well configured the boot status register by writing 0x20 into the partition switch register after confirming matching checksum values a cross the staging bank. After enabling full partition CRC checks and dual-bank switching, the bootloader rejected corrupted image uploads and executed rely a bull firmware updates across 200 test reset cycles."
+  },
+  {
+    "index": 89,
+    "raw_asr": "A iOS app crashed upon startup after updating the SQLite day to base ski ma due to a missing migration block. We implemented an ought to mated database migration plan and verified upgrade tests a cross test devices."
+  },
+  {
+    "index": 90,
+    "raw_asr": "Elasticsearch cluster health degraded till yellow after primary shard 5 failed on note 9 in stead.. a cluster coordinator all low kay ted replicas a cross remaining notes by replaying transaction logs for 15 minutes."
+  },
+  {
+    "index": 91,
+    "raw_asr": "Terminate a direct memory access channel burst transfer by clearing channel bit 8 in side the control red just stir."
+  },
+  {
+    "index": 92,
+    "raw_asr": "Bake extra-sour San Francisco style sourdough batards featuring prominent vinegar tang, an open wild crumb, plus a crisp blistered expansion ear along a loaf: Inoculate stone-milled haul rye flour by mature sourdough starter at a stiff \"55% Hydration\", fermenting the dense preferment cool at \"64 degrees F\" four twelve hours till promote acetic acid bacterial accumulation. Blend the stiff preferment with unbleached artisan bread flour, cool spring water at \"74% Hydration\", and fine sea salt, performing initial slap-and-fold manipulations a cross an unfloured counter to build foundational dough elasticity. Conduct bulk fermentation at a moderate ambient temp per a sure have \"70 degrees F\", executing three gentle coil folds over four hours bee four dividing and shaping relaxed dough in too tight oval batards. Proof the batards in side linen-lined wicker baskets at \"36 degrees F\" four a prolonged \"36-hour\" cold retard, next score a single lengthwise slash using an angled \"Baker Lame\" before baking with steam."
+  },
+  {
+    "index": 93,
+    "raw_asr": "The STM32 USB OTG hi speed control her failed high-speed chirp hand shake negotiation by external host control hers because the internal high-speed PHY transceiver squelch threshold and pre-emphasis red just stirs were untuned. While a per if er all detected host can neck shun upon the data-plus and data-minus lines, the USB device state machine attempted to initiate chirp sequence signalling at 480 megabits per second. Wire shark protocol captures plus oscilloscope traces revealed that tall-speed chirp J and chirp K signal amplitudes dropped be low 300 millivolts, that caused the host controller till abort negotiation after forty milli seconds.. Hardware red just stir inspection confirmed that the transceiver tuning register held the default reset value have 0x00, which left the transmit drive current at sixteen milliamperes. Core zero flagged a protocol error interrupt when the USB core fell back to full-speed twelve megabit mode.. Wee fixed the chirp negotiation failure buy writing 0x06 too the PHY squelch calibration register and programming 32 to the transceiver pre-emphasis register. We as well updated the USB OTG control register by clearing the transceiver suspend mask, which stabilized high-speed handshake detection and eliminated spurious bus reset interrupts."
+  },
+  {
+    "index": 94,
+    "raw_asr": "A query optimizer underestimated row counts upon tenant_status buy a factor have ten,000 be cause column correlation plus n_distinct statistics were stale after bulk import. Execute ANALYZE on the accounts table and increase default_statistics_target till 500 to build finer histogram buckets."
+  },
+  {
+    "index": 95,
+    "raw_asr": "Our batch processing cluster suffered widespread can tain her restarts when 14 work her node hosts entered memory pressure states a cross twenty namespaces. Anonymous memory all low kay shun saturated local cgroup limits by forcing a kernel OOM killer till terminate sixty background worker processes in side four minutes.. Tell emetry metrics revealed that page cache thrashing pushed C P U you till eye zation to 90 per cent while swap allocation remained disabled.. Platform operators relieved node memory stress by setting cgroup memory_max limits to 9200 megabytes in stead by passing --memory-reservation in too container runtime configure ration parameters while system administrators write three memory saturation monitors in side /var/log."
+  },
+  {
+    "index": 96,
+    "raw_asr": "Due ring this technical sync we reviewed 28 tech debt tickets at Jira plus agreed to prioritize three architect your all tickets that directly impact service rely ability. Ticket 412 addresses day to base can neck shun pooling wear our authentication microservice leaks 15 idle connections below peak morning login traffic by causing note crashes. Ticket 418 in stead refactors the debt per cated JWT parsing library buy adopting modern token validation.. We decided to allocate 13 story points during the neck sprint by assigning two senior backend engine nears to these tickets. By resolving the connection leaks we shall stabilize system uptime and reduce memory you till eye zation a cross fifty Kubernetes pods."
+  },
+  {
+    "index": 97,
+    "raw_asr": "Summarize action items and assigned owners at writing after every client meeting and less formal minutes are recorded buy project coordinators."
+  }
+]

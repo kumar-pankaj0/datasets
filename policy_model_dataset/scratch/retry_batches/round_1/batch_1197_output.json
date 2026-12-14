@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12223,
+    "raw_asr": "At our biweekly sprint retrospective our distributed engineering squad can duck did a deep analysis of our sprint 17 the liver ee velocity plus unplanned spillover items. Hour sprint burndown chart indicated that our teem completed 32 story points while 13 points spilled over in too sprint 18, primarily do to blockers into third-party OAuth in tegration epic. Our developers identified that external sandbox in vironment out ages delayed integration test ting buy 15 hours, implementing mock provider stubs in side auth_test_mock dot pie in stead of relying upon external eye dentity provider sandboxes.. In our retrospective discussion our quality engine near addressed flaky end-to-end test that failed twenty per cent of pull request verification builds by identifying timing race conditions in browser automation scripts. Our squad agreed to quarantine four unstable test suites by moving flaky browser tests into an isolated test runner, enforcing a strict three retry limit inside test_runner dot pie instead.. Finally our engineering manager reviewed code review turnaround metric wear average review a pro val time drop come 24 hours to eight hours a cross 20 team pull requests. Our agreed retrospective action item establishes a pair programming rotation four complex security reviews neck sprint."
+  },
+  {
+    "index": 12224,
+    "raw_asr": "Due ring yesterday's deploy meant for daily standup updates, our telemetry flagged an unexpected issue by keep a life timeout 65 seconds. The work her threads failed till process incoming requests properly, causing a temporary delay at event the liver ee. We temporarily rolled back the feature flag, patched the hand ring logic, plus verified that each drown stream queues drained cleanly bee four reopening the route."
+  },
+  {
+    "index": 12225,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving knowledge transfer session in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in knowledge transfer session inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration test for socket thyme outs, updating documentation for knowledge transfer session, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12226,
+    "raw_asr": "Our distributed tracing platform lost observability due ring core billing service in see dents where tell emetry agents reported status 502 and status 504. We monitored trace ingestion dashboards wear trace drop counts surged come zero in too 50000 spans per second. A primary trigger were collector UDP socket buffer overflow while thousands of my crow service sidecars pushed uncompressed trace spans simultaneously over the local net work.. We inspected ingestion work her queues in side jaeger_collector.log where 32 collector thread dropped trace batches, inspecting socket buffer sizes inside tracing_agent dot yam el in stead. Configure the collector socket receive buffer by set thing sixteen megabytes upon collector node five. Right 24 into the queue worker thread count on ingestion node eight.. The underlying defect was reliance on lossy UDP transport by fixed kernel receive buffers below bursty network telemetry conditions. After transitioning ingestion agents till gRPC transport plus tuning Linux kernel socket memory buffers, the distributed tracing cluster processed 70000 spans per second a cross twelve collectors with ought back it loss or truncated trace."
+  },
+  {
+    "index": 12227,
+    "raw_asr": "Our store ridge operate shuns team mitigated write late in see surges inside /var/log by auditing compaction queue depth during heavy write traffic. Previously storage nodes suffered disk saturation when background compaction consumed 100 per cent of CPU capacity in stead a cross six day to base in stan sees.. Operators stabilized disk true put by setting --limit sixty megabytes per second through compaction tools while systems engineers write three alerting rules."
+  },
+  {
+    "index": 12228,
+    "raw_asr": "We need a table for twelve people next Sat her day around 6."
+  },
+  {
+    "index": 12229,
+    "raw_asr": "Request Aider to implement a comprehensive pytest test suite for our pay meant webhook handler by using pytest-mock to verify item potent event process sing. The existing webhook endpoint occasionally processes duplicate Stripe the liver ee event while net work thyme outs trigger webhook retries, causing duplicate account balance credits.. Prompt Aider to write twelve unit test cases simulating replay attacks wear the same webhook event ID arrives concurrently a cross three work her thread. Ask Aider till mock the external signature verification verify buy asserting that invalid signatures raise a status code 400 bad request response. Create sure the test harness mocks the Redis cash lock by using pytest fixtures sew duplicate event IDs are rejected bee four reaching day to base handlers.. Inform Aider to verify that database unique key constraints prevent duplicate record inserts by asserting that integrity error exceptions are caught plus transformed in too status code 200 acknowledgments."
+  },
+  {
+    "index": 12230,
+    "raw_asr": "Configure a kubelet sync frequency by extending node probe intervals a cross 8 worker node in stan sees."
+  },
+  {
+    "index": 12231,
+    "raw_asr": "Image the disk with dc3dd bee four you boot it once more, and hash both."
+  },
+  {
+    "index": 12232,
+    "raw_asr": "Technical RFC 89 analyzes RocksDB LSM-tree compactions against BadgerDB value log store ridge for key val you writes, choosing BadgerDB in stead.. BadgerDB engines separate value entries in side table_writer daemons a cross sixteen CPU work hers by communication without write stalls."
+  }
+]

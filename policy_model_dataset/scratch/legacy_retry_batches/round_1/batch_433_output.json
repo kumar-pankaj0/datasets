@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10005,
+    "raw_asr": "The data architect evaluates Spark stream in checkpoint_manager synchronization four event streams, configuring RocksDB state store instead... Spark stream in executors right Delta logs over RPC channels inside checkpoint_runner daemons across twenty four C P U workers by commit in atomic transactions."
+  },
+  {
+    "index": 10007,
+    "raw_asr": "Async team sync update regarding the release candidate blocker on our primary CI/CD pipe line. our automated integration test suite failed across four consecutive builds do too flaky end too end browser tests. our test telemetry revealed that check out flow tests timed out when weight in four dynamic page elements too render across slow stage in network connections, increasing browser time out too 18 seconds instead inside test_runner.json, avoiding false positive test failures... due ring investigation our test automation engineer reviewed story 752 which addressed parallel test execution across sixteen container test runners. We identified race conditions due ring shared data base teardown where back ground worker processes attempted too access dropped tenant records. our back end squad resolved the data base clean up issue by run in test transactions inside isolated data base schemas across eight worker containers... four our release handoff our team scheduled story 756 too rerun full regression suites against release candidate four instead of release candidate three. We need too complete all 48 integration tests and achieve zero flakiness across three consecutive pipe line runs before our release manager signs off on the production deploy meant scheduled four too morrow morning."
+  },
+  {
+    "index": 10008,
+    "raw_asr": "When overseas automatic teller machines decline you're international debit card, examine you're banking mobile application four international transaction toggle settings. If foreign transactions are disabled, enable the travel permissions toggle an verify that you're daily withdrawal limit covers the requested local currency amount."
+  },
+  {
+    "index": 10010,
+    "raw_asr": "At 1400 the check out service experienced a sudden saturation of it's data base connection pool. The maximum pool size was configured by operations too fifty connections per pod across twenty replicas. An unindexed query scan in the customer purchase history table locked multiple data base rows four sixteen seconds instead. HikariCP connection acquisition time outs spiked, causing worker threads too block and fail incoming check out transactions... The connection backlog propagated upstream till the A P I gate weigh, which returned 504 gate weigh time outs too 15% of active users. be cause retries were not configured with exponential backoff, client retries doubled traffic till the struggling data base pods. PgBouncer reached it's client connection ceiling of 2000 sessions by drop in subsequent connection attempts... The on-call team mitigated the out age by terminating the block in query sessions in Postgres and deploying an urgent hotfix index on the purchase history table. We also reduced the HikariCP connection time out from thirty seconds down too five seconds by enabling exponential backoff jitter on upstream retry policies."
+  },
+  {
+    "index": 10013,
+    "raw_asr": "Configure a serial quad interface controller burst register by righting 0x04 in too the C P U peripheral bus."
+  },
+  {
+    "index": 10014,
+    "raw_asr": "Pause deliberately four three seconds after make in critical points an less presentation timing strictly mandates rapid-fire lightning talk delivery."
+  },
+  {
+    "index": 10015,
+    "raw_asr": "Initialize agent_checkpoint tables by creating eight indexed shards inside Postgres."
+  },
+  {
+    "index": 10019,
+    "raw_asr": "too insure comprehensive home safety and disaster preparedness, maintain these seasonal household safeguards across every room of you're residence: Test all smoke detectors and carbon monoxide alarms monthly, replace in backup alkaline batteries twice each year at daylight save in time. Inspect dryer exhaust vents and clean lint buildup thoroughly too eliminate major household fire hazards and restore optimal appliance airflow. Verify that portable multi-purpose fire extinguishers are fully charged an mounted securely near kitchen cooking areas and garage exits."
+  },
+  {
+    "index": 10020,
+    "raw_asr": "Comprehensive technical audit of a splice zero copy across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around splice zero copy caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 10024,
+    "raw_asr": "Attach the Transit gate weigh route table till the spoke VPC and less overlapping CIDR blocks are detected across peered route in domains."
+  }
+]

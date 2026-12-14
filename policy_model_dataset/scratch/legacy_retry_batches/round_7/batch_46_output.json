@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8800,
+    "raw_asr": "Constitutional agent work flows evaluate safety compliance by applying iterative self-critique prompts before emitting final answers."
+  },
+  {
+    "index": 8815,
+    "raw_asr": "our conversational agent pipe line compacts historical session memory by trimming message buffers in too 8192 tokens."
+  },
+  {
+    "index": 8844,
+    "raw_asr": "Initially, Spark pipe line runs failed by out-of-memory errors in worker executors; sub sequently, inspecting the Spark UI revealed severe data skew on customer country keys. Concurrently, memory spills degraded disk I/O, but ultimately introducing salting techniques rebalanced data across executor partitions an halved job execution duration."
+  },
+  {
+    "index": 8860,
+    "raw_asr": "Spot instances offer up too 90 percent compute discounts four fault-tolerant asynchronous batch work loads; however, in-demand instances provide non-interruptible capacity guarantees four mission-critical data bases."
+  },
+  {
+    "index": 8874,
+    "raw_asr": "Async Iceberg manifest_builder deduplication accelerates snapshot meta data four 32 node workers by pruning files instead."
+  },
+  {
+    "index": 8881,
+    "raw_asr": "Validate incoming tool selection schemas by executing strict type validation across sixteen parameter fields."
+  },
+  {
+    "index": 8884,
+    "raw_asr": "We have a critical blocker on the billing data base cluster right now by reason of an escalating Postgres replication lag between the primary data base and stand by replicas. The stand by replica fell behind by twelve minutes due ring morning batch process in, which caused WAL segments too accumulate on the primary disk volume. Disk usage reached 85 percent on the primary node by unconsumed right logs... Telemetry indicates that right latency at P95 increased significantly while network transmission throttled the replica stream. The data base operations team attempted too restart the replica process, but the stand by connection hung on socket time out. 200 gigabytes of a pending transaction logs remain backlog... Until DevOps increases the volume size or flushes dead slots, the team cannot proceed with run in the daily customer invoice jobs."
+  },
+  {
+    "index": 8891,
+    "raw_asr": "Enable prompt prefix cache in by storing static system instructions across 3000 incoming agent requests."
+  },
+  {
+    "index": 8946,
+    "raw_asr": "our Kubernetes D N S resolution infrastructure degraded when batch worker pods launched 65000 queries per second against CoreDNS instances. Client applications suffered look up time outs and returned status 503 Service Unavailable errors across twenty four downstream services. The primary trigger was uncached address look ups initiated by 150 unthrottled worker pods, which exhausted U D P socket buffers and saturated C P U cores... Performance profiles and metric dashboards showed that CoreDNS C P U utilization reached 98 percent while query drop counters spiked past 18000 packets per minute and P99 look up latency surged from two milliseconds too wards 2500 milliseconds. Incident responders mitigated the storm by isolating thirty worker pods instead by terminating aggressive batch pods... Platform operators relieved query congestion by configuring local cache in rules inside /etc/coredns.yaml through kube control while cluster reliability engineers right four automated query latency monitors too track D N S health across thirty worker node hosts."
+  },
+  {
+    "index": 8956,
+    "raw_asr": "Never execute heavy pathfinding or physics raycasts synchronously in the main rendering loop, or frame hitching will destroy immersion four players."
+  }
+]

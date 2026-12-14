@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4900,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving gRPC ABORTED (ten) in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in gRPC ABORTED (ten) inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four gRPC ABORTED (ten), and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 4901,
+    "raw_asr": "our stream in event process in tier suffered repeated consumer re balance storms when two Kafka brokers experienced high disk latency after local storage reached 96 percent capacity. As disk right queues backed up, broker heart beat responses stalled beyond the 45-second session time out threshold... The consumer coordinator triggered roll in rebalances across six consumer groups, freezing event consumption four 150000 queued messages over 25 minutes. due ring re balance pauses, memory utilization in upstream producer buffers spiked from thirty percent up through 88 percent, forcing producers too drop 8000 non-critical analytics events... The data platform team mitigated the incident by expanding broker disk volume allocations from 500 gigabytes up through one thousand gigabytes instead, clearing right bottle necks in side twenty minutes. Engineers rebalanced topic partitions across eight underutilized brokers while platform developers right health check probes monitor in Kafka session heart beat latencies."
+  },
+  {
+    "index": 4906,
+    "raw_asr": "Initially, security monitor in flagged an unexpected spike in failed A P I calls from a develop meant roll; sub sequently, CloudTrail logs identified attempted access too restricted financial data stores. Concurrently, automated guardrails quarantined the roll, but ultimately review confirmed a misconfigured test script rather than an active breach."
+  },
+  {
+    "index": 4910,
+    "raw_asr": "Comprehensive technical audit of a garbage collection pause duration 45 milliseconds across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around garbage collection pause duration 45 milliseconds caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 4918,
+    "raw_asr": "our distributed tracing platform lost observability due ring core billing service incidents where telemetry agents reported status 502 and status 504. We monitored trace ingestion dashboards where trace dropped counts surged from zero in too 50000 spans per second. The primary trigger was collector U D P socket buffer overflow when thousands of micro service sidecars pushed uncompressed trace spans simultaneously over the local network... We inspected ingestion worker queues inside jaeger_collector.log where 32 collector threads dropped trace batches, inspecting socket buffer sizes inside tracing_agent.yaml instead. Configure the collector socket receive buffer by set in sixteen megabytes on collector node five. right twenty four in too the queue worker thread count on ingestion node eight... The underlying defect was reliance on lossy U D P transport with fixed kernel receive buffers under bursty network telemetry conditions. After transitioning ingestion agents too gRPC transport and tuning Linux kernel socket memory buffers, the distributed tracing cluster processed 70000 spans per second across twelve collectors with out packet loss or truncated traces."
+  },
+  {
+    "index": 4921,
+    "raw_asr": "Ask Aider too implement the comprehensive pytest test suite four our payment webhook handler by using pytest-mock too verify idempotent event process in. a existing webhook end point occasionally processes duplicate Stripe delivery events when network time outs trigger webhook retries, causing duplicate account balance credits... Prompt Aider too right twelve unit test cases simulating replay attacks where the same webhook event ID arrives concurrently across three worker threads. Ask Aider too mock the external signature verification check by asserting that invalid signatures raise a status code 400 bad request response. Make sure the test harness mocks the Redis cache lock by using pytest fixtures so duplicate event IDs are rejected before reach in data base handlers... Tell Aider too verify that data base unique key constraints prevent duplicate record inserts by asserting that integrity error exceptions are caught an transformed in too status code 200 acknowledgments."
+  },
+  {
+    "index": 4922,
+    "raw_asr": "Configure a kubelet sync frequency by extending node probe intervals across eight worker node instances."
+  },
+  {
+    "index": 4925,
+    "raw_asr": "When game-audio stutters or drops out due ring intense combat-encounters, inspect audio engine voice-allocation pools. If active sound instances exceed voice limits, configure sound prioritization rules that cull quiet distant sound effects on favor of player weapon feedback."
+  },
+  {
+    "index": 4926,
+    "raw_asr": "Terminate recursive agent execution loops by enforcing a hard ceiling of twelve search tool calls."
+  },
+  {
+    "index": 4928,
+    "raw_asr": "In this morning standup and backlog grooming session our infrastructure team reviewed the feature flag roll out four our new customer recommendation service. our telemetry dashboards showed that feature flag evaluations reached ten thousand requests per second with out increasing A P I error rates. However our team observed memory utilization climbing too 80 percent on our primary Redis cache cluster across eight cluster nodes. our back end team decided too optimize cache eviction policies by replace in idle session keys with L R U eviction policies, configuring memory limits too four gigabytes per cache node inside redis_config.conf instead... due ring ticket grooming our tech lead reviewed ticket 512 which covers migrate in legacy feature flag evaluations away from local configuration files in too an automated feature manage meant service. our squad estimated 13 story points four the migration work flow by brake in down the task in too three separate sub tasks, schedule in stage in verification by test in fallback behavior when feature flag services time out instead... four our final action item our squad scheduled a canary deploy meant across five percent of active web traffic by monitor in recommendation latency across twenty four canary instances. our release plan requires maintaining P95 latency under thirty milliseconds before expanding traffic too one hundred percent neck sprint."
+  }
+]

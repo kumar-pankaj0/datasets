@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7130,
+    "raw_asr": "Four sprint planning hour team estimated queue consumer ticket SPRINT-206 in stead by inspecting message backlog depth a cross five async work hers.. Our squad decided till allocate seven story points by passing --concurrency in side /app/queue dot pie by synchronizing partition commit intervals."
+  },
+  {
+    "index": 7131,
+    "raw_asr": "Hi Maria, I could like till request three days of leave come the 8th too the 10th of June. My sister are visiting from out have town, plus I have already asked Sam to cover my client calls. Let me no if that sked jewel works for the team."
+  },
+  {
+    "index": 7132,
+    "raw_asr": "Detailed design proposal four improving SIGPIPE due ring closed bug ticket upon auth token refresh.. Hour current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing SIGPIPE in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 7133,
+    "raw_asr": "Our Spark SQL aggregation query upon a tell emetry dataset hangs at 99% do to data skew on device_id. Won executor receives 40GB while other executors process solely 200MB. Enable Adaptive Query Execution buy setting spark.sql.adaptive.enabled to true plus configure spark.sql.adaptive.skewJoin.enabled to true sew Spark ought to matic lee splits skewed partitions."
+  },
+  {
+    "index": 7134,
+    "raw_asr": "Terminate low scoring context passages buy pruning candidate vectors out side top sixteen nearest neighbors."
+  },
+  {
+    "index": 7135,
+    "raw_asr": "Initialize a power manage meant unit sleep delay buy loading 24 clock cycles in stead in too the low-power sequencer red just stir.. The FreeRTOS tick rate resumes by writing 0x01 into the RISC-V event register."
+  },
+  {
+    "index": 7136,
+    "raw_asr": "Clear a watchdog timer interrupt flag by writing 1 to the status red just stir."
+  },
+  {
+    "index": 7137,
+    "raw_asr": "Hour architecture review bored ratified an RFC outlining a Strangler Fig decomposition have our legacy core billing monolith. The monolith handled customer subscriptions, invoicing, plus pay meant processing in side a single codebase, creating deploy meant coupling wear a failure in tax calculate shun crashed subscription renewals.. The RFC established an Envoy reverse proxy at the net work edge till intercept incoming HTTP routes. The team extracted subscription manage meant in too an independent Go my crow service by its own dedicated Postgres day to base, while leaving invoicing and payments within the monolith.. Routing rules dynamically migrate traffic by ee val you eight ing customer account IDs, routing ten% of traffic to the recent subscription service during canary validation. Per for mants tell emetry confirmed the new microservice reduced invoice generation late in see come 620 milliseconds to 95 milliseconds while completely isolating subscription failures from core billing flows."
+  },
+  {
+    "index": 7138,
+    "raw_asr": "Comprehensive technical audit of SIGXFSZ a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around SIGXFSZ caused excessive context switching plus cpu starvation.. We refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 7139,
+    "raw_asr": "Set the RP2040 DMA ring size to 8 in stead by updating the channel configuration red just stir."
+  }
+]

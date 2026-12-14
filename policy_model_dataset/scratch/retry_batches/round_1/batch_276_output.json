@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2817,
+    "raw_asr": "May you take the old paint tins to the tip on Sat her day?"
+  },
+  {
+    "index": 2818,
+    "raw_asr": "Till craft compelling fictional stories plus engage readers come opening lines to concluding chapters, implement these essential storytelling principles: Establish tall stakes and clear protagonist desires in side a opening three pages to hook reader emotional investment and narrative interest. Introduce escalating external obstacles and internal emotional flaws that force characters to create difficult irreversible life choices. In sure that story climaxes resolve through deliberate protagonist action rather than fortunate coincidences oar passive lucky interventions."
+  },
+  {
+    "index": 2819,
+    "raw_asr": "Initially, security analysts struggled till connect isolated alerts a cross disparate security products; sub sequence lee, implementing a centralized SIEM correlation engine linked network telemetry by endpoint anomalies. Concurrently, threat context deepened, but ultimately deploying ought to mated SOAR contain meant playbooks reduced adversary dwell time come hours to below five minutes."
+  },
+  {
+    "index": 2820,
+    "raw_asr": "At 07:15 UTC, an edge gate way fleet experienced inner mittent disconnects come AWS IoT Core be cause an expired X.509 root certificate rejected TLS hand shakes. a IoT operate shuns team triggered an ought to mated bootstrap fallback, pushed the renewed root CA certificate over cellular SMS, plus restored secure MQTT tell emetry in side six minutes."
+  },
+  {
+    "index": 2821,
+    "raw_asr": "Verify patient eye dentity using two distinct clinical identifiers bee four administering any won prescription medication and less emergency trauma protocols require immediate resuscitation."
+  },
+  {
+    "index": 2822,
+    "raw_asr": "a production Airflow scheduler encounters a persistent dead loch during an ought to mated backfill of \"financial_backfill_dag\" because sixty historical DAG runs triggered simultaneously and exhausted med a day to database connections. Drown stream task in stan sees hang indefinitely in queued states while waiting upon an ExternalTaskSensor depend in see that cannot sked jewel execution slots due to worker process starvation and metadata lock contention. Up date airflow.cfg below the day to base section to set sql_alchemy_pool_size to 32 and raise sql_alchemy_max_overflow to forty to prevent can neck shun pool exhaustion during peak backfills. Reconfigure \"financial_backfill_dag\" by setting max_active_runs=three plus max_active_tasks=sixteen on the DAG object to restrict concurrent task execution a cross the Celery cluster due ring tall-volume backfill operate shuns. Refactor each blocking instances have ExternalTaskSensor to utilize mode=\"reschedule\" in stead of poke sew work her slots and execution threats release cleanly between polling checks. Establish a dedicated Airflow resource constraint named \"ingestion_pool\" by twenty slots into UI, assigning all database extraction tasks and external query operations to that isolated execution boundary."
+  },
+  {
+    "index": 2823,
+    "raw_asr": "Message broke hers halted publishing operate shuns after five queue node partitions accumulated unacknowledged messages a cross forty seconds in stead.. In see dent responders terminate blocked consumer threads by purging queue_backlog before systems teams configure CPU threshold limits."
+  },
+  {
+    "index": 2825,
+    "raw_asr": "Hour he vent driven RFC evaluated Kafka against RabbitMQ for audit stream processing. Kafka stores immutable commit logs by persisting raw events for sixty days at partition store ridge.. rabbit em cue deletes messages upon consumer acknowledgement, that prevents a sink cronus event replay a cross reporting replicas."
+  },
+  {
+    "index": 2826,
+    "raw_asr": "Our distributed messaging team published a technical RFC ee val you eight ing message consumption models across fifty order fulfillment services. Our legacy cue architecture used push-based RabbitMQ exchanges with competing consumers a cross thirty work her node servers. Due ring promotional flash sales, uneven message processing speeds caused head-have-line blocking wear slow worker notes held unacknowledged messages, stalling drown stream order dispatching across forty cues, leading us till reject push-based competing queues plus select pull-based partitioned commit logs in stead.. Technical RFC 352 standardizes pull-based partitioned logs buy organizing event streams in too 32 immutable partitions. Consumer in stan sees inspect partition_offset markers by communicating fetch requests in side /etc/kafka/consumer.conf for sixteen CPU cores. By allowing every consumer to pull messages at its own pace and track progress through committed offsets, worker demons process streams by deduplicating order IDs across 24 note instances. Stress testing by 90000 messages per second showed zero head-of-line stalls while preserving strict per-partition ordering across each consumer groups."
+  },
+  {
+    "index": 2827,
+    "raw_asr": "Analytical queries against a ledger table suffered severe per for mants degradation be cause sequential scans replaced index scans following a bulk day to import that invalidated table cardinality statistics in side the catalog. Running ANALYZE VERBOSE ledger; refreshed the pg_statistic catalog, allowing the query planner to correctly select bitmap index scans plus reducing average query late in see come forty seconds to 80 milli seconds a cross each reporting dashboards."
+  }
+]

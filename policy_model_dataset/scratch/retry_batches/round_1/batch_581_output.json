@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5918,
+    "raw_asr": "Due ring this technical sync we reviewed 28 tech debt tickets at Jira plus agreed to prioritize three architect your all tickets that directly impact service rely ability. Ticket 412 addresses day to base can neck shun pooling wear our authentication microservice leaks 15 idle connections below peak morning login traffic by causing node crashes. Ticket 418 in stead refactors a debt per cated JWT pass sing library by adopting modern token validation.. We decided to allocate 13 story points during the neck sprint by assigning two senior backend engine nears to these tickets. By resolving the connection leaks we shall stabilize system uptime and reduce memory you till eye zation a cross fifty Kubernetes pods."
+  },
+  {
+    "index": 5919,
+    "raw_asr": "Summarize action items and assigned owners at write ting after every client meeting and less formal minutes are recorded buy project coordinators."
+  },
+  {
+    "index": 5920,
+    "raw_asr": "a dock tour said I can go home after launch tomorrow."
+  },
+  {
+    "index": 5921,
+    "raw_asr": "In morning stand up our squad investigated memory growth in side session_cache dot pie by analyzing can neck shun leaks a cross 30 work her routines, patching the leak by wrapping connection checkout in a context manager instead.. Confirm that memory you till eye zation drops by 40 percent across 8 hours."
+  },
+  {
+    "index": 5922,
+    "raw_asr": "A offer letter says the salary are 62,000 dollars plus their is a 90-day probation period. It does never say anything about overtime. Is that in a separate dock you meant?"
+  },
+  {
+    "index": 5923,
+    "raw_asr": "Prompt Cursor till refactor our a sink cronus event dispatcher in side event_bus dot pie by replacing threading locks by asyncio queues. Our current work her pool dead lochs due ring apply kay shun termination be cause worker threads wait indefinitely upon condition variables while a event loop closes.. Instruct Cursor to implement a graceful worker pool shutdown by draining in-flight task queues in side a five second grace period, canceling pending queue tasks while thyme out expires in stead. Inform Cursor to manage consumer worker task using an asyncio task group buy track king active coroutines plus aggregating unhandled exceptions.. Right seven pytest-asyncio unit test simulating hung worker coroutines, and assert that event loop termination completes cleanly a cross ten concurrent dispatchers."
+  },
+  {
+    "index": 5924,
+    "raw_asr": "samtools indexes coordinate-sorted BAM alignment files; bcftools filters multi-sample VCF variant call matrices using expression thresholds."
+  },
+  {
+    "index": 5925,
+    "raw_asr": "Our unit economics changed be cause a monthly bill grew twelve% while active accounts grew solely four%. Cost per account went come $18 till $19.40. The main driver are the day to warehouse spend."
+  },
+  {
+    "index": 5926,
+    "raw_asr": "Netfilter conntrack table overflow drop incoming TCP SYN packets upon gateway node in stan sees."
+  },
+  {
+    "index": 5927,
+    "raw_asr": "Orchestrate a dock you meant reranking step in side rerank_worker dot pie by scoring the top 50 retrieved passages with a cross-encoder model, filtering passages with relevance scores be low 70 per cent in stead.. Generate 5 pytest cases asserting relevance score ordering."
+  }
+]

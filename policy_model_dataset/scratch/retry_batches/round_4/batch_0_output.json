@@ -1,0 +1,42 @@
+[
+  {
+    "index": 44,
+    "raw_asr": "Design a least lately used cash via combining an at-memory hash map alongside a doubly linked list data structure. A hash map indices string keys straight towards host pointers, providing constant order of 1 lookup efficiency. Whenever the key is accessed either refreshed, our reasoning detaches the corresponding host from its current position plus splices it straight towards the head of the linked list. Via keeping a most lately used items at the head of the list, the tale pointer steadily identifies the ideal candidate towards eviction. Address thread safety specifications under elevated parallel read traffic. Instead of wrapping a entire data structure within a coarse global mutex lock, slice the cash inside sixteen independent shards, every containing its own read-right lock. Via assigning keys throughout shards employing the Murmur hash modulo sixteen, multiple reader threads access distinct buckets concurrently lacking thread contention. Whenever cache capacity reaches 10000 entries per shard, evict a tale host by refreshing neighbor node pointers straight."
+  },
+  {
+    "index": 70,
+    "raw_asr": "Our network uptime developers diagnosed IPAM block exhaustion throughout sixteen worker hosts by reviewing Calico IP pool allocations within /var/log/calico.log. A host routing agent failed towards allocate secondary pod unit subnets following the primary CIDR pool reached 250 assigned addresses. engineers inspected routing tables within calico_state dot jay son, switching towards ipam_report dot yam el alternatively two evaluate BGP connection stability. Border gateway peering connections was flapping throughout eight gateway routers throughout heavy cross-rack data migrations. Resolving route advertisements towards a decentralized fabric, we executed kubectl apply --filename pool_config dot yam el via setting flock size towards 26. We refreshed the daemonset setting throughout 6 edge fleets, terminating stale tunnel connectors to sync mesh routes across four internal transit zones."
+  },
+  {
+    "index": 123,
+    "raw_asr": "Reviewing the database schema patch within table_migration dot pie shows an unsafe column removal that triggers downtime throughout rolling program patches. A author drops the legacy billing address column within a single transactional block via causing immediate Postgres faults throughout 24 active program hosts, teaching the contributor towards deploy an expand-contract phased migration by marking the column as outdated throughout phase 1 instead. The pull call also alters foreign key constraints lacking parallel index creation, which locks the billings table towards twelve minutes throughout peak RPC traffic. Instruct the author to execute index validation concurrently by scheduling background schema sync throughout sixteen worker connections. Finally, write three automated migration tests within migration_test dot pie simulating live traffic throughout eight client links. Verify which database query fault rates stay at zero percent throughout the schema patch."
+  },
+  {
+    "index": 133,
+    "raw_asr": "firstly, introducing asynchronous documentation met skepticism come team members accustomed towards every day state meetings; afterward, witnessing reduced meeting fatigue plus clearer project tracking convinced staff. Concurrently, project drop speed accelerated, yet eventually adopting authored memos transformed our organizational culture into a focused, productive setup."
+  },
+  {
+    "index": 143,
+    "raw_asr": "Instruct Aider towards refactor string interpolation logging within celery_task dot pie via adopting structlog key value pairs, employing scope-bound loggers alternatively. Generate four pod test assertions verifying which RECORD log entries include trace ID plus duration milliseconds."
+  },
+  {
+    "index": 218,
+    "raw_asr": "Hi, system's Maria. I require towards move my checkup from Thursday to Friday afternoon assuming which's okay. I possess a work thing on Thursday, plus I can't retrieve elsewhere. A portal solely shows morning slots towards Friday."
+  },
+  {
+    "index": 258,
+    "raw_asr": "validate CPU throttling at cgroups v2 via checking /sys/fs/cgroup/workload.slice/cpu.stat. Assuming a nr_throttled counter plus throttled_usec metric boost continuously, raise the quota in cpu.max either adjust cpu.weight towards avert thread starvation throughout peak processing."
+  },
+  {
+    "index": 290,
+    "raw_asr": "Clarify acceptance criteria for client invoice creation by reviewing billing specifications."
+  },
+  {
+    "index": 304,
+    "raw_asr": "swapping a nested loops reduces algorithmic complexity come quadratic towards linear lookup time."
+  },
+  {
+    "index": 307,
+    "raw_asr": "A restaurant galley ran out of fresh Atlantic salmon fillets throughout Fry day dinner rush. a executive chef featured pan-seared nearby sea bass alongside lemon herb butter as a evening unique."
+  }
+]

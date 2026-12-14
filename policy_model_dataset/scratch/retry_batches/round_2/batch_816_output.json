@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9576,
+    "raw_asr": "rarely terminate an active day to base backend by kill -9, or you risk shared memory corruption requiring a full class stir crash-restoration cycle."
+  },
+  {
+    "index": 9577,
+    "raw_asr": "At eight:thirty at a evening, a camper accidentally spilled boiling water throughout their hand while preparing dehydrated camp meals. A wilderness starting responder immediately submerged a burned skin at cold mountain stream water towards ten minutes, applied sterile non-stick dressings, plus administered oral ibuprofen till control swelling."
+  },
+  {
+    "index": 9578,
+    "raw_asr": "The dock tour said I can go home following lunch tomorrow."
+  },
+  {
+    "index": 9579,
+    "raw_asr": "a telemetry architecture committee finalized an architecture decision record selecting OpenTelemetry as the enterprise observability standard via replacing proprietary vendor agents throughout 400 our crow sir vices. The prior deployment utilized proprietary vendor daemons that locked metric ski mas plus trace sampling rates till vendor-specific backends, costing 300000 dollars annually at licensing fees. The architecture decision record mandated the OpenTelemetry standard pro toe contact paired by dis trib you ted collector gateways, that abstract telemetry export by decoupling apply kay shun instrumentation come backend preserve ridge targets. while a apply kay shun runtime emits spans plus metric timeseries, the localized collector agent buffers telemetry batches at memory plus processes tail-based sampling guidelines via filtering out non-fault traces bee four network transmission. Our staging benchmark throughout 64 sir vice hosts confirmed that OpenTelemetry collector pipe lanes reduced network egress volume by 45 percent, while sustaining one hundred percent trace fidelity towards fault status responses with P99 collector overhead below twelve milliseconds."
+  },
+  {
+    "index": 9581,
+    "raw_asr": "We is going off towards the week, plus I require till board both cats, Pepper and Basil, from August 3rd to August 10th. They eat twice the day, plus Basil takes half a pill at the morning. May you inform me a price plus if I should bring their own litter?"
+  },
+  {
+    "index": 9582,
+    "raw_asr": "Can some won grab the quick inspect at our logcli query '{app=\"frontend\"}' --tail config in daily standup updates?"
+  },
+  {
+    "index": 9584,
+    "raw_asr": "Execute aws s3 sync s3://bucket-the s3://bucket-b --delete till mirror the object preserve exactly."
+  },
+  {
+    "index": 9585,
+    "raw_asr": "At Halt mode a board draws twelve microamps, but in Sleep mode it draws 400 microamps. Halt mode gives a best battery life towards this product."
+  },
+  {
+    "index": 9586,
+    "raw_asr": "a edge Envoy proxy began returning HTTP status 504 gateway thyme outs till external mobile clients during the flash sale campaign. We probed the Envoy admin class stirs endpoint plus discovered that the may neck shun pool upstream toward the inventory service node were exhausted by active wreck west queues overflowing the peak cap pass city limit. every upstream TCP can neck shun was stalling in an established state because downstream database query late in see held can neck shuns open towards across five moments instead. We inspected the Envoy access logs plus observed that upstream response flags were consistently marked with UO and UT signaling upstream spill over and upstream can neck shun thyme out events. The default Envoy circuit breaker can figure was permitting up till 1024 concurrent wreck wests bee four rejecting incoming flow by immediately severing the client socket. This behavior triggered the rapid can neck shun retry wave that saturated edge network bandwidth. To resolve the proxy dead loch we adjusted the Envoy class stir settings by lowering the link thyme out to two moments and adjusting the maximum pending wreck wests threshold to 500. We as well enabled the outlier detection filter to eject failing upstream endpoints by checking the can sec you tive 503 counter. following deploying the updated Envoy bootstrap configure upstream can neck shun late in see dropped back down to thirty milliseconds with zero spurious gateway timeout faults."
+  },
+  {
+    "index": 9588,
+    "raw_asr": "a ski ma evolution RFC mandates full backward compatibility checks via registering Avro ski mas against a centralized registry. The validation pipeline rejects field renumbering or type mutations throughout 35 our crow sir vice contracts bee four deploying version two definitions."
+  }
+]

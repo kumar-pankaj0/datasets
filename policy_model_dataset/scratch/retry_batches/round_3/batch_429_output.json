@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9008,
+    "raw_asr": "can pre hen sieve banquet catering setup sked jewel plus sink row nighzd plated dinner sir vice exit cue shun plan towards won hundred forty executive guests attending a prestigious \"Grand Ballroom Gala\" formal evening event:. Dress twelve banquet round tables via pressed white damask linens, polished silverware, filled iced water carafes, plus pre-assign \"Artisan Sourdough\" bread baskets by whipped salted butter by five o'clock at a afternoon. Plate ninety-five portions of \"Pan-Seared Halibut\" throughout saffron risotto alongside forty-five portions of \"Braised Short Ribs\" accompanied via rosemary roasted heirloom carrots plus steamed asparagus spears towards sink row nighzd dinner sir vice. Align direct lee by banquet floor captains so sir vice waitstaff purge salad coarses simultaneously throughout twelve dining tables bee fore kitchen runners dispatch hot covered entrees till seated banquet guests. Roll out seventy dessert platters featuring \"Dark Chocolate Ganache Tart\" plus fresh seasonal raspberries alongside freshly brewed decaf coffee urns plus hot water airpots via ate-thirty at a evening."
+  },
+  {
+    "index": 9009,
+    "raw_asr": "Due ring firmware initialization a bootloader inspects the external flash memory at address 0x08000000 via clearing right protection flags, clearing right protection flags upon chip select too instead. Write 32 bites inside a target sector via polling the status red just stir towards write completion."
+  },
+  {
+    "index": 9014,
+    "raw_asr": "The three-note Alertmanager cluster experienced the network partition which resulted at duplicate PagerDuty incident notifications plus alerting storms during an outage event. A Alertmanager cluster gossip protocol on port 9094 was blocked via a newly applied network policy among availability zones, averting peer communication plus condition synchronization. Restoring mesh connectivity suppresses duplicate incident deliveries plus restores deterministic notification routing throughout each class stir members. Inspect cluster membership plus peer communication health throughout each instances employing amtool cluster display to identify disconnected nodes and gossip communication failures. Update a Kubernetes network policy to permit bidirectional TCP plus UDP flow on port 9094 throughout each Alertmanager pods located in distinct subnets. Update cluster peer startup flags at a deployment manifest till explicitly specify --cluster.peer=ten.zero.one.ten:9094 plus verify peer reconnect timers towards all cluster members. Verify gossip mesh convergence by evaluating metric \"alertmanager_cluster_members\" plus confirm which alert rule \"AlertmanagerClusterPartitioned\" returns till healthy status by suppressed duplicate the live trees throughout notification receivers."
+  },
+  {
+    "index": 9016,
+    "raw_asr": "Sustain the min-heap of size ten towards tracking top elements throughout the stream instead of sorting the entire array. Via keeping a heap bounded, we achieve order of N log K runtime complexity while bounding mem a rye can sump shun."
+  },
+  {
+    "index": 9017,
+    "raw_asr": "At today morning standup I finalized story 608 via adding the composite index on merchant ID instead of adjusting query exit cue shun plans on the payments index. Our active blocker are lock contention during database schema updates throughout 18 worker threats, and we require till validate index creation during off-peak maintenance."
+  },
+  {
+    "index": 9019,
+    "raw_asr": "Steam cleaning carpets eliminates profound dust allergens plus stubborn stains; however, vacuuming twice weekly supplies essential main ten ants which prevents everyday dirt accumulation."
+  },
+  {
+    "index": 9024,
+    "raw_asr": "At 07:15 UTC, an edge gait way fleet experienced inner mittent disconnects come AWS IoT Core because an expired X.509 route certificate rejected TLS handshakes. A IoT operate shuns team triggered an ought to mated bootstrap fallback, pushed a renewed route CA certificate throughout cellular SMS, plus recovered secure MQTT telemetry into six moments."
+  },
+  {
+    "index": 9025,
+    "raw_asr": "During this incident article-mortem the search squad examined the query timeout spike at our primary Elasticsearch class stir. A underlying breakdown mode were a memory leak in custom aggregation plugins that saturated JVM heap allocation up to 32 gigabytes throughout four data nodes. Garbage collection threads initiated halt-the-world pauses lasting across twenty moments that triggered cluster master nodes to declare data node five unresponsive, and twelve shards entered unassigned condition while client search queries experienced status 504 gateway timeouts. Telemetry come Prometheus highlighted recurring out-of-memory events throughout twelve index partitions. Restart search note four instead via triggering the rolling restart throughout data pods, and the engineering team recovered cluster health by reallocating unassigned shards and purging long-running aggregation queries. The article-mortem action plan includes setting query circuit break her limits into elasticsearch dot yam el and enforcing memory bounds upon nested search wreck wests."
+  },
+  {
+    "index": 9026,
+    "raw_asr": "This secure it tea analytics ADR evaluated ClickHouse against Elasticsearch towards audit event ingestion plus can ply ants query retention. Elasticsearch indexing incurred extreme mem a rye pressure via requiring JVM heap allocations exceeding 32 gigabytes per note along by steep disk footprint overhead. A decision selects ClickHouse via utilizing its columnar MergeTree engine paired by ZSTD compression. ClickHouse executes vectorized queries throughout audit logs without sustaining expensive inverted indices upon tall-cardinality timestamp fields. During ingestion fetch tests, ClickHouse sustained 500000 records per moment throughout four storage nodes. Storage consumption dropped via 70% compared till Elasticsearch while 90 day audit query execution finalized below 800 milliseconds."
+  },
+  {
+    "index": 9032,
+    "raw_asr": "A pull wreck west at settlement_processor dot pie triggers frequent database deadlocks during batch payment execution via locking invoice rows in arbitrary hash index iteration order. While twelve concurrent worker threats process overlapping customer invoices, Postgres detects circular loch dependencies by aborting up across forty transactions every hour, sorting incoming invoice identifiers at ascending numerical sequence before acquiring row level lochs instead. Furthermore, a transaction boundary wraps external credit cord gateway calls, that holds database locks open across three moments during every external network request. Inform a author till move credit cord charging outside the database transaction by acquiring row locks solely during final ledger balance updates. Lastly, write five integration tests into settlement_test dot pie executing twenty concurrent settlement batches by verifying which zero deadlock faults occur across 1000 processed invoices."
+  }
+]

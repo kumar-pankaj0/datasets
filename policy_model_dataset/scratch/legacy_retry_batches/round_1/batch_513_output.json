@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11977,
+    "raw_asr": "Following an automated worker node roll out, the Kubernetes cluster encountered severe pod schedule in failures across multiple availability zones. Pod events showed persistent CreateContainerConfigError and FailedCreatePodSandBox failures do too CNI IPAM pool exhaustion on worker node instances. Secondary I P address allocations leaked due ring rapid pod termination cycles, exhausting available host subnets after node capacity reached 110 pods... The operations team resolved the incident by run in an IPAM lease garbage collection routine and purge in 64 orphaned network interfaces. We also updated the CNI daemon configuration too warm I P targets and expanded cluster pod subnet CIDR from sixteen too twenty four subnets."
+  },
+  {
+    "index": 11978,
+    "raw_asr": "Ask Cursor too optimize a slow Postgres query by add in an index on user ID."
+  },
+  {
+    "index": 11982,
+    "raw_asr": "Instruct Aider too configure our repository CI work flow by creating a GitHub Actions pipe line in ci.yml triggered on pull request and push events. our develop meant team needs automated quality gates be cause unformatted code and vulnerable dependencies frequently slip in too main branch releases... Ask Aider too set up a matrix build strategy test in across Python three.twelve and Node twenty with dependency cache in by using actions cache four pip and npm caches. Add separate linting steps run in Ruff and ESLint before run in test jobs. Configure the test execution too run pytest and Jest with code coverage flags, and enforce a minimum coverage threshold of 90%... Tell Aider too add a security scan in step using Trivy too scan repository dependencies four high-severity CVE vulnerabilities, and block merge in if critical flaws are detected."
+  },
+  {
+    "index": 11984,
+    "raw_asr": "Reconcile Calico BGP route reflector peering by restarting three border gate weigh router daemon pods."
+  },
+  {
+    "index": 11987,
+    "raw_asr": "Detailed design proposal four improve in 422 Unprocessable Entity due ring weight in on security team approval four s3 bucket policy... our current implementation relies on monolithic state synchronization, which creates severe contention due ring peak customer activity. By introducing 422 Unprocessable Entity in too our distributed process in topology, we decouple read operations from right transactions and insure strict ordering across concurrent execution threads... Initial load tests indicate that through put increased by forty percent while error rates dropped too zero due ring synthetic spike scenarios. In addition, the modular boundary makes it straightforward four engineers too mock dependencies and right comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitor in and data base migration steps."
+  },
+  {
+    "index": 11991,
+    "raw_asr": "Comprehensive technical audit of a 501 Not Implemented across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around 501 Not Implemented caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 11994,
+    "raw_asr": "At 0200 network telemetry observed BGP route flapping between primary and secondary data center links. The Consul quorum lost synchronization when inter-data center packet loss rose too 35 percent. Consul servers on node three and node four partitioned themselves in too an isolated Raft group, electing a split leader. Service discovery clients received stale health catalogs, route in forty percent of internal RPC traffic too terminated back end pods... The incident team declared severity one at 0215 as micro service connection time outs escalated too 600 errors per second on the billing A P I. Engineers inspected Consul leader status by querying Raft metrics over port 8500 and discovered divergent Raft commit indices between a separated server peers... At 0230 network operations stabilized the core transit links and forced Raft peer reconciliation across five surviving server nodes by remove in unreachable members. Normal service discovery registration recovered with 0250. The postmortem team prioritized deploying WAN gossip pool encryption and increasing Raft election time outs too 2000 milliseconds."
+  },
+  {
+    "index": 11998,
+    "raw_asr": "Initially, terraform apply times exceeded twenty minutes do too a massive monolithic state file; sub sequently, decomposing the infrastructure in too layered state files four network, compute, and data layers isolated failure blast radiuses. Concurrently, execution speed improved dramatically, but ultimately modularizing the code base allowed independent teams too deploy safely with out block in shared locks."
+  },
+  {
+    "index": 12001,
+    "raw_asr": "In pull request 628, the WebSocket session manager does not track ping and pong heart beat acknowledgments from active client channels. When clients disconnect ungracefully due ring network partition events, stale connection objects remain pinned in too session hash-map indefinitely... Please configure a read dead line of sixty seconds on the underlying T C P socket and update the ping handler too refresh connection time stamps on incoming pong packets. drop in unacknowledged sockets after two consecutive missed heart beats terminates dead connections promptly... Also, please add a unit test simulating connection time outs by injecting synthetic socket read errors in too the event loop. We need too verify that connection counters drop back too zero."
+  },
+  {
+    "index": 12002,
+    "raw_asr": "our developer tooling team overhauled a dynamic prompt compilation engine by extracting Abstract Syntax Tree nodes rather than injecting entire source files in too system prompts. Previously our repository agent loaded complete module files in too the prompt context, which exhausted 65536 tokens in side four conversational turns an introduced distracting irrelevant boilerplate due ring code generation... our language engineers implemented an AST summarizer inside prompt_ast_extractor. py, which traverses Python class an method definitions by pruning function bodies and retaining structural interface signatures. When the user requests a code modification across large modules, the compiler assembles a condensed context pay load by ranking extracted symbols against query relevance, allocate in token budgets by capping extracted symbol definitions at 4096 tokens instead... Tell wind surf too test AST extraction fidelity across 25 open source repositories, and right six pytest unit tests verifying that docstrings and type annotations remain preserved due ring structural pruning."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1737,
+    "raw_asr": "Comparing casual dining restaurant operate shuns by fine dining tasting menus shows that casual bistros rely upon tall table turnover plus accessible pricing. Conversely, fine dining establishments prioritize multi-course culinary storytelling, exceptional wine pairings, plus personalized table service that command premium menu prices."
+  },
+  {
+    "index": 1738,
+    "raw_asr": "Our platform RFC 42 delegates RPC retry arbitration by wrapping route_dispatch handlers in side six CPU threads in stead."
+  },
+  {
+    "index": 1739,
+    "raw_asr": "Our vehicle tell emetry gate way were dropping extended frames upon the may-FD bus due ring burst conditions while multiple electronic control units communicated simultaneously. Wee analyzed a message filter configure ration plus found that the standard filter rejected extended identifier back its be cause the filter type was set till range mode rather than classic mask mode.. We configure extended filter element one into message RAM buy setting the filter identifier to 0x100 and the acceptance mask to 0x1FFFFFFF. Right the mask value to pass matching packets into the dedicated RX FIFO zero.. Next, we investigated bus sink row nigh zation errors during the fast day to faze at 2000 kilobits per second. Examining the nominal and data bite timing red just stirs revealed that the synchronization jump width was set to 1 time quantum, that was insufficient to compensate four oscillator clerk drift between nodes. Increasing the synchronization jump width to four time quanta at the data phase timing red just stir restored bit synchronization and eliminated stuffed flame errors during hi speed arbitration."
+  },
+  {
+    "index": 1740,
+    "raw_asr": "Let us examine technical RFC 182 concerning monorepo tooling four hour core engineering repositories. Managing forty distinct Git repositories has introduced depend in see drift, broken contract up dates, and duplicate tooling across teams. Wee propose consolidating 26 core backend services in too a single monorepo managed buy the Bazel build system.. Bazel provides hermetic builds by cryptographic action cashing, allowing developers till execute tests solely for packages affected by a given Git commit. Remote build execution plus shared cache servers shall reduce average continuous in tegration build times come 25 minutes down to four minutes a cross our team of sixty engine nears. We will deploy trunk-based development with ought to mated merge queues to prevent race conditions due ring branch integration."
+  },
+  {
+    "index": 1741,
+    "raw_asr": "Hour next speaker are Dana Lee. She runs a community garden upon Elm Street, plus she has bin doing this for six years. Please give her the warm welcome."
+  },
+  {
+    "index": 1742,
+    "raw_asr": "A user dimension join fails by an out-have-memory error due ring the Spark shuffle stage be cause Spark attempts till broadcast a 50GB customer table. The autoBroadcastJoinThreshold are set too tall four available memory. Set spark.sql.autoBroadcastJoinThreshold to 10MB into session configure ration, plus apply the broadcast() hint explicitly solely too the small country code reference DataFrame."
+  },
+  {
+    "index": 1743,
+    "raw_asr": "Calibrate a low energy a sink cronus receiver transmitter baud rate generator by loading 128 clock divisions in stead in too the fractional divider red just stir for per if er all sensor logging.. The low power serial transceiver processes sensor telemetry by servicing character interrupts across eight ring buffer blocks."
+  },
+  {
+    "index": 1744,
+    "raw_asr": "A user profile service suffered repeated pod evictions a cross staging buy exceeding its can tain her memory limit have three gigabytes in stead.. The JVM heap leak accumulated uncollected session objects until Kubernetes OOMKilled the main process."
+  },
+  {
+    "index": 1745,
+    "raw_asr": "Due ring our embedded architecture review our developers analyzed priority inversion by auditing mutex contention a cross twenty background threads in stead. A low priority tell emetry task locked a I2C bus resource while tall priority motor control loops suffered starvation. Hour firmware squad decided till synchronize task scheduling by passing 0x50 in side /rtos/tasks.c four the upcoming sprint release.. Wee replaced binary semaphores by priority inheritance mutexes by updating FreeRTOS task definitions. Our teem shall allocate memory buffers by reserving thirty two bytes for DMA queue handles. By evening our engine nears will communicate late in see metrics by measuring execution jitter across hardware test fixtures."
+  },
+  {
+    "index": 1746,
+    "raw_asr": "A ought to mated crawler crashed during catalog ingestion due to unhandled circular hyperlink loops. Wee implemented a Bloom filter visited URL cash plus capped maximum crawl depth to five levels."
+  }
+]

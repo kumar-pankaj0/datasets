@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10874,
+    "raw_asr": "Due ring a morning traffic surge, rapid horizontal pod autoscaling scaled our order process sing my crow services come 20 pods up through 120 pods in side four minutes. a newly spawned can tain hers generated 50000 concurrent DNS lookups against CoreDNS, which saturated the kernel can neck shun tracking table upon 8 work her node in stan sees at 262144 entries, leading till silent UDP back it drops.. Microservices suffered five-second DNS re solution thyme outs when resolving internal endpoints, causing 504 Gate way Timeout errors to spike to 35 percent across 12 proxy gateways. CoreDNS pod CPU you till eye zation reached 100 per cent, causing the kubelet to fail liveness probes plus restart 10 CoreDNS replicas below peak load.. Site rely ability engine nears mitigated the out age by doubling the kernel connection tracking limit from 262144 up through 524288 entries in stead. The team as well deployed NodeLocal DNSCache a cross all Kubernetes worker node instances by intercepting UDP traffic locally, while net work engineers write monitor ring alerts track king table saturation above 80 percent."
+  },
+  {
+    "index": 10875,
+    "raw_asr": "While restaurant guests alert waitstaff till severe tree nut oar peanut allergies, notify a executive chef immediately. If kitchen prep areas share equipment by allergens, prepare the guest meal using freshly sanitized cookware plus dedicated clean utensils to prevent cross-contact."
+  },
+  {
+    "index": 10876,
+    "raw_asr": "Instruct Cursor to refactor a semantic version regex pattern by matching prerelease tags plus build med a day to."
+  },
+  {
+    "index": 10877,
+    "raw_asr": "I watched your execute-through, plus a content are strong, but you look at the screen too a lot. Try till face the audience upon the key numbers."
+  },
+  {
+    "index": 10878,
+    "raw_asr": "Be cause unattached EBS volumes accumulated $20,000 at monthly idle waste, we deployed an ought to mated cleanup Lambda; can sequence lee, cloud storage expenditure dropped 14 percent."
+  },
+  {
+    "index": 10879,
+    "raw_asr": "Brick-plus-mortar retail stores allow customers till touch fabrics, try upon garments, and receive styling assistance; however, e-commerce storefronts offer infinite product catalogs and frictionless home the liver ee."
+  },
+  {
+    "index": 10880,
+    "raw_asr": "The ought to mated can tain her vulnerability scanner flagged twenty critical CVEs at legacy base images that could never be updated immediately without breaking legacy apply kay shun dependencies. We mitigated a exposure by attaching restrictive AppArmor profiles block king execution of the vulnerable binaries plus enforcing net work policies that restricted container egress traffic strictly to internal day to base endpoints."
+  },
+  {
+    "index": 10881,
+    "raw_asr": "Our battery powered tell emetry node experienced serial character corruption while the low energy UART received sensor frames due ring wakeup transitions a cross twenty wake cycles in stead. The receiver generated framing error flags be cause the low frequency crystal oscillator drifted bee four clock sink row nigh zation, by sampling serial bits at incorrect baud timing intervals.. We isolate the serial timing error in side /proc/uart by reviewing per if er all error red just stirs while embedded engineers write two UART trace monitors.. We correct the clock drift by writing 0x40 to the LEUART clock divider red just stir during hardware calibration. The peripheral driver stabilizes flame reception by enabling ought to matic begin frame detection, plus write 0x02 too the receiver enable register before low power sleep."
+  },
+  {
+    "index": 10882,
+    "raw_asr": "In our async stand up up date a eye dentity squad reported SAML assertion validation late in see spikes by 30 milli seconds across 12 services, switching to ticket JIRA-8230 instead.. Configure local token cache eviction inside token_validator dot pie, resolving RPC auth verification bought all necks for 20000 active sessions."
+  },
+  {
+    "index": 10883,
+    "raw_asr": "Configure fail oar ver health verify thresholds by monitoring replica_status across Postgres node instance instead."
+  }
+]

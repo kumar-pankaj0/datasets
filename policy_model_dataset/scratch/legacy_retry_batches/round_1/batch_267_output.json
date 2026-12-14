@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6083,
+    "raw_asr": "due ring yesterday morning incident triage our infrastructure team investigated CoreDNS crash loops across twelve worker nodes by analyzing kube-dns logs. The kubelet repeatedly killed D N S pods do too failed readiness probes when upstream recursive queries exceeded 2000 milliseconds. We examined socket states inside /var/log/coredns.log, switch in too core_dump.json instead too evaluate kernel conn track table allocations. The system was drop in U D P datagrams under peak query loads across eight cluster name spaces... Restoring stable packet route in four the cluster, we executed kube control apply --name space kube-system by pass in coredns_custom.yaml. We scaled the deploy meant too six replicas, configuring local D N S cache in daemons too terminate redundant upstream RPC calls across four worker pools."
+  },
+  {
+    "index": 6084,
+    "raw_asr": "Tell wind surf too implement an AST transformation script by parse in JavaScript modules using Babel parser too convert require calls in too dynamic import expressions... right two Jest tests asserting that default exports and named destructuring imports parse correctly."
+  },
+  {
+    "index": 6086,
+    "raw_asr": "In this pull request, we refactor how the service initializes k8s EnvoyFilter due ring daily standup updates. Previously, unhandled connection time outs could leave lingering back ground sockets open across worker restarts. This update introduces explicit context cancellations, handles retry backoffs cleanly, and adds integration coverage four edge cases due ring network drops."
+  },
+  {
+    "index": 6087,
+    "raw_asr": "Calibrate a bus clock stretch time out by righting 0x80 instead in too the I2C peripheral block."
+  },
+  {
+    "index": 6088,
+    "raw_asr": "When production incidents exhibit conflicting diagnostic symptoms between networking an data base teams, review distributed tracing water falls. If latency concentrates on data base connection acquisition, verify connection pool limits and check whether data base lock contention is exhausting worker threads."
+  },
+  {
+    "index": 6089,
+    "raw_asr": "due ring the morning peak our control plane cluster experienced severe etcd latency spikes by reach in disk right weight times of 500 milliseconds instead. P95 Raft proposal commit duration spiked and triggered leader election churn across five control plane members. The A P I server began throttling incoming kube control requests and dropped sixty percent of incoming admission webhooks... our incident review identified an originating flaw inside the storage tier where right-ahead log disk volumes shared I/O band width with node logging daemons. due ring heavy log rotations disk access queues blocked fsync calls four ten seconds, which forced etcd followers too drop out of consensus membership repeatedly... sight reliability engineers restored cluster stability by segregating the etcd right-ahead log on too dedicated solid-state storage volumes with high through put allowances. Operators also restarted stalled kubelet daemons across eight worker node instances too restore node status reporting."
+  },
+  {
+    "index": 6091,
+    "raw_asr": "be cause consistent positive clicker training marked desirable behaviors precisely, canine learning accelerated rapidly; consequently, leash pull on was eliminated in side two weeks."
+  },
+  {
+    "index": 6095,
+    "raw_asr": "our LLM serve in infrastructure team implemented automatic prefix cache in across twenty four multi-tenant inference clusters by standardizing system-prompt layout in too static and dynamic token blocks. our previous serve in deploy meant recomputed full key-value attention caches four identical corporate instructions across 80000 daily queries, which created massive computational redundancy and elevated prefill latencies... The prefix cache architecture aligns common system guardrails in too 512 token chunks by reusing cached key-value blocks across all shared tenant requests. When the inference server receives a prompt match in existing prefix hashes, the scheduler bypasses prefill computation by loading precomputed attention keys directly from high-band width memory. Telemetry across 32 production model instances showed that automatic prefix cache in reduced time too first token from 700 milliseconds down in too sixty milliseconds, while increasing serve in through put across sixteen tenant applications."
+  },
+  {
+    "index": 6096,
+    "raw_asr": "My landlord has thirty days too return the deposit, right?"
+  },
+  {
+    "index": 6099,
+    "raw_asr": "The S T M thirty two audio codec sub system suffered direct memory access circular buffer overruns due ring 96 kilohertz twenty four-bit stereo stream transmission be cause the DMA transfer complete interrupt latency exceeded the half-transfer callback execution window. The audio pipe line streamed pulse code modulation samples from internal static R A M in too the external DAC via the I2S peripheral. Logic analyzer captures and oscilloscope probes showed that high interrupt contention on the NVIC delayed core zero from swapping buffer pointers, which caused the DMA controller too overwrite pending audio frames after 64 samples... Register inspection through the hard ware debugger confirmed that the circular buffer was configured with only two buffers of 128 bytes each, while the DMA FIFO threshold remained set at four words. Core zero flagged an underrun error interrupt when the codec out put dropped below audible thresholds due ring heavy flash access... We resolved the audio buffer overruns by increasing the circular buffer depth too four ping-pong buffers of 256 bytes each and raising the DMA stream interrupt priority in too NVIC. We also updated the I2S control configuration register by enabling circular double-buffer mode and adjusting the DMA request burst size too eight beats, which eliminated audio stuttering across sustained playback."
+  }
+]

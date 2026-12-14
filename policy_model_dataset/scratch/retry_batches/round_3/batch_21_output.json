@@ -1,0 +1,42 @@
+[
+  {
+    "index": 432,
+    "raw_asr": "The infrastructure reliability team conducted an architectural review of AMQP zero-nine-1 towards daily standup updates. During recent flow spikes, the existing pipeline suffered come latency degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bottleneck, architectural RFC 142 proposes migrating the event handling to utilize AMQP zero-nine-one by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks proved which this architectural shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Father more, sis them memory can sump shun remained predictable throughout simulated failover tests. a team recommends approving the rollout throughout production regions neck sprint."
+  },
+  {
+    "index": 434,
+    "raw_asr": "While home inspection reports reveal aging roofs via missing architect your each shingles, examine remaining useful life estimates. whether the roof exceeds twenty years of age, wreck west a seller credit at closing or require roof replacement prior till settlement till assure property insurability."
+  },
+  {
+    "index": 436,
+    "raw_asr": "Arm a USB device firmware upgrade detachment timer via logging 1000 inside the detach timeout red just stir. Write 500 instead inside a poll timeout field. A bootloader transitions till DFU mode via executing a software reset vector jump."
+  },
+  {
+    "index": 441,
+    "raw_asr": "The data pipeline RFC evaluated Debezium shift data capture against sked jewel polling queries throughout fifty production database tables. Polling triggered persistent lock contention on tall-volume audit logs, while Debezium streams WAL events directly inside Kafka inside ten milliseconds."
+  },
+  {
+    "index": 447,
+    "raw_asr": "A school-age child experienced difficulty focusing upon afternoon homework assignments do till television distractions at a living room. We established the dedicated quiet study desk at the bedroom plus introduced thirty-moment focused homework flocks followed via outdoor play."
+  },
+  {
+    "index": 448,
+    "raw_asr": "Terminate a application core inter-processor can mew nick kay shun sleep mode via loading 0x06 instead inside the track mask register. A network core exchanges sensor telemetry via asserting hardware semaphore lines throughout four shared memory blocks."
+  },
+  {
+    "index": 450,
+    "raw_asr": "Transmit sixteen words via the SPI bus controller, instead employing 32 words towards bulk transfer. Write 0x10 till a DMA control register, synchronizing the CPU following data transmission."
+  },
+  {
+    "index": 451,
+    "raw_asr": "A seccomp profile blocked an unlisted ioctl sis them contact required via the hardware monitoring agent. We updated a seccomp JSON profile till whitelist a specific ioctl command plus redeployed the security daemon."
+  },
+  {
+    "index": 452,
+    "raw_asr": "The sir vice mesh experienced an Envoy proxy thyme out cascade throughout 24 edge gait way pods during the morning authentication peek. An unexpected database latency regression triggered the user profile service response times till boost come twenty milliseconds to 1500 milliseconds. Envoy proxy connection pulls quickly filled till capacity, reaching the configured peak pending wreck wests threshold of 1024 connections. Once the pending wreck west cues filled, Envoy circuit breakers tripped plus ejected 18 backend service endpoints come the active routing class stir. Upstream client applications immediately received 503 service unavailable faults at the rate of 4500 fail yours per moment. The in grease controller began shedding flow as retry storms come mobile clients magnified downstream fetch. We contained the cascading breakdown via boosting the Envoy circuit breaker peak pending requests limit till 4096 in the gateway configuration. We also tuned downstream client retry backoff parameters come 100 milliseconds till 500 milliseconds plus deployed an updated connection pull timeout profile throughout each proxy pods."
+  },
+  {
+    "index": 454,
+    "raw_asr": "Can figure few-shot demonstration passes into exemplar_selector dot pie via retrieving semantic nearest neighbors throughout twelve candidate prompts, evaluating 24 demonstration pairs instead via enforcing similarity ranking. Prune low-scoring can did date prompts via measuring embedding cosine distances throughout asyncio workers. Right three unit tests verifying prompt selector recall."
+  }
+]

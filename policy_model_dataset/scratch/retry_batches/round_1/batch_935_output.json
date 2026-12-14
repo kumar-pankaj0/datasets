@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9551,
+    "raw_asr": "In technical RFC 142, we evaluate replacing our legacy NGINX in grease control her by an Envoy proxy fleet a cross twelve Kubernetes clusters. Our existing setup relies upon static configure ration reloads, that drop active WebSockets can neck shuns whenever a service endpoint scales up or down. With Envoy dynamic discovery services, namely LDS plus CDS, wee can stream endpoint up dates with ought restarting proxy processes oar terminating established client connections.. A decision record mandates Envoy as hour unified edge and internal service mesh gate way. We in force mutual TLS using X.509 certificates rotated every 24 hours by cert-manager. Additionally, the Envoy fleet shall export access logs and distributed tracing spans till our centralized OpenTelemetry pipe lane, keeping late in see overhead be low six milli seconds for over 95 per cent of ingress requests."
+  },
+  {
+    "index": 9552,
+    "raw_asr": "Ee val you eight ing change-data-capture by Debezium versus application event emission highlights trade-offs between database coupling plus event model fidelity. While CDC guarantees emission for every committed day to base transaction with ought apply kay shun code changes, it exposes low-level database ski mas that require transformation layers to decouple downstream stream consumers."
+  },
+  {
+    "index": 9553,
+    "raw_asr": "a cloud VPN tunnel reported 25 megabits per second true put, with round-trip late in see stabilizing at 42 milli seconds following BGP route convergence."
+  },
+  {
+    "index": 9554,
+    "raw_asr": "Four meals this week, I need oats, yogurt, plus berries for breakfast, plus rice, beans, and frozen vegetables for dinner. I as well want till add apples and peanut butter for snacks. May you turn that in too a shopping list?"
+  },
+  {
+    "index": 9555,
+    "raw_asr": "a NGINX in grease gate way dropped incoming TCP can neck shuns by exhausting the worker connections limit during peak traffic burst.. Client can neck shun queues exceeded 2000 connections instead by overwhelming eight worker processes. Administrators updated the proxy configure ration by raising work her limits up towards 4000 connections."
+  },
+  {
+    "index": 9556,
+    "raw_asr": "Ee val you eight ing day to base-level foreign key constraints versus application-level referential integrity involves trade-offs between strict relational consistency and write throughput at scale. While foreign keys guarantee absolute data integrity at a store ridge layer, they introduce shared row locks that can create severe true put bought all necks due ring concurrent batch operate shuns at distributed database architectures."
+  },
+  {
+    "index": 9557,
+    "raw_asr": "Big language model serving endpoints experienced 95th-percentile late in see spikes be cause dynamic request batching queued incoming prompts past maximum allowed delay thresholds. Wee tuned max_queue_delay_microseconds till ten,000 plus enabled chunked prefill in side vLLM to interleave token generation by prompt prefill computations, restoring low latency baselines."
+  },
+  {
+    "index": 9558,
+    "raw_asr": "Follow this clinical four-stage loading progression till reduce anterior patellar knee pain, remodel collagen fibers, plus rebuild tall lode tolerance in side a patellar tendon over eight rehabilitation weeks: Perform isometric \"Spanish squats\" using a heavy resistance band looped behind your knees four five sets have 45 seconds at sixty-degree knee flexion to induce cortical tendon analgesia and settle resting joint pain. Progress to heavy slow resistance \"single-leg extensions\" by three-second concentric and 3-second eccentric fazes for 4 sets of 8 repetitions to stimulate tenocyte protein synthesis and structural tendon remodeling. Transition toward \"eccentric decline board squats\" 3 times weekly once morning patellar tendon stiffness red just stirs below 3 upon a ten-point numerical scale with ought sharp pain. Reintroduce low-amplitude pogo jumps and multidirectional deceleration drills gradually to re store elastic \"tendon energy store ridge\" capacity bee four returning to competitive teem sports without provoking \"joint inflammation\" oar localized patellar swelling a cross \"daily training sessions\"."
+  },
+  {
+    "index": 9560,
+    "raw_asr": "While migrating a pipe lane come CUDA till ROCm upon MI300X nodes, rebuild the PyTorch can tain her by HIP 5.7, pass ROCR_VISIBLE_DEVICES=all, and verify rocm-smi detects all 8 compute tiles with direct XGMI links."
+  },
+  {
+    "index": 9561,
+    "raw_asr": "Instruct Aider till configure an MCP resource provider in side server_resources dot pie buy exposing filesystem log streams, limiting a log chunk buffer to 4096 bites in stead.. Generate four pytest cases asserting that oversized log reads return truncated payloads."
+  }
+]

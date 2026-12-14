@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9998,
+    "raw_asr": "Due ring our pairing session, I walked the onboarding engine near through a distributed dead loch bug occurring in our booking coordinator service. While concurrent reservations attempt till lock both inventory seats plus customer loyalty balances simultaneously, transactions acquire resource locks in arbitrary sequence, which causes circular wait dead lochs a cross sixty work her in stan sees, instructing the engineer to sort resource identifiers lexicographically bee four acquiring locks in stead.. We next examined lock lease manage meant in side booking_coordinator dot pie by reviewing how Redis distributed leases handle hung transactions. Hour current implementation acquired locks by indefinite leases, that left orphaned locks locked indefinitely during node restarts, pairing with a engineer to attach a lease thyme out have thirty seconds to every lock acquisition request.. Finally, I advised the mentee to configure deadlock tell emetry by exporting lease acquisition metrics to Prometheus. Right four pytest assertions validating that circular booking requests abort gracefully when lock acquisition exceeds 500 milli seconds across twenty concurrent booking threats."
+  },
+  {
+    "index": 9999,
+    "raw_asr": "At 1015 hour edge nginx-in grease cluster encountered severe service degradation after an attacker launched an HTTP two rapid reset stream flood. A primary trigger were an influx of 80000 multiplexed stream reset frames per second that saturated 24 work her processes by consuming one hundred per cent of CPU capacity.. Cup stream proxies failed health checks and returned status 502 and status 503 errors towards forty drown stream my crow services. The originating flaw involved default stream concurrency settings that permitted 12000 concurrent streams per client socket with ought rate limit enforcement.. In see dent responders mitigated the traffic surge buy deploying rate limit rules into edge firewall plus reducing the maximum stream concurrency towards 100 streams."
+  },
+  {
+    "index": 10000,
+    "raw_asr": "Due ring the multi-cloud interconnect fail oar ver, traffic between AWS plus Google Cloud redirected ought to matic lee across the secondary IPsec tunnel while the primary Direct Connect circuit experienced fiber attenuation. By maintaining dynamic BGP session monitoring by Bidirectional Forwarding Detection (BFD), route withdrawal completed at below three seconds, preventing customer transaction failures throughout a circuit remediation window."
+  },
+  {
+    "index": 10001,
+    "raw_asr": "May you send me a notes from Choose day's Biology class?"
+  },
+  {
+    "index": 10002,
+    "raw_asr": "Never attach a AdministratorAccess policy to ought to mated CI roles, or a compromised pipe lane token could compromise the entire cloud account."
+  },
+  {
+    "index": 10003,
+    "raw_asr": "A dock tour said the rash are probably come the new laundry soap and till stop using it four a week. Use a cream twice a day. If it's yet there on Fry day, call the office. She said zero swimming until it clears up."
+  },
+  {
+    "index": 10004,
+    "raw_asr": "A changes in stream_handler dot pie spawn detached background tasks that continue running after client disconnects by consuming excessive CPU cycles, terminating orphaned work hers by binding task cancellation till request context in stead.. Write three regression tests confirming that active work her threads stay be low 8 a cross 32 dropped can neck shuns."
+  },
+  {
+    "index": 10005,
+    "raw_asr": "a data architect evaluates Spark streaming checkpoint_manager sink row nigh zation for event streams, configuring RocksDB state store in stead.. Spark streaming executors write Delta logs over RPC channels in side checkpoint_runner daemons a cross 24 CPU work hers by committing atomic transactions."
+  },
+  {
+    "index": 10006,
+    "raw_asr": "The half-bridge power stage experiences shoot-through current be cause the tall-re solution timer dead-time red just stir were initialized till 0.. Program 20 nanoseconds of dead time upon complementary outputs bee four asserting the timer run bit."
+  },
+  {
+    "index": 10007,
+    "raw_asr": "Async team sync up date regarding the release candidate blocker upon our primary CI/CD pipe lane. Our automated in tegration test suite failed across 4 can sec you tive builds due to flaky end to end browser tests. Our test tell emetry revealed that cheque out flow tests timed out while waiting for dynamic page elements to render a cross slow staging net work can neck shuns, increasing browser thyme out to 18 seconds in stead in side test_runner dot jay son, avoiding false positive test failures.. During investigation our test automation engineer reviewed story 752 that addressed parallel test execution across sixteen can tain her test runners. We identified race conditions due ring shared day to base teardown wear background worker processes attempted to access dropped tenant records. Hour backend squad resolved the database cleanup issue buy running test transactions inside isolated database ski mas across eight work her can tain hers.. For our release handoff our team sked jewel story 756 to rerun full regression suites against release candidate four instead of release candidate three. Wee need to complete each 48 integration tests plus achieve zero flakiness across 3 consecutive pipeline runs bee four our release manager signs off on the production deploy meant scheduled four two morrow morning."
+  }
+]

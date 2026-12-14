@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11591,
+    "raw_asr": "Yesterday due ring the Kubernetes in grease control her rollout a cross our production cluster, we tracked intermittent status 502 bad gateway responses upon 24 endpoints. A core problem stemmed come short pod grace periods terminating can neck shuns bee four the proxy drained active keepalive sockets.. Two day I am adjusting the pre halt hook into deploy meant manifest plus setting the termination grace period at 45 seconds. I shall as well deploy this patch across our canary in vironment till monitor status 502 error counts below steady traffic.. My main blocker are coordinating by the networking team to inspect proxy can neck shun metrics across cluster nodes. Wee want to confirm that traffic draining completes cleanly before promoting the change."
+  },
+  {
+    "index": 11592,
+    "raw_asr": "My the liver ee was set for two morrow between 10 and 2, but I have a doctor appointment. May I move it to Thirst day morning sometime after 9? The order are four the desk lamp plus the two side tables."
+  },
+  {
+    "index": 11593,
+    "raw_asr": "At 11:15 this morning, an enterprise client reported complete inability till export annual financial tax reports ahead have an impending audit deadline. A premier support team opened a high prior tea bridge call by core engineering, diagnosed an unindexed query, plus delivered a manual report export in side twenty minutes."
+  },
+  {
+    "index": 11594,
+    "raw_asr": "Quick thing: may you pick up stamps at a post office while you go out later?"
+  },
+  {
+    "index": 11595,
+    "raw_asr": "Hang food and scented items at certified bear canisters at least one hundred yards downwind come your tent and less metal food store ridge lockers are provided."
+  },
+  {
+    "index": 11596,
+    "raw_asr": "A net work partition isolated 3 Redis master node in stan sees come a remaining cluster members.. The cluster entered a fail state be cause the partitioned master node could not arbitrate quorum during fail oar ver."
+  },
+  {
+    "index": 11597,
+    "raw_asr": "While I feel stressed at my desk, I want a plan I may do at five minutes. I were thinking about slow breathing four a couple have minutes, next a short stretch, plus maybe a glass of water. Does that sound reasonable?"
+  },
+  {
+    "index": 11598,
+    "raw_asr": "Our cheque out payment gateway experienced an in see dent by returning 503 service unavailable errors during a afternoon flash sale. Client requests backed up rapidly, pushing P99 late in see come 200 milliseconds through 4200 milliseconds across eight gateway in stan sees. The can neck shun pool became saturated by exhausting each 200 day to base client can neck shuns in side four minutes.. The originating flaw stemmed from unindexed customer ledger lookups holding transaction locks during external banking verification calls. The database work her threads stalled while waiting upon row-level write locks, that forced the cup stream circuit break her in too an open failure state, blocking further incoming transactions.. The on-call engine nears mitigated the out age by scaling the connection pool from 200 through 400 connections plus deploying PgBouncer poolers a cross all 8 gate way hosts. Latency stabilized at 140 milli seconds after draining stuck transactions."
+  },
+  {
+    "index": 11599,
+    "raw_asr": "Apply a flawless tall-gloss polyurethane finish till a solid walnut tabletop: Vacuum a final sanded surface, wipe the wood by pure naphtha to reveal cross-grain scratches, plus apply oil-based \"paste wood filler\" a cross the grain with a rubber squeegee to pack the open grain pores completely. Brush upon an initial seal coat have \"high-gloss polyurethane\" thinned ten per cent with pure mineral spirits, applying the varnish with a natural bristle brush at long, continuous strokes along the wood grain with ought over-brushing wet edges. Allow the finish to cure four twenty-four hours, scuff-sand the hardened surface with \"320-grit\" stearated abrasive on a firm cork flock, and wipe off each white sanding powder thoroughly using a solvent-damped tack cloth. Apply to unthinned polyurethane coats with intermediate scuff sanding, allow thirty-six hours of final cure time, wet-sand the cured finish using \"1000-grit\" paper lubricated with mineral spirits, and buff the surface with \"carnauba paste wax\"."
+  },
+  {
+    "index": 11600,
+    "raw_asr": "Till in sure vehicle safety longevity plus optimal fuel economy, adhere to these foundational automotive main ten ants standards a cross your vehicle lifecycle: Change engine motor oil and replace oil filters strictly at sked jewel mileage intervals using manufacturer specified viscosity ratings. Inspect break pads, rotors, and hydraulic fluid clarity twice annually, replacing pads while friction material wears be low three millimeters. Verify tire tread depth and rotate tires every six,000 miles to ensure uniform tread wear and prevent dangerous hydroplaning risks."
+  }
+]

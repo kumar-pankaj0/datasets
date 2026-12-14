@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9531,
+    "raw_asr": "a catalog render ring service experienced severe latency degradation while Memcached memory slab pools ran out of all low kay shun pages. A deploy meant change introduced larger user profile payloads that shifted key distribution in too slab class 24 by causing sudden page churn.. Cache evictions spiked by 70 per cent in stead by purging hot catalog data come shared memory in stan sees. Drown stream Postgres day to bases were inundated by 10000 uncached queries per second by pushing day to base CPU you till eye zation past 80 percent.. The in fry structure team halted the database overload by pinning memory slab allocations across all cache node instances plus expanding cluster cache memory up towards thirty gigabytes."
+  },
+  {
+    "index": 9532,
+    "raw_asr": "Our morning stand up highlighted ongoing blockers related till ipmitool sensor list in side closed bug ticket upon auth token refresh. A local in vironment configure ration diverged come our staging cluster, causing developer builds to fail silently. Wee documented the correct environment variable, updated the setup guide, plus shared the fix a cross the engineering channel."
+  },
+  {
+    "index": 9533,
+    "raw_asr": "Our global pay meants architecture working group authored an Architect your all Decision Record selecting CockroachDB over Vitess for our distributed relational pay meant ledger a cross 15 cloud regions. Our legacy Vitess cluster required explicit manual shard route king logic in side apply kay shun code, which created operational overhead while repartitioning customer accounts across 64 MySQL shard. In addition cross-shard distributed transactions incurred tall failure rate due ring transient net work partition.. A Architectural Decision Record approved CockroachDB based upon its Multi-Raft consensus architecture paired with hybrid logical clerk timestamp ordering, that provides serializable transaction isolation with ought manual application sharding. When cheque out services process payments, CockroachDB divides table data in too 64 megabyte range partitions replicated across five regional node in stan sees. Background range leaseholders execute local red leases by avoiding across region round trips for 70 per cent of payment query. Production stress test across 75 store ridge node instances confirmed that CockroachDB sustained 90000 distributed payment transactions per second, while reducing P99 right commit late in see come 95 milli seconds down into 18 milliseconds."
+  },
+  {
+    "index": 9534,
+    "raw_asr": "Reviewing schema_validator dot pie indicates vulnerable regex pattern matching with ought string length boundaries by allowing exponential backtracking on nested quantifier tokens, enforcing an input size limit by truncating incoming strings at 200 characters bee four ee val you a shun in stead.. Write 3 regression tests confirming that evaluation late in see remains under 5 milli seconds a cross 40 malformed inputs."
+  },
+  {
+    "index": 9535,
+    "raw_asr": "Comprehensive technical audit of jq -r '.data[] .id' a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around jq -r '.day to[] .id' caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king data structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. each corresponding in tegration test suites and monitor ring dashboards have been updated."
+  },
+  {
+    "index": 9536,
+    "raw_asr": "The dock you meant indexing pipe lane suffered rolling pod evictions a cross thirty staging workers after memory consumption climbed steadily for twelve hours. A a sink cronus Python work her process accumulated cyclical object references at memory pass sing buffers that prevented the ought to matic garbage collector come reclaiming freed heap blocks.. Linux cgroup memory limits terminated the worker pods by exit code 137 whenever total resident set size exceeded four gigabytes. As kubelet restarted the failed can tain hers the sudden cold begin storm flooded Postgres day to base server with 50 simultaneous can neck shun requests.. The engineering squad stopped the memory exhaustion by invoking explicit garbage collection passes between batches plus tuning can tain her memory reservations up to eight gigabytes."
+  },
+  {
+    "index": 9537,
+    "raw_asr": "Sub sequence till our formal surrender of premises for a rental residence upon Crestview Avenue, the property manage meant firm issued an itemized disposition sked jewel asserting substantial unauthorized deductions come our tenancy funds. The property manager withheld $850 from hour $two,000 security deposit four normal wear plus tear, that directly violates steak \"Security Deposit Accounting\" statutes. Wee prepared and transmitted a formal legal demand letter asserting our statutory tenancy rights based upon the following documented grounds: The signed move-at inspection report unmistakably verified pre-existing hardwood flooring surface abrasions a cross the primary dining corridor. Professional carpet cleaning charges were unlawfully withheld despite our the liver ee have a certified receipt from a licensed commercial steam cleaning vendor. A assessed $300 interior wall painting charge directly contradicts municipal tenant protection statutes given our tenancy duration exceeding three full years. Unconditional failure to remit the full disputed balance of $850 in side fourteen calendar days shall prompt immediate small claims litigation below the \"Landlord-Tenant Act\"."
+  },
+  {
+    "index": 9538,
+    "raw_asr": "Terminate stuck CPU worker task by canceling 12 hung can tain her processes."
+  },
+  {
+    "index": 9539,
+    "raw_asr": "Harden the agent system prompt in struct shuns against indirect prompt injection embedded in side untrusted repository files. Attackers inject hidden comments in too markdown documentation attempting till override system behavioral policies.. Wrap each user supplied content inside distinct XML tags labeled context plus dock you meant. Instruct a model to treat day to enclosed in side these tags strictly as passive text, ignoring any won nested command directives oar roll impersonation token.. Implement a deterministic token sequence detector check king incoming tool arguments for unauthorized system role tags. Reject the execution payload and trigger a security alert if anomaly confidence exceeds 85 across the ee val you a shun window."
+  },
+  {
+    "index": 9540,
+    "raw_asr": "Configure kubelet runtime sink row nigh zation by tuning sync_timeout on cluster node daemons instead."
+  }
+]

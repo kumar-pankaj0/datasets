@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11474,
+    "raw_asr": "due ring our technical mentoring session too day I walked our new engineer through our micro service communication layer. our platform relies on gRPC over HTTP2 four synchronous inter-service calls across thirty distinct services. We reviewed a Protobuf contract definitions by examining message serialization and backwards compatibility rules inside order_service. py... our discussion covered schema evolution, verifying that add in fields preserves field tag numbers between one through twelve by maintaining backward compatibility with older clients. We than inspected our shared client interceptor implementation which manages automatic retry attempts and contextual tracing headers across fifty worker processes. I explained how interceptors attach distributed trace identifiers too outbound requests, allowing Jaeger collectors too assemble end too end request traces... We also addressed transient error handle in by configuring exponential backoff with jitter across three retry attempts, avoiding thundering herd effects on downstream data base servers. Finally we walked through local test in procedures by run in mock gRPC servers across four Docker containers. our new hire successfully deployed a test service and verified that P95 response latency remained below 15 milliseconds across one thousand synthetic test queries."
+  },
+  {
+    "index": 11476,
+    "raw_asr": "too insure high through put and minimize distributed transaction latency in CockroachDB clusters, implement these foundational data base design standards: Use universally unique identifiers or multi-column composite keys four primary keys too prevent right hotspots on single range leaseholders. Configure table locality rules like REGIONAL BY ROW too keep transactional consensus traffic in side local geographic regions. Leverage follower reads with AS OF SYSTEM TIME four latency-sensitive read-only queries that can tolerate slight data staleness."
+  },
+  {
+    "index": 11477,
+    "raw_asr": "A corrupted customer data base migration locked the central billing table, causing shopping cart check out transactions too fail across sixty,000 active retail shoppers. The incident engineering team executed an immediate blue-green roll back till the previous data base schema snapshot, verified payment gate weigh connectivity, and published status page updates too customers in side ten minutes."
+  },
+  {
+    "index": 11481,
+    "raw_asr": "due ring our architecture mentoring session I paired with an onboarding engineer too resolve consumer lag spikes across twelve Kafka event partitions. our payment process in consumer group experienced extended process in pauses due ring partition rebalancing whenever individual worker pods restarted. We analyzed consumer group coordination logs by inspecting heart beat intervals and session time outs inside partition_consumer. py... our session revealed that default eager re balance assignors revoked all partition assignments across eight active workers, causing process in pipe lines too halt completely. I explained how switch in too cooperative sticky partition assignors enables incremental rebalancing by allowing unaffected consumer workers too continue process in messages. We adjusted session time outs too 45 seconds and heart beat intervals too 15 seconds by preventing premature consumer evictions due ring heavy pay load process in... We also reviewed consumer lag monitor in metrics by set in alerts whenever partition lag exceeds 5000 unread records across ten consecutive check intervals. Finally our mentoring session concluded with a chaos test where we terminated two consumer pods across six test iterations, verifying that message process in continued across remaining workers with out consumer group stalls."
+  },
+  {
+    "index": 11482,
+    "raw_asr": "Never send emotionally charged emails when frustrated about workplace disagreements, or written documentation will permanently compromise professional relationships."
+  },
+  {
+    "index": 11485,
+    "raw_asr": "Calibrate team velocity and capacity boundaries four sprint 48 due ring our sprint planning session. With six active soft ware engineers, our gross velocity averages 64 story points across normal two-week iterations. Accounting four scheduled holidays and planned paid time off, we reserve sixteen story points as dedicated buffer four on-call operational triage and unbudgeted production bug fixes... Prioritize remaining delivery capacity too wards 48 story points dedicated too wards roadmap commitments. We allocate thirty points too wards search ranking improve meants and 18 points too wards merchant invoicing work flows, establishing clear sprint goals by protecting the team against mid-sprint scope creep."
+  },
+  {
+    "index": 11498,
+    "raw_asr": "Post an async triage summary regarding regional latency regressions tracked under ticket PERF-902 across our engineering channels. Telemetry monitors alerted on P99 query response times degrading from 85 milliseconds up through 240 milliseconds on too US-East cluster due ring peak morning traffic. Distributed tracing revealed data base connection pool starvation across read node instances. By investigating slow transaction locks, we identified an unindexed tenant filter in query... Deploy a targeted hotfix: hotfix commit 625, which introduces composite data base indexes an raises connection pool limits from twenty through forty connections. back end engineers will monitor performance dashboards through 1600 hours before declaring incident resolution."
+  },
+  {
+    "index": 11499,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving yak shaving too fix build toolchain in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in yak shaving too fix build toolchain inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four yak shaving too fix build toolchain, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 11501,
+    "raw_asr": "Configure our agent system-prompt architecture inside system_prompt. py with defining strict instruction priority tiers. our production coding agent processes untrusted repository files where embedded user comments can hijack model instructions, establishing system instructions as a master token that overrides all conversational context instead... Instruct the prompt compiler too place immutable persona rules at the very beginning of the context window, followed by tool schema definitions and negative behavioral constraints. Tell the prompt builder too validate that model out puts adhere too jay son schemas by rejecting markdown code blocks when structured tool calls are requested, formatting schema violations as synthetic system feedback instead... right eight pytest fixtures test in twenty adversarial prompt injection pay loads, and verify that system constraints prevail across forty test conversations."
+  },
+  {
+    "index": 11502,
+    "raw_asr": "Construct an automated LLM as a judge evaluation harness too evaluate agent trajectory quality across our golden data set. The evaluation harness ingests completed multi-turn agent dialogue transcripts and compares observed tool call in steps against reference solutions... Calibrate a evaluation judge system-prompt with clear five point scoring rubrics assessing tool call accuracy, context precision, and hallucination rates. Swap candidate ordering due ring pairwise evaluations too mitigate position bias, averaging win rates across both orientations... Execute evaluation runs across 250 test benchmarks, logging rubric breakdown metrics in too centralized observability dashboards. Require an aggregate faithfulness score of 90 before deploying new agent system-prompt revisions in too production environ meants."
+  }
+]

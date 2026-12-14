@@ -1,0 +1,42 @@
+[
+  {
+    "index": 0,
+    "raw_asr": "Hour engineering council approved NATS JetStream persistence for a sink cronus messaging by replacing RabbitMQ quorum cues."
+  },
+  {
+    "index": 2,
+    "raw_asr": "Production my crow services experienced intermittent five second DNS resolution timeouts while communicating across namespaces. We captured net work back it traces using tcpdump plus wireshark on the work her note and identified dropped UDP packets on port 53. The root cause were Linux can neck shun tracking table race conditions wear simultaneous A and AAAA queries by glibc triggered conntrack drops into CNI network stack.. The 5 second late in see panel tee happened be cause the resolver client waited for the default thyme out before retrying over TCP. Till mitigate the lookup failures, we configure NodeLocal DEE EN ESS by deploying a demon set upon every worker node and adjusted the resolve configure ration to route DNS lookups too the local loopback cache address at 169.254.twenty.ten.. We as well updated the deploy meant part DNS configuration by setting ndots to one, reducing iterative search domain traversals and stabilizing re solution latency below forty milli seconds."
+  },
+  {
+    "index": 4,
+    "raw_asr": "Be cause dynamic shadow calculate shuns overloaded a GPU fragment shader, frame rates dropped below thirty FPS; can sequence lee, we baked static lighting maps till restore smooth 60 FPS rendering."
+  },
+  {
+    "index": 5,
+    "raw_asr": "inform Wind surf to refactor our tool execution in vironment in side sandbox_runner dot pie by isolating autonomous Bash and Python script execution within ephemeral Docker can tain hers. Hour coding agent currently spawns subprocess commands directly upon a host development machine, that exposes environment secrets plus risks runaway processes due ring recursive file search operate shuns.. Instruct Windsurf till implement containerized command execution by mounting temporary workspaces by red only volume per miss shuns and restricting net work egress towards localhost ports, terminating long-running commands by enforcing a hard thyme out of thirty seconds on can tain her processes in stead.. Request Windsurf to test sandbox security by simulating sixteen privilege escalation attempts, and write four pytest assertions verifying that restricted environment variables remain inaccessible come inside container sandboxes."
+  },
+  {
+    "index": 6,
+    "raw_asr": "a can pony meant keeps re render ring forever because the useEffect depends on an object literal that are recreated on every render. Wrap that object in useMemo or move it out side the component to keep the depend in see stable. Also verify that you are not setting state on condition ally inside the effect."
+  },
+  {
+    "index": 8,
+    "raw_asr": "Enable a per if er all clock by setting bit twelve in the memory-mapped clock gating register. Write a data sink row nigh zation barrier in struct shun by executing the ISB barrier instead.. The memory-mapped peripheral registers accept subsequent write operations."
+  },
+  {
+    "index": 9,
+    "raw_asr": "Explain too the recent team member how stale cache entries occur due ring tall write true put in side catalog_cache dot pie by failing till invalidate cache keys after product up dates, replacing cache aside by implementing write through caching a cross four inventory notes in stead.. Write two unit tests confirming that updated prices reflect immediately across all cache reads."
+  },
+  {
+    "index": 10,
+    "raw_asr": "rabbit em cue message queues into notifications cluster backed up to 40000 pending tasks after dead letter exchange consumers encountered unhandled JAY SON parsing exceptions.. a broke her throttled public sure channels by enforcing memory alarms."
+  },
+  {
+    "index": 11,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving CalendarBot in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in CalendarBot inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for CalendarBot, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12,
+    "raw_asr": "Upon modern Linux colonel notes running COS oar CoreOS, kernel headers are unavailable four compiling a Falco kernel module. Configure Falco till use the modern eBPF probe buy setting engine.kind: modern_ebpf at /etc/falco/falco dot yam el, next verify that Falco lodes the ring buffer with ought kernel taint warnings."
+  }
+]

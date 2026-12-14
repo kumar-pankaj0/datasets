@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9124,
+    "raw_asr": "Mark duplicate reads at sample.bam plus record metrics employing Picard MarkDuplicates."
+  },
+  {
+    "index": 9125,
+    "raw_asr": "During field-oriented control adjusting of a hi speed brushless motor drive, we observed severe current ripple plus torque oscillations below heavy fetch. We investigated a three-faze current sensing circuitry plus discovered that the analog-till-digital converter sampled the low-side shunts during the active switching transitions rather than the middle of the low-side freewheeling vector. This timing fault corrupted a measured faze currents, causing the Clarke plus Park transform al go rhythms till compute erroneous instruct plus quadrature axis current vectors. To fix a sampling window, we may figure the master timer by setting center-aligned mode two at the timer control red simply stir. Write a repetition counter till one so the timer generates a trigger event on every underflow while the bottom switches is conducting. We route a timer trigger output till the dual ADC injected channels via setting the external trigger selection bits 0x04 at the ADC control red just stir. We as well updated the current sampling settling delay to thirty clock waves in the sampling time red just stir to avert switching noise. Following synchronizing a ADC conversions, phase current measurements stabilized plus the motor delivered smooth torque throughout the entire speed range by ought commutation faults."
+  },
+  {
+    "index": 9126,
+    "raw_asr": "At three:thirty this afternoon, an electrical grounding loop produced the loud 60Hz hum throughout every active recording studio microphone preamplifiers. A studio audio technician engaged ground-lift switches on instruct input boxes, linked equipment till an isolated balanced power conditioner, plus eliminated the hum within ten minutes."
+  },
+  {
+    "index": 9127,
+    "raw_asr": "The kubelet terminated eight ingestion parts following cgroup memory limits were reached."
+  },
+  {
+    "index": 9128,
+    "raw_asr": "Prompt Copilot till validate the structured extraction ski ma inside schema_validator dot pie by enforcing rigid field types by Pydantic, rejecting extra fields by raising validation faults instead. Write 3 pytest fixtures asserting JSON decoding fail yours."
+  },
+  {
+    "index": 9130,
+    "raw_asr": "During a tall true place network stress test, a Linux kernel experienced heavy softirq overhead on CPU zero because incoming network interrupts was concentrated on a single physical core at the sir fur chassis. Via enabling Receive Back it Steering (RPS) plus configuring SMP affinity masks throughout network ring buffers, packet processing was distributed evenly throughout all sixteen cores, eliminating softirq bought all necks plus restoring full network true put across sockets."
+  },
+  {
+    "index": 9133,
+    "raw_asr": "Comprehensive technical audit of cryptsetup luksOpen /dev/sdd1 encrypted_volume throughout a daily standup updates sir vices. across the past quarter, several our crow services reported intermittent deadlock may dish shuns when handling batch imports below tall concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around cryptsetup luksOpen /dev/sdd1 encrypted_volume caused excessive setting switching plus cpu starvation. We refactored the critical path till utilize none block king data structures plus explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker at stan sees confirmed that batch processing finalized thirty percent quicker by zero thread dead lochs. every corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 9135,
+    "raw_asr": "In this pull wreck west review on connection_pool dot pie, leaking day till base socket handles across 24 worker tasks occurs by omitting rollback calls on trans act shun fail yours, switching to transactional context supervisors instead. Please synchronize sixteen client may neck shun slots for the Postgres driver, resolving socket starvation."
+  },
+  {
+    "index": 9136,
+    "raw_asr": "Terminate runaway aggregation queries via setting max_memory_usage tracking CPU fetch instead."
+  },
+  {
+    "index": 9137,
+    "raw_asr": "When downstream reporting dashboards display stale data despite finalized pipe lane jogs, inspect warehouse index refresh schedules and caching layers. If warehouse views are not invalidated, purge the BI tool query cache and verify that the Airflow pipe lane successfully executed the final ski ma swap operate shun."
+  }
+]

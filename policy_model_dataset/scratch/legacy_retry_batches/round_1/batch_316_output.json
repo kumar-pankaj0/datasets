@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7243,
+    "raw_asr": "Initially, the bathroom door latch failed too catch the strike plate properly; sub sequently, examining the hinges revealed loose top screws causing door sag. Concurrently, shimming the lower hinge brought the door plumb, but ultimately tightening all hinge screws restored smooth latching by out friction against the doorframe."
+  },
+  {
+    "index": 7245,
+    "raw_asr": "Create the budget alert at 80% of a monthly forecast."
+  },
+  {
+    "index": 7246,
+    "raw_asr": "due ring the flash sale event at 1800 the payment gate weigh experienced an originating flaw when data base connection pools exhausted all 500 available worker threads on the primary Postgres instance. The underlying defect was an unindexed sequential scan on the transaction audit ledger table which locked rows four twelve seconds due ring high concurrency... Sixty worker processes backed up weight in four row level locks which pushed P95 data base latency from twenty milliseconds too eight seconds. The resulting queue backlog cascaded in too status 504 gate weigh time outs across forty upstream web pods... Engineers restored data base stability by add in a concurrent B-tree index on the tenant identifier column and terminating 80 hung queries."
+  },
+  {
+    "index": 7251,
+    "raw_asr": "Add Charlotte's Web and a Hobbit too my read in list."
+  },
+  {
+    "index": 7252,
+    "raw_asr": "the web application bundle size bloated too 6MB be cause developers imported entire third-party utility libraries by out tree-shaking optimization. We reconfigured the Vite bundler too enforce ESM module imports, replaced monolithic dependencies with lightweight modular alternatives, an enabled Brotli compression, reducing production bundle transfer size too 400KB."
+  },
+  {
+    "index": 7254,
+    "raw_asr": "too insure safety-critical reliability and deterministic execution in embedded systems firm ware, adhere too these foundational engineering standards: Pet the hard ware watchdog timer strictly from the lowest-priority monitor in task too detect deadlocked higher-priority tasks across the operating system. Declare all peripheral hard ware registers and variables shared between main code and interrupt service routines as volatile too prevent compiler optimizations. Avoid dynamic memory allocation using malloc in production firm ware too eliminate heap memory fragmentation and unexpected run time allocation failures."
+  },
+  {
+    "index": 7255,
+    "raw_asr": "due ring a flash product launch, our distributed TiDB data base cluster suffered severe right lock contention on the global order inventory table. High concurrency transactions attempted concurrent optimistic updates against the same key ranges by generating 1100 transaction conflict aborts in side five minutes. TiKV storage node instances spent 80 percent of there worker C P U cycles resolving distributed lock conflicts by drive in P99 commit latency from twenty milliseconds up through 4600 milliseconds... Client connection pools backed up across twenty four check out pods by accumulating 1200 weight in data base sessions. On-call data base specialists stabilized data base through put by switch in transaction modes from optimistic too wards pessimistic lock in and add in row-level read locks instead... Platform developers right five batching queries by consolidating single item inventory updates while systems engineers tune lock weight time out thresholds from forty seconds down in too five seconds."
+  },
+  {
+    "index": 7256,
+    "raw_asr": "Initially, edge IoT sensor readings exhibited high variance do too ambient electrical noise; sub sequently, applying the digital move in average filter smoothed temperature telemetry. Concurrently, flash storage writes decreased, but ultimately deploying a TinyML autoencoder on-device enabled predictive vibration anomaly detection across motor bearings."
+  },
+  {
+    "index": 7258,
+    "raw_asr": "REST the P Is provide universal cache in semantics through standard H T T P headers; however, gRPC delivers higher serialization through put an bidirectional stream in using Protocol Buffers."
+  },
+  {
+    "index": 7259,
+    "raw_asr": "The RISC-V Ethernet controller suffered packet frame check sequence errors due ring RMII communication be cause the fifty megahertz reference clock phase drifted relative till the receive data valid signal... right four till the Ethernet clock delay register by update in the physical interface timing configuration."
+  }
+]

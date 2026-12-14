@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11469,
+    "raw_asr": "Terminate stalled Postgres logical replication slots buy dropping slot_name in stead."
+  },
+  {
+    "index": 11470,
+    "raw_asr": "Hi, I saw a listing four a beagle mix named Hazel at your shelter. I wanted till request if she is good with cats, be cause we have two. As well, how old is she? The page says around four."
+  },
+  {
+    "index": 11471,
+    "raw_asr": "A federated query failed by entity re solution errors be cause the User subgraph did never implement the @key directive. We added the @key directive too the User entity type plus defined a reference resolver into subgraph ski ma."
+  },
+  {
+    "index": 11472,
+    "raw_asr": "Recalculate a team veil loss city by setting sprint_limit to 8 async tasks."
+  },
+  {
+    "index": 11473,
+    "raw_asr": "My brother Sam has bin my best friend for twenty years, plus I am happy two day."
+  },
+  {
+    "index": 11474,
+    "raw_asr": "Due ring our technical mentoring session today I walked our recent engineer through our my crow service communication layer. Hour platform relies upon gRPC over HTTP2 for synchronous inter-service calls a cross thirty distinct services. Wee reviewed a Protobuf contract definitions by examining message cereal eye zation plus backwards compatibility rules in side order_service dot pie.. Our discussion covered ski ma evolution, verifying that adding fields preserves field tag numbers between one through twelve by maintaining backward compatibility by older clients. We next inspected our shared client interceptor implementation that manages ought to matic retry attempts and contextual tracing headers across fifty work her processes. I explained how interceptors attach distributed trace identifiers to outbound requests, allowing Jaeger collectors to assemble end-to-end request traces.. We as well addressed transient error handling by configuring exponential backoff with jitter across three retry attempts, avoiding thundering herd effects on drown stream day to base servers. Finally we walked through local testing procedures by running mock gRPC servers across four Docker can tain hers. Our new hire successfully deployed a test service and verified that P95 response late in see remained be low 15 milli seconds across 1000 synthetic test queries."
+  },
+  {
+    "index": 11475,
+    "raw_asr": "A recording studio mixed 14 album tracks this month, by master loudness levels calibrated till -14 integrated LUFS a cross streaming platforms."
+  },
+  {
+    "index": 11476,
+    "raw_asr": "To in sure tall true put plus minimize distributed transaction late in see in CockroachDB clusters, implement these foundational day to base design standards: Use universally unique identifiers or multi-column composite keys for primary keys to prevent write hotspots upon single range leaseholders. Configure table locality rules like REGIONAL BUY ROW to keep transactional consensus traffic in side local geographic regions. Leverage follower reads by AS OF SYSTEM TIME for latency-sensitive red only queries that may tolerate slight day to staleness."
+  },
+  {
+    "index": 11477,
+    "raw_asr": "A corrupted customer day to base migration locked the central billing table, causing shopping cart cheque out transactions to fail a cross sixty,000 active retail shoppers. The in see dent engineering team executed an immediate blue-green rollback too the previous database ski ma snapshot, verified pay meant gate way connectivity, plus published status page updates to customers within ten minutes."
+  },
+  {
+    "index": 11478,
+    "raw_asr": "Hour developer platform standards committee drafted an RFC standardizing our external API versioning strategy a cross forty customer-facing services. Cup stream client SDK teems debated URL path prefix versioning against MIME type content negotiation using HTTP Accept headers. In customer testing by 200 external enterprise developers, custom Accept headers caused frequent cashing bypasses at edge proxies plus complicated client in tegration in standard web browsers.. A RFC adopted explicit major version path prefixes in URI routes, combined with RFC 8594 Sunset response headers four sked jewel deprecations. Minor non-breaking ski ma enhancements add optional protobuf payload fields with ought bumping path versions. While a major version enters deprecation, edge gate ways inject sunset date timestamps and deprecation links in too each drown stream HTTP response headers across a 180-day transition window, giving integrators clear migration schedules while maintaining backward compatibility."
+  }
+]

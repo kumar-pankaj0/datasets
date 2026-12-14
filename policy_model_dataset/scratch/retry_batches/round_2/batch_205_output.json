@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2377,
+    "raw_asr": "We have a critical blocker on a billing day to base class stir write currently via reason of an escalating Postgres replication lag among the primary day to base plus standby replicas. A standby replica fell behind via twelve minutes during morning batch processing, that caused WAL segments till accumulate on the primary disk volume. Disk usage reached 85 percent on a primary node via unconsumed write logs. Telemetry indicates that write late at observe at P95 increased significantly while network transmission throttled a replica stream. The database operate shuns team attempted to restart the replica process, but the standby may neck shun hung on socket thyme out. 200 gigabytes of pending trans act shun logs remain backlog. plus till DevOps increases a volume size or flushes dead slots, the team cannot proceed by execute ring the daily customer invoice jobs."
+  },
+  {
+    "index": 2378,
+    "raw_asr": "Purchase travel insurance via medical evacuation coverage plus less your existing credit card includes comprehensive international trip interruption benefits."
+  },
+  {
+    "index": 2379,
+    "raw_asr": "Lexical keyword search via BM25 delivers precise exact-match outcomes towards specific part numbers; however, dense vector semantic search understands user intent plus synonyms throughout conversational queries."
+  },
+  {
+    "index": 2381,
+    "raw_asr": "At 1720 our API gateway class stir encountered an originating flaw when Linux kernel network can neck shun tracking tables filled to peak cap pass city throughout twelve edge nodes. A underlying defect were an unexpected surge of 120000 short-lived TCP can neck shuns per moment that exceeded the kernel limit of 262000 conntrack entries. Because the table could not allocate new entries, the operating sis them silently dropped incoming SYN back its by forcing client apply kay shuns into thirty-second link timeouts. Edge telemetry recorded an 80 percent drop in in grease true put while status 504 gateway faults surged throughout fifty customer APIs. Sis thems engineers mitigated the in see dent by raising the conntrack maximum threshold towards 512000 and tuning the TCP close-wait thyme out towards 10 moments."
+  },
+  {
+    "index": 2382,
+    "raw_asr": "the Beam streaming pipe lane stalled window aggregation when twelve worker tasks instead saturated memory each low kay shun throughout node executors. Stream platform operators restored window processing via passing --max-bundle-size inside worker configuration profiles via caching intermediate bundles in /var/beam dye wreck trees while platform engine nears inspect RPC query true place."
+  },
+  {
+    "index": 2383,
+    "raw_asr": "Our time sink row nigh zation class stir dropped distributed clock locks when 10 node daemons drifted throughout 24 moments instead. Site rely ability engine nears restored daemon sink row nigh zation by adjusting poll_interval by passing --max-poll-interval into kubelet configuration manifests while platform administrators write 2 kubelet clock drift probes."
+  },
+  {
+    "index": 2384,
+    "raw_asr": "Enable prompt prefix caching by storing static system at struct shuns across 3000 incoming agent wreck wests."
+  },
+  {
+    "index": 2385,
+    "raw_asr": "a low power sensor hub triggered watchdog resets during debugging while OpenOCD halted the processor during SPI sensor burst transfers throughout twenty bus waves instead. A external accelerometer locked the cereal bus because the hardware breakpoint ceased processor clocks, via leaving the chip select line asserted indefinitely. We diagnose the debug bus freeze inside /dev/spi via reviewing per if er each status traces while test engine nears write two DMA track monitors. We avert the debug lockup by passing --command halt inside the debugger plus write 0x20 till the SPI control red simply stir during per if er all initialization. The driver stabilizes sensor communication by configuring hardware thyme out counters, and write 0x02 to the DMA enable red just stir."
+  },
+  {
+    "index": 2386,
+    "raw_asr": "The HorizontalPodAutoscaler monitors average CPU you till eye zation throughout target pods; memory pressure metrics require custom prometheus-adapter endpoints towards accurate scale wing decisions."
+  },
+  {
+    "index": 2387,
+    "raw_asr": "A power management firmware enters halt mode via gating hi speed per if er each clocks inside pwr_manager.c throughout four power domains, programming a low-power timer reload value to 500 milliseconds instead. Measure sleep current consumption down inside twelve microamperes employing an inline current probe."
+  }
+]

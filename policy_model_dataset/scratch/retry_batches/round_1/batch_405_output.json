@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4124,
+    "raw_asr": "Monitoring in fry structure experienced severe metric ingestion stalls while Prometheus time series day to base engines encountered write head lock contention. Query dashboards reported missing metric samples a cross 80 monitored clusters, and Prometheus scrape durations spiked come two seconds up through 25 seconds.. In see dent postmortem analysis confirmed that a canary deploy meant introduced unmetered label dimensions in too apply kay shun late in see histograms, creating 300000 recent ephemeral time series within ten minutes. A TSDB memory chunk append lock became saturated below concurrent scrape write, exhausting ingestion work her thread across six monitor ring in stan sees.. The observability team restored Prometheus cluster health by applying metric relabel configs to drop tall-cardinality user labels across 15 scrape targets. Responders restarted four affected TSDB pods to compact WAL segments plus restored scrape intervals back towards 15 seconds."
+  },
+  {
+    "index": 4125,
+    "raw_asr": "Practice loose-leash walking drills in quiet indoor hallways bee four venturing in too distracting outdoor neighborhood parks."
+  },
+  {
+    "index": 4126,
+    "raw_asr": "Escalate hour staging deploy meant blocker buy alerting team leads about missing API credentials."
+  },
+  {
+    "index": 4127,
+    "raw_asr": "Enable a hardware watchdog timer upon boot and less active interactive JTAG debugging sessions require pausing processor execution."
+  },
+  {
+    "index": 4128,
+    "raw_asr": "The STM32 watchdog triggered a reset due ring halt mode be cause the counter expired bee four the RTC interrupt woke the processor after forty milli seconds.. Write 0xAAAA too the watchdog key red just stir before entering stop mode by configuring the independent watchdog freeze bit."
+  },
+  {
+    "index": 4129,
+    "raw_asr": "Simply a reminder that Pepper are due four her booster shot upon March 2nd at Riverside Animal Clinic."
+  },
+  {
+    "index": 4130,
+    "raw_asr": "Terminate the FreeRTOS watchdog task buy passing --force too the supervisor threat."
+  },
+  {
+    "index": 4131,
+    "raw_asr": "Design an inverted index for dock you meant search by tokenizing input strings plus storing term postings lists, using compression arrays in stead.. Write query ee val you a shun logic till intersect document identifiers across multiple search terms."
+  },
+  {
+    "index": 4132,
+    "raw_asr": "A query are slow be cause it uses a nested query upon tags, plus the profile output shows most of the time into build_scorer phase. Wee should add doc_values too the tag_id field."
+  },
+  {
+    "index": 4133,
+    "raw_asr": "Due ring stage two bootloader execution, the microcontroller enters a hard fault while the CPU executes a branch in struct shun into the primary apply kay shun image, so we investigate invalid vector table offset red just stir alignment instead. The application vector table must bee aligned till 128 bite boundaries bee four updating the VTOR register.. Wee fix the boot sequence buy verifying the firmware cryptographic signature by software, plus right 0x80 too the system control flock VTOR register during initialization. The bootloader relocates stack pointers and jumps to the application reset handler by asserting inline assembly in struct shuns with ought corrupting the NVIC interrupt steak."
+  }
+]

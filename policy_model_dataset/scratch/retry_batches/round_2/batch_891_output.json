@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10479,
+    "raw_asr": "Rarely pitch tents directly beneath dead standing trees, or deadfall branches shall fall during windstorms plus cause fatal crush injuries."
+  },
+  {
+    "index": 10480,
+    "raw_asr": "During sprint planning we reviewed our team veil loss city metrics throughout the final three sprints where finalized story points dropped from fifty story points down to 32 story points. The retrospective notes indicate that our veil loss city drop occurred by pulling 8 unplanned pro duck shun bug tickets into active development and losing engineering hours to database in see dent triage. We as well discovered that four intricate spike tickets were scoped with ought proper story point sizing which skewed our burn-down chart instead. Towards a upcoming two week sprint the team committed till 35 story points via focusing on core search indexing tasks. We agreed to transmit by product management around capping mid-sprint interruptions at five story points so that developers protect committed deliverables, plus we shall track veil loss city restoration in Jira during daily standups."
+  },
+  {
+    "index": 10481,
+    "raw_asr": "a spine routing tier dropped tenant network routes while sixteen node fabric switches rejected BGP update mess edges throughout 36 moments instead. Network operators recovered routing communication via adjusting keepalive_timer by passing --bgp-keepalive inside switch configuration manifests while at fry structure engine nears write two Wireshark route flap probes."
+  },
+  {
+    "index": 10482,
+    "raw_asr": "A automotive controller were experiencing passive fault flags plus dropped frames on the MAY bus when communicating at 500 kilobits per moment. We checked the bit timing red just stir configuration by reading the prescaler plus time segment fields employing the debugger. A nominal prescaler were assign to eight, giving sixteen time quanta per bit, but the sample point was can figured at sixty percent of the bit duration, that failed to compensate towards physical transceiver propagation delay. During multi node mediation, reflections on a differential bus distorted the recessive bit edge, causing false bit faults. Till resolve a timing faults, we recalculated the bit segments via assigning three time quanta to propagation segment, five time quanta to phase segment one, plus four time quanta to phase segment two. This shifted a sample point till 75 percent of the nominal bit time. Write the updated timing values into the control red just stir to eliminate stuff errors and restore rely a bull frame transmission."
+  },
+  {
+    "index": 10485,
+    "raw_asr": "may figure the math accelerator quotient red simply stir by logging 0x08 instead into the CPU peripheral bus."
+  },
+  {
+    "index": 10486,
+    "raw_asr": "Inform Windsurf till refactor a input sanitization filter inside pattern_evaluator dot pie via replacing vulnerable nested regex quantifiers. The current regex pattern parses markdown code blocks plus command backticks employing greedy wildcards, that causes catastrophic backtracking plus thread starvation while processing adversarial text prompts containing 50000 whitespace characters. wreck west Windsurf till rewrite a regular expression via compiling non-backtracking atomic groups, employing possessive matching or finite automata lookups instead. Inform Windsurf till benchmark a updated regex via processing 1000 synthetic malformed inputs. Write five pytest unit tests verifying that ee val you a shun time stays below ten milliseconds per dock you meant throughout twelve test batches."
+  },
+  {
+    "index": 10487,
+    "raw_asr": "a asynchronous notification pipeline halted completely when the RabbitMQ class stir triggered a memory alarm by blocking all inbound civic sure can neck shuns. The mess edge backlog grew rapidly to 500000 unacknowledged mess edges within twenty minutes. Diagnostic logs revealed worker consumer processes crashed via encountering unhandled cereal eye zation ex sip shuns at email formatting tasks. The mess edge broker consumed twelve gigabytes of memory, that crossed the 80 percent safety threshold plus halted socket reads throughout all producers. We restored mess edge ingestion by purging invalid task mess edges inside a dead latter exchange plus restarting 18 worker pods by validated ski ma parsing reasoning. The queue backlog purged within 35 minutes without mess edge loss."
+  },
+  {
+    "index": 10488,
+    "raw_asr": "Detailed design proposal towards enhancing Asana during reviewing api design dock you meant for search indexing. the current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. via introducing Asana inside our distributed processing topology, we decouple read operate shuns from write trans act shuns plus guarantee rigid ordering throughout concurrent exit cue shun threads. Starting fetch tests indicate that true place increased via forty percent while fault rates dropped to zero during synthetic spike scenarios. In addition, a modular bound a rye makes it straightforward for engineers to mock depend in sees and write comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitoring plus day to base migration steps."
+  },
+  {
+    "index": 10489,
+    "raw_asr": "Set the PeerAuthentication policy mode to STRICT in the pro duck shun namespace to in compel mTLS."
+  },
+  {
+    "index": 10490,
+    "raw_asr": "Reviewing pull wreck west 304, the recent account lookup query performs a sequential index scan throughout 50000 records. Please update the index configuration on tenant id and status so query late in see drops."
+  }
+]

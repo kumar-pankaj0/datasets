@@ -1,0 +1,42 @@
+[
+  {
+    "index": 64,
+    "raw_asr": "The industrial gateway dropped telemetry back its during heavy network broadcast flow because the ethernet DMA receive the scripter ring suffered staging area starvation. The ethernet per if er all asserted the receive staging area unavailable interrupt flag in the DMA status red simply stir when incoming frame bursts exhausted all all low kay ted ring the scripters. The network stack task was execute ring at equal priority to the preserve ridge logger, that delayed the scripter replenishment via sixteen milliseconds during flash write bursts. While a DMA controller waited towards ownership bits till purge, the internal MAC receive FIFO overflowed plus discarded 400 incoming frames. We resolved the back it drop trouble by expanding the receive the scripter chain from 32 the scripters to 128 descriptors. We as well increased a network processing task priority above the flash logger plus enabled hardware checksum offloading in the ethernet MAC configuration red just stir."
+  },
+  {
+    "index": 65,
+    "raw_asr": "Our infrastructure rely ability team may duck did an architectural review of Mattermost towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought each neck, architect your all RFC 142 proposes migrating our event hand ring to utilize Mattermost by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. The team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 66,
+    "raw_asr": "Here are my plan. I want to work out 3 days a week on Monday, Whens day, and Fry day. I will do twenty minutes of walking plus ten minutes of light weights on every of those days, and I want to retain a weak end free."
+  },
+  {
+    "index": 67,
+    "raw_asr": "at this pull wreck west, we refactor how a sir vice initializes Microchip dsPIC33CK256 during daily standup updates. Previously, unhandled may neck shun thyme outs might leave lingering background sockets open throughout worker restarts. This update introduces explicit setting cancellations, handles retry backoffs cleanly, plus adds integration coverage towards edge cases during network drops."
+  },
+  {
+    "index": 68,
+    "raw_asr": "We're moving come a moment-floor walk-up till a house on Pine Road on the 22nd. We have the couch, two beds, plus a lot of boxes. Can you provide us the quote towards 2 movers plus a truck for the morning?"
+  },
+  {
+    "index": 69,
+    "raw_asr": "Our streaming pipeline brokers suffered cash kay ding leader elections when disk write queue saturation stalled broker node 6 throughout 80 topic part tea shuns. Kafka consumers experienced tall processing lag as active produce wreck wests timed out throughout thirty worker sir vices. A primary trigger was an underlying preserve ridge defect where background commit log compaction consumed all available disk banned by plus blocked ZooKeeper heartbeats. Telemetry dashboards showed disk write late in see spiking from four milliseconds up through 3000 milliseconds while P99 mess edge produce late in see jumped from five milliseconds to 28 moments. Incident responders isolated 80 lagging part tea shuns instead by terminating frozen compaction threads. In fry structure engineers recovered broker true place by configuring store ridge write throttles inside /etc/broker dot yam el through kubectl while platform reliability engineers write three ought to mated disk late in see alerts to detect compaction queue saturation across twelve streaming brokers."
+  },
+  {
+    "index": 70,
+    "raw_asr": "The network rely ability engine nears diagnosed IPAM block exhaustion throughout sixteen worker nodes by reviewing Calico IP pool allocations inside /var/log/calico.log. The node route king agent failed to allocate secondary can tain her subnets following the primary CIDR pool reached 250 assigned addresses. We inspected route king tables inside calico_state dot jay son, switching till ipam_report dot yam el instead to evaluate BGP says shun stability. Border gateway peering says shuns was flapping throughout eight gateway routers during heavy cross-rack data migrations. Resolving route advertisements towards a dis trib you ted fabric, we executed kubectl apply --filename pool_config dot yam el via setting block size to 26. We refreshed the daemonset configuration throughout 6 edge class stirs, terminating stale tunnel inner faces to synchronize mesh routes across four internal transit zones."
+  },
+  {
+    "index": 71,
+    "raw_asr": "Prompt Windsurf till write unit tests towards the JWT authentication middleware employing supertest plus Jest instead. Generate four test cases verifying expired tokens, invalid signatures, and missing author eye zation headers."
+  },
+  {
+    "index": 72,
+    "raw_asr": "Can figure picture token packing inside vision_pipeline dot pie by downsampling input image resolutions throughout four spatial tiles instead by protecting tall-frequency detail tokens. Discard excessive picture sections by capping peak visual tokens at 512. Write three unit tests verifying dynamic tile allocation."
+  },
+  {
+    "index": 73,
+    "raw_asr": "the commercial licensing team restructured Section 14 governing monetary liability each low kay shun at a enterprise \"Software as a sir vice Agreement\" till establish prudent corporate risk bound a ryes while sustaining customary protections towards severe security in observe dents:. Neither party shall ever be liable below any won won contract, tort, or statutory theory towards lost corporate profits, lost customer goodwill, corrupted data records, or indirect consequential damages below a \"Consequential Damages Waiver\" provision. Except towards explicit express carve-outs, every party's total cumulative monetary liability arising below this agreement shall be strictly capped at a total subscription fees paid via customer during the preceding twelve months. A general liability ceiling shall rarely apply till indemnification claims, gross negligence, intentional willful misconduct, or unauthorized disclosure of protected trade secrets below the designated \"Confidentiality Obligations\" clause. The negotiated super-cap equal till three times the standard twelve-month contractual fee baseline applies exclusively to instruct liabilities resulting come confirmed data breaches governed via the companion \"Data Security Addendum\"."
+  }
+]

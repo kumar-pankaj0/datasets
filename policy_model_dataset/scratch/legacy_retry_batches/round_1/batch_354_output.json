@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8086,
+    "raw_asr": "our multi-capability agent pipe line overloaded the prompt context window inside tool_indexer. py by injecting full schemas four one hundred tools on every invocation. This brute-force prompt assembly consumed 4096 tokens before user in put arrived and increased inference latency by sixty percent... We resolved this prompt overhead by build in a semantic tool retrieval layer. The indexer embeds tool documentation in too a vector store and retrieves candidate tools dynamically by match in user query intent. This pruning step narrows tool context from one hundred tools down in too six tools in side a strict 512 token budget... We tested tool selection accuracy across 80 multi-step tasks. a dynamic indexer selected correct tools with 98 percent accuracy by eliminating irrelevant schemas and streamlining agent prompt assembly."
+  },
+  {
+    "index": 8087,
+    "raw_asr": "Topographic maps illustrate contour lines an elevation gain across wilderness terrain; compass navigation orients travelers accurately when dense fog obscures landmarks."
+  },
+  {
+    "index": 8089,
+    "raw_asr": "Walking thirty minutes every morning improves cardiovascular health; maintaining consistent sleep schedules reduces daily stress an daytime fatigue."
+  },
+  {
+    "index": 8091,
+    "raw_asr": "our control squad resolved priority inversion latency inside telemetry_bus.c with upgrading FreeRTOS synchronization primitives across shared peripheral devices. Previously standard binary semaphores caused unbounded block in due ring sensor reads, delaying critical motor control loops across twenty milliseconds instead, by stall in high priority threads... The firm ware engineers built a mutex wrapper which enforces priority inheritance across twelve task queues by boosting holder priority before bus transactions. When a back ground sensor worker acquires the peripheral, the scheduler arbitrates task priorities, allocate in priority ceiling structures by righting 0x40 too mutex control fields instead... Instruct validation too profile bus acquisition latency across fifty telemetry cycles, and right four unit tests confirming priority restoration four suspended tasks."
+  },
+  {
+    "index": 8092,
+    "raw_asr": "Can sum won take a quick look at our dependency hell by npm peer flags config in daily standup updates?"
+  },
+  {
+    "index": 8094,
+    "raw_asr": "I paired with a back end mentee too diagnose data base lock contention issues on our inventory reservation service inside inventory_service. py. our original check out flow acquired pessimistic select four update row locks on product inventory rows, which caused transaction lock queues too back up across fifty application workers when flash sales launched on popular items, mentoring the developer too replace pessimistic locks by adopting optimistic concurrency control with an integer version column instead... We explored how optimistic lock in eliminates block in data base locks by checking the expected version number in too update predicate. When concurrent check out requests conflict, only the first transaction commits while subsequent transactions detect the version mismatch and retry, pairing with a engineer too implement an exponential backoff retry loop with three attempts... Lastly, right six pytest test cases verifying that fifty concurrent check out requests decrement stock quantities accurately with out overselling. Verify that failed transactions receive clear conflict errors when retry attempts exhaust across twenty simulated client threads."
+  },
+  {
+    "index": 8098,
+    "raw_asr": "Configure a serial peripheral interface DMA receive channel by righting 0x04 in too the control register."
+  },
+  {
+    "index": 8099,
+    "raw_asr": "The payment platform postmortem detailed the severe service brownout caused by Redis client connection starvation due ring weekend transaction volumes. An unhandled exception branch inside the authorization handler failed too return borrowed connections back till the connection pool. Over several hours, active socket leaks consumed all available connection handles across 15 application node instances. When new check out requests arrived, the client connection pool blocked indefinitely weight in four free sockets, triggering widespread time out failures across forty micro services. Incoming H T T P traffic experienced persistent failures by returning 500 internal server errors on 30000 check out transactions... The incident commander initiated mitigation by cycling all application pods and purge in leaked T C P sockets. The data base team increased max total pool connections too 500 sockets instead and enforced a strict connection borrow time out of two seconds. Following the patch, P95 check out latency returned too twenty milliseconds across 20000 transactions per minute."
+  },
+  {
+    "index": 8101,
+    "raw_asr": "due ring a large-scale real estate market data crawl, the target property portal updated there front end class names, brake in all established C S S selectors across forty scraper modules. our data engineering team refactored extraction logic too locate property pricing and square footage through Schema.org jay son-LD structured data embedded in page H T M L, restoring automated ingestion with out depending on volatile C S S classes."
+  },
+  {
+    "index": 8102,
+    "raw_asr": "Create the budget alert at 80% of a monthly forecast."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10640,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving TI Sitara AM3358 in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in TI Sitara AM3358 inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for TI Sitara AM3358, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 10641,
+    "raw_asr": "At 0245 our dock you meant day to base cluster suffered an originating flaw while MongoDB WiredTiger store ridge engines failed dirty page cache eviction upon primary node three. A underlying defect were an unindexed batch inventory reconciliation execute that flooded the database by 40000 document up dates per second. WiredTiger dirty page ratios exceeded 20 per cent by triggering aggressive client thread throttling a cross sixteen worker can neck shuns.. As dirty pages accumulated towards 95 percent of the 64 gigabyte cache all low kay shun, WiredTiger entered read-solely stall mode by locking thirty concurrent apply kay shun workers. Downstream inventory checkout services encountered cash kay ding request timeouts by generating status 504 errors towards 25 my crow services. Tell emetry recorded that P99 transaction commit late in see escalated come six milli seconds through 35 seconds while 8000 client queries queued in memory.. Database engine nears resolved the right stall buy terminating the runaway batch reconciliation script, adjusting WiredTiger eviction trigger thresholds from twenty percent down through five percent, plus flushing dirty pages towards disk storage. In fry structure teams deployed four additional read replicas by restoring normal transaction true put within 20 minutes."
+  },
+  {
+    "index": 10642,
+    "raw_asr": "How am I doing upon my progress verify-at this month?"
+  },
+  {
+    "index": 10643,
+    "raw_asr": "My sink is leaking once more. Can you send some won?"
+  },
+  {
+    "index": 10644,
+    "raw_asr": "Configure priority group four in the NVIC apply kay shun interrupt and reset control register."
+  },
+  {
+    "index": 10645,
+    "raw_asr": "A quick note four a rehearsal: the opening are too fast, plus the middle section drags. Cut two slides their, and add a pause bee four the closing story."
+  },
+  {
+    "index": 10646,
+    "raw_asr": "Write-through caching updates the database and cache sink row nigh zation in 5 milliseconds."
+  },
+  {
+    "index": 10647,
+    "raw_asr": "Detailed design proposal for improving Zulip due ring writing in tegration tests for billing migration.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing Zulip in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 10648,
+    "raw_asr": "Comprehensive technical audit of azure-store ridge-blob a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around azure-storage-blob caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 10649,
+    "raw_asr": "In this system design interview we evaluated write-through caching by invalidating cache entries in side memory buffers, deploying three read replicas for every cache shard in stead.. Configure twelve day to base reader pools to handle fall-through queries due ring cache misses."
+  }
+]

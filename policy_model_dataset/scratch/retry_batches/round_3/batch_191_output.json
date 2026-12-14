@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3887,
+    "raw_asr": "Before flashing, verify that the target voltage is three.three volts, a debug probe is linked, plus the app binary matches the release hash. Then erase plus program."
+  },
+  {
+    "index": 3888,
+    "raw_asr": "Initially, can tract negotiations stalled across restrictive non-compete covenants; sub sequence lee, legal counsel proposed scoping restrictions strictly till instruct commercial competitors. Concurrently, revision timelines tightened, yet ultimately narrowing geographic plus trading boundaries created an equitable agreement which satisfied both corporate parties."
+  },
+  {
+    "index": 3889,
+    "raw_asr": "During the morning flow surge, rapid horizontal pod autoscaling scaled our order processing microservices from twenty pods up across 120 pods inside four minutes. A newly spawned containers generated 50000 concurrent DNS lookups against CoreDNS, that saturated the kernel connection tracking index upon eight worker note instances at 262144 entries, leading till silent UDP back it drops. Microservices suffered five-moment DNS resolution timeouts when resolving internal endpoints, causing 504 Gateway Timeout faults till spike to 35 percent throughout twelve proxy gateways. CoreDNS pod CPU utilization reached 100 percent, causing a kubelet to fail liveness probes plus restart ten CoreDNS replicas below peak fetch. Sight reliability engineers mitigated a outage via doubling the kernel connection tracking limit come 262144 up across 524288 entries instead. A team also deployed NodeLocal DNSCache throughout each Kubernetes worker node instances via intercepting UDP flow locally, while network engineers write monitoring alerts tracking index saturation over 80 percent."
+  },
+  {
+    "index": 3890,
+    "raw_asr": "While restaurant guests alert waitstaff till severe tree nut or peanut allergies, notify a executive chef immediately. whether kitchen prep areas share equipment via allergens, prepare a guest meal employing freshly sanitized cookware plus dedicated clean utensils till avert cross-contact."
+  },
+  {
+    "index": 3893,
+    "raw_asr": "A automated container vulnerability scanner flagged twenty critical CVEs at legacy base images which might never be updated immediately with ought breaking legacy application dependencies. We mitigated a exposure via attaching restrictive AppArmor profiles blocking exit cue shun of the vulnerable binaries plus enforcing network policies which restricted container egress flow strictly till internal database endpoints."
+  },
+  {
+    "index": 3895,
+    "raw_asr": "In the async standup update the identity squad reported SAML assertion validation latency spikes via thirty milliseconds throughout twelve services, switching till ticket JIRA-8230 instead. Configure local token cash eviction into token_validator dot pie, resolving RPC auth verification bottlenecks towards 20000 active says shuns."
+  },
+  {
+    "index": 3896,
+    "raw_asr": "The multi-region database engineering team published an RFC standardizing trans act shun ordering throughout three cloud regions. Relying solely on physical NTP server clocks resulted in clock skew up to 150 milliseconds among regions, that triggered write conflicts plus silent data loss below final-write-wins resolution guidelines. A RFC evaluated TrueTime hardware GPS clocks against Hybrid Logical Clocks combining physical timestamps by monotonic logical counters. Hybrid Logical Clocks sustain rigid causal consistency by advancing logical counter ticks whenever the local note receives the remote mutation by a higher timestamp. Production canary deployments throughout sixteen database partitions proved which Hybrid Logical Clocks correctly settled 100% of concurrent across region updates with ought requiring external atomic clock hardware. across region can flick reconciliation overhead added solely four milliseconds of CPU processing time per replication transaction."
+  },
+  {
+    "index": 3898,
+    "raw_asr": "Outline the day lee standup status regarding event stream processing delays logged below ticket STREAM-450. During night batch processing, heavy ingestion spikes triggered consumer partition lag till reach 15000 pending wreck ords upon the clickstream telemetry topic. Serialization timeouts stalled downstream database ingestion via locking worker threats throughout event processing note instances. Mitigate consumer group lag via scaling worker pods: scale consumer replicas come four across twelve replicas while optimizing batch commit intervals down inside 500 milliseconds. Inside twenty minutes, total partition lag dropped down inside zero records, restoring normal real thyme pipeline processing without dropping user events."
+  },
+  {
+    "index": 3899,
+    "raw_asr": "Campus dining halls provide convenient hot meals plus social gathering spaces among lectures; however, cooking at apartment kitchens teaches essential life budgeting plus meal planning skills."
+  },
+  {
+    "index": 3901,
+    "raw_asr": "At Unreal, switch a build configuration till Shipping before packaging a game."
+  }
+]

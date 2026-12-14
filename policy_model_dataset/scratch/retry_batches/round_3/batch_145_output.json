@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2977,
+    "raw_asr": "Initially, a patience expressed anxiety regarding impending surgical procedures; sub sequence lee, a attending surgeon explained the clinical pathway plus answered questions thoroughly. Concurrently, a anesthesia team reviewed pain handle meant plans, yet all till mate lee compassionate empathetic communication eased patience fears plus ensured informed clinical consent."
+  },
+  {
+    "index": 2980,
+    "raw_asr": "At 0815 the retail checkout ingest pipeline suffered an originating flaw while DynamoDB local secondary index right capacity saturated upon orders index partition four. A underlying defect were an unindexed promotion query burst that drove secondary index right consumption beyond 1200 provisioned write you knits while base index capacity remained at forty percent utilization. Thirty ingest worker pods stalled via buffering incoming custom her orders into local memory. When worker memory saturated, a operating system terminated twelve ingestion processes via dropping 20000 checkout transactions inside ten minutes. Downstream payment sir vices failed health cheques via emitting status 500 plus status 503 responses. Telemetry logged which P99 order processing latency jumped from twenty milliseconds across 45 moments while fifty application threads locked on exhausted buffer channels. Incident responders recovered order ingestion flow via decoupling a local secondary index, converting index lookups towards global secondary indexes, plus expanding right capacity towards 4000 you knits. Systems engineers deployed twenty replacement worker pods across kubectl via stabilizing cluster queue depth inside 15 minutes."
+  },
+  {
+    "index": 2983,
+    "raw_asr": "When service accounts fail till authenticate by cloud services, inspect a service account annotations plus associated IAM faith policy. Weather faith relationship validation fails, verify which the OIDC provider thumbprint matches plus guarantee the token audience demand matches the expected cloud provider identifier."
+  },
+  {
+    "index": 2984,
+    "raw_asr": "When service accounts fail till authenticate by cloud services, inspect a service account annotations plus associated IAM faith policy. Weather faith relationship validation fails, verify which the OIDC provider thumbprint matches plus guarantee the token audience demand matches the expected cloud provider identifier."
+  },
+  {
+    "index": 2987,
+    "raw_asr": "The distributed tracing platform squad diagnosed trace span loss into jaeger_agent dot yam el via inspecting UDP thrift socket staging area drops throughout 36 worker note hosts instead. Tall trace sampling rates saturated socket buffer memory via dropping distributed traces throughout sixty microservice pods. Observability engine ears can figured batch process sing limits via raising span cue boundaries towards 5000 spans by passing --collector-host inside Jaeger agent daemon settings. Platform operators stabilized trace ingestion by terminating leaking agent sidecar pods throughout eight worker note instances by kubelet. Right three integration tests confirming distributed span collection below peak network throughput via monitoring trace completeness throughout staging environments."
+  },
+  {
+    "index": 2988,
+    "raw_asr": "During the architecture sync we triaged the RPC gait way thyme out upon ticket JIRA-6314 instead via inspecting backend response delays. We plan till configure circuit breakers via passing --timeout=two into /config/gateway dot jay son, terminating stalled client connections towards sprint nine."
+  },
+  {
+    "index": 2989,
+    "raw_asr": "A senior feline patience presented by severe wait loss plus excessive water consumption which worried owners during routine grooming. Veterinary urinalysis plus blood chemistry identified early-stage chronic renal insufficiency, that we stabilized across dietary trans itch shun till low-phosphorus prescription kidney food plus subcutaneous hydration fluid therapy."
+  },
+  {
+    "index": 2991,
+    "raw_asr": "The ESP32-S3 embedded audio player suffered recurring staging area underruns plus crackling audio due ring simultaneous Wi-Fi stream wing and I2S playback. We hooked up the reasoning analyzer till the audio word select line and verified which the DMA controller exhausted its circular buffer the scripters due ring burst Wi-Fi beacon frame process sing. A tall-priority radio baseband interrupt locked the CPU towards up to eight milliseconds while the audio decoder buffer kept only four milliseconds of PCM samples. We settled a audio underruns via migrating the audio ring buffer come internal SRAM till external octal PSRAM and boosting the descriptor chain depth. Configure a DMA track configuration register by setting the burst transfer size till 64 bites. Write 4096 instead inside a DMA buffer length register till provide forty milliseconds of sample buffering. We as well can figured a FreeRTOS audio task affinity by pinning the playback decoder till CPU core one while the Wi-Fi networking stack executes upon CPU core zero. Right priority level sixteen inside the audio task priority field. Following applying this memory remapping and task pinning, the audio pipe lane maintained continuous stream wing with ought dropped samples or buffer starvation due ring peek wireless network activity."
+  },
+  {
+    "index": 2993,
+    "raw_asr": "Inform Cursor till configure the rate limit tracker into token_limiter dot pie by tracking sliding window token counts throughout thirty client tenants, throttling excessive completions by delaying wreck west dispatch towards 200 milliseconds instead. Right four pytest test cases confirming which burst requests respect token bucket limits."
+  },
+  {
+    "index": 2994,
+    "raw_asr": "The battery optimization group ee limb in eight did clock handover instability into power_manager.c via isolating faze locked loop stabilization delays throughout wake transitions. Previously premature clock switching triggered hard faults due ring wake waves, stalling CPU instructions throughout 24 clock cycles instead, by executing bee four oscillator loch. The firmware engineers deployed the clock handover sequencer that polls oscillator ready flags throughout 32 microsecond windows by verifying clock stability before switching system sauces. While a real thyme clock wakes the core, the controller configures power control registers, switching till tall frequency PLL operate shun by logging 0x24 to clock configuration registers instead. Instruct validation to benchmark wake latency throughout fifty power waves, and write four unit tests confirming frequency stability towards sleep transitions."
+  }
+]

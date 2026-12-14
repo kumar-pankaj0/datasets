@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11363,
+    "raw_asr": "During standup a squad triaged ticket JIRA-6114 instead via analyzing CPU spikes on a ingestion node. sight rely ability engine nears shall terminate hanging ingestion jobs via passing --thyme out inside /app/ingest dot pie by tracking consumer lag towards the sprint."
+  },
+  {
+    "index": 11364,
+    "raw_asr": "Because a speaker engaged a audience via an authentic opening story, listener attention remained captivated; may sequence lee, article-keynote audience ratings averaged 96 percent."
+  },
+  {
+    "index": 11365,
+    "raw_asr": "The STM32 microcontroller entered an infinite hard-fault ex sip shun loop following memory stack corruption. We increased the task stack all low kay shun in FreeRTOS configuration plus enabled stack spill over checking hooks."
+  },
+  {
+    "index": 11366,
+    "raw_asr": "The database migration rollout towards the customer orders index is sked jewel by operate shuns for midnight on Whens day. The script adds a none block king concurrent index in Postgres plus updates 20000 historical records."
+  },
+  {
+    "index": 11367,
+    "raw_asr": "In today architecture mentoring says shun we discussed day to base trans act shun isolation levels plus concurrency anomalies by the onboarding engineers. Our apply kay shun handles concurrent monetary ledger updates where dirty reads plus non-repeatable reads cause account balance discrepancies. We examined how Postgres implements multi-version concurrency control via sustaining row versions identified by trans act shun numbers instead of locking entire tables. I walked through an example inside transaction_manager dot pie showing how repeatable read isolation prevents lost updates throughout sixty concurrent cheque out trans act shuns. We demonstrated that repeatable read guarantees a snapshot view based on a trans act shun begin time by rejecting conflicting commits with cereal eye zation failures. We as well analyzed write skew anomalies where two trans act shuns modify separate records based on overlapping query predicates. Finally we reviewed our retry helper that catches Postgres cereal eye zation faults and retries failed trans act shuns with exponential backoff throughout five attempts. Our engineers configured ought to mated tests validating that forty concurrent balance transfers finalize with ought ledger imbalances."
+  },
+  {
+    "index": 11368,
+    "raw_asr": "Configure four may neck shun retry intervals via updating Postgres driver limits inside database_client.rs."
+  },
+  {
+    "index": 11369,
+    "raw_asr": "At standup this morning a API gateway squad triaged elevated fault rates on the federated GraphQL sir vice. Our alert dashboards reported status 504 gateway thyme out faults impacting 14 percent of user profile wreck wests during peak morning flow. Our investigation revealed that user subgraph resolvers encountered query thyme outs while resolving nested relational fields throughout 32 day till base may neck shuns, rolling back release 320 instead inside our deployment pipe lane via running kubectl rollout undo deployment graphql-gateway. Yes stir day our team finalized story 644 that deployed custom query complexity validation throughout six downstream my crow services. Legacy profile resolvers failed to process nested queries within the two moment deadline, causing client can neck shun pools to saturate. Our platform lead verified that active memory consumption reached 86 percent on four gateway nodes bee four our ought to mated health checks restarted degraded can tain hers. Towards today active tasks I am coordinating by DevOps to validate the rollback checklist throughout sixteen staging pods. We shall execute synthetic regression tests via replaying 1500 simulated query payloads through a gateway. Please flag any won unexpected fault rate spikes on our at observe dent track while we finalize our resolution plan."
+  },
+  {
+    "index": 11370,
+    "raw_asr": "As discussed in a engineering standup, the release branch freeze towards version two.four begins this Whens day at six in the evening by locking the staging deployment pipe lane. Developers must merge each remaining feature pull wreck wests via five in a afternoon because any pull wreck west submitted following the cutoff will be bumped to the next release cycle. the release coordinator will branch release/v2.four from main plus trigger ought to mated smoke tests throughout 25 integration node in stan sees. If a blocking defect are identified during regression testing, engine nears must submit a hotfix pull wreck west against main starting and wreck west two staff engine near reviews instead bee four cherry picking the commit. We require to align by the DevOps team by verifying that Docker can tain her images build cleanly with ought caching faults."
+  },
+  {
+    "index": 11371,
+    "raw_asr": "I am trying till return the drill I bought at your Eastside preserve around three weeks ago. I lost a receipt, but I paid by our debit card ending at 4421. Can you inspect up the purchase plus inform me if I can yet return it?"
+  },
+  {
+    "index": 11372,
+    "raw_asr": "Write data lake tables at Parquet format employing Zstandard compression plus less downstream legacy sis thems require delimited CSV format towards compatibility."
+  }
+]

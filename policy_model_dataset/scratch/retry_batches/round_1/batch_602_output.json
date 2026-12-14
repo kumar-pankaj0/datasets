@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6134,
+    "raw_asr": "A window cleaner are coming on Choose day, so leave the back gate open."
+  },
+  {
+    "index": 6135,
+    "raw_asr": "Initialize dynamic temp per a sure scaling limits in side temperature_controller by sampling model entropy values a cross 16 generation windows, sampling twenty four token batches in stead by tracking prediction perplexity boundaries.. Damp output randomness by adjusting logit sampling temp per a sures across host CPU threads, plus write four unit tests confirming temperature modulation stability."
+  },
+  {
+    "index": 6136,
+    "raw_asr": "In this pull request, we refactor how a service initializes k8s IngressRoute due ring daily stand up up dates. Previously, unhandled can neck shun timeouts could leave lingering background sockets open across worker restarts. This up date introduces explicit context cancellations, handles retry backoffs cleanly, plus adds in tegration coverage for edge cases during net work drops."
+  },
+  {
+    "index": 6137,
+    "raw_asr": "A sofa I ordered at charcoal arrived in beige. The the liver ee teem already left, plus the label upon the box says charcoal, sew I think the warehouse packed the wrong one. I could like the correct colour delivered and the beige won collected."
+  },
+  {
+    "index": 6138,
+    "raw_asr": "Request Cursor to optimize our slow Postgres order fulfillment query that takes 5000 milli seconds to execute a cross 400000 orders into fulfillment ledger. A query plan generated buy EXPLAIN ANALYZE shows that Postgres performs two sequential scans upon the shipments table by filtering on status pending plus updated at timestamp with ought an index.. Ask Cursor till refactor the slow query by replacing the correlated subquery with a common table expression that joins the customer accounts table by customer ID and calculates total item counts by using window functions. Generate an Alembic day to base migration script adding a composite B-tree index on status and updated at columns. Create that a partial index wear status equals pending to minimize index store ridge footprint by forty%.. Inform Cursor to verify that Postgres switches come sequential scan to bitmap index scan by writing six pytest query test cases asserting execution duration drops be low 40 milliseconds."
+  },
+  {
+    "index": 6139,
+    "raw_asr": "Hour AI quality assurance teem established an ought to mated prompt benchmarking harness a cross 48 candidate system prompts buy implementing pairwise LLM-as-a-judge scoring. Our prompt development cycle previously suffered come substantial ee val you a shun late in see plus position bias, be cause human evaluations took days to grade multi-turn conversations while naive model judges favored whichever response appeared initial into prompt.. The automated evaluation harness runs pairwise comparisons across 80 multi-turn benchmark questions by ee val you eight ing answer quality using bidirectional position swapping. While a evaluator model grades candidate outputs, the harness averages scores across both presentation orders by eliminating position bias, while asserting inter-annotator agree meant using Cohen kappa coefficients. Validation metrics across twenty four release cycles confirmed that automated pairwise evaluation caught 36 prompt regression defects, while compressing our prompt iteration lifecycle from five days down into four hours."
+  },
+  {
+    "index": 6140,
+    "raw_asr": "I paired with the store ridge engine near to diagnose write stalls inside storage_engine dot pie. Hour embedded RocksDB day to base halted incoming tell emetry ingestion while background level zero compactions failed to keep pace by burst writes by driving write amplification beyond forty times normal levels, mentoring a engineer to increase write buffer size come 64 megabytes up in too 256 megabytes by preventing early memtable stalls in stead.. We as well evaluated dynamic compaction leveling by adjusting the target file size multiplier a cross four storage tiers. Guide the mentee to configure eight background compaction threats by isolating flush jobs from compaction jobs.. Lastly, right 4 lode tests in side engine_test dot pie simulating 30000 sequential writes per second. Verify that write late in see percentiles remain below ten milliseconds across sixteen worker routines."
+  },
+  {
+    "index": 6141,
+    "raw_asr": "Do not forget a credit cord pay meant of 120 dollars on Friday."
+  },
+  {
+    "index": 6142,
+    "raw_asr": "A eBPF tracepoint program recorded 42,000 socket buffer allocations per second, by context switches remaining steady at one,500 per CPU core."
+  },
+  {
+    "index": 6143,
+    "raw_asr": "The RISC-V core missed periodic timer interrupts be cause the firmware updated MTIMECMP with ought masking the timer interrupt enable bit into MIE red just stir.. Write 64 too the machine timer register by clearing the interrupt flag bee four reloading the counter."
+  }
+]

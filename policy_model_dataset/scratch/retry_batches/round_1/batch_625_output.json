@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6371,
+    "raw_asr": "Comparing inpatient hospital treatment by supervised outpatient home healthcare demonstrates that inpatient wards provide continuous multi-disciplinary clinical oversight four acute instability. Conversely, outpatient home health service promote faster psychological recovery plus lower hospital-acquired infection risks while delivering skilled nursing care in familiar home in vironments."
+  },
+  {
+    "index": 6372,
+    "raw_asr": "A Eisenhower Matrix categorizes task by urgency plus importance; Getting Things Done organizes actions in too contextual project lists."
+  },
+  {
+    "index": 6373,
+    "raw_asr": "A school-age child experienced difficulty focusing upon afternoon homework assignments do to television distractions into living room. Wee established a dedicated quiet study desk at the bedroom plus introduced thirty-minute focused homework flocks followed buy outdoor play."
+  },
+  {
+    "index": 6374,
+    "raw_asr": "Terminate a apply kay shun core inter-processor communication sleep mode by loading 0x06 in stead in too the channel mask red just stir.. The net work core exchanges sensor telemetry by asserting hardware semaphore lines across 4 shared memory blocks."
+  },
+  {
+    "index": 6375,
+    "raw_asr": "Configure a PLL1 multiplier by writing 160 into the clock division red just stir."
+  },
+  {
+    "index": 6376,
+    "raw_asr": "Transmit sixteen words buy the SPI bus control her, in stead using 32 words for bulk transfer.. Write 0x10 till the DMA control red just stir, synchronizing the CPU after data transmission."
+  },
+  {
+    "index": 6377,
+    "raw_asr": "The seccomp profile blocked an unlisted ioctl system call required buy the hardware monitor ring agent. Wee updated the seccomp JSON profile till whitelist the specific ioctl command plus redeployed the security daemon."
+  },
+  {
+    "index": 6378,
+    "raw_asr": "The service mesh experienced an Envoy proxy thyme out cascade a cross 24 edge gate way pods during the morning authentication peak. An unexpected day to base late in see regression caused the user profile service response times to increase from twenty milliseconds to 1500 milliseconds. Envoy proxy can neck shun pools quickly filled to capacity, reaching a configured maximum pending requests threshold of 1024 can neck shuns.. Once the pending request queues filled, Envoy circuit break hers tripped and ejected 18 backend service endpoints from the active route king cluster. Cup stream client apply kay shuns immediately received 503 service unavailable errors at a rate of 4500 failures per second. The in grease control her began shedding traffic as retry storms from mobile clients magnified drown stream load.. We contained the cash kay ding failure by increasing the Envoy circuit break her maximum pending requests limit to 4096 in the gateway configuration. We as well tuned downstream client retry backoff parameters come one hundred milli seconds to 500 milliseconds plus deployed an updated connection pool timeout profile across each proxy pods."
+  },
+  {
+    "index": 6379,
+    "raw_asr": "Comprehensive technical audit of Argon2id password hashing a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around Argon2id password hashing caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. each corresponding in tegration test suites and monitor ring dashboards have been updated."
+  },
+  {
+    "index": 6380,
+    "raw_asr": "Configure few-shot demonstration passes in side exemplar_selector dot pie by retrieving semantic nearest neighbors a cross 12 candidate prompts, ee val you eight ing 24 demonstration pairs in stead by enforcing similarity ranking.. Prune low-scoring candidate prompts by measuring embedding cosine distances across asyncio work hers. Right three unit test verifying prompt selector recall."
+  }
+]

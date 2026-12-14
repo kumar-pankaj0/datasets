@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12840,
+    "raw_asr": "due ring the candidate debrief, we assessed the candidate on designing a distributed task schedule in service executing recurring and delayed back ground jobs. The candidate structured the architecture effectively by separating job submission A P Is from time-indexed schedule in workers. Candidate used a distributed min-heap too organize pending executions, and partitioned scheduled tasks across 32 shard partitions, noting that the candidate initially neglected too account four clock skew between worker hosts instead... The candidate detailed execution dispatching by deploying state less worker pools that acquire execution leases using optimistic lock in against a distributed data base. Explain how the candidate prevented duplicate task executions by issuing unique execution tokens, and recording execution state inside Redis with a sixty minute expiration window... Finally, the candidate addressed fault tolerance by implementing heart beat leasing, where workers refresh job ownership every ten seconds. If a worker crashes, remaining nodes claim expired leases in side thirty seconds. Candidate demonstrated deep system comprehension and exceeds expectations four the principal systems engineer position."
+  },
+  {
+    "index": 12841,
+    "raw_asr": "ADR eight establishes our cold storage policy by transitioning transaction audit logs older than 90 days from solid-state drives too Amazon S3 Glacier Flexible Retrieval... The cold archive tier drops monthly retention costs by sixty% while maintaining a twelve-our retrieval time limit."
+  },
+  {
+    "index": 12843,
+    "raw_asr": "compare in paper daily planners with digital calendar applications demonstrates that physical righting reinforces memory retention and intentional goal commitment. Conversely, digital calendars provide automated recurring reminders, cross-device synchronization, an effortless rescheduling that modern busy professional schedules demand."
+  },
+  {
+    "index": 12846,
+    "raw_asr": "At fourteen:thirty, the check out gate weigh started fail in customer payments by returning H T T P 504 gate weigh time out errors till the mobile client. Telemetry dashboards alerted on a sudden spike in payment latency exceeding ten seconds, which caused twenty worker threads too stall while weight in four bank authorization responses. The edge proxy exhausted available T C P sockets in side three minutes be cause client retries overwhelmed the front door load balancer... our triage team traced the communication bottle neck till the authorization micro service, where thread pool allocation reached one hundred% capacity. The authorization service failed too terminate dead socket sessions, which held data base connection handles open across all active nodes. Audit logs confirmed that an unannounced upstream provider network degradation delayed payment webhook acknowledgments by twelve seconds per transaction... We mitigated the cascading failure by redirecting check out transactions till the secondary payment provider route. We also terminated all hung T C P sessions by reload in the edge proxy upstream targets and scale in the check out worker deploy meant too sixteen pods. Transaction error rates dropped back too zero by 15:ten, and payment process in resumed normal operation."
+  },
+  {
+    "index": 12848,
+    "raw_asr": "due ring a technical mentoring session, I explained till the apprentice why our event logging service migrated from a traditional B-tree relational data base too an LSM-tree based key-value storage engine. In B-tree engines, every row insert produces random disk I/O operations and page splits, which saturates disk right band width when ingestion through put exceeds ten thousand events per second, explaining how log-structured merge trees sequentialize incoming writes inside an in memory memtable before flush in sorted SSTable files too disk instead... We than discussed right amplification trade-offs due ring compaction cycles by examining how leveled compaction repeatedly rewrites data blocks too maintain sorted levels. Clarify how back ground compaction can consume sixty percent of disk I/O band width due ring sustained ingestion bursts, and discuss tuning memtable buffer sizes too wards 64 megabytes... Finally, right four benchmark validation tests simulating 50000 writes per second. Verify that right through put remains stable, and confirm that P99 commit latencies stay below five milliseconds across sixteen storage worker threads."
+  },
+  {
+    "index": 12849,
+    "raw_asr": "Comprehensive technical audit of 423 Locked across our urgent pings an direct mentions services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around 423 Locked caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 12853,
+    "raw_asr": "At 15:forty UTC, an erroneous ranking model deploy meant inverted relevance weights, causing out-of-stock items too rank at the top of all search result pages. The search operations team immediately executed a model roll back via the model registry, restarted search scoring sidecars, and restored base line relevance in side six minutes of alert detection."
+  },
+  {
+    "index": 12855,
+    "raw_asr": "Guide a apprentice through optimistic concurrency control inside document_repository. py by demonstrating how version counters prevent lost updates with out pessimistic row locks. Each doc you meant record maintains an integer version stamp which increments up on every mutation. When two concurrent sessions update the same doc you meant, Postgres checks that the version matches the read state by aborting the second transaction when version numbers diverge, instructing the mentee too wrap update mutations inside a retry loop by attempting re-read and re-apply logic up through five attempts instead... Explain how exponential backoff jitter decorrelates retry storms across thirty concurrent workers. Advise the developer too record collision rate metrics by monitor in optimistic lock contention... Lastly, right four integration tests inside document_test. py launching ten parallel writers against five shared doc you meants by verifying that all updates commit successfully with out lost updates."
+  },
+  {
+    "index": 12856,
+    "raw_asr": "Debrief a candidate performance across our senior infrastructure system design interview. The candidate demonstrated exceptional architectural maturity by brake in down the global distributed counter problem in too regional aggregation layers. They clearly articulated CAP theorem trade-offs by choosing eventual consistency four metrics ingestion while maintaining strict linearizable consistency four financial ledger entries... Evaluate there fault tolerance discussion due ring simulated network partitions. a candidate identified potential split-brain failure modes by proposing fencing tokens and epoch numbers across distributed lease holders. They also addressed data base replica lag by route in fresh read operations too primary nodes four thirty seconds after right mutations. By displaying deep mastery across distributed coordination and practical capacity planning, a candidate meets our senior staff engineering bar."
+  },
+  {
+    "index": 12862,
+    "raw_asr": "Reviewing the changes in P R 612 regarding the async consumer group pipe line, the batch offset commit logic currently commits every sixty records with out track in partial failures. If deserialization fails on message 42, the entire batch gets marked as committed and the poison pill message drops with out being routed till the dead letter topic... Instead, we need too buffer incoming records inside an async queue and track the high water mark explicitly four each partition. When an unrecoverable deserialization fault occurs, pause the consumer partition, commit offsets up till the last successful sequence, and dispatch the fail in pay load directly till the error queue."
+  }
+]

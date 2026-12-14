@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6641,
+    "raw_asr": "in too system design debrief, I evaluated the candidate on designing a global multi-channel notification service handle in 50000000 alerts daily. The candidate demonstrated strong capacity planning by calculating peak ingestion through put at 20000 events per second. Candidate separated incoming notifications in too priority queues, distinguishing transactional security codes from promotional announcements, noting that the candidate initially forgot too address third-party gate weigh throttling limits instead... a candidate detailed message dispatching by deploying worker pools that consume from Kafka partitions and interact with external email and SMS providers. Explain how the candidate implemented per-user rate limiting and opt-out preferences by checking cached user settings inside Redis before dispatching notifications across twelve worker clusters... Finally, the candidate formulated a robust deduplication and retry strategy by generating a unique message hash and cache in it four twenty four hours too eliminate duplicate alerts. Candidate suggested exponential backoff with dead-letter queues four failed gate weigh attempts. Overall, the candidate demonstrated solid architectural clarity, justifying a hire recommendation four the senior back end roll."
+  },
+  {
+    "index": 6644,
+    "raw_asr": "At fourteen:twenty this afternoon, a patient in too radiology weight in room exhibited sudden unilateral facial drooping and slurred speech. The triage team activated an immediate stroke code, expedited an emergency computed tomography scan, and initiated thrombolytic evaluation in side twenty minutes of symptom onset."
+  },
+  {
+    "index": 6648,
+    "raw_asr": "our ClickHouse analytics cluster suffered ingestion stalls when fourteen node replicas locked table mutations across sixty seconds instead... Analytics engineers restored pipe line communication by adjusting mutation_limit by pass in --max-parts in too ClickHouse configuration manifests while sight engineers right two C P U lock monitors."
+  },
+  {
+    "index": 6657,
+    "raw_asr": "Resolving distributed consistency challenges in our order check out process in pipe line, the original implementation attempted dual writes, righting check out records till the relational data base while publishing message pay loads directly too rabbit M Q. Network time outs due ring message publishing frequently produced phantom orders and ledger discrepancies... We adopted a transactional outbox pattern paired with Debezium change data capture. The check out service inserts order states and outbox events in side a single local data base transaction. Debezium reads the data base transaction log directly and streams verified events in too Kafka topic partitions... This architectural design eliminated dual-right inconsistencies, delivering guaranteed at-least-once message delivery across downstream inventory reservation and billing services with out distributed two-phase commit overhead."
+  },
+  {
+    "index": 6658,
+    "raw_asr": "Can sum won take a quick look at our ELIBSCN config on daily standup updates?"
+  },
+  {
+    "index": 6659,
+    "raw_asr": "right 0x80000000 in too the pmpaddr0 register by using CSR right."
+  },
+  {
+    "index": 6664,
+    "raw_asr": "be cause un-optimized JavaScript bundles exceeded 4MB, initial page load time stalled in mobile devices; consequently, we implemented route-based code splitting too restore sub-second interactivity."
+  },
+  {
+    "index": 6666,
+    "raw_asr": "Sample the internal temperature sensor on analog channel sixteen."
+  },
+  {
+    "index": 6667,
+    "raw_asr": "our distributed service mesh suffered cascading mutual T L S connection failures across forty micro services after leaf certificate rotation failed across Kubernetes gate weigh ingress proxies. Expired X.509 secrets triggered immediate T L S handshake aborts by terminating active client sessions across 15 worker node instances. Handshake error rates spiked too fifty percent instead by block in inter-service communication across multiple production clusters... Security incident responders analyzed packet captures using wire shark across mesh bridge interfaces by confirming that sidecar proxies rejected renewed client certificates do too mismatched route authority bundles. Operators inspected certificate secrets under /etc/ssl by identifying an expired intermediate trust anchor that was blocked by a cert-manager webhook. Platform engineers repaired secret delivery by specifying --name space istio-system through kube control by push in updated authority bundles directly... a security operations team restored mesh communication by completing certificate synchronization across 500 proxy sidecars. T L S connection handshake errors dropped too zero by restoring standard service mesh encryption while engineers right automated certificate expiry monitors four validating trust chains thirty days prior too renewal."
+  },
+  {
+    "index": 6669,
+    "raw_asr": "Tell wind surf too refactor our conversational response cache inside semantic_cache. py by integrating vector similarity look ups before invoking the foundation model A P I. our chat back end currently executes costly model inference four repetitive user inquiries by relying only on exact string hashing, which misses semantically identical questions with slight phrasing variations... Ask wind surf too compute sentence embeddings four incoming user queries by pass in text pay loads too an in memory embedding encoder, storing embedding vectors in a local cosine index instead of exact hashes. Tell wind surf too return cached response answers whenever cosine similarity exceeds 92% threshold instead... right eight pytest tests asserting that paraphrased questions hit cache records across forty synthetic query pairs."
+  }
+]

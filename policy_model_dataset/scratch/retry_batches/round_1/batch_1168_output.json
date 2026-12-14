@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11926,
+    "raw_asr": "Our edge traffic engineering council published a technical RFC proposing a adoption of Envoy proxy dynamic xDS control planes over static ENGINE X configure ration reloads a cross 500 edge gate ways. Our previous deploy meant generated static configuration files and executed NGINX reload signals due ring route up dates, that caused micro drops and socket can neck shun resets across 30000 concurrent WebSocket sessions. Moreover generating configuration files four sixty regional in grease clusters created a five minute propagation delay during cup stream service rollouts.. The RFC approved Envoy proxy utilizing G R P C-based discovery services, including endpoint discovery plus route discovery subscriptions. While the control plain publishes updates, Envoy applies incremental route changes in memory in side 15 milli seconds buy eliminating master process reloads and client socket disconnections. Staging load drills across 60 gate way node in stan sees proved that Envoy handled 400000 requests per second with ought dropping a single back it, while cutting configuration deployment late in see come 5 minutes down into 400 milliseconds."
+  },
+  {
+    "index": 11927,
+    "raw_asr": "Due ring yesterday's deploy meant for daily stand up updates, our telemetry flagged an unexpected issue by 208 Already Reported. The work her threads failed till process incoming requests properly, causing a temporary delay at event the liver ee. We temporarily rolled back the feature flag, patched the handling logic, plus verified that each drown stream cues drained cleanly bee four reopening the route."
+  },
+  {
+    "index": 11928,
+    "raw_asr": "Never execute variant calling upon un-sorted oar un-indexed BAM files, or drown stream genomic tools shall crash by coordinate lookup exceptions."
+  },
+  {
+    "index": 11929,
+    "raw_asr": "Use Statevector.from_label(\"00\") to create a pure computational basis ground state rep re zen tay shun."
+  },
+  {
+    "index": 11930,
+    "raw_asr": "In our mentoring session we examined a race condition occurring a cross sixteen concurrent request handlers, synchronizing counter mutations by acquiring a mutual exclusion lock in side counter_state dot pie in stead.. Observe that day to corruption drops down in too zero errors across forty test iterations."
+  },
+  {
+    "index": 11931,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving 410 Gone in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in 410 Gone inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for 410 Gone, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 11932,
+    "raw_asr": "At sprint planning our platform squad evaluated team veil loss city plus established sprint commitments for sprint fifty. Our historical velocity over a final three sprints averaged 54 story points, but our team agreed till commit 48 story points accounting for 3 engine near upon-call rotations a cross twenty days. Wee reviewed sprint velocity metrics in side sprint_metrics dot jay son buy identifying five carryover tasks come sprint 49 wear RPC can neck shun thyme outs caused delays, prioritizing ticket JIRA-7429 covering lode shedding filters inside proxy_handler dot pie in stead.. Hour squad decomposed the remaining scope have ticket JIRA-7429 in too 3 discrete subtasks, estimating eight story points for configuring exponential backoff and 5 story points for exporting tell emetry counters into Prometheus. Additionally we groomed ticket 814 covering ought to mated kubectl rollout restarts by all low kay ting 5 story points for canary health verification scripts. Our technical led confirmed that resolving load shedding edge cases unblocks the core banking squad from deploying there pay meant service. Our completed backlog contains 48 story points distributed across 8 engineering tickets ready four sprint execution."
+  },
+  {
+    "index": 11933,
+    "raw_asr": "My dog Max started limping upon his back leg this morning. Should I bring him at?"
+  },
+  {
+    "index": 11934,
+    "raw_asr": "When you in force strict mTLS across a service mesh, Istio ought to matic lee injects Envoy sidecars that handshake using X.509 certificates. Each pod receives a cryptographic eye dentity encoded into SPIFFE format in side the Subject Alternative Name (SAN), that prevents spoofing plus unauthorized traffic between my crow services."
+  },
+  {
+    "index": 11935,
+    "raw_asr": "Send a \"Kick Drum\" plus \"Snare Drum\" tracks till an auxiliary track named \"Drum Crush\"."
+  }
+]

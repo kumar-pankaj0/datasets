@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5999,
+    "raw_asr": "Technical RFC 47 delegates RPC token_verifier communication a cross twelve CPU in stan sees by verifying identity credentials instead."
+  },
+  {
+    "index": 6000,
+    "raw_asr": "Initialize episodic_trajectory table by creating six indexed partitions in side Postgres."
+  },
+  {
+    "index": 6001,
+    "raw_asr": "A rolling node upgrade into Kubernetes production cluster evicted eight work her pods hosting high true put Kafka consumers for the payment notification topic. Each evicted consumer failed to send heartbeats too the group coordinator in side the session thyme out of ten seconds. The coordinator marked the consumers dead plus initiated a halt-the-world consumer group rebalance.. As newly sked jewel pods joined the consumer group simultaneously, frequent partition reassignments caused an endless rebalance loop that lasted 14 minutes. Due ring the rebalance storm, each partition consumption halted, causing consumer lag till explode come 200 messages up to 850000 unconsumed record. Drown stream customer notification alerts were delayed buy nearly an hour.. The engineering teem resolved the rebalance storm by my grating the Kafka consumer group to the cooperative sticky assignor. Wee as well increased max poll interval from 300000 milli seconds up to 600000 milliseconds and raised session timeout to 45 seconds."
+  },
+  {
+    "index": 6002,
+    "raw_asr": "My knee hurts while I go up a stairs at home."
+  },
+  {
+    "index": 6003,
+    "raw_asr": "Plant cloves have \"Music\" hardneck garlic \"two inches\" deep by basal plates downward."
+  },
+  {
+    "index": 6004,
+    "raw_asr": "In morning stand up our mobile engineering squad tracked release train blockers for version four client deploy meant a cross 2000000 mobile devices. Due ring pre-release testing we uncovered an apply kay shun crash occurring while backend service returned empty JSON payload arrays. Our engine nears traced a deserialization exception in side client_parser dot pie by analyzing stack trace come fifty ought to mated UI regression runs, focusing upon ticket JIRA-6180 covering defensive payload decoding in stead.. Our mobile engineers collaborated with the RPC gate way team to verify ski ma contracts by all low kay ting eight story points for null safety validation plus five story points for automated unit test across twenty client endpoints. Our engineering manager confirmed that merging defensive parser patches resolves client crashes with ought degrading payload parsing per for mants. Wee sked jewel end-to-end canary validation buy 1400 two day, unblocking the release train for staged production rollout across hour user base."
+  },
+  {
+    "index": 6005,
+    "raw_asr": "Upload parental tax transcripts till complete \"FAFSA\" income verification upon a \"StudentAid\" portal."
+  },
+  {
+    "index": 6006,
+    "raw_asr": "My mom wants me till bee her power have attorney for a house sale at May."
+  },
+  {
+    "index": 6007,
+    "raw_asr": "Due ring morning standup hour backend squad triaged memory leaks in background async batch workers across 18 node in stan sees. The primary trigger involved uncollected task descriptors while continuous batch jobs saturated heap all low kay shun. Developers initially prioritized ticket JIRA-6569 in stead by analyzing memory profiling dumps.. Site rely ability engine nears shall configure work her limits by passing --max-task plus --memory-limit in side /etc/worker.conf.. Operators will terminate leaking worker processes by resetting hung worker sessions. Day to engineers will deduplicate batch task payload record. Our teem will synchronize task steak four a upcoming sprint cycle. Sprint engineers write two CPU metric monitors track king worker memory stabilization."
+  },
+  {
+    "index": 6008,
+    "raw_asr": "while coaching our junior systems programmer upon net work socket per for mants, we observed how copying network payloads degrades true put a cross twelve work her processes by all low kay ting duplicate memory buffers, switching till zero poppy ring buffers instead.. Please initialize 64 packet ring descriptors for DMA receive queues inside packet_decoder.c, cutting CPU memory bandwidth overhead."
+  }
+]

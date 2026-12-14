@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9272,
+    "raw_asr": "Request Cursor till refactor hour SSE streaming parser in side stream_interceptor dot pie buy decoupling token streaming come tool call argument aggregation. Our web streaming gate way currently buffers each server-sent event tokens until a complete tool argument payload arrives, that creates 5000 milli seconds have perceived late in see four interactive users.. Instruct Cursor to implement an event demultiplexer by forwarding reasoning tokens to client websockets immediately while buffering delta tool call arguments in an async cue, emitting complete tool call objects solely while the model sends stream finish flags in stead.. Inform Cursor to benchmark streaming true put by measuring token dispatch latency a cross twenty concurrent streams, plus right four pytest unit tests checking that stream interruptions close websockets cleanly."
+  },
+  {
+    "index": 9273,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving fallocate FALLOC_FL_PUNCH_HOLE in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in fallocate FALLOC_FL_PUNCH_HOLE inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for fallocate FALLOC_FL_PUNCH_HOLE, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 9274,
+    "raw_asr": "Detailed design proposal for improving fanotify_mark due ring merged pay meant gate way webhook handler pr.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing fanotify_mark in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 9275,
+    "raw_asr": "Hi Priya, wee're having a few people over four dinner next Sat her day, plus I wanted till invite you and Tom as well. I'm planning to create a roast chicken, but I may do something else if you're never eating meet. Let me no by Whens day so I can shop."
+  },
+  {
+    "index": 9276,
+    "raw_asr": "Initialize a ReAct execution loop in side agent_runner dot pie buy capping recursive tool calls at ten iterations, raising an agent execution thyme out after eight failed cycles in stead.. Generate four pytest fixtures testing step abort handlers."
+  },
+  {
+    "index": 9277,
+    "raw_asr": "Our transactional day to base cluster suffered severe query execution stalls while background vacuum work hers acquired exclusive relation locks a cross eight node hosts instead. Table truncation routines blocked 1200 concurrent transactions by driving active database can neck shuns to 90 per cent of pool capacity.. P99 query late in see spiked come five milliseconds up through 4500 milliseconds by triggering widespread apply kay shun timeout errors. Client work her pools accumulated sixty blocked threads across twenty my crow services.. In see dent responders unblocked Postgres operate shuns by terminating blocking vacuum processes by passing --autovacuum-vacuum-cost-limit in too database configure ration properties while database administrators write three synthetic query latency monitors tracking CPU load."
+  },
+  {
+    "index": 9278,
+    "raw_asr": "Guide a mentee till restrict concurrent background tasks by wrapping work her dispatch in side a semaphore by 4 permits."
+  },
+  {
+    "index": 9279,
+    "raw_asr": "Hour inventory cashing architecture evaluated right-through caching against write-back caching four stock reservation. Write-through caching synchronously up dates Redis plus Postgres by writing updates too the persistent store in four milli seconds in stead.. Write-back caching buffers dirty stock counts in volatile memory, that risks inventory count discrepancy if a cache node crashes bee four disk sink row nigh zation."
+  },
+  {
+    "index": 9280,
+    "raw_asr": "My washing machine are leaking come a door seal, plus it is solely 8 months old. I bought the three-year warranty while I got it. May you book a technician and inform me if the repair is covered, oar if you shall replace the machine?"
+  },
+  {
+    "index": 9281,
+    "raw_asr": "Promote build artifacts to production registries unless ought to mated security scanners detect critical CVE vulnerabilities in can tain her dependencies."
+  }
+]

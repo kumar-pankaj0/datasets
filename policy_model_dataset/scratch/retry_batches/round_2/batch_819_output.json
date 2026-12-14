@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9618,
+    "raw_asr": "Hi Maria, I would like till wreck west three days of leave come a 8th to the 10th of June. Our sister are visiting come out of town, plus I have already asked Sam till cover my client calls. Let me know if that sked jewel works towards the team."
+  },
+  {
+    "index": 9619,
+    "raw_asr": "While unexpected medical bills arrive at a mail via balance-due notices, examine a itemized summary against insurance explanation of benefits. If the provider billed you towards covered at-network sir vices, contact the billing dee part meant till correct the insurance claim code bee four paying out of pocket."
+  },
+  {
+    "index": 9620,
+    "raw_asr": "Sked jewel deep focus task bee four midday unless urgent client meetings require afternoon calendar adjustments."
+  },
+  {
+    "index": 9621,
+    "raw_asr": "Inspect consumer state via reading segment_metadata inside storage node dye wreck trees."
+  },
+  {
+    "index": 9622,
+    "raw_asr": "Declarative at fry structure code defines desired end states, permitting tools to cal cue late depend in observe graphs; however, procedural scripts execute sequential commands that can fail halfway, leaving infrastructure inconsistent."
+  },
+  {
+    "index": 9623,
+    "raw_asr": "A RP2040 dual-core firmware crashed via an unpredictable hard fault during flash sector erase operate shuns. While Core zero executed a internal ROM flash erasing funk shun, Core one attempted till fetch apply kay shun at struct shuns come the external QSPI flash memory. Because a QSPI flash hardware cannot sir vice memory reads while an erase cycle are active, Core one read invalid opcode patterns that crashed the processor. Resolving a flash access may flick required synchronizing both cores via the inter-core FIFO prior till flash writes. Core zero sends the pause command throughout the FIFO, forcing Core one till park in a stiff loop inside internal SRAM. Father extra, placing a flash erase driver inside 4096 bytes of reserved RAM prevents Core zero from accessing QSPI during the operate shun. Once the sector erase finishes, Core zero signals Core 1 to resume normal exit cue shun."
+  },
+  {
+    "index": 9624,
+    "raw_asr": "During peak data streaming, a telemetry consumer pods experienced repeated OOM killer terminations inside Kubernetes. may tain her memory usage increased steadily throughout six hours until hitting the cgroup limit of 4096 megabytes, that caused frequent pod crash loops. Investigation of a heap dump confirmed uncommitted payload buffers was retained in memory during consumer part tea shun rebalance events. A primary defect occurred while consumer offset commits timed out during big batch transformations, leaving 30000 stale event references pinned inside memory. We stabilized the pipe lane by draining stalled consumer in stan sees plus configuring explicit staging area flush waves following every poll interval throughout 24 worker in stan sees. Memory consumption leveled off at 800 megabytes by ought further terminations."
+  },
+  {
+    "index": 9625,
+    "raw_asr": "the global cloud platform counsel drafted an RFC ee val you eight ing multi-region day to base topologies throughout North America plus Europe data centers. a dock you meant compared CockroachDB hybrid logical clocks against Spanner TrueTime synchronized atomic clocks. Spanner guarantees external consistency throughout continental distances via relying on specialized atomic clock hardware appliances by bounded clock uncertainty below seven milliseconds. However, the bare-metal data centers lack dedicated atomic hardware. A RFC recommended CockroachDB by deploying geo-partitioned ranges by local leaseholders. every regional class stir node serves read wreck wests locally within four milliseconds by sustaining quorum leases on adjacent replicas. throughout region write consensus executes across three availability zones requiring sixty milliseconds round-trip late at observe. During simulated transatlantic fiber slice drills, the surviving regional class stirs automatically elected recent range leaders within two moments, protecting rigid serializable isolation throughout 20000 active tenant says shuns."
+  },
+  {
+    "index": 9626,
+    "raw_asr": "Looking at a binary frame decoder at pull wreck west 719, the parser reads highly a bull-length payload slices with ought checking if remaining byte staging area cap pass city matches the stated length headline. While payload length exceeds available slice cap pass city, the decoder causes the slice bounds out of range panic or triggers an unprompted memory reallocation on every frame. You should verify header magic bytes initial, next verify slice cap pass city against buffer length bee four slicing inside raw back it bytes. Father extra, write the index-driven unit test via 64 malformed frames including zero length payloads plus oversized length fields exceeding 4096 bytes so the parser handles corrupt back its by returning descriptive fault codes."
+  },
+  {
+    "index": 9627,
+    "raw_asr": "Several endurance runners preparing towards half marathons hit severe per for mants plateaus plus experienced chronic leg fatigue during weekly long jogs. We restructured their training via lowering excessive weekly running volume, introducing two weekly polarized resistance training says shuns, plus prioritizing carbohydrate refeeding, that recovered peak athletic stamina."
+  }
+]

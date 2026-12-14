@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6544,
+    "raw_asr": "Four practice upon Monday, I want till begin by laps, do passing drills for twenty minutes, plus finish with a short scrimmage. Keep a final ten minutes for free throws."
+  },
+  {
+    "index": 6545,
+    "raw_asr": "Due ring a advanced calculus midterm review, students struggled till connect derivative apply kay shuns with multivariable in tegration theorems presented in textbook chapters. Hour academic tutor organized collaborative problem-solving workshops wear students solved real-world engineering scenarios upon whiteboards, bridging abstract mathematical proofs by tangible physical applications."
+  },
+  {
+    "index": 6546,
+    "raw_asr": "Bake traditional French baguettes featuring a crisp crackling crust plus creamy irregular crumb structure through prefermentation and careful manual shaping: Prepare a poolish preferment twelve hours bee four mixing by combining equal parts French \"T65 Flour\" and cold water by a tiny pinch have dry baker yeast, fermenting at \"68 degrees F\". Mix a fermented poolish with remaining flour, cool water at \"68% Hydration\", and fine sea salt, kneading gently by hand until achieving a soft extensible dough that passes the translucent \"Windowpane Test\". Allow the mixed dough till undergo bulk fermentation four to hours with two intermediate envelope folds, next divide in too three hundred gram portions and pre-shape into loose blunt cylinders. Roll every relaxed cylinder out into a slender twenty-two-inch rod with tapered tips, proof in a pleated linen \"Baker Couche\", and score five can sec you tive longitudinal overlapping slashes with a sharp \"Lame\" before baking at \"475 degrees F\"."
+  },
+  {
+    "index": 6547,
+    "raw_asr": "Our post-mortem identified a primary trigger into log ingestion pipe lane by tracing unindexed bulk requests that depleted cluster heap buffers.. P95 indexing late in see jumped past four seconds a cross twenty ingest nodes."
+  },
+  {
+    "index": 6548,
+    "raw_asr": "Due ring an cup stream trace volume burst, our Vector streaming aggregator encountered buffer queue saturation a cross eight node forwarders. a forwarder work hers dropped telemetry events when in-memory queues exceeded 40000 metrics instead by exhausting all low kay ted heap memory. Stream topology communication failed while drown stream Postgres sinks rejected bulk insertion batches. Event dispatch queues accumulated 50000 events behind while edge collectors dropped outbound RPC batches buy triggering ingestion alerts.. Observability engine nears stabilized stream buffering by passing --day to-dir in too aggregator configure ration options by spooling disk events into /var/lib/vector directories.. Operators resolved buffer drops by tracking topology_buffer_id while developers right two CPU true put monitors ee val you eight ing pipe lane transfer rates across all forwarders."
+  },
+  {
+    "index": 6549,
+    "raw_asr": "Never use dangerouslySetInnerHTML by unsanitized user-supplied strings, oar cross-sight scripting vulnerabilities shall compromise user browser sessions."
+  },
+  {
+    "index": 6550,
+    "raw_asr": "A family reading log recorded seventy five picture books read jointly this month, by children demonstrating measurable improvements at vocabulary plus narrative comprehension skills."
+  },
+  {
+    "index": 6551,
+    "raw_asr": "Never route unauthenticated public in grease traffic directly to service mesh internal endpoints without enforcing AuthorizationPolicy ee val you a shun at a ingress gateway."
+  },
+  {
+    "index": 6552,
+    "raw_asr": "A caching in fry structure RFC evaluated shard partitioning algorithms for our distributed cache tier below tall node churn. Hour production cluster runs 128 cache in stan sees serving 450000 read requests per second. By legacy consistent hashing using single token positions, hash key distribution produced forty% memory skew, causing several cash node points till exhaust memory plus evict hot session keys prematurely.. Wee benchmarked consistent hashing rings configured with 256 virtual node points against rendezvous hashing. The virtual node topology balanced key distribution a cross instances and reduced memory all low kay shun skew down to three%. However, client drivers had to maintain a sink row nigh zation ring of 32768 virtual node tokens, that increased ring lookup CPU overhead due ring frequent cluster rebalances.. Rendezvous hashing delivered uniform key allocation with ought maintaining any won shared ring state in client memory. However, calculating independent hash weights four all 128 node targets upon every request increased client routing overhead to 800 microseconds. The architect your all committee approved consistent hashing with virtual node points because sub-millisecond lookup speed remained our primary late in see objective."
+  },
+  {
+    "index": 6553,
+    "raw_asr": "Due ring the live cluster in see dent our on-call team analyzed kubelet event late in see in side node_monitor dot pie by checking node heartbeats, inspecting 10 work her hosts instead.. The team resolved can tain her operating stalls through kubectl by streaming container logs with --tail for 20 hung pods."
+  }
+]

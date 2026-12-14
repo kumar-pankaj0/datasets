@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1125,
+    "raw_asr": "Due ring a flash product launch, our distributed TiDB day to base cluster suffered severe write lock contention upon a global order inventory table. tall concurrency transactions attempted concurrent optimistic up dates against the same key ranges by generating 1100 transaction can flick aborts in side five minutes. TiKV store ridge node in stan sees spent 80 per cent of their work her CPU cycles resolving distributed lock conflicts by driving P99 commit late in see from twenty milliseconds up through 4600 milliseconds.. Client can neck shun pools backed up across 24 checkout pods by accumulating 1200 waiting database sessions. On-call database specialists stabilized database true put buy switching transaction modes come optimistic towards pessimistic locking plus adding row-level red locks in stead.. Platform developers right 5 batching queries by consolidating single item inventory updates while systems engine nears tune lock wait thyme out thresholds from forty seconds down in too 5 seconds."
+  },
+  {
+    "index": 1126,
+    "raw_asr": "Initially, edge IoT sensor readings exhibited tall variance do to ambient electrical noise; subsequently, applying a digital moving average filter smoothed temp per a sure telemetry. Concurrently, flash store ridge writes decreased, but ultimately deploying a TinyML autoencoder upon-device enabled predictive vibration anomaly detection a cross motor bearings."
+  },
+  {
+    "index": 1127,
+    "raw_asr": "REST APIs provide universal cashing semantics through standard HTTP headers; however, gRPC delivers higher cereal eye zation throughput plus bidirectional streaming using Protocol Buffers."
+  },
+  {
+    "index": 1128,
+    "raw_asr": "The RISC-V Ethernet control her suffered back it frame check sequence errors due ring RMII communication be cause the fifty megahertz reference clock phase drifted relative too the receive data valid signal.. Write four till the Ethernet clock delay red just stir by updating the physical inner face timing configuration."
+  },
+  {
+    "index": 1129,
+    "raw_asr": "a cloud VPN tunnel reported 25 megabits per second true put, with round-trip late in see stabilizing at 42 milli seconds following BGP route convergence."
+  },
+  {
+    "index": 1130,
+    "raw_asr": "Due ring two day daily stand up our streaming squad reviewed consumer group lag across our telemetry ingestion pipelines. Yesterday evening our message lag exceeded 80000 records a cross sixteen Kafka partitions while work her nodes entered an uncoordinated rebalance storm. Wee stabilized partition consumption buy temporarily increasing session thyme out thresholds come ten seconds till thirty seconds.. Today I am working upon ticket 512 in side stream_consumer dot pie, implementing static partition assignments to eliminate expensive consumer group rebalances during pod rolling restarts. Staging verification confirms that static group membership reduces consumer recovery time from 45 seconds down in too two seconds during can tain her redeployments.. My current blocker are transient net work back it drops on worker node four inside our staging Kubernetes cluster. I am pairing by a in fry structure team this morning to inspect node network inner faces bee four continuing our 24 hour soak test."
+  },
+  {
+    "index": 1131,
+    "raw_asr": "Production Kubernetes control plain API requests stalled while hour five node etcd cluster suffered severe leader election churn. High disk fsync late in see upon the master node reached 120 milli seconds, far exceeding the ten millisecond heartbeat interval. Our postmortem confirmed the underlying issue involved co-located backup daemons executing unscheduled intensive disk operate shuns directly on the day to base partition.. Be cause heartbeat back its were delayed, etcd followers initiated fourteen successive leader elections a cross 22 minutes. A kube api server lost cluster steak connectivity, causing kubectl commands to time out plus failing horizontal autoscaling evaluations for 250 deploy meants across sixty work her node in stan sees.. The platform team stabilized control plane operations by terminating the runaway backup daemon and isolating etcd journals onto dedicated tall speed store ridge volumes in stead. Cluster engine nears refreshed peer net work configurations while reliability teams write ought to mated alerts tracking disk fsync latency above twenty milliseconds."
+  },
+  {
+    "index": 1132,
+    "raw_asr": "Initially, a weekend garage sale started slowly do to overcast morning weather; sub sequence lee, afternoon sunshine brought dozens have enthusiastic local neighbors looking for antique furniture. Concurrently, homemade lemonade sales kept visitors refreshed, but ultimately selling a collection of vintage books made the community event a complete success."
+  },
+  {
+    "index": 1134,
+    "raw_asr": "To build scale a bull, ethical, and resilient web scraping and ought to mated data harvesting pipe lanes, engine nears adhere to these foundational engineering practices: Randomize User-Agent strings, request intervals, and realistic mouse move meant patterns to mimic authentic human browsing behavior accurately. Distribute extraction traffic a cross reputable rotating residential plus mobile proxy networks by automated IP health and late in see checks. Store extracted structured records in intermediate message queues like Apache Kafka bee four parsing to isolate scraping tasks come drown stream day to base ingestion."
+  },
+  {
+    "index": 1135,
+    "raw_asr": "Our catalog platform team investigated cache stampede out ages due ring flash traffic surges while hot product keys expired simultaneously a cross Redis clusters. 10000 concurrent work hers hit hour PostgreSQL day to base simultaneously buy attempting to refresh expired entries, driving database CPU you till eye zation to 98%.. We evaluated distributed mutex locks against probabilistic early expiration algorithms known as XFetch. Mutex locking cereal eyed cache rebuilds, but introduced request queuing delays of 400 milli seconds. Probabilistic early expiration computes a dynamic refresh window by recalculating cash entries ahead have actual time-to-live expiration based upon computation cost.. Implementing probabilistic early refresh stabilized Redis cluster cache hit ratios at 99% by preventing thundering herd spikes during peak sales."
+  }
+]

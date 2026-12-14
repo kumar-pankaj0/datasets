@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10791,
+    "raw_asr": "A primary Postgres database instance encountered severe write stalls while write-ahead log flush duration increased come four milliseconds throughout 650 milliseconds. Right transactions backed up rapidly via blocking 300 concurrent client can neck shuns throughout a apply kay shun tier. inform emetry come a cloud infrastructure revealed the database store ridge volume exhausted its burst IOPS credit balance due ring an unthrottled index rebuilding job. Disk cue depth escalated till 64 pending requests, halting sequential journal flushes plus causing cascaded query loch timeouts. We settled a database stall via throttling background maintenance workers plus provisioning dedicated storage throughput at 3000 IOPS throughout the database volume. Write latency returned to six milliseconds inside five minutes of the volume modify kay shun."
+  },
+  {
+    "index": 10792,
+    "raw_asr": "A morning are kind of a mess, so I'll produce breakfast while you obtain a kids dressed. Remind Noah around his reading folder, because he forgot it twice this week. We require till leave via seven:forty or we'll hit the flow by the bridge."
+  },
+  {
+    "index": 10793,
+    "raw_asr": "The infrastructure rely ability team conducted an architectural review of tortoise-orm towards day lee standup updates. During recent flow spikes, the existing pipeline suffered come latency degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. Till address this bottleneck, architectural RFC 142 proposes migrating the event handling to utilize tortoise-orm by isolated can current see pulls plus dynamic backpressure limits. Staging benchmarks proved which this architectural shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Father more, sis them memory can sump shun remained predictable throughout simulated failover tests. a team recommends approving the rollout throughout production regions neck sprint."
+  },
+  {
+    "index": 10798,
+    "raw_asr": "During sprint planning the database squad evaluated cash consistency lag throughout 15 cache note workers. A mane defect involved stale object reads while Postgres read replica synchronization lagged thirty moments behind primary database writes. Developers initially estimated cash ticket cash-885 instead via analyzing cache hit ratios. Data engineers shall configure caching properties via passing --cache-ttl plus --sync-interval into /app/cache dot pie. The squad will setup clean key namespaces via purging obsolete cache entries. Developers will transmit cache invalidation events throughout worker threads towards the upcoming sprint. Sprint engineers right two CPU execution gauges via recalculating cache expiration boundaries."
+  },
+  {
+    "index": 10799,
+    "raw_asr": "During evening puppy socialization classes, the golden retriever puppy began coughing plus retching following playing by boarding dogs. A veterinary staff isolated a puppy, diagnosed acute canine infectious tracheobronchitis, plus initiated oral antibiotic and cough suppressant therapy, that settled symptoms inside five days with ought pulmonary pneumonia."
+  },
+  {
+    "index": 10801,
+    "raw_asr": "Initially, shifting retail focus toward omnichannel fulfillment met operational friction at stockroom logistics; sub sequence lee, training retail associates upon mobile handheld scanners streamlined order picking. can current lee, curbside pickup popularity surged, yet all till mate lee offering frictionless click-plus-collect services boosted overall quarterly preserve sales via twenty percent."
+  },
+  {
+    "index": 10804,
+    "raw_asr": "Dial 25 milliseconds of pre-delay upon a \"Plate Reverb\" auxiliary return till preserve vocal clarity."
+  },
+  {
+    "index": 10805,
+    "raw_asr": "A Qiskit transpile pass failed due ring quantum circuit optimization do till unsupported too-qubit gate couplings. We specified a target backend coupling map plus selected a Sabre routing al go rhythm at the transpile pass manager."
+  },
+  {
+    "index": 10806,
+    "raw_asr": "Screen client move meant patterns employing functional movement assessments bee four prescribing heavy compound lifts and less clients prove verified barbell competency."
+  },
+  {
+    "index": 10807,
+    "raw_asr": "The pull request at auth_validator dot pie introduces the critical security vulnerability via comparing secret says shun tokens employing standard string equality operators. Standard string comparisons return false upon the initial mismatching bite, that leaks token prefixes till attackers via measuring microsecond timing variations throughout twenty network probes, replacing standard equality cheques by employing constant time comparison functions like crypto.subtle.constant_time_compare instead. Additionally, a author omitted signature length very fie kay shun, that allows empty signature strings till trigger unexpected zero length comparison matches. Inform the contributor till validate which incoming signatures match exactly 32 bytes before executing the constant time verify. Lastly, right three security test cases into auth_test dot pie testing fifty valid plus 50 invalid signatures via confirming uniform response latencies without timing discrepancies."
+  }
+]

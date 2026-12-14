@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12757,
+    "raw_asr": "At 0815 internal micro services experienced widespread D N S look up failures across the production Kubernetes cluster. CoreDNS pods on worker node 11 and worker node fourteen be came unresponsive as U D P query process in saturated one hundred percent of the C P U quota... Investigation revealed that a newly deployed catalog service set ndots five in too pod resolv.conf template, causing client containers too emit five sequential domain search queries four every single outbound H T T P call. Cluster query volume spiked from 4000 queries per second too 85000 queries per second by 0830, causing local resolvers too drop sixty percent of network packets... The incident squad mitigated the name resolution storm by scale in CoreDNS from four too twenty replicas across independent worker nodes and deploying NodeLocal DNSCache daemons on all active hosts. Normal query latency was restored with 0850. Engineering teams scheduled postmortem follow-up items too enforce ndots two as a default pod policy and configure query rate limiting on CoreDNS servers."
+  },
+  {
+    "index": 12759,
+    "raw_asr": "compare in REST A P I aggregations with federated GraphQL schemas shows that REST requires clients too execute multiple round-trip network calls too assemble related entity data. Conversely, federated GraphQL allows clients too fetch precisely the required fields across multiple underlying micro services in a single network request, while decoupling front end develop meant from back end boundaries."
+  },
+  {
+    "index": 12760,
+    "raw_asr": "our network service mesh suffered connection packet drops when 18 node routers exhausted eBPF map entries across forty seconds instead... Network platform engineers restored mesh communication by adjusting table_limit by pass in --bpf-limit in too Cilium configuration parameters while sight engineers right two C P U latency monitors."
+  },
+  {
+    "index": 12762,
+    "raw_asr": "Prompt Aider too implement an automated schema migration validator inside schema_validator. py by checking backward compatibility rules four distributed event pay loads. our micro services exchange event messages using jay son schema definitions, and brake in field changes can cause deserialization failures across downstream consumers... Instruct Aider too load schema revisions and perform structural diffs by checking that existing required fields are not removed and new fields supply default values, enforcing OpenAPI three.one compatibility constraints instead... Ask Aider too generate twelve pytest test cases simulating brake in schema evolutions like change in field types or restricting string patterns. right eight unit tests verifying that compatible schema additions pass validation with out warnings across sixteen schema version pairs."
+  },
+  {
+    "index": 12763,
+    "raw_asr": "be cause Prometheus scrapers experienced time out errors on the heavy billing service metrics end point, we raised the scrape time out too twenty seconds; consequently, scrape failure alerts ceased across the cluster."
+  },
+  {
+    "index": 12764,
+    "raw_asr": "Comprehensive technical audit of paramiko across our urgent pings an direct mentions services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around paramiko caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 12766,
+    "raw_asr": "our platform security operations team investigated certificate renewal failures inside certmanager_issuer.yaml by reviewing ACME D N S challenge logs across twenty four ingress node hosts instead. Slow authoritative D N S propagation delayed challenge verification by causing certificate expiration across thirty public service domains... Security engineers configured challenge check retry intervals by extending verification dead lines too wards thirty minutes by pass in --time out in too cert-manager controller startup flags. Systems operators stabilized certificate issuance by initializing dedicated webhook worker replicas across six worker node instances with kube control... right four verification tests validating automated certificate renewal under multi-domain ingress churn by track in certificate validity status across stage in clusters."
+  },
+  {
+    "index": 12770,
+    "raw_asr": "In too day system design interview we evaluated the candidate architecture four generating time line feeds across 20000000 active users. The candidate proposed a fan-out on right model where publishing a post delivers identifiers directly in too time line inboxes across 5000 followers. our panel discussed how celebrity accounts with millions of followers cause severe right amplification spikes when push in updates by analyzing storage trade-offs... The candidate structured the message ingestion pipe line by delegating fan-out tasks too asynchronous back ground workers inside feed_distributor. py. We examined latency bottle necks when Redis caches experience network partitions, and the candidate demonstrated solid understanding by implementing client circuit breakers... Finally the interview debrief highlighted that the candidate justified trade-offs clearly by keeping P99 latency under 80 milliseconds across four regional clusters. our panel recommended hiring at the senior back end engineer level."
+  },
+  {
+    "index": 12776,
+    "raw_asr": "our containerized authentication service experienced recurring OOMKilled pod crashes across eight worker node instances after cgroup memory limits reached four gigabytes... sight reliability engineers mitigated the crashing loop by increasing cgroup limits too wards twelve gigabytes instead and right memory heap dump analyses track in leaked cache entries."
+  },
+  {
+    "index": 12781,
+    "raw_asr": "be cause a service account lacked kms:Decrypt permissions in the master key, data base bootstrap failed; consequently, we granted the decrypt roll too allow secure credential hydration."
+  }
+]

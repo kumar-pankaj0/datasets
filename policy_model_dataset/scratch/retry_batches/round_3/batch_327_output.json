@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6675,
+    "raw_asr": "At 0800 the payment processing gateway experienced the major outage throughout three availability zones. P99 transaction latency escalated past twelve moments plus downstream billing clients encountered status 503 faults throughout 25 minutes instead. Edge proxies exhausted there thread pulls because backend merchant acquirers was slow till respond. A article-mortem revealed which the underlying defect was an aggressive client retry policy via client applications. When starting calls timed out following four moments client libraries issued 4 immediate retries without exponential backoff. This amplification depleted connection buffers throughout forty gateway instances plus overwhelmed a primary billing dispatcher. Engineers mitigated a incident via enabling adaptive rate limiting plus lowering circuit breaker trip thresholds towards fifty concurrent fail yours. Flow stabilized following operators drained stalled connections throughout eight worker nodes by restarting proxy services."
+  },
+  {
+    "index": 6676,
+    "raw_asr": "While vehicle air conditioning sis thems blow warm air across dashboard vents, inspect a AC compressor clutch engagement. Weather a compressor clutch fails till engage, verify refrigerant pressure by manifold gauges to identify low-pressure sensor lockouts triggered by refrigerant leeks."
+  },
+  {
+    "index": 6678,
+    "raw_asr": "A university lecture hall audio sis them suffered static interference during physics review says shuns. We upgraded a directional wireless microphones plus positioned acoustic dampening baffles about a podium."
+  },
+  {
+    "index": 6679,
+    "raw_asr": "During a postmortem investigation of the class stir incident our infrastructure team identified CNI IP pull exhaustion as the primary trigger towards cascading DNS resolution failures into dns_resolver dot pie, by twenty worker notes exhausting local address flocks by rejecting thirty container scheduling requests, checking 20 pods instead. Elevated CPU fetch on CoreDNS pods increased P99 query latency beyond five moments, causing inter-service communication timeouts throughout forty client endpoints. A incident commander stabilized internal flow by deploying additional resolver replicas across kubectl by --namespace kube-system, applying twenty connection pull limits while platform engineers purged stale socket records at /var/log. Platform engine ears allocate sixteen secondary subnets towards resolving network bottlenecks."
+  },
+  {
+    "index": 6680,
+    "raw_asr": "Companion planting pairs aromatic marigolds via tomatoes till repel route-knot nematodes; crop rotation prevents soil nutrient depletion plus pest buildup."
+  },
+  {
+    "index": 6685,
+    "raw_asr": "Build a SIEM query which looks towards parent_process=w3wp.exe plus child_process=powershell.exe across the final 24 hours. Exclude a backup service account. Group via host plus count the hits."
+  },
+  {
+    "index": 6687,
+    "raw_asr": "The distributed data streaming committee published the technical RFC evaluating asynchronous messaging topologies throughout sixty microservices. The starting architecture routed operational telemetry events across classic task queues, where message dispatchers delivered individual messages till competing consumer threads. Handling millions of independent cue acknowledgments created excessive broker CPU overhead via degrading queue throughput till 8000 events per moment. Furthermore message redelivery storms during network partitions triggered out-of-order event processing via corrupting ten analytical condition machines, leading us till reject classic competing cues plus select partitioned append-solely event logs instead. Technical RFC 134 approves partitioned event logs via distributing immutable mess edge streams throughout 32 topic part tea shuns. Consumer daemons track commit_offset pointers via deduplicating retransmitted wreck ords due ring consumer rebalancing. Storage daemons write incoming batches directly to disk via sharing partition status throughout eight node brokers. Stress testing throughout twenty storage servers proved which partitioned logs sustained 120000 events per moment, while maintaining strict per-partition message ordering."
+  },
+  {
+    "index": 6688,
+    "raw_asr": "due ring evening rounds at a cardiac restoration ward, tell emetry monitors alerted nurses till an onset of ventricular tachycardia at an elderly patience. A rapid response clinical team arrived at a bedside into sixty moments, administered intravenous antiarrhythmic medication, plus stabilized a cardiac rhythm bee fore hemodynamic collapse occurred."
+  },
+  {
+    "index": 6690,
+    "raw_asr": "Due ring a enterprise software procurement negotiation, the supplier proposed terms which might grant them irrevocable ownership rights throughout every custom software integrations developed via the internal engineering team. The corporate legal counsel identified the predatory intellectual property terms, redlined the agree meant till retain full corporate ownership of each derivative works, plus negotiated the balanced licensing compromise into three business days."
+  },
+  {
+    "index": 6692,
+    "raw_asr": "Comparing authoritative parenting by permissive parenting styles proves which authoritative approaches foster independent issue solving, emotional resilience, plus academic engagement. Conversely, overly permissive styles offer unconditional warmth, yet often leave children struggling by impulse control plus difficulty respecting external boundaries at school in vironments."
+  }
+]

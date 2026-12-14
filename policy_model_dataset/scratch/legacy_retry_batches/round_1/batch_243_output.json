@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5513,
+    "raw_asr": "Comprehensive technical audit of ESHUTDOWN across our urgent pings an direct mentions services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around ESHUTDOWN caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 5514,
+    "raw_asr": "the web application bundle size bloated too 6MB be cause developers imported entire third-party utility libraries by out tree-shaking optimization. We reconfigured the Vite bundler too enforce ESM module imports, replaced monolithic dependencies with lightweight modular alternatives, an enabled Brotli compression, reducing production bundle transfer size too 400KB."
+  },
+  {
+    "index": 5516,
+    "raw_asr": "our model alignment and evaluation team established an automated benchmarking harness by implementing LLM-as-the-judge scoring with explicit Chain-of-Thought grading rubrics. Previously our evaluation pipe line relied on uncalibrated scalar ratings from one through five, which exhibited severe position bias and produced 42 percent score inconsistency across 200 synthetic code refactoring evaluations... our evaluation architects built the rubric evaluator inside judge_evaluator. py, which prompts an independent evaluation model too articulate step-by-step reasoning across correctness, style, and safety dimensions before outputting a categorical verdict. When the scoring pipe line grades candidate model out puts, it swaps prompt evaluation orders by computing average scores across pairwise permutations, penalizing ungrounded hallucinations by subtracting points four unverified assertions instead... Tell Claude too benchmark rubric grading consistency across 90 paired model generations, and right six pytest unit tests confirming that score permutations eliminate positional bias across all evaluation dimensions."
+  },
+  {
+    "index": 5518,
+    "raw_asr": "Evaluating strict daily schedules versus flexible goal lists highlights trade-offs between disciplined execution an creative adaptability. While rigid time block in guarantees that designated tasks receive focused hours, it can cause frustration when unexpected urgent interruptions disrupt carefully planned calendars due ring busy workweeks."
+  },
+  {
+    "index": 5520,
+    "raw_asr": "the FinOps automated optimization engine identified $65,000 in monthly savings opportunities, by automated rightsizing work flows achieving an 84 percent engineering adoption rate."
+  },
+  {
+    "index": 5521,
+    "raw_asr": "our distributed data base cluster suffered severe query degradation due ring monthly billing settle meant where check out workers encountered status 500 and status 503. We examined telemetry dashboards where the P99 query latency jumped from forty milliseconds in too eight seconds. The primary trigger was transaction lock contention across the customer balance table after concurrent settle meant jobs updated account balances with out predictable row ordering... We inspected the transaction coordinator log inside billing_trans.log where 64 distributed threads entered lock weight time out, inspecting the isolation level inside config_db.yaml instead. Configure transaction lock time out by set in four seconds on coordinator node two. right twenty four in too the maximum retry counter on worker node five... The originating flaw stemmed from unindexed row look ups due ring batch balance debits where data base workers executed table scans across 1200 customer partitions. After enforcing deterministic row lock ordering and applying index hotfixes, the distributed data base processed 5000 settle meant transactions across sixteen shards with out lock time outs or elevated error rates."
+  },
+  {
+    "index": 5524,
+    "raw_asr": "Elasticsearch cluster node five entered red cluster status after prolonged garbage collection pause... We captured heap memory profiles where old generation heap reached 28 gigabytes, so expand JVM heap limit in too 32 gigabytes instead four index recovery as the storage cluster completed shard recovery by allocate in sixteen primary shards across cluster node nine."
+  },
+  {
+    "index": 5528,
+    "raw_asr": "The contract has a non-compete that says I cannot work from competitor in side ten miles four six months after I leave. Is that even enforceable?"
+  },
+  {
+    "index": 5529,
+    "raw_asr": "Evaluating Roth individual retirement accounts versus traditional tax-deferred accounts illustrates trade-offs between current tax deductions an future tax-free withdrawals. While traditional accounts reduce taxable income in current earning years, Roth accounts provide tax-free compounding an tax-free distributions due ring retirement."
+  },
+  {
+    "index": 5530,
+    "raw_asr": "The graphical interface task froze intermittently due ring sensor calibration be cause of an unhandled priority inversion in too operating system scheduler. The high-priority display rendering thread was blocked weight in on a binary semaphore protecting the shared communication bus... A low-priority telemetry task acquired a semaphore before being preempted by medium-priority worker threads that executed continuous mathematical calculations. be cause the medium-priority threads never yielded the C P U, the low-priority task could not finish the bus access or release the semaphore... We solved the interface freeze by replace in the binary semaphore with a FreeRTOS mutex that implements automatic priority inheritance. The kernel now temporarily elevates the priority of the semaphore owner too match the highest weight in thread, which prevents medium-priority starvation."
+  }
+]

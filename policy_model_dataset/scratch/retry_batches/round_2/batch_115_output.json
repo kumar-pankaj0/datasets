@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1327,
+    "raw_asr": "Initially, runtime security alerts flooded the security operate shuns center by false positives from legitimate background cron jobs; sub sequence lee, adjusting Falco macro guidelines suppressed benign main ten ants events. Concurrently, threat detection accuracy improved, but ultimately establishing custom baseline rules towards pro duck shun namespaces eliminated alert fatigue plus highlighted genuine security at observe dents."
+  },
+  {
+    "index": 1329,
+    "raw_asr": "article-mortem analysis regarding yes stir day's Sev-one at observe dent involving setting switches per moment 15000 in daily standup updates. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs were stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in context switches per second 15000 inadvertently lowered the can neck shun retain a life timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for context switches per second 15000, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1330,
+    "raw_asr": "Area are a space inside a shape, plus you measure it at square units. Perimeter are a distance around the outside, plus you measure it at normal units. The rectangle that is four by three has an area of twelve plus a perimeter of 14."
+  },
+  {
+    "index": 1331,
+    "raw_asr": "a preserve ridge platform operate shuns group resolved object storage socket exhaustion inside object_store dot pie via inspecting open socket the scripters inside /proc during a bulk asset ingestion. Previously store ridge gateway at stan sees dropped 25 percent of incoming multipart upload wreck wests throughout 8 storage nodes when incomplete upload streams leaked open TCP sockets. File the scripter you till eye zation reached 90000 instead, allocating zero available socket handles. Engine nears used Wireshark to verify unclosed TCP socket teardowns plus restored gateway stability via terminating abandoned multipart says shuns older than 1 hour. Upload throughput recovered across sixteen store ridge sir furs while systems developers write three ought to mated socket monitors tracking open file descriptor limits."
+  },
+  {
+    "index": 1332,
+    "raw_asr": "Configure the NVIC priority grouping by logging value three inside the apply kay shun interrupt plus reset control red simply stir. Write 32 instead into the timer interrupt priority red just stir. A interrupt controller preempts low-priority handlers during nested interrupt processing."
+  },
+  {
+    "index": 1333,
+    "raw_asr": "The residential condominium purchase ran inside title underwriting delays because the homeowners association had rarely finalized the mandatory reserve fund structural study. The settlement agent obtained the preliminary engineering certificate, verified association liquidity, plus secured underwriter title clearance, permitting the loan till fund three days bee four closing expiration."
+  },
+  {
+    "index": 1334,
+    "raw_asr": "During sprint planning our platform squad evaluated mess edge backlog accumulation throughout 18 event stream node at stan sees. A primary blocker involved part tea shun offset lag when 22 consumer queues experienced processing stalls. Developers initially scoped backlog ticket STREAM-228 instead via reviewing queue consumption rates. The team decided till allocate nine story points via passing --batch-size plus --max-workers inside /app/consumer dot pie. Background async consumers will transmit part tea shun states across worker threads. Our engine nears will synchronize consumer group offsets via committing trans act shun batches towards tomorrow deployment. Sprint developers write 2 RPC throughput metrics ee val you eight ing event the live tree across 6 active part tea shuns."
+  },
+  {
+    "index": 1335,
+    "raw_asr": "Prompt Cursor to analyze this heap dump stack trace from the Node.js event streaming pipe lane where worker processes crashed by a heap out-of-memory all low kay shun fault at line 512. A stack trace shows that the Kafka mess edge consumer retained 8000 unacknowledged payload buffers at memory via failing till deregister message event listeners on socket disconnect. Inspect the event emitter subscription reasoning inside the consumer stream handler where each incoming batch creates a new closure over the day to base can neck shun pool. We saw that memory consumption climbed come 128 megabytes till two gigabytes within 15 minutes below sustained flow. Inform Cursor till refactor a consumer by replacing dynamic event listener attachment by a bounded object pool plus adding explicit listener cleanup on fault events. Also request it to write an ought to mated stress test reproducing the leak by emitting 10000 simulated events throughout fifty concurrent worker threads."
+  },
+  {
+    "index": 1336,
+    "raw_asr": "Verify CPU throttling at cgroups v2 via reading /sys/fs/cgroup/workload.slice/cpu.stat. If a nr_throttled counter plus throttled_usec metric boost continuously, raise a quota at cpu.max or adjust cpu.weight till avert thread starvation during peak processing."
+  },
+  {
+    "index": 1337,
+    "raw_asr": "During cold winter bakery shifts, ambient room temp per a sures dropped till sixty degrees Fahrenheit, causing dough bulk fermentation times till stall past eight hours. a head baker built a simple proofing box via a thermostatically controlled heating mat sustaining 78 degrees Fahrenheit, that recovered predict a bull four-hour bulk fermentation waves throughout each sourdough batches."
+  }
+]

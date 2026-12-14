@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10032,
+    "raw_asr": "Deduplicate autonomous exit cue shun plan steps inside plan_scheduler dot pie by resolving subtask dependencies throughout eight candidate tool actions, ee val you eight ing twelve planned operations instead by enforcing strict acyclic sequence constraints. Filter redundant intermediate verifications via streaming status events throughout asyncio event queues. Write four unit tests confirming topological exit cue shun ordering."
+  },
+  {
+    "index": 10033,
+    "raw_asr": "During this morning technical sync, we finalized the database migration rollout sked jewel towards the user events table which contains 90000000 rows in our pro duck shun Postgres class stir. The rollout is divided throughout three phases by beginning with the creation of the partitioned table ski ma on Choose day at ten at night. The migration script shall utilize batch sizes of 5000 rows via copying historical records with ought acquiring heavy exclusive index locks, but pause the worker if replication lag exceeds two moments instead. We will monitor read replica lag via executing a query every thirty moments, plus the final foreign key constraint validation will execute on Thirst day morning. Our in fry structure team will verify that can neck shun pool usage remains below 70 percent throughout the data backfill."
+  },
+  {
+    "index": 10034,
+    "raw_asr": "the search plus knowledge retrieval team upgraded our enterprise RAG pipe lane throughout twenty four documentation domains by combining dense vector embeddings by sparse inverted indexing. Our baseline vector search failed on exact identifier matches plus fault codes, because dense rep re zen tay shuns smoothed across specific alphanumeric tokens. A hybrid retrieval engine queries BGE vector indices by 1536 dimensions while simultaneously querying sparse BM25 indices throughout 500000 dock you meants by fusing candidate lists through reciprocal rank fusion. While a fusion stage completes candidates, a cross-encoder reranker model evaluates a top forty retrieved passages via computing fine-grained query-passage cross-attention scores. Our pro duck shun ee val you a shun throughout 96 technical benchmark datasets demonstrated that hybrid retrieval by cross-encoder reranking improved mean reciprocal rank come 64 percent up inside 91 percent, while keeping P99 retrieval late at observe below 350 milliseconds."
+  },
+  {
+    "index": 10035,
+    "raw_asr": "A clinical intensive care unit tracked 94 patient recoveries this month, via ventilator-associated pneumonia rates held at zero cases throughout every beds."
+  },
+  {
+    "index": 10036,
+    "raw_asr": "PostgreSQL read replica lag climbed to 45 moments during a reporting execute. An unindexed sequential scan against the ledger entries table locked sixty active database worker can neck shuns."
+  },
+  {
+    "index": 10037,
+    "raw_asr": "B-tree indexes ax sell er rate exact lookups plus range queries on sequential integers; however, GIN indexes provide superior indexing per towards mants while querying multi-valued JSONB dock you meants and full-text search vectors."
+  },
+  {
+    "index": 10038,
+    "raw_asr": "Walk the backend mentee through executing zero-downtime day to base ski ma shifts inside schema_evolution dot pie. The original deployment pipe lane failed when column rename statements broke backward compatibility throughout active API in stan sees by triggering 500 internal sir fur faults during rolling deployments, teaching the developer the expand-contract migration pattern by introducing the recent column as optional plus dual logging data during phase one instead. We examined how data backfill jobs operate at background worker loops via copying historical records in batches of 500 rows. Pair by the engineer to delete old column depend in sees only following all sixteen service pods execute the recent apply kay shun release. Lastly, write four verification tests inside evolution_test dot pie validating dual write consistency throughout 2000 simulated user record updates."
+  },
+  {
+    "index": 10041,
+    "raw_asr": "the edge in fry structure committee published a technical RFC ee val you eight ing fetch balancing al go rhythms throughout 80 gateway node in stan sees by comparing weighted round-robin against Power of Two Choices by peak EWMA late in observe weighting. Our existing routing proxies used weighted round-robin across sixty node workers, where wreck wests was dispatched with ought considering active backend may neck shun load. During garbage collection pauses on individual backend pods, round-robin routing continued forwarding flow by queueing wreck wests plus causing P99 late in see spikes up inside 300 milliseconds, leading us till abandon weighted round-robin plus select Power of Two Choices by peak EWMA instead. Technical RFC 445 standardizes Power of Two random choices by selecting two candidate backends plus routing till a replica by lower exponential moving average late in see. Proxy dispatchers inspect ewma_score metrics via configuring backend selection tables inside /opt/proxy/balancer.conf towards thirty two CPU cores. When flow arrives, a dispatcher samples two nodes and routes wreck wests by terminating can neck shun queue accumulation. Load tests below 100000 wreck wests per moment reduced P99 late in see from 300 milliseconds down inside sixteen milliseconds across forty node targets."
+  },
+  {
+    "index": 10042,
+    "raw_asr": "The STM32F4 audio synthesis board suffered severe crackling plus stream glitches during multichannel I2S transmission. We inspected the DMA controller red just stirs across SWD by employing an ST-Link debug adapter plus observed that the DMA stream transfer finalize interrupt fired quicker than the audio mixer thread might refill the secondary ping-pong staging area. A instruct memory access controller produced a FIFO underrun fault because the firmware omitted double staging area circular mode at the DMA configuration red just stir, inspecting the stream handler inside audio_dma.c instead. Can figure the DMA2 stream 4 peripheral by enabling double buffer mode in the stream configuration red just stir. Write zero instead inside memory buffer target selection. We cleared the half-transfer plus transfer finalize interrupt flags by logging 0x3d into the stream high interrupt clear red just stir. Following configuring double-buffered DMA transfers and tuning mixer staging area sizes, the board transmitted four stream audio channels throughout eight hours with ought FIFO underrun events or buffer overflow corruption."
+  },
+  {
+    "index": 10043,
+    "raw_asr": "Cgroup memory limits triggered pod termination throughout a worker node via exceeding limits at four gigabytes instead. A kubelet enforced eviction thresholds below /sys/fs/cgroup by reclaiming sis them memory towards unconstrained CPU tasks."
+  }
+]

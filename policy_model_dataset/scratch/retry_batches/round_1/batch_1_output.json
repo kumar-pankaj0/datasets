@@ -1,0 +1,42 @@
+[
+  {
+    "index": 13,
+    "raw_asr": "Detailed design proposal for improving GigaDevice GD32F303 due ring completed per for mants profiling upon redis cache keys.. Our current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing GigaDevice GD32F303 in too our distributed process sing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit test. We invite feedback from the platform engineering team regarding operational monitor ring and day to base migration steps."
+  },
+  {
+    "index": 14,
+    "raw_asr": "A brushless motor driver suffered jitter plus missed commutation steps while high rate debug log king was active over the serial inner face. The high prior tea motor control task executes every one milli second but were blocked waiting upon a queue lock shared by the tell emetry logger.. The telemetry logger formatted verbose character strings in side a critical section while holding the queue mutex for up till three milli seconds. Be cause the logging task ran at low priority, any won intermediate priority communication threat preempted it and extended the mutex lock duration.. Wee resolved the commutation jitter by separating the motor telemetry pipe lane in too a lock free circular ring buffer that requires zero mutex sink row nigh zation. We as well transferred message formatting into a dedicated low-priority background work her, that prevents timing interference with the real thyme motor control loop."
+  },
+  {
+    "index": 15,
+    "raw_asr": "The university registration portal crashed due ring spring course enrollment rush due to day to base server overloads. Wee extended a priority registration window buy 24 hours plus staggered enrollment time slots by student credit hours."
+  },
+  {
+    "index": 17,
+    "raw_asr": "Calibrate low-frequency faze alignment plus sidechain dynamic ducking till prevent spectral masking between acoustic kick drum and synthesized sub bass into rhythm section arrangement: Zoom into a audio arrangement window and align initial transient cycles have track \"Kick At\" against track \"Sub Bass\", flipping polarity switch upon channel \"Bass DI\" to verify constructive low-end summation with ought cancellation. Insert corrective equalizer \"FabFilter Pro-Q three\" on channel \"Sub Bass\" and cut four dB at 65 Hz using a bill curve to create spectral pocket clearance four fundamental kick drum thud. Insert wideband dynamic compressor \"FabFilter Pro-C two\" a cross track \"Sub Bass\", route king an external sidechain trigger key directly come primary output of channel \"Kick In\". Adjust sidechain threshold to achieve five dB of momentary ducking on every kick strike, tuning attack to one milli second and release to 45 milli seconds to avoid audible low-frequency pumping artifacts while preserving solid groove energy."
+  },
+  {
+    "index": 20,
+    "raw_asr": "What if I wrote a blog post about why I stopped buying recent books four a year?"
+  },
+  {
+    "index": 21,
+    "raw_asr": "Hi, I need till up date a microchip number for our new puppy. His name are Ollie."
+  },
+  {
+    "index": 22,
+    "raw_asr": "Looking at a rate rim it door implementation at PR 556, the token replenishment logic calculates available token by subtracting the final timestamp come current time. The issue are that multiple incoming requests mutate the remaining count concurrently with ought atomic operate shuns, that leads till race conditions plus lost token refills.. Below a test benchmark of 800 requests per second, the limiter allowed twelve per cent extra traffic than the configured burst capacity of one hundred tokens. Wee should replace the raw integer arithmetic with an atomic compare-and-swap loop, oar rap the token replenishment in a sync mutex bee four updating the bucket steak."
+  },
+  {
+    "index": 23,
+    "raw_asr": "across cluster service mesh communications failed between east plus west regions be cause a intermediate root CA certificates into Istio trust bundle expired simultaneously. Wee deployed an emergency cert-manager cluster issuer, rotated the intermediate certificates across each clusters, and verified mutual TLS hand shake success across multi-cluster gate ways in side twelve minutes."
+  },
+  {
+    "index": 24,
+    "raw_asr": "We obtain a circuit_breaking_exception be cause fielddata are enabled on a text field."
+  },
+  {
+    "index": 25,
+    "raw_asr": "A candidate felt overwhelmed due ring the system design interview while asked till architect a global video platform. We encouraged the candidate to clarify requirements, estimate data scale, plus break down can pony meants into my crow service blocks."
+  }
+]

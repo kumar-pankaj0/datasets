@@ -1,0 +1,68 @@
+[
+  {
+    "index": 104,
+    "raw_asr": "Initially, smart contract gas consumption due ring batch minting was prohibitively expensive; subsequently, refactoring storage slots too pack variables in too 32-byte words minimized costly SSTORE operations. Concurrently, optimizing loop calldata lowered execution costs, but ultimately adopting ERC-721A batch minting reduced per-mint gas fees with 70 percent across the collection.",
+    "refined_text": "Initially, smart contract gas consumption during batch minting was prohibitively expensive; subsequently, refactoring storage slots to pack variables into 32-byte words minimized costly `SSTORE` operations. Concurrently, optimizing loop calldata lowered execution costs, but ultimately adopting ERC-721A batch minting reduced per-mint gas fees by 70 percent across the collection.",
+    "failure_reason": "Under-noised sample: WER (12.5%) below 8% or similarity (98.3%) above 98%"
+  },
+  {
+    "index": 113,
+    "raw_asr": "When game audio stutters or drops out due ring intense combat encounters, inspect audio engine voice allocation pools. If active sound instances exceed voice limits, configure sound prioritization rules that cull quiet distant sound effects in favor of player weapon feedback.",
+    "refined_text": "When game audio stutters or drops out during intense combat encounters, inspect audio engine voice allocation pools.\nIf active sound instances exceed voice limits, configure sound prioritization rules that cull quiet distant sound effects in favor of player weapon feedback.",
+    "failure_reason": "Under-noised sample: WER (5.0%) below 8% or similarity (99.6%) above 98%"
+  },
+  {
+    "index": 115,
+    "raw_asr": "Never speak negatively about previous employers or managers due ring job interviews, or interviewers will question you're professional maturity an collaborative attitude.",
+    "refined_text": "Never speak negatively about previous employers or managers during job interviews, or interviewers will question your professional maturity and collaborative attitude.",
+    "failure_reason": "Under-noised sample: WER (19.0%) below 8% or similarity (98.5%) above 98%"
+  },
+  {
+    "index": 124,
+    "raw_asr": "Fixed-rate thirty-year mortgages provide predictable monthly housing payments through out the entire loan term; however, adjustable-rate mortgages offer lower initial interest rates due ring early ownership years.",
+    "refined_text": "Fixed-rate thirty-year mortgages provide predictable monthly housing payments throughout the entire loan term; however, adjustable-rate mortgages offer lower initial interest rates during early ownership years.",
+    "failure_reason": "Under-noised sample: WER (16.0%) below 8% or similarity (99.3%) above 98%"
+  },
+  {
+    "index": 145,
+    "raw_asr": "in this morning sprint stand up our platform squad reviewed our current burndown velocity an analyzed progress toward our sprint commitment. our burndown chart indicates that our engineering team completed 38 story points out of fifty planned points with four days remaining in too active sprint cycle. our back end developers resolved the data base query time out blocker by add in missing composite indices on the billing ledger table, update in query plan benchmarks inside sprint_tracker. py instead of relying in legacy schema definitions... However our team identified a new release blocker regarding elevated P99 latency spikes across our payment gate weigh integration. our stage in metrics showed response latency jumping from forty milliseconds too 300 milliseconds under peak synthetic load. our infrastructure lead traced the latency regression by inspecting connection pool saturation across sixteen data base client connections, increasing the maximum connection limit too 64 pool workers instead... four our final stand up action item we reviewed the phased roll out of our new check out feature flag across ten percent of production user traffic. our gradual roll out plan monitors error rates across eight micro services and prepares automated roll back triggers before expanding traffic too fifty percent too morrow.",
+    "refined_text": "In this morning sprint standup our platform squad reviewed our current burndown velocity and analyzed progress toward our sprint commitment. Our burndown chart indicates that our engineering team completed 38 story points out of 50 planned points with 4 days remaining in the active sprint cycle. Our backend developers resolved the database query timeout blocker by adding missing composite indices on the billing ledger table, updating query plan benchmarks inside sprint_tracker.py instead of relying on legacy schema definitions.\n\nHowever our team identified a new release blocker regarding elevated P99 latency spikes across our payment gateway integration. Our staging metrics showed response latency jumping from 40 milliseconds to 300 milliseconds under peak synthetic load. Our infrastructure lead traced the latency regression by inspecting connection pool saturation across 16 database client connections, increasing the maximum connection limit to 64 pool workers instead.\n\nFor our final standup action item we reviewed the phased rollout of our new checkout feature flag across 10 percent of production user traffic. Our gradual rollout plan monitors error rates across 8 microservices and prepares automated rollback triggers before expanding traffic to 50 percent tomorrow.",
+    "failure_reason": "Mechanical suffix/character slicing detected (standup->stand, standup->stand)"
+  },
+  {
+    "index": 154,
+    "raw_asr": "Ask wind surf too optimize our system prompt template by removing redundant persona instructions.",
+    "refined_text": "Ask Windsurf to optimize our system prompt template by removing redundant persona instructions.",
+    "failure_reason": "Under-noised sample: WER (23.1%) below 8% or similarity (99.0%) above 98%"
+  },
+  {
+    "index": 197,
+    "raw_asr": "due ring the initial weeks of freshman semester, several residence hall students experienced severe homesickness an academic culture shock in large lecture halls. our resident advisor organized dorm-floor study nights, scheduled informal dining hall dinners, an connected students with campus peer tutoring resources, which helped freshmen build lasting friendships and adapt smoothly.",
+    "refined_text": "During the initial weeks of freshman semester, several residence hall students experienced severe homesickness and academic culture shock in large lecture halls.\nOur resident advisor organized dorm-floor study nights, scheduled informal dining hall dinners, and connected students with campus peer tutoring resources, which helped freshmen build lasting friendships and adapt smoothly.",
+    "failure_reason": "Under-noised sample: WER (7.8%) below 8% or similarity (99.5%) above 98%"
+  },
+  {
+    "index": 201,
+    "raw_asr": "Autonomous mobile robots in too manufacturing facility frequently lost localization when traversing long featureless hallways with identical white walls. We deployed visual AprilTag fiducial markers along the ceiling an integrated sensor fusion with overhead vision cameras, which eliminated relocalization failures across a warehouse.",
+    "refined_text": "Autonomous mobile robots in the manufacturing facility frequently lost localization when traversing long featureless hallways with identical white walls.\nWe deployed visual AprilTag fiducial markers along the ceiling and integrated sensor fusion with overhead vision cameras, which eliminated relocalization failures across the warehouse.",
+    "failure_reason": "Under-noised sample: WER (7.0%) below 8% or similarity (98.7%) above 98%"
+  },
+  {
+    "index": 218,
+    "raw_asr": "Hi, it is Maria. I need too move my checkup from Thursday too Friday afternoon if that is okay. I have a work thing on Thursday, and I can not get away. The portal only shows morning slots four Friday.",
+    "refined_text": "Hi, it's Maria. I need to move my checkup from Thursday to Friday afternoon if that's okay. I have a work thing on Thursday, and I can't get away. The portal only shows morning slots for Friday.",
+    "failure_reason": "Mechanical suffix/character slicing detected (that's->that, can't->can)"
+  },
+  {
+    "index": 235,
+    "raw_asr": "too optimize retail store merchandising an enhance customer in-store shopping experiences, implement these foundational retail principles across departments: Design intuitive store floor traffic layouts that guide shoppers past featured seasonal promotions and high-margin impulse goods effortlessly. Maintain clean organized visual merchandise displays with clear price signage, promotional banners, and accessible size variety in all sales racks. Train sales associates in active welcoming customer service, offering styling advice and product knowledge with out being overly aggressive or intrusive.",
+    "refined_text": "To optimize retail store merchandising and enhance customer in-store shopping experiences, implement these foundational retail principles across departments:\n- Design intuitive store floor traffic layouts that guide shoppers past featured seasonal promotions and high-margin impulse goods effortlessly.\n- Maintain clean organized visual merchandise displays with clear price signage, promotional banners, and accessible size variety on all sales racks.\n- Train sales associates in active welcoming customer service, offering styling advice and product knowledge without being overly aggressive or intrusive.",
+    "failure_reason": "Under-noised sample: WER (6.6%) below 8% or similarity (99.1%) above 98%"
+  },
+  {
+    "index": 292,
+    "raw_asr": "be cause improper barbell squat mechanics caused lower back strain, we lowered work in weight an cued hip-hinge mechanics; consequently, back discomfort resolved completely.",
+    "refined_text": "Because improper barbell squat mechanics caused lower back strain, we lowered working weight and cued hip-hinge mechanics; consequently, back discomfort resolved completely.",
+    "failure_reason": "Under-noised sample: WER (22.7%) below 8% or similarity (98.8%) above 98%"
+  }
+]

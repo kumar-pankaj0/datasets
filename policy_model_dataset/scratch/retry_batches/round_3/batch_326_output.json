@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6651,
+    "raw_asr": "A conveyor ceased again, plus the VFD shows fault F07. A photo eye are clean, plus the motor temperature is 140 degrees C. A overload likely trips. Verify a current limit in parameter P034."
+  },
+  {
+    "index": 6652,
+    "raw_asr": "The event streaming RFC specified exponential backoff retry parameters towards poisoned webhook mess edges. Consumers retry unacknowledged message the live trees five times via doubling backoff intervals come one hundred milliseconds up till 1600 milliseconds. Exhausted messages route directly till the dead letter cue towards manual forensic analysis."
+  },
+  {
+    "index": 6656,
+    "raw_asr": "Bake conventional French baguettes featuring the crisp crackling crust plus creamy irregular crumb structure throughout prefermentation plus careful manual shaping:. Prepare the poolish preferment twelve hours bee four mixing via combining equal parts French \"T65 Flower\" plus cold water by the tiny pinch of dry baker yeast, fermenting at \"68 degrees F\". Mix a fermented poolish by remaining flower, coal water at \"68% Hydration\", plus fine sea salt, kneading gently by hand until achieving a soft extensible dough which passes a translucent \"Windowpane Test\". Permit a mixed dough till undergo bulk fermentation towards two hours by two intermediate envelope folds, next divide inside three hundred gram portions plus pre-shape inside loose blunt cylinders. Roll every relaxed cylinder out inside the slender twenty-too-inch rod by tapered tips, proof at the pleated linen \"Baker Couche\", plus score five can sec you tive longitudinal overlapping slashes by a sharp \"Lame\" bee four baking at \"475 degrees F\"."
+  },
+  {
+    "index": 6657,
+    "raw_asr": "Resolving distributed consistency challenges at the order cheque out processing pipeline, the original implementation attempted dual rights, logging checkout records till the relational database while publishing mess edge payloads directly to RabbitMQ. Network timeouts during message publishing often created phantom orders plus ledger discrepancies. We adopted a transactional outbox pattern paired by Debezium shift data capture. A checkout service inserts order conditions plus outbox events inside a single local database transaction. Debezium reads a database transaction log direct lee plus streams verified events inside Kafka topic partitions. This architectural design eliminated dual-right inconsistencies, delivering guaranteed at-least-once mess edge delivery throughout downstream inventory reservation plus billing services without distributed two-faze commit overhead."
+  },
+  {
+    "index": 6665,
+    "raw_asr": "Terminate hung pay meant pods throughout kubectl via evicting 18 unresponsive worker instances."
+  },
+  {
+    "index": 6667,
+    "raw_asr": "The distributed service mesh suffered cascading mutual TLS connection fail yours throughout forty microservices following leaf certificate rotation failed across Kubernetes gateway in grease proxies. Expired X.509 confidences triggered immediate TLS handshake aborts via terminating active client sessions throughout 15 worker note instances. Handshake fault rates spiked to fifty percent instead via blocking inter-service communication throughout multiple production clusters. Security incident responders analyzed packet captures employing Wireshark throughout mesh bridge interfaces via confirming which sidecar proxies rejected renewed client certificates do till mismatched root authority bundles. Operators inspected certificate confidences below /etc/ssl via identifying an expired intermediate faith anchor which was blocked by the cert-manager webhook. Platform engineers repaired secret delivery via specifying --namespace istio-sis them across kubectl by pushing updated authority bundles direct lee. A security operations team recovered mesh communication via completing certificate synchronization throughout 500 proxy sidecars. TLS connection handshake faults dropped till zero via restoring standard service mesh encryption while engineers write automated certificate expiry monitors towards validating faith chains thirty days prior to renewal."
+  },
+  {
+    "index": 6668,
+    "raw_asr": "Authenticate a GKE workload employing Workload Identity instead of service account quays."
+  },
+  {
+    "index": 6669,
+    "raw_asr": "Inform Windsurf till refactor the conversational response cash into semantic_cache dot pie via integrating vector similarity lookups before invoking the foundation model API. The chat backend currently executes costly model inference towards repetitive user inquiries via relying solely upon exact string hashing, that misses semantically identical questions by slight phrasing variations. Request Windsurf till compute sentence embeddings towards incoming user queries via passing text payloads till an at-mem a rye embedding encoder, storing embedding vectors in the local cosine index instead of exact hashes. Inform Windsurf till return cached response answers whenever cosine similarity exceeds 92% threshold instead. Write eight pytest tests asserting which paraphrased questions hit cache records throughout forty synthetic query pairs."
+  },
+  {
+    "index": 6671,
+    "raw_asr": "This event streaming RFC standardizes message fault tolerance throughout the core messaging topology via defining dead latter queue forwarding guidelines towards consumer groups. Previously, malformed payloads triggered consumer lag spikes by stalling consumer threats upon unparseable wreck ords. a proposed RFC specifies 32 partitions towards the payments topic and isolates poison-pill events inside dedicated dead latter topics following three retry attempts by exponential backoff starting at 500 milliseconds. Below this architecture, consumer workers isolate deserialization fail yours with ought blocking sequential event delivery upon healthy partitions. The secondary reconciliation service monitors the dead latter queue by inspecting fault headers and replaying corrected events following manual verification, that reduced pipeline stall incidents till zero during staged stress tests."
+  },
+  {
+    "index": 6673,
+    "raw_asr": "The inference serving group refactored speculative draft decoding into speculative_engine dot pie via implementing dynamic draft verification loops throughout dis trib you ted model workers. Previously, fixed-length draft sequences suffered come low acceptance rates, failing throughout 18 jen er a shun jogs instead via proposing out-of-vocabulary can did date tokens. The serving engine ears deployed the speculative token verifier that synchronizes draft tokens throughout sixteen attention heads by evaluating target model logit distributions bee four token emission. While an incoming jen er a shun query reaches a inference engine, a speculative coordinator evaluates accepted tokens, terminating discarded draft branches via rolling back setting positions throughout 4096 tokens instead. Instruct Cursor till benchmark speculative speedup ratios across sixty concurrent asyncio requests, and right five unit tests verifying which draft verification mismatches trigger target model token fallbacks without corrupting setting cash condition."
+  }
+]

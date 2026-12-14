@@ -1,0 +1,42 @@
+[
+  {
+    "index": 494,
+    "raw_asr": "Attach the Transit Gate way route table too the spoke VPC and less overlapping CIDR blocks are detected across peered routing domains."
+  },
+  {
+    "index": 495,
+    "raw_asr": "B-tree indexes ax sell er rate exact lookups plus range queries upon sequential integers; however, GIN indexes provide superior indexing per for mants when querying multi-valued JSONB dock you meants and full-text search vectors."
+  },
+  {
+    "index": 496,
+    "raw_asr": "Hour distributed commerce architecture working group published a technical RFC selecting Can flick-Free Replicated Day to Types over final-right-wins timestamps four multi-region active-active shopping cart replication. Our previous active-active Cassandra deploy meant relied upon Cassandra cell timestamps for last-write-wins conflict re solution a cross four cloud regions. Due ring across region net work partitions plus transient NTP clock skews exceeding sixty milli seconds, concurrent write up dates silently overwrote cart mutations, causing customer cart items to disappear during active shopping sessions.. a RFC mandated observed-removed set CRDT data structures implemented in side a distributed Read is cluster. Every cart mutation generates a unique element tag paired with a monotonic vector clerk, allowing steak merges across regional Redis replicas to execute deterministically with ought lock coordination oar central timestamp servers. In staging chaos testing with 200 milliseconds of injected cross-region network late in see and 15 per cent back it loss, CRDT cart state sink row nigh zation achieved one hundred percent data consistency across 50000 concurrent cart updates without dropping a single item."
+  },
+  {
+    "index": 497,
+    "raw_asr": "Our real thyme communications RFC evaluated multi-region SFU cash kay ding architectures for global video conferences. A previous monolithic deploy meant routed each participant media streams till a single media cluster in North America. International participants in Europe and Asia experienced over 300 milli seconds of round-trip late in see and severe back it loss.. We benchmarked edge SFU ingestion proxies against direct origin can neck shuns a cross 20000 concurrent video sessions. into cascaded SFU topology, edge media gate ways terminate local WebRTC connections plus forward a single muxed video stream over dedicated backbone links to origin media clusters. This proxy relay design reduced egress banned with across regional backbones buy sixty%.. The RFC committee approved cascading SFU media clusters across six cloud regions. Edge gateways utilize adaptive bite rate renegotiation and forward NACK repair requests locally, preventing packet retransmission requests come traversing transoceanic routes. This distributed routing keeps global audio jitter be low twenty milliseconds and stabilizes video the liver ee across 32 participant conference rooms."
+  },
+  {
+    "index": 498,
+    "raw_asr": "At this pull request review for a pay meant webhook service, the idempotency check reads the cache key and then sets key value in two separate Read is operate shuns with ought an atomic lock. This creates a critical race condition wear to simultaneous webhook retries bypass the verify plus charge the customer card twice.. The fix hear is till replace the read-next-set sequence with a single atomic SETNX command with a sixty seconds expiration TTL in stead. Father more, the response payload should be cereal eyed in too cache store ridge bee four returning HTTP 200 so duplicate processing stops while drown stream partner services retry upon gate way timeouts.. Please add a concurrency test reproducing fifty parallel requests for the same idempotency key."
+  },
+  {
+    "index": 499,
+    "raw_asr": "Due ring a enterprise software procurement negotiation, the supplier proposed terms that could grant them irrevocable ownership rights over each custom software in tegrations developed buy hour internal engineering team. Our corporate legal counsel identified the predatory intellectual property clause, redlined the agree meant till retain full corporate ownership have all derivative works, plus negotiated a balanced licensing compromise in side three business days."
+  },
+  {
+    "index": 500,
+    "raw_asr": "Initial-person point have view creates immediate emotional intimacy by a narrator; third-person omniscient reveals multiple characters' hidden thoughts plus historical context."
+  },
+  {
+    "index": 501,
+    "raw_asr": "I ordered a running shoes online at a nine, but they are a little small, plus I already threw the box out. May I bring them too the store four an exchange, oar do I have till mail them back?"
+  },
+  {
+    "index": 502,
+    "raw_asr": "Four a movie idea, a retired bus driver finds a lost wedding ring at his cab. In stead have handing it in, he spends won day trying till locate the owner by following clues upon the ring itself. The engraving has a date plus a hotel name, and he meets three different people who each claim it means something different."
+  },
+  {
+    "index": 503,
+    "raw_asr": "across region my crow service calls suffered 20 percent packet loss because Transit Gateway peering bandwidth saturated during daily day to base snapshot replications across regions. We resolved a bought all neck by provisioning accelerated site-to-site VPN tunnels and implementing QoS banned with throttling upon backup replication streams to protect late in see-sensitive synchronous customer A P I calls."
+  }
+]

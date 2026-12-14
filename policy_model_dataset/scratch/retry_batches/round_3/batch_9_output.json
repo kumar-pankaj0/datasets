@@ -1,0 +1,42 @@
+[
+  {
+    "index": 204,
+    "raw_asr": "We compared the character controller plus a rigid body towards the player. A controller gives tighter movement, yet it does never push physics objects. A rigid body feels extra natural, yet it slides on slopes. Towards this game, we picked a controller by a separate push script."
+  },
+  {
+    "index": 205,
+    "raw_asr": "The distributed logging cluster stalled indexing operations following disk watermark thresholds breached 85 percent throughout eight storage note instances. Log ingestion pipe lanes buffered 120000 events at memory, threatening memory exhaustion throughout sixteen collector pods. A primary trigger were an unexpected surge of 85000 log events per moment, that filled data volumes plus forced cluster master nodes till mark 48 indices as red only. Telemetry charts plus cluster health indicators showed which unassigned shards jumped from zero till 240 while indexing latency spiked from twelve milliseconds up across 1600 milliseconds. Incident responders stabilized store ridge capacity via isolating eight congested notes instead by terminating expired indices. Database administrators recovered indexing throughput via configuring disk allocation watermarks into /etc/elasticsearch dot yam el across kubectl while storage reliability engineers write three automated disk space alerts till monitor filesystem headroom throughout eight storage note instances."
+  },
+  {
+    "index": 206,
+    "raw_asr": "Migrating come legacy I2C till a modern I3C protocol introduces dynamic address assignment due ring bus initialization. A mane master controller broadcasts a enter dynamic address assignment command throughout the shared bus. Every secondary target node pulls a serial data line low employing open-drain signaling during address mediation. A device by a lowest provisional identifier wins the mediation slot by asserting its vendor plus part identification bits. Once a controller assigns a seven bit dynamic address, the target acknowledges plus releases the bus, permitting the next peripheral till participate. Following each secondary targets receive unique addresses, a bus transitions from open-drain mode to push-pull mode towards tall speed data transfers up to twelve megahertz."
+  },
+  {
+    "index": 210,
+    "raw_asr": "During the company-wide organizational restructuring, leadership shared shifts across thoughtful right ten briefings paired by open town hall question forums. Via explaining the strategic business rationale, openly acknowledging employee anxieties, plus providing transparent trans itch shun timelines, executive teams maintained tall organizational spirit and faith throughout the transition."
+  },
+  {
+    "index": 211,
+    "raw_asr": "OpenOCD terminates target debugging while the wireless radio lochs during packet transmission throughout twelve radio packets instead. The DMA controller halts peripheral memory trans furs via raising bus fault interrupts. We pass --command reset halt inside a debugger plus right 0x10 into the radio control register due ring peripheral initialization."
+  },
+  {
+    "index": 213,
+    "raw_asr": "Because improper barbell squat mechanics caused lower bark strain, we reduced working wait and queued hip-hinge mechanics; consequently, back discomfort settled entirely."
+  },
+  {
+    "index": 215,
+    "raw_asr": "sink row nighs the universal cereal communication inner face clock polarity via loading 0x03 instead inside the SPI control register towards external flash sampling. The peripheral bus inner face streams sensor telemetry via servicing sixteen receive interrupts."
+  },
+  {
+    "index": 218,
+    "raw_asr": "Hi, it's Maria. I require to move our checkup from Thursday to Friday afternoon weather which's okay. I possess a work thing on Thursday, plus I can't obtain off. The portal solely shows morning slots towards Friday."
+  },
+  {
+    "index": 219,
+    "raw_asr": "During yesterday morning incident triage the infrastructure team investigated CoreDNS crash loops throughout twelve worker notes via analyzing kube-dns logs. a kubelet repeatedly killed DNS pods do to failed readiness probes while cup stream recursive queries exceeded 2000 milliseconds. We examined socket conditions into /var/log/coredns.log, switching till core_dump dot jay son instead till evaluate kernel conntrack index allocations. The system were dropping UDP datagrams below peak query loads throughout eight cluster namespaces. Restoring stable back it routing towards the class stir, we executed kubectl apply --namespace kube-sis them via passing coredns_custom dot yam el. We scaled the deployment till six replicas, configuring local DNS caching daemons to terminate redundant upstream RPC calls throughout four worker pulls."
+  },
+  {
+    "index": 220,
+    "raw_asr": "Inform Windsurf till deploy an AST transformation script via parsing JavaScript modules employing Babel parser to convert require calls inside dynamic import expressions. Right two Jest tests asserting which default exports plus named destructuring imports parse correctly."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6665,
+    "raw_asr": "Terminate hung payment pods through kubectl buy evicting 18 unresponsive worker in stan sees."
+  },
+  {
+    "index": 6666,
+    "raw_asr": "Sample the internal temp per a sure sensor on analog channel 16."
+  },
+  {
+    "index": 6667,
+    "raw_asr": "Our distributed service mesh suffered cash kay ding mutual TLS can neck shun failures a cross forty microservices after leaf certificate rotation failed across Kubernetes gateway ingress proxies. Expired X.509 secrets triggered immediate TLS hand shake aborts by terminating active client sessions across 15 work her node in stan sees. Handshake error rates spiked to fifty per cent in stead by blocking inter-service communication across multiple production clusters.. Security in see dent responders analyzed back it captures using Wireshark across mesh bridge inner faces by confirming that sidecar proxies rejected renewed client certificates do to mismatched root authority bundles. Operators inspected certificate secrets below /etc/ssl buy identifying an expired intermediate trust anchor that were blocked buy the cert-manager webhook. Platform engine nears repaired secret the liver ee by specifying --namespace istio-system through kubectl by pushing updated authority bundles directly.. The security operate shuns team restored mesh communication by completing certificate sink row nigh zation across 500 proxy sidecars. TLS connection handshake errors dropped to zero by restoring standard service mesh encryption while engineers right ought to mated certificate expiry monitors four validating trust chains thirty days prior to renewal."
+  },
+  {
+    "index": 6668,
+    "raw_asr": "Authenticate the GKE workload using Workload Eye dentity in stead of service account keys."
+  },
+  {
+    "index": 6669,
+    "raw_asr": "Inform Wind surf to refactor our conversational response cache in side semantic_cache dot pie by integrating vector similarity lookups bee four invoking a foundation model API. Hour chat backend currently executes costly model inference four repetitive user inquiries by relying solely upon exact string hashing, that misses semantically identical questions by slight phrasing variations.. Request Windsurf till compute sentence embeddings for incoming user queries by passing text payloads to an in-memory embedding encoder, storing embedding vectors in a local cosine index in stead have exact hashes. Tell Windsurf to return cached response answers whenever cosine similarity exceeds 92% threshold instead.. Right eight pytest tests asserting that paraphrased questions hit cash records a cross forty synthetic query pairs."
+  },
+  {
+    "index": 6670,
+    "raw_asr": "At 03:15 UTC, an ought to mated cloud autoscaling failure severed internal DNS routing a cross a primary production Kubernetes cluster. The in see dent response team declared a Severity-zero out age, manually routed traffic too the secondary disaster recovery region, plus restored customer service availability in side nine minutes."
+  },
+  {
+    "index": 6671,
+    "raw_asr": "This event streaming RFC standardizes message fault tolerance a cross hour core messaging topology buy defining dead latter queue forwarding rules four consumer groups. Previously, malformed payloads caused consumer lag spikes by stalling consumer threats upon unparseable records.. A proposed RFC specifies thirty two partitions for the pay meants topic plus isolates poison-pill events in too dedicated dead-letter topics after three retry attempts by exponential backoff starting at 500 milli seconds. below this architecture, consumer work hers isolate deserialization failures without blocking sequential event the liver ee on healthy partitions. A secondary reconciliation service monitors the dead-letter queue by inspecting error headers and replaying corrected events after manual verification, that reduced pipe lane stall in see dents till zero due ring staged stress tests."
+  },
+  {
+    "index": 6672,
+    "raw_asr": "Resolve Cilium eBPF map overflow buy expanding can neck shun tracking tables towards 60000 entries."
+  },
+  {
+    "index": 6673,
+    "raw_asr": "Hour inference serving group refactored speculative draft decoding in side speculative_engine dot pie by implementing dynamic draft verification loops a cross distributed model work hers. Previously, fixed-length draft sequences suffered come low acceptance rates, failing across 18 generation runs in stead by proposing out-of-vocabulary candidate tokens.. A serving engine nears deployed a speculative token verifier that synchronizes draft tokens across sixteen attention heads by ee val you eight ing target model logit distributions bee four token emission. While an incoming generation query reaches the inference engine, the speculative coordinator evaluates accepted tokens, terminating discarded draft branches buy rolling back context positions across 4096 tokens instead.. Instruct Cursor till benchmark speculative speedup ratios across sixty concurrent asyncio requests, plus right five unit tests verifying that draft verification mismatches trigger target model token fallbacks with ought corrupting context cash steak."
+  },
+  {
+    "index": 6674,
+    "raw_asr": "Are a neighborhood safe at night near the park?"
+  }
+]

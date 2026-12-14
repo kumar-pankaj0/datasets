@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5406,
+    "raw_asr": "Hi, this are Sam. I have had a sore throat since Monday plus a mild fever at night, around 99. My nurse said till call if it got worse, and I am calling currently. I as well have a cough that started yesterday."
+  },
+  {
+    "index": 5407,
+    "raw_asr": "While mentoring junior engine nears on day to base indexing, explain that B-tree indexes organize table keys in too a balanced tree hierarchy by sorting page entries. This structure supports efficient range scans plus prefix matching, whereas hash indexes solely ax sell er rate exact point lookups.. Every index node page are typically sized at sixteen kilobytes to align by disk blocks."
+  },
+  {
+    "index": 5408,
+    "raw_asr": "Reviewing a changes at PR 612 regarding the async consumer group pipe lane, the batch offset commit logic currently commits every sixty records with ought tracking partial failures. If deserialization fails upon message 42, the entire batch gets marked as committed plus the poison pill message drops without being routed too the dead letter topic.. In stead, wee need till buffer incoming records in side an async queue and track the tall water mark explicitly four every partition. While an unrecoverable deserialization fault occurs, paws the consumer partition, commit offsets up to the final successful sequence, and dispatch the failing payload directly to the error queue."
+  },
+  {
+    "index": 5409,
+    "raw_asr": "Report a critical blocker due ring two day's stand up regarding staging merge queue failures following deployment of PR-801. Ought to mated smoke tests failed a cross our ingress gateway by triggering 502 Bad Gateway status errors upon authentication requests. Twelve drown stream pull requests remain stalled behind this failed release candidate.. Unblock a staging merge queue buy executing an immediate rollback: revert commit 719, that restores stay bull proxy routing configure rations. We investigate the underlying defect inside staging logs wear misconfigured upstream timeouts terminated active client can neck shuns during can tain her initialization. Once the staging cluster recovers, the QA teem shall rerun automated in tegration suites across each waiting branches."
+  },
+  {
+    "index": 5410,
+    "raw_asr": "Optimize physical control room acoustics plus studio monitor placement till achieve an accurate listening in vironment four critical audio mixing and mastering tasks in a professional facility: Position active three-weigh studio reference monitors \"Genelec 8351B\" upon decoupled acoustic isolation stands, forming an equilateral triangle wear distance between speaker acoustic axes and mix engine near listening position measures exactly one.five meters. Mount broadband rigid fiberglass absorption panels measuring four inches thick a cross primary lateral reflection points on side walls and ceiling cloud to eliminate early comb filtering reflections. Install heavy flaw-to-ceiling corner bass traps featuring tall-density mineral wool along front and rear room boundaries to absorb destructive standing waves be low 150 Hz. Execute acoustic room calibration software \"Sonarworks SoundID Reference\" utilizing calibrated measurement microphone \"Earthworks M30\", generating a high-re solution calibration profile to smoother low-frequency room modes across monitor bus \"Studio Out\" for neutral frequency response."
+  },
+  {
+    "index": 5411,
+    "raw_asr": "My grocery the liver ee were due between six plus eight last night, but it turned up at 10, and the milk was warm. I had till throw out the chicken. May I obtain a redelivery oar a refund four those items?"
+  },
+  {
+    "index": 5412,
+    "raw_asr": "a candidate defended append-only right a head logging by persisting mutation entries a cross 8 storage nodes."
+  },
+  {
+    "index": 5413,
+    "raw_asr": "Finality are never the same as confirmation. Upon a Beacon Chain, a checkpoint becomes justified, next finalized. That takes to epochs, about twelve.eight minutes on mainnet. Do not treat won confirmation as final."
+  },
+  {
+    "index": 5414,
+    "raw_asr": "Configure hour streaming tool call reconciler in side streaming_parser dot pie buy accumulating partial JSON argument deltas come server-sent events. Our frontend assistant encounters parsing exceptions while processing streamed tool call chunks be cause partial tokens contain unclosed string quotes, buffering streamed token fragments by maintaining an incremental parser steak in stead.. Instruct a event stream consumer till assemble function arguments by concatenating delta chunks in too a pending argument buffer. Inform the JSON validator to attempt incremental ski ma parsing by detecting closing delimiters at the end have every event, dispatching complete tool invocations too the execution engine when parameter parsing succeeds instead.. Right seven pytest unit tests simulating broken stream chunks a cross thirty synthetic payloads, plus verify zero parsing exceptions."
+  },
+  {
+    "index": 5415,
+    "raw_asr": "Dollar-cost averaging mitigates market volatility buy investing fixed sums regularly; market timing attempts till predict price bottoms plus tops."
+  }
+]

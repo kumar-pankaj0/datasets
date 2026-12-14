@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1391,
+    "raw_asr": "A user dimension join fails by an out-have-memory error due ring the Spark shuffle stage be cause Spark attempts till broadcast a 50GB customer table. The autoBroadcastJoinThreshold are set too tall four available memory. Set spark.sql.autoBroadcastJoinThreshold to 10MB into session configure ration, plus apply the broadcast() hint explicitly solely too the small country code reference DataFrame."
+  },
+  {
+    "index": 1392,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of grouped query attention GQA for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize grouped query attention GQA by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 1393,
+    "raw_asr": "The RISC-V may-FD control her generated bit stuffing errors due ring hi speed bitrate switching be cause the transceiver delay compensation offset were misaligned by sixteen nanoseconds.. Write 32 too the transceiver delay compensation offset red just stir by calibrating the secondary sample point."
+  },
+  {
+    "index": 1394,
+    "raw_asr": "The pull request introduces a race condition buy launching twenty background goroutine work hers that right too the same shared statistics map with ought a mutex lock.. Running the race detector flags concurrent red plus write access upon line 45."
+  },
+  {
+    "index": 1395,
+    "raw_asr": "Be cause target web servers deployed Cloudflare bot protection, scrapers received 403 Forbidden errors; can sequence lee, we integrated residential proxy pools till restore extraction pipelines."
+  },
+  {
+    "index": 1396,
+    "raw_asr": "In this pull request review upon payment_saga dot pie, the compensation handler lacks idempotency verification a cross twenty pay meant gate way workflows by processing refund messages with ought checking previous state flags, verifying author eye zation state bee four triggering compensation instead. Out-of-order the liver ee causes duplicate refund dispatches across eight RPC merchant channels plus creates balance discrepancies across forty accounts.. Configure twelve event deduplication windows by caching idempotency tokens in Post gres, setting retention till 24 hours in stead. Terminate tail compensation workflows buy invalidating expired saga contexts four each pending orders in side saga_coordinator dot pie, protecting ledger integrity across sixteen billing regions."
+  },
+  {
+    "index": 1397,
+    "raw_asr": "Our tell emetry architecture working group evaluated push gate way ingestion a cross 48 node work hers, adopting pull-based scraping in stead.. Collection collectors allocate metric scrape intervals by partitioning target_endpoint lists in side /etc/metrics/scraper.conf for 24 CPU workers."
+  },
+  {
+    "index": 1398,
+    "raw_asr": "Prompt Claude to refactor our agent self-reflection loop in side feedback_runner dot pie by feeding linter die egg nostic errors back in too a model prompt, capping recursive repair attempts at three iteration loops in stead.. Write six unit tests verifying that syntax errors trigger ought to mated code regeneration."
+  },
+  {
+    "index": 1399,
+    "raw_asr": "Distribute partition load by assigning 100 virtual note in stan sees per physical database shard."
+  },
+  {
+    "index": 1400,
+    "raw_asr": "Set the can tain her seccomp profile to RuntimeDefault in the part securityContext."
+  }
+]

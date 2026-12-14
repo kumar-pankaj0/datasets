@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2552,
+    "raw_asr": "Ultralight backpacking minimizes pack base weight plus trail fatigue on long-distance thru-hikes; however, conventional camping gear supplies durable weather protection plus luxurious comfort towards family weak ends."
+  },
+  {
+    "index": 2553,
+    "raw_asr": "Our CI test pipe lane exit cue shun times have doubled over the last month by increasing from 15 minutes to 45 minutes per pull wreck west build. A primary cause is excessive test retries where flaky Selenium end-to-end tests automatically re-execute three times upon starting fail your. Out of 80 test runs yes stir day, fifty runs required at least 1 retry by masking genuine regression defects and consuming eight runner in stan sees in Kubernetes instead. The team decided to limit ought to mated retries to the single rerun plus quarantine any test that fails extra than twice in 24 hours. The DevOps engine near will write a monitoring script to track flaky test rates in GitHub plus article alerts inside our Slack sync track."
+  },
+  {
+    "index": 2555,
+    "raw_asr": "Mark duplicate reads at sample.bam plus record metrics employing Picard MarkDuplicates."
+  },
+  {
+    "index": 2556,
+    "raw_asr": "During field-oriented control adjusting of a hi speed brushless motor drive, we observed severe current ripple plus torque oscillations below heavy fetch. We investigated a three-faze current sensing circuitry plus discovered that the analog-till-digital converter sampled the low-side shunts during the active switching transitions rather than the middle of the low-side freewheeling vector. This timing fault corrupted a measured faze currents, causing the Clarke plus Park transform al go rhythms till compute erroneous instruct plus quadrature axis current vectors. To fix a sampling window, we may figure the master timer by setting center-aligned mode two at the timer control red simply stir. Write a repetition counter till one so the timer generates a trigger event on every underflow while the bottom switches is conducting. We route a timer trigger output till the dual ADC injected channels via setting the external trigger selection bits 0x04 at the ADC control red just stir. We as well updated the current sampling settling delay to thirty clock waves in the sampling time red just stir to avert switching noise. Following synchronizing a ADC conversions, phase current measurements stabilized plus the motor delivered smooth torque throughout the entire speed range by ought commutation faults."
+  },
+  {
+    "index": 2557,
+    "raw_asr": "At three:thirty this afternoon, an electrical grounding loop produced the loud 60Hz hum throughout every active recording studio microphone preamplifiers. A studio audio technician engaged ground-lift switches on instruct input boxes, linked equipment till an isolated balanced power conditioner, plus eliminated the hum within ten minutes."
+  },
+  {
+    "index": 2558,
+    "raw_asr": "The kubelet terminated eight ingestion pods following cgroup memory limits was reached."
+  },
+  {
+    "index": 2559,
+    "raw_asr": "During a tall true place network stress test, the Linux kernel experienced heavy softirq overhead on CPU zero because incoming network interrupts was concentrated on the single physical core at the sir fur chassis. Via enabling Receive Back it Steering (RPS) plus configuring SMP affinity masks throughout network ring buffers, packet processing were distributed evenly throughout all sixteen cores, eliminating softirq bought all necks and restoring full network true put across sockets."
+  },
+  {
+    "index": 2561,
+    "raw_asr": "Comprehensive technical audit of cryptsetup luksOpen /dev/sdd1 encrypted_volume throughout a daily standup updates sir vices. across the past quarter, several our crow services reported intermittent dead loch may dish shuns while handling batch imports below tall concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around cryptsetup luksOpen /dev/sdd1 encrypted_volume caused excessive setting switching plus cpu starvation. We refactored the critical path till utilize none block king data structures and explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker at stan sees confirmed that batch processing finalized thirty percent quicker by zero thread dead lochs. every corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 2562,
+    "raw_asr": "In this pull wreck west review on connection_pool dot pie, leaking day till base socket handles across 24 worker tasks occurs by omitting rollback calls on trans act shun fail yours, switching to transactional context supervisors instead. Please synchronize sixteen client may neck shun slots for the Postgres driver, resolving socket starvation."
+  },
+  {
+    "index": 2563,
+    "raw_asr": "Terminate runaway aggregation queries via setting max_memory_usage tracking CPU fetch instead."
+  }
+]

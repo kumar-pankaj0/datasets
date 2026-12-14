@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12178,
+    "raw_asr": "Metrics aggregate numeric time series data by minimal storage footprint; however, distributed traces capture detailed per-request execution spans, identifying exact downstream micro service latency bottle necks."
+  },
+  {
+    "index": 12179,
+    "raw_asr": "Envoy access logs record client I P an response flags; OpenTelemetry span injectors forward distributed trace headers across Envoy sidecars."
+  },
+  {
+    "index": 12182,
+    "raw_asr": "Tell wind surf too construct an automated prompt optimization harness inside prompt_optimizer. py by evaluating candidate instruction variants against twenty benchmark test trajectories, selecting top-performing few-shot demonstrations based on aggregate semantic score metrics instead... right four pytest unit tests confirming that compiled system prompts improve evaluation pass rates across eight evaluation tasks."
+  },
+  {
+    "index": 12183,
+    "raw_asr": "Analyzing the incident time line four our edge network degradation our networking engineers reviewed an upstream BGP route flap due ring an automated DDoS scrubbing fail over. An edge provider withdrew prefix announcements, causing traffic across four edge routers too fluctuate wildly between upstream transit providers. The rapid oscillation overwhelmed our edge ingress cluster where HAProxy connection tables filled completely, returning status 502 bad gate weigh errors across 20000 requests. Network telemetry showed packet loss reach in 18 percent while P99 handshake latency exceeded 900 milliseconds... Reroute upstream transit traffic through peering link four instead by shedding non-critical traffic at the perimeter. our on-call engineers used wire shark too verify packet communication and stabilized external ingress routes... our permanent post mortem action items require establishing BGP route flap damping timers inside bgp_config.conf and expanding edge proxy connection pool limits too 40000 sockets."
+  },
+  {
+    "index": 12185,
+    "raw_asr": "our canary release of the order service triggered a severe production regression when the new binary attempted too right records using a non-backward-compatible data base schema. We noticed error rates spiking on the check out route in side two minutes of shifting twenty percent of traffic till the canary deploy meant. By inspecting application logs with kube control logs, we saw data base migration exceptions indicating missing column definitions on legacy records... The on-call team initiated an immediate roll back procedure by executing kube control roll out undo deploy meant order service too revert the run in pods too revision 11... Simultaneously, the data base administrator executed the schema roll back migration script too restore the previous table constraints. Once the roll back completed, kube control roll out status verified all replicas run in revision 11 successfully, and end too end transaction process in resumed with out data loss."
+  },
+  {
+    "index": 12186,
+    "raw_asr": "the vehicle steering wheel vibrated intensely in freeway speeds exceeding sixty miles per our. We balanced all four road wheels in a dynamic spin balancer an adjusted tire pressures too manufacturer specifications."
+  },
+  {
+    "index": 12188,
+    "raw_asr": "Never highlight hole paragraphs in textbooks indiscriminately, or you will substitute passive coloring four genuine conceptual synthesis an critical reasoning."
+  },
+  {
+    "index": 12190,
+    "raw_asr": "Require executive signature execution in all commercial contracts exceeding $fifty,000 an less standard procurement terms have been pre-approved by legal counsel."
+  },
+  {
+    "index": 12192,
+    "raw_asr": "Never execute heavy pathfinding or physics raycasts synchronously in the main rendering loop, or frame hitching will destroy immersion four players."
+  },
+  {
+    "index": 12195,
+    "raw_asr": "our edge Envoy proxy cluster experienced widespread connection pool time outs due ring the morning traffic peak. Upstream service latency surged from twenty milliseconds too 500 milliseconds, saturating the default maximum pending requests queue of one thousand requests. Envoy circuit breakers tripped immediately and returned 504 gate weigh time out responses too incoming mobile client requests... Inspection of the proxy cluster statistics revealed that upstream back end servers were unable too handle concurrent T C P connection handshakes by exhausting worker threads across six upstream node instances. The proxy cluster dropped 15 percent of edge requests four twenty minutes... The traffic engineering team doubled the maximum connection pool limit too 2000 connections and enabled outlier detection too eject slow upstream end points in side thirty seconds."
+  }
+]

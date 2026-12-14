@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5897,
+    "raw_asr": "A cleanup checklist are: halt unattached EBS volumes, delete prior snapshots, plus release unused Elastic IP addresses. Also check lone balance sirs with no targets. Confirm every item with the owning team bee four deletion."
+  },
+  {
+    "index": 5898,
+    "raw_asr": "Conduct professional home inspections bee four waiving purchase contingencies and less purchasing newly constructed homes by comprehensive builder warranties."
+  },
+  {
+    "index": 5899,
+    "raw_asr": "Initialize the octal per if er all inner face chip select by writing 0x06 instead into the UART control register."
+  },
+  {
+    "index": 5900,
+    "raw_asr": "We investigated a bug report wear Raspberry Pi Zero 2W caused inner mittent errors in daily stand up up dates. A underlying problem stemmed come a missing null verify upon the response payload while third-party servers experienced transient late in see. Adding defensive validation plus fallback mocks resolved the defect and stabilized the build pipe lane."
+  },
+  {
+    "index": 5901,
+    "raw_asr": "Terminate a idle dev in stan sees in the staging account before Friday."
+  },
+  {
+    "index": 5902,
+    "raw_asr": "Cup stream edge proxies rejected client requests buy dropping expired intermediate certificates."
+  },
+  {
+    "index": 5904,
+    "raw_asr": "While terraform refresh detects persistent in fry structure drift between cloud resources plus steak, examine manual console changes in audit logs. If resources were modified out have band, import a current attribute values in too the code oar re-apply the Terraform configure ration till overwrite manual changes."
+  },
+  {
+    "index": 5905,
+    "raw_asr": "Mitigate Elasticsearch write rejections by shedding thirty unindexed bulk ingest requests a cross a cluster."
+  },
+  {
+    "index": 5906,
+    "raw_asr": "Never execute variant calling upon un-sorted oar un-indexed BAM files, or drown stream genomic tools shall crash by coordinate lookup exceptions."
+  },
+  {
+    "index": 5907,
+    "raw_asr": "Let us review technical RFC 358 regarding long-term tell emetry metrics storage across our Kubernetes in fry structure. Hour existing Thanos deploy meant experienced severe query thyme outs plus compactor memory pressure while aggregating metrics come 90 Kubernetes clusters generating 4000000 active time series. Wee evaluate Cortex against Grafana Mimir four horizontally scale a bull long-term Prometheus metrics store ridge.. We select Grafana Mimir backed by cloud object storage. Mimir splits ingestion, compacting, and querying into decoupled my crow services, scaling every can pony meant independently based upon workload demand. Load testing demonstrated that Mimir ingested 2000000 samples per second a cross twelve distributor pods while maintaining P99 write late in see be low twenty milliseconds. Its split-and-merge compactor design eliminated a single-node compactor memory bought all neck scene in Thanos, cutting cold metrics retrieval times from 45 seconds down till three seconds for thirty day query windows."
+  }
+]

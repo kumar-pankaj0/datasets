@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1971,
+    "raw_asr": "At a FreeRTOS firmware, a low priority logging task blocks a critical sensor sampling task via holding the SPI bus mutex throughout preemptive setting switches, so we investigate priority inversion dead loch instead. A medium priority communication worker preempts the logging task indefinitely, averting mutex release. We resolve this scheduling stall by replacing a binary semaphore by a mutex that enables priority inheritance, plus write 0x02 till the task priority mask red simply stir during kernel initialization. A scheduler elevates the low priority task priority dynamically until mutex release via permitting the tall priority task till acquire the shared bus by ought unbounded delays."
+  },
+  {
+    "index": 1972,
+    "raw_asr": "The STM32 audio streaming pipe lane routes pulse code modulation samples to the external codec via the I2S per if er all using DMA stream 4. Configuring circular buffer mode allows continuous data streaming with ought manual the scripter reloading. A DMA staging area allocates 1024 bytes in internal SRAM, divided inside equal ping plus pong sections. While a DMA controller transfers the initial 512 bytes, it asserts the half transfer finalize flag plus triggers an interrupt. A audio processing thread writes fresh audio samples inside the initial half while the DMA stream continues reading come the moment half. Once a entire staging area finishes transmission, the transfer finalize flag triggers, prompting the CPU to update the moment half bee four the circular cycle restarts."
+  },
+  {
+    "index": 1974,
+    "raw_asr": "Initially, multiple alerts flooded on-contact channels indicating widespread microservice failures; sub sequence lee, a at observe dent team isolated the root cause till a single corrupted Redis class stir. Concurrently, thread pools filled throughout dependent gateways, but ultimately failing throughout to the warm standby Redis class stir restored each downstream sir vices."
+  },
+  {
+    "index": 1975,
+    "raw_asr": "Because weather forecasts predicted sub-freezing overnight temp per a sures, we packed winter-rated down sleeping bags; may sequence lee, campers slept comfortably through a mountain frost."
+  },
+  {
+    "index": 1976,
+    "raw_asr": "Metrics aggregate numeric time series data by minimal storage footprint; however, distributed traces capture detailed per-request exit cue shun spans, identifying exact downstream microservice late at observe bought each necks."
+  },
+  {
+    "index": 1977,
+    "raw_asr": "article-mortem analysis regarding yesterday's Sev-1 at observe dent involving rogue cronjob hammering day till base in daily standup updates. At 14:twenty UTC, ought to mated alerts notified a on-contact engine near that background processing jobs were stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in rogue cronjob hammering day to base inadvertently lowered the may neck shun retain-alive timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket timeouts, updating documentation for rogue cronjob hammering day to base, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1978,
+    "raw_asr": "The continuous the live tree pipeline deployed 42 microservice updates this week, with mean time to restoration holding at 12 minutes throughout pro duck shun environments."
+  },
+  {
+    "index": 1980,
+    "raw_asr": "ReAct prompting interleaves explicit reasoning thoughts via tool exit cue shun actions; however, Plan-plus-Solve prompting decomposes intricate goals inside static sequential plans bee four tool execution begins."
+  },
+  {
+    "index": 1981,
+    "raw_asr": "Technical RFC 65 approves controlled delay active queue management throughout starting-in initial-out tail-drop back it buffering towards edge in grease gateways. Controlled delay al go rhythms monitor back it standing time inside staging area queues plus drop packets early when queue delay exceeds 5 milliseconds by preventing bufferbloat across sixteen regional gateway in stan sees."
+  },
+  {
+    "index": 1982,
+    "raw_asr": "a central Prometheus sir fur crashed by out-of-memory faults because a recent our crow service release introduced an unconstrained label value towards customer UUID on a payment counter metric. We deployed metric relabeling guidelines till drop the offending label at ingestion time, can figured head block memory chunk compaction, plus recovered stable class stir monitoring within fifteen minutes."
+  }
+]

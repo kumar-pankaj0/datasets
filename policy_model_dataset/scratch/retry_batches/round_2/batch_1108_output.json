@@ -1,0 +1,42 @@
+[
+  {
+    "index": 13072,
+    "raw_asr": "AppArmor profiles restrict file path access plus network socket capabilities per may tain her; Linux capabilities drop route privileges down till specific granular per miss shuns."
+  },
+  {
+    "index": 13073,
+    "raw_asr": "Our the sink cronus task processing pipeline accumulated 60000 queued jobs following worker processes crashed during rolling deployment throughout twenty node in stan sees instead. Deserialization ex sip shuns inside task_worker dot pie triggered repeated crash loops throughout forty worker containers. Job dispatch late in observe jumped from 1 second up through 1200 moments by causing payment processing thyme outs throughout twelve services. In see dent responders unblocked queue initialization by rolling back the worker can tain her picture by passing --concurrency into worker daemon configuration files. Platform engine nears drained poisoned tasks inside /var/log while rely ability engineers write 2 asyncio cue backlog probes tracking CPU fetch."
+  },
+  {
+    "index": 13074,
+    "raw_asr": "When distributed SQL transactions fail by transaction retry fault codes, inspect apply kay shun transaction retry reasoning. If apply kay shun code lacks automatic retry loops, deploy exponential backoff retry wrappers to handle optimistic concurrency aborts trans parent lee."
+  },
+  {
+    "index": 13075,
+    "raw_asr": "Deduplicate CPU memory each low kay shun buffers via adjusting slab_growth on cache node instances instead."
+  },
+  {
+    "index": 13077,
+    "raw_asr": "Looking at pull wreck west 735, a order fulfillment cheque out trans act shun executes below read committed isolation. Concurrent order placement workflows may introduce phantom reads while two workers deduct stock come inventory rows simultaneously, leading till negative quantity balances. Please elevate a trans act shun isolation level till serializable, or acquire an explicit select towards update write lock during inventory balance checks. Holding the write lock until trans act shun commit guarantees sequential deduction throughout competing customer orders. at addition, please wrap the retry reasoning by exponential backoff while cereal eye zation can flick status 409 occurs. We should log cereal eyed can flick counts throughout the telemetry dashboard."
+  },
+  {
+    "index": 13078,
+    "raw_asr": "Recalculate a sprint veil loss city by setting sprint_quota to 6 async tasks."
+  },
+  {
+    "index": 13079,
+    "raw_asr": "Our database reliability RFC evaluated may neck shun pooling strategies towards sixty backend microservices, selecting trans act shun pooling inside PgBouncer instead. Trans act shun pooling reuses existing can neck shuns immediately following each transaction completes by reducing active database backend processes from 800 down into 140."
+  },
+  {
+    "index": 13080,
+    "raw_asr": "During morning standup the squad reviewed Postgres migration ticket JIRA-4208 instead via checking can neck shun pool limits. A team agreed to transmit the pool settings by passing --max-can neck shuns inside /etc/pool.conf towards the upcoming sprint cycle."
+  },
+  {
+    "index": 13082,
+    "raw_asr": "At 1145 a apply kay shun orchestration tier experienced an originating flaw when worker parts failed scheduling during a planned flow burst. The underlying defect were subnet address exhaustion inside the CNI IPAM plugin that depleted each 2000 all low kay ted private addresses throughout three availability zones. Kubernetes class stir autoscaler provisioned fifty recent worker nodes but pods remained stuck at pending state via failing network sandbox all low kay shun. Twenty downstream our crow services was unable till scale by dropping sixty percent of incoming API calls by status 503 responses. Edge telemetry recorded P95 can neck shun establishment delays of 15 moments while 300 pods waited towards network inner faces. Sis thems engine nears mitigated the pod scheduling outage by assigning two supplementary Class C subnets towards the class stir virtual private cloud, expanding address all low kay shun towards 8000 IPs, plus restarting the CNI daemon throughout 80 nodes."
+  },
+  {
+    "index": 13083,
+    "raw_asr": "Calibrate CPU speculative retry thresholds via adjusting speculative_retry on coordinator node sir furs instead."
+  }
+]

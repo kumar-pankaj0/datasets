@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4326,
+    "raw_asr": "Steam cleaning carpets eliminates deep dust allergens plus stubborn stains; however, vacuuming twice weekly provides essential main ten ants that prevents everyday dirt accumulation."
+  },
+  {
+    "index": 4327,
+    "raw_asr": "At this architect your all interview session we designed a real thyme geospatial dispatch service matching rider requests by nearby drivers below dense city traffic conditions. Our baseline service stored driver locations in side relational day to base column with latitude plus longitude indices, that stalled under continuous position up dates come 50000 active drivers. Wee overhauled location indexing by implementing Geohash encoding with dynamic spatial partition, storing driver coordinates inside in-memory geospatial structures by using Redis GEO commands in stead.. While a mobile driver apply kay shun sends location tell emetry over WebSockets the gate way updates driver coordinates every four seconds inside driver_tracking dot pie. When a passenger requests a ride hour matchmaking algorithm query candidate drivers in side a two kilometer radius by calculating Haversine distances a cross nearest Geohash cells, filtering out busy drivers by check king availability status flags inside dispatch_engine dot pie instead.. Finally we evaluated fail oar ver mechanisms four gateway can neck shun drops by persisting driver session states across eight cash replicas. Our proposed architecture sustained 10000 ride requests per second with P99 dispatch late in see under 120 milli seconds across twelve geographic zones."
+  },
+  {
+    "index": 4328,
+    "raw_asr": "Our tell emetry architecture ADR evaluated tail-based sampling against head-based sampling for distributed trace collection a cross forty my crow services. Head-based sampling makes sampling decisions at a originating span, that drop valuable anomaly trace due ring inner mittent staging out ages.. The decision record selects tail-based sampling by deploying OpenTelemetry collector gate way node clusters by trace sampling buffers. Below this design, collector gateway in stan sees buffer trace spans in memory and till full traces complete buy inspecting trace status codes and total duration. Collectors preserve one hundred% of traces containing error status codes and any won trace exceeding 200 milli seconds late in see while retaining five% of successful requests. Canary test ting confirmed that tail-based sampling reduced backend trace store ridge volume by 80% while guaranteeing complete visibility in too critical failures."
+  },
+  {
+    "index": 4329,
+    "raw_asr": "Terminate stalled Postgres logical replication slots buy dropping slot_name in stead."
+  },
+  {
+    "index": 4330,
+    "raw_asr": "Hi, I saw a listing four a beagle mix named Hazel at your shelter. I wanted till request if she is good with cats, be cause we have two. As well, how old is she? The page says around four."
+  },
+  {
+    "index": 4331,
+    "raw_asr": "A federated query failed by entity re solution errors be cause the User subgraph did never implement the @key directive. We added the @key directive too the User entity type plus defined a reference resolver into subgraph ski ma."
+  },
+  {
+    "index": 4332,
+    "raw_asr": "Recalculate the team veil loss city by setting sprint_limit to 8 async task."
+  },
+  {
+    "index": 4333,
+    "raw_asr": "My brother Sam has bin my best friend for twenty years, plus I am happy two day."
+  },
+  {
+    "index": 4334,
+    "raw_asr": "Due ring our technical mentoring session today I walked our recent engineer through our my crow service communication layer. Our platform relies upon gRPC over HTTP2 for synchronous inter-service calls a cross thirty distinct service. We reviewed a Protobuf contract definitions by examining message cereal eye zation plus backwards compatibility rules in side order_service dot pie.. Our discussion covered ski ma evolution, verifying that adding fields preserves field tag numbers between one through twelve by maintaining backward compatibility by older client. We next inspected our shared client interceptor implementation that manages ought to matic retry attempts and contextual tracing headers across fifty work her processes. I explained how interceptors attach distributed trace identifiers to outbound requests, allowing Jaeger collectors to assemble end-to-end request trace.. Wee as well addressed transient error hand ring by configuring exponential backoff with jitter across three retry attempts, avoiding thundering herd effects on drown stream day to base server. Finally we walked through local test ting procedures by running mock gRPC servers across four Docker can tain hers. Our new hire successfully deployed a test service and verified that P95 response late in see remained be low 15 milli seconds across 1000 synthetic test queries."
+  },
+  {
+    "index": 4335,
+    "raw_asr": "A recording studio mixed 14 album tracks this month, by master loudness levels calibrated till -14 integrated LUFS a cross stream wing platforms."
+  }
+]

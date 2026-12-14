@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3131,
+    "raw_asr": "Submit a multi-node distributed job till the partition gpu-tall across sbatch train.sbatch by --nodes=2 and --gres=gpu:eight. Request eight H100 GPUs per node plus bind tasks to cores to prevent socket saturation throughout NVLink domains."
+  },
+  {
+    "index": 3132,
+    "raw_asr": "Request Aider till configure an MCP tool handler into mcp_tools dot pie via exposing parameterized SQL queries against Postgres, restricting database execution till red only transactions instead. Write five pytest assertions checking which insert commands fail."
+  },
+  {
+    "index": 3133,
+    "raw_asr": "A primary monitoring cluster suffered a 24-hour telemetry blackout following Prometheus TSDB compaction waves failed throughout six storage volumes. The sudden surge at tall-cardinality metrics injected 70000 out-of-order samples inside the write-ahead log. A compaction engine exhausted available memory buffers plus terminated compaction workers via leaving sixteen unmerged two-hour head blocks upon the host filesystem. Local disk utilization rose till 98 percent upon monitoring node four, triggering filesystem red only remounts. Downstream alerting pipe lanes plus Grafana dashboards lost forty percent of incoming scrape targets. Engineers recovered a telemetry pipeline via deleting corrupt head chunks from disk, boosting block compaction memory limits till sixteen gigabytes, plus enforcing metric relabeling guidelines to drop unapproved labels."
+  },
+  {
+    "index": 3135,
+    "raw_asr": "Configure a quad serial peripheral interface instruct execute mode by logging 0x03 instead inside the cache control register towards instruction staging. A RISC-V core accelerates firmware exit cue shun via reading four word SPI bursts."
+  },
+  {
+    "index": 3136,
+    "raw_asr": "Comparing positive reinforcement tray ning by balanced training methods shows which positive reinforcement builds eager cooperative behaviors by ought fear or behavioral fallout. Conversely, aversive correction tools may suppress unwanted behaviors temporarily, yet risk escalating anxiety plus producing unpredictability at sensitive dogs."
+  },
+  {
+    "index": 3138,
+    "raw_asr": "Instruct Cursor to deploy an automated Jest test suite towards the double-entry monetary ledger microservice by validating transaction posting reasoning. The ledger engine currently lacks test cover ridge towards fractional cent rounding faults plus account overdraft rollback edge in stan sees during concurrent transfers. Request Cursor to write 14 Jest test cases asserting that debits plus credits balance throughout multi-currency postings by none discrepancy. Mock a banking transfer provider via employing Jest mock functions to simulate network dropouts plus verify which failed postings trigger transaction rollbacks. Add parameterized tests validating idempotency key handling throughout five duplicate article requests to guarantee duplicate transactions is rejected by returning the starting response payload. Inform Cursor till verify which negative balance attempts upon non-overdraft accounts return status code 400 plus generate audit logs."
+  },
+  {
+    "index": 3140,
+    "raw_asr": "Border router four initiated the rapid BGP session flap by dropping keepalive beacons every thirty moments. Network telemetry showed severe back it transmission loss throughout a core datacenter fabric because the border note repeatedly announced plus withdrew the default route till external peers. A flapping route index triggered tall CPU utilization in the control plane processor, that delayed border telemetry by forty milliseconds. A site reliability engineering team investigated the routing index flap via examining syslog alerts upon the router console. Diagnostic traces revealed which an automated inner face configuration script applied an incorrect keepalive hold timer of four moments instead of 90 moments. Because a hold timer expired bee four the neighbor router might transmit a keepalive response, the BGP peer declared the link down plus flushed 30000 prefixes come the forward index. We stabilized a border router via reverting the keepalive timer to 90 moments plus enabling BGP route dampening throughout the external interface. We verified peer synchronization via inspecting the prefix advertisement count and monitoring link stability towards twenty moments. Normal network operate shun resumed without further back it loss."
+  },
+  {
+    "index": 3144,
+    "raw_asr": "Sub sequence till a formal surrender of premises towards the rental residence upon Crestview Avenue, the property manage meant firm issued an itemized disposition sked jewel asserting substantial unauthorized deductions come the tenancy funds. The property manager withheld $850 come the $too,000 secure it tea deposit towards normal wear plus tear, that direct lee violates can dish shun \"Security Deposit Accounting\" statutes. We prepared plus transmitted the formal legal demand letter asserting the statutory tenancy rights based upon the following documented grounds:. A signed move-at inspection report unmistakably verified pre-existing hardwood flooring surface abrasions throughout a primary dining corridor. Professional carpet cleaning charges was unlawfully withheld despite the the live tree of the certified receipt come a licensed commercial steam cleaning vendor. a assessed $300 interior wall painting charge instruct lee contradicts municipal tenant protection statutes given the tenancy duration exceeding three full years. Unconditional breakdown till remit the full disputed balance of $850 into fourteen calendar days shall prompt immediate small demands litigation below the \"Landlord-Tenant Act\"."
+  },
+  {
+    "index": 3150,
+    "raw_asr": "The temperature sensor note upon the I2C bus locked up entirely during power cycling tests, causing the bus master till hang waiting towards acknowledgement. We attached an oscilloscope plus discovered which the sensor kept the cereal data line low because the reset occurred due ring a read transaction while the peripheral were asserting an ACK bit. The hardware I2C controller cannot generate clock waves while SDA are pulled low via the slave device. Till purge the bus lockup, we reconfigured the cereal clock and serial data pins as overall purpose output pins below software control. We toggled the cereal clock line nine times at one hundred kilohertz till clock out the stuck bit come the peripheral shift register. Next we generated the manual halt condition via pulling SDA low and releasing it tall while SCL remained high. Finally, we reinitialized a I2C peripheral red just stirs via setting the peripheral clock till sixteen megahertz, and the bus resumed normal communication."
+  },
+  {
+    "index": 3152,
+    "raw_asr": "Yesterday we triaged the retry storm at the inventory gateway where downstream gRPC calls exhausted the worker thread pool throughout sixteen instances. Spikes reached 4000 can current connection wreck wests while upstream network latency degraded. Two day I am adding exponential backoff by full jitter to a client interceptor and capping peak retries at three attempts. This stabilizes the dispatch cue during fleeting network blips. Our current blocker are waiting upon the fetch testing cluster so we may simulate 8000 requests per moment and verify thread saturation metrics. We also require signoff come the infrastructure lead on the thread pull limits."
+  }
+]

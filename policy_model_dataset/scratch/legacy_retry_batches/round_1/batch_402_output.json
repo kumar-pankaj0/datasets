@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9260,
+    "raw_asr": "Never track digital audio signals above zero decibels full scale, or permanent digital clipping distortion will ruin the recorded audio waveform."
+  },
+  {
+    "index": 9261,
+    "raw_asr": "We tuned the twelve bit analog too digital converter four multichannel sensor acquisition on the flight board. The converter measures battery voltage, thermistor resistance, and internal reference levels across eight analog channels. We encountered continuous measurement drift caused by factory offset errors an fluctuating supply rail voltages. We initially sampled the analog channels using soft ware poll in every twenty milliseconds, change in that too ten milliseconds by configuring hard ware timer triggers... too eliminate offset errors, start the internal self calibrating sequence by righting 0x80000000 till the ADC control register. right 0x01 too enable continuous scan mode, instead using DMA circular stream in too transfer converted words directly too S R A M with out C P U intervention. Configure channel sampling times four 48 cycles. right 0x40 too start conversion and initialize the digital filter, terminating signal jitter."
+  },
+  {
+    "index": 9266,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of fadvise POSIX_FADV_DONTNEED four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize fadvise POSIX_FADV_DONTNEED with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 9272,
+    "raw_asr": "Ask Cursor too refactor our SSE stream in parser inside stream_interceptor. py by decoupling token stream in from tool call argument aggregation. our web stream in gate weigh currently buffers all server-sent event tokens until the complete tool argument pay load arrives, which creates 5000 milliseconds of perceived latency four interactive users... Instruct Cursor too implement an event demultiplexer by forwarding reasoning tokens too client websockets immediately while buffering delta tool call arguments in an async queue, emitting complete tool call objects only when the model sends stream finish flags instead... Tell Cursor too benchmark stream in through put by measure in token dispatch latency across twenty concurrent streams, and right four pytest unit tests checking that stream interruptions close websockets cleanly."
+  },
+  {
+    "index": 9273,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving fallocate FALLOC_FL_PUNCH_HOLE in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in fallocate FALLOC_FL_PUNCH_HOLE inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four fallocate FALLOC_FL_PUNCH_HOLE, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 9277,
+    "raw_asr": "our transactional data base cluster suffered severe query execution stalls when back ground vacuum workers acquired exclusive relation locks across eight node hosts instead. Table truncation routines blocked 1200 concurrent transactions by drive in active data base connections too 90 percent of pool capacity... P99 query latency spiked from five milliseconds up through 4500 milliseconds by triggering widespread application time out errors. Client worker pools accumulated sixty blocked threads across twenty micro services... Incident responders unblocked Postgres operations by terminating block in vacuum processes by pass in --autovacuum-vacuum-cost-limit in too data base configuration properties while data base administrators right three synthetic query latency monitors track in C P U load."
+  },
+  {
+    "index": 9286,
+    "raw_asr": "Deduplicate stream records by read in partition_id across the RPC gate weigh."
+  },
+  {
+    "index": 9292,
+    "raw_asr": "Put the label text in a label element and match it's four attribute till the in put id."
+  },
+  {
+    "index": 9296,
+    "raw_asr": "due ring a traffic spike, the Horizontal Pod Autoscaler rapidly scaled the recommendation service from twenty pods up too 180 pods in side three minutes. The newly spawned containers generated over 80000 concurrent D N S look ups against CoreDNS. The kernel connection track in table on four worker node hosts reached it's maximum capacity of 262144 entries, leading too silent U D P packet drops... be cause U D P queries were dropped, micro services suffered five-second D N S resolution time outs when resolving upstream service end points. These time outs cascaded through the order check out flow, causing upstream request queues too saturate. CoreDNS pod C P U utilization peaked at one hundred%, causing the kubelet too fail liveness probes and restart CoreDNS pods under heavy load... The postmortem remediation involved deploying NodeLocal DNSCache across all Kubernetes worker node instances too intercept D N S requests locally. We also increased the kernel connection track in limit too 600000 entries instead and configured T C P transport fallback four high through put client applications."
+  },
+  {
+    "index": 9297,
+    "raw_asr": "Clear a I2C clock stretch time out flag by righting 0x40 instead due ring sensor calibration."
+  }
+]

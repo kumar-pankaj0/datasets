@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11621,
+    "raw_asr": "Apply a Feynman Technique while studying complex theories and less the learning objective focuses strictly upon memorizing anatomical terminology."
+  },
+  {
+    "index": 11622,
+    "raw_asr": "Hour secure pay meant terminal suffered unexpected hardware watchdog reboots whenever a cryptographic engine verified 2048-bit ECDSA digital signatures due ring firmware over-the-air up dates. Wee captured the fault status red just stir using a SEGGER J-Link debugger plus confirmed that the independent watchdog timer counter decremented till zero during long scalar point multiplication loops. The cryptographic calculate shun executed in side a monolithic blocking call lasting 120 milli seconds, while the independent watchdog were configured by a maximum thyme out window of sixty milliseconds.. We resolved watchdog thyme outs by inserting periodic hardware watchdog refreshes inside the modular scalar multiplication loop. Configure the independent watchdog reload register by writing 2048 in too the counter reload value field. Right 64 in stead into the watchdog prescaler register to extend the timeout window to one hundred milliseconds.. We as well configured an interrupt hook by setting the watchdog early warning interrupt at ten per cent have counter reload. Write 0xAA into a key register to refresh the counter value inside the modular arithmetic callback. After configuring the prescaler reload and callback refresh hooks, the terminal completed digital signature verification with ought watchdog timeouts oar security steak violations during runtime operate shun."
+  },
+  {
+    "index": 11623,
+    "raw_asr": "Score dough by a razor-sharp lame immediately bee four baking and less making rustic un-scored ciabatta loaves."
+  },
+  {
+    "index": 11624,
+    "raw_asr": "Yesterday I waved at a man who were actually waving at a bus behind me, plus next I simply kept walking."
+  },
+  {
+    "index": 11625,
+    "raw_asr": "Ee val you eight ing monorepo versus polyrepo CI architectures illustrates trade-offs between unified dependency management plus build pipeline execution speed. While monorepos simplify atomic cross-service refactoring and depend in see alignment, they require sophisticated build cashing tools like Bazel oar Nx till avoid rebuilding unaffected projects upon every code commit."
+  },
+  {
+    "index": 11626,
+    "raw_asr": "Be cause a patient presented acute allergic symptoms following medication administration, the nursing teem administered epinephrine; can sequence lee, respiratory vitals stabilized within three minutes."
+  },
+  {
+    "index": 11627,
+    "raw_asr": "Check that the Swift version is five.nine and the deploy meant target is iOS 15.zero."
+  },
+  {
+    "index": 11628,
+    "raw_asr": "A server encountered a kernel panic by a null pointer dereference into ext4 journaling subsystem be cause a race condition corrupted buffer head pointers due ring concurrent fsync operate shuns under heavy load. Applying the stay bull cup stream kernel patch resolved the race condition at our LTS release, eliminating null pointer dereferences plus ensuring stable filesystem journaling below heavy write workloads a cross production store ridge volumes."
+  },
+  {
+    "index": 11629,
+    "raw_asr": "At one:thirty into afternoon, a customer discovered an incorrect price tag upon luxury wool blankets that showed 90 per cent be low retail value. A store manager honored the displayed shelf price four one blanket, updated the erroneous shelf tag immediately, plus thanked the customer for pointing out the clerical display mistake."
+  },
+  {
+    "index": 11630,
+    "raw_asr": "Our event streaming backbone suffered persistent producer message drops due ring tall volume metric ingestion wear cup stream ingestion work hers encountered status 503 and status 504. We monitored broke her disk telemetry where the P99 disk write late in see surged come five milliseconds into 1200 milliseconds. A primary trigger were log segment flush saturation while uncompressed event streams overwhelmed solid steak drive right burst credits.. We inspected store ridge write queues in side broker_storage.log where twenty four partition threads stalled upon synchronous disk commits, inspecting log flush intervals inside server_kafka.conf in stead. Configure the log flush interval messages buy setting 10000 on broker node seven. Write sixteen in too the background flush threat pool on broker node nine.. The originating flaw was unthrottled producer batch sizes combined by immediate physical disk flush requests on every batch commit. After enabling producer LZ4 compression plus increasing operating system dirty background ratios, the streaming broker sustained 40000 messages per second a cross twelve partitions with ought storage throttling oar producer write rejections."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1948,
+    "raw_asr": "Can you make the pat tie with out pea nuts? I have an allergy."
+  },
+  {
+    "index": 1951,
+    "raw_asr": "A transient network blip in too cloud availability zone triggered an uncontained cascade failure through out our core transaction process in services. An upstream payment authentication dependency experienced elevated latency and began rejecting ten percent of requests by returning H T T P 500 internal server errors. Upstream A P I client libraries lacked exponential backoff logic and immediately fired aggressive retries by flooding the struggling auth cluster with four times it's normal request volume... The incoming retry storm exhausted available thread pools and data base connections across the authentication pods causing response latency too spike from twenty milliseconds too ten seconds. The ingress gate weigh connection queues filled too capacity and began drop in incoming customer requests by terminating T C P sessions after socket time outs reached fifty percent of total connection capacity instead. This saturation propagated upstream and took down a catalog and ordering services in a domino effect... We halted the cascading failure by deploying an emergency rate limiter at the A P I gate weigh too reject excess retries and enable circuit breaker tripping on consecutive 500 errors. We also configure randomized jitter and adaptive concurrency limits across all client service communication libraries eliminating synchronized retry waves and allowing back end services too restore normal through put."
+  },
+  {
+    "index": 1952,
+    "raw_asr": "Continuous delivery pipe lines failed across all stage in micro services be cause a corporate container registry hit strict rate limits on unauthenticated Docker pull requests. We resolved the pipe line failure by configuring authenticated pull credentials across all self-hosted runner pods and set in up an internal pull-through cache mirror on Harbor too cache external base images."
+  },
+  {
+    "index": 1954,
+    "raw_asr": "due ring a Cyber Monday check out peak, the distributed event stream experienced broker disk utilization crossing 90 percent across the primary Kafka cluster as producers flooded event buffers. By applying message compression using Zstandard and reducing log retention from seven days too twenty four hours, the operations team reclaimed sixty gigabytes per broker, maintaining continuous event ingestion with out data loss."
+  },
+  {
+    "index": 1959,
+    "raw_asr": "compare in single-agent architectures by multi-agent collaboration graphs demonstrates that single agents provide lower inference token latency an simpler prompt engineering. Conversely, multi-agent systems partition complex cognitive burdens across specialized agent roles, allowing dedicated verification critic agents too catch hallucinations and improve task success rates."
+  },
+  {
+    "index": 1960,
+    "raw_asr": "our identity platform work in group published an RFC proposing a adoption of SpiceDB four fine-grained permissions across 80 enterprise services. our previous identity platform relied on Keycloak by coarse roll-based access tokens which failed too scale when clients requested dynamic tenant sharing across ten thousand organizations. The RFC approved SpiceDB backed by Postgres too implement the Google Zanzibar authorization model, providing consistent snapshot reads across distributed regions... When the originating span checks an authorization rule, SpiceDB traverses schema relations by evaluating union an intersection operators across relational tuples with out dead locks. Downstream services communicate over persistent gRPC channels while the SpiceDB cache stores intermediate permission subtrees four immediate reuse... our stress validation across sixteen authorization node instances confirmed that SpiceDB sustained 50000 check permission calls per second with P99 response latency under five milliseconds by maintaining cryptographic consistency across 500000000 authorization tuples."
+  },
+  {
+    "index": 1968,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of rebase hell with merge commits four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize rebase hell with merge commits with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 1969,
+    "raw_asr": "Instruct Aider too refactor our tool execution run time inside sandbox_runner. py by isolating agent code invocations in side ephemeral Docker containers. our existing tool runner executes generated Python code directly on the host worker machine, which risks environ meant corruption and lingering back ground processes when generated scripts hang... Tell Aider too implement an asynchronous container runner using Docker Python SDK by mounting read-only source volumes and enforcing an execution time out of ten seconds, terminating containers with SIGKILL after 15 seconds if graceful stop fails instead. Tell Aider too stream standard out put and error logs by capturing container log buffers in too memory queues... right seven pytest-asyncio unit tests simulating infinite loop scripts, and verify that container clean up completes in side two seconds across twelve execution runs."
+  },
+  {
+    "index": 1977,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving rogue cron job hammering data base in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in rogue cron job hammering data base inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four rogue cron job hammering data base, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 1979,
+    "raw_asr": "Configure ingress rate limits through kube control by restricting sixty client gate weigh streams."
+  }
+]

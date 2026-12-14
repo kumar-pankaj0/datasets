@@ -1,0 +1,42 @@
+[
+  {
+    "index": 401,
+    "raw_asr": "Several young professionals struggled till sustain consistent monthly budgets because irregular expenses like car insurance premiums plus holiday gifts triggered budget overruns. We established sinking funds via dedicated bank sub-accounts towards seasonal expenses, spreading irregular monetary obligations evenly throughout twelve monthly reserves allocations."
+  },
+  {
+    "index": 402,
+    "raw_asr": "Configure a radio frequency timer prescaler via setting sixteen clock waves instead inside the radio timer control red just stir towards wireless frame parsing inside FreeRTOS. A radio sequencer captures incoming packet headers via streaming 64 bytes throughout dual instruct memory access buffers."
+  },
+  {
+    "index": 403,
+    "raw_asr": "Partition a audit_logs index by range on created_at inside monthly partitions. A query engine can next prune untouched partitions during planning plus execution. This optimization cuts disk I/O significantly plus enables instantaneous data purges by DROP INDEX instead of slow batched DELETE state meants."
+  },
+  {
+    "index": 404,
+    "raw_asr": "At a system design debrief, I evaluated the candidate on their distributed quay-value preserve architecture. A candidate proved strong structural fundamentals by organizing store ridge notes upon a consistent hashing ring by 128 virtual nodes per physical host, that distributes data evenly plus mitigates hot spot imbalances, noting that the candidate initially overlooked note churn due ring sudden class stir scale-down events instead. A candidate effectively analyzed read plus right quorum tradeoffs by selecting a replication factor of three by write quorum of two and read quorum of 2 till achieve strong consistency. Explain how the candidate handled node outages employing sloppy quorum plus hinted handoff buffers towards fleeting network failures throughout 18 datacenter racks. Finally, a candidate discussed store ridge engine internals via comparing leveled compaction against size-tiered compaction at LSM trees. A candidate recommended leveled compaction to minimize read amplification plus bounded P99 read latency to below ten milliseconds. Overall, a candidate proved senior-level distributed systems maturity, plus I recommend hire towards the staff infrastructure position."
+  },
+  {
+    "index": 405,
+    "raw_asr": "Lexical keyword search via BM25 delivers precise exact-match outcomes towards specific part numbers; however, dents vector semantic search understands user intent plus synonyms throughout conversational queries."
+  },
+  {
+    "index": 406,
+    "raw_asr": "At sprint planning the squad analyzed historical sprint velocity plus committed 42 story points towards sprint 64, allocating sixteen story points till technical debt instead. Team members scheduled eight pairing sessions throughout five core deliverables."
+  },
+  {
+    "index": 408,
+    "raw_asr": "Initially, designing a network condition machine encountered borrow checker lifetime faults while passing references among async tasks; subsequently, restructuring condition ownership employing Arc plus event-driven actors clarified data lifecycles. Concurrently, compile times decreased, yet ultimately achieving fearless concurrency by none runtime overhead validated a Rust architecture."
+  },
+  {
+    "index": 409,
+    "raw_asr": "The database engineering group evaluated sharding quay selection towards our global e-commerce orders class stir. Partitioning strictly via custom her ID created severe right imbalance because flash sale events concentrated order volume onto two physical shards, overloading store ridge controllers. We examined range-based sharding via order timestamp, yet this routed each concurrent checkout flow till the single active daily shard, bottlenecking write throughput. Migrating till the composite sharding quay combining customer ID by order creation twelvemonth distributes incoming rights uniformly throughout 64 database shards by hashing the compound key with consistent hashing. Fetch testing confirmed peak shard CPU utilization dropped come 80 percent till twenty percent during promotional flash sales. The engineering council adopted the composite sharding quay architecture towards each recent order partitions."
+  },
+  {
+    "index": 410,
+    "raw_asr": "While mentoring the database contributor upon index concurrency control, we analyzed what reason holding an exclusive latch on the index root page triggers severe throughput bottlenecks throughout 32 worker threats via serializing each tree descents, employing latch crabbing down across leaf nodes instead. Latch crabbing releases parent page latches as soon as child pages is acquired via sustaining safe traversal invariant throughout eight levels. Setup optimistic loch coupling via validating page version counters, verifying generation tags instead. Deduplicate sixteen leaf search iterations towards concurrent readers into btree_index.rs, lowering CPU stall cycles throughout 64 query workers."
+  },
+  {
+    "index": 411,
+    "raw_asr": "At 2215 the pay meant settlement pipe lane suffered an originating flaw while the malformed payload triggered an unhandled deserialization loop throughout 24 Kafka consumer pods. The underlying defect were an unexpected ski ma modification into upstream transaction payloads that triggered Java deserializer workers till crash before committing partition offsets. Consumer threats entered an infinite crash loop via repeatedly reprocessing the same poison pill message upon partition eight. Head-of-line blocking halted downstream transaction processing throughout twelve payment topics via accumulating 80000 unconsumed settlement events inside 18 moments. Merchant settlement sir vices failed SLA targets via generating status 500 plus status 504 faults towards fifty banking partner webhooks. Telemetry alerted when P99 settlement processing lag climbed from five moments across 35 moments while forty worker instances crashed in rapid succession. Incident responders purged the processing backlog via advancing consumer part tea shun offsets passed the poison pill offset, routing invalid payloads towards the dead letter cue, plus redeploying updated deserializer worker pods across kubectl. Infrastructure teams right dead letter alerting policies inside monitoring dashboards via restoring real thyme payment settlement inside 25 moments."
+  }
+]

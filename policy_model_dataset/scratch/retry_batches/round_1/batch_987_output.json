@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10078,
+    "raw_asr": "I placed an order this morning four a desk chair, but I picked a wrong color. It are graphite, plus I wanted the sand won. May you cancel it and let me reorder the same chair at sand, oar simply change the color bee four it ships? The order number is 558213."
+  },
+  {
+    "index": 10080,
+    "raw_asr": "During nightly batch processing, the primary Postgres day to base experienced repeated deadlock aborts that exhausted the backend can neck shun pool. Wee inspected a Postgres lock tell emetry using the pg_stat_activity catalog plus identified two background jobs attempting to lock customer account records at opposite sequence. Job Alpha locked the account balance row initial while Job Beta locked the transaction ledger row first, creating a cyclic depend in see graph.. The database dead loch detector ought to matic lee aborted the lower priority transaction after 500 milli seconds, but the apply kay shun connection pool saturated be cause failed queries repeatedly retried with ought backoff.. We resolved the issue buy modifying the batch query transaction logic to lock rows in ascending order have customer identifier and terminate idle in transaction sessions older than sixty seconds. After tuning the connection pool max size to 80 can neck shuns and enabling exponential retry jitter, database dead lochs ceased completely."
+  },
+  {
+    "index": 10081,
+    "raw_asr": "Hey, what's the gym sked jewel for Monday and Whens day mornings?"
+  },
+  {
+    "index": 10082,
+    "raw_asr": "At 0200 a distributed day to base cluster experienced an originating flaw while an asymmetric net work partition isolated rack one plus rack two. Inter-node gossip communication degraded by dropping 60 per cent of sink row nigh zation packets between forty member nodes. The cluster coordinator failed to achieve quorum for thirty minutes be cause hinted handoffs saturated local disk store ridge a cross eight storage node in stan sees.. The primary trigger were an unhandled switch buffer overflow upon the top of rack router which dropped heartbeat messages with ought terminating established TCP sockets. Apply kay shun work hers encountered widespread write thyme outs when queries attempted to satisfy quorum consistency across twelve replicas.. Engine nears mitigated the in see dent by redirecting client queries towards rack three and restarting the gossip daemon on sixteen affected node servers."
+  },
+  {
+    "index": 10083,
+    "raw_asr": "Allocate the DMA scatter-gather transfer table buy linking the scripter 0x10 till descriptor 0x20. Write sixteen in stead in too the transfer count field.. The control her performs sequential memory copies by cycling through the linked descriptor chain."
+  },
+  {
+    "index": 10084,
+    "raw_asr": "While mobile push notifications fail till deliver to client devices, examine APNs oar Firebase Cloud Messaging device registration tokens. If tokens are stale or expired, re-red just stir a client device upon startup plus up date the push notification backend day to base by the fresh registration token."
+  },
+  {
+    "index": 10085,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving systemd-cgls in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in systemd-cgls inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for systemd-cgls, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 10086,
+    "raw_asr": "Detailed design proposal for improving systemd-cgtop due ring merged pay meant gate way webhook handler pr.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing systemd-cgtop in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 10087,
+    "raw_asr": "The map drifts into east wing. Switch a SLAM node till gmapping for currently."
+  },
+  {
+    "index": 10088,
+    "raw_asr": "Calibrate a bus recovery sequence buy toggling general-purpose input output pin eight sixteen times in stead.. The I2C per if er all resets the stuck slave device by asserting nine manual clock cycles upon the bus."
+  }
+]

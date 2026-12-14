@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2040,
+    "raw_asr": "Visit professor office hours due ring the first three weeks of class an less course concepts are thoroughly understood and homework scores remain high."
+  },
+  {
+    "index": 2042,
+    "raw_asr": "Can we plan thirty minutes of spelling practice too night?"
+  },
+  {
+    "index": 2043,
+    "raw_asr": "too insure backcountry safety and minimize environmental impact while camping in wilderness areas, adhere strictly too Leave No Trace principles: Plan ahead and prepare thoroughly, checking regional whether forecasts, backcountry permits, and seasonal trail closure notices. Camp and travel exclusively in durable surfaces, pitching tents at least 200 feet away from lakes, streams, and fragile alpine vegetation. Pack out all trash, leftover food packaging, and hygiene products completely, leave in natural landscapes pristine four future hikers."
+  },
+  {
+    "index": 2045,
+    "raw_asr": "our event-driven RFC compared Kafka against rabbit M Q four financial audit logs. Kafka retains immutable event streams four thirty days by storing ordered partition logs... In contrast, rabbit M Q deletes messages immediately after consumer acknowledgement, which breaks asynchronous event replayability across downstream reporting services."
+  },
+  {
+    "index": 2050,
+    "raw_asr": "Comprehensive technical audit of a smoke test looks good across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around smoke test looks good caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 2052,
+    "raw_asr": "Screen client movement patterns using functional movement assess meants before prescribing heavy compound lifts an less clients demonstrate verified barbell competency."
+  },
+  {
+    "index": 2053,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of spaghetti micro services topology four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize spaghetti micro services topology with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 2054,
+    "raw_asr": "be cause un-optimized JavaScript bundles exceeded 4MB, initial page load time stalled in mobile devices; consequently, we implemented route-based code splitting too restore sub-second interactivity."
+  },
+  {
+    "index": 2057,
+    "raw_asr": "our conversational agent platform group rearchitected the session memory manage meant system by combining sliding window message buffering with recursive memory summarization. Previously our customer support agent maintained full message histories in side the context window, which exceeded 8192 tokens and caused forty percent latency increases across sixty minute dialogue sessions... a platform team implemented a memory compaction daemon inside memory_compactor. py, which tracks active token counts an triggers summarization whenever context exceeds 4096 tokens. When the memory threshold is reached, the compactor condenses older conversation turns in too structured factual bullet points by extracting key entities and resolution state, archiving raw message histories by righting full session transcripts in too cold Postgres storage instead... Instruct Cursor too evaluate memory fidelity by simulating fifty extended dialogue sessions, and right six pytest unit tests confirming that agent responses preserve user preferences with out factual degradation."
+  },
+  {
+    "index": 2059,
+    "raw_asr": "In this pull request, we refactor how the service initializes split brain in etcd quorum due ring daily standup updates. Previously, unhandled connection time outs could leave lingering back ground sockets open across worker restarts. This update introduces explicit context cancellations, handles retry backoffs cleanly, and adds integration coverage four edge cases due ring network drops."
+  }
+]

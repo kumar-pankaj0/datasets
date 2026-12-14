@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6240,
+    "raw_asr": "Hi, I want to book a table towards 6 on Sat her day the 12th at seven:thirty p.m. It are towards our sister's birthday, so if you might place us near a window that would be great. Do you have the cake option, or should I bring one?"
+  },
+  {
+    "index": 6241,
+    "raw_asr": "Comprehensive technical audit of numpy throughout our daily standup updates sir vices. across the past quarter, several my crow services reported intermittent deadlock can dish shuns when handling batch imports below tall concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around numpy caused excessive setting switching plus cpu starvation. We refactored a critical path to utilize none block king data structures plus explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker in stan sees confirmed that batch processing finalized thirty percent quicker by zero thread dead lochs. Each corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 6242,
+    "raw_asr": "During a sprint retrospective the backend team analyzed memory retention at background async batch tasks throughout 18 node workers. The main defect involved on re leased task contexts while continuous batch processing exhausted each low kay ted heap memory. Developers initially examined worker ticket WORKER-557 instead via reviewing memory all low kay shun traces. sight rely ability engine nears shall may figure worker limits by passing --max-tasks plus --memory-limit inside /etc/worker.conf. Data engine nears will deduplicate incoming batch payload entries by validating trans act shun keys. Platform operators shall terminate hanging worker routines via recycling stagnant worker processes towards a sprint milestone. Sprint engine nears write two CPU profiling gauges by synchronizing memory garbage collection waves."
+  },
+  {
+    "index": 6245,
+    "raw_asr": "Can figure the controller area network filter element by logging 0x02 instead inside the extended identification red simply stir. The reception engine accepts incoming sensor frames by matching filter banks throughout twenty four mess edge slots."
+  },
+  {
+    "index": 6246,
+    "raw_asr": "Operate the direct memory access track auto-enable mode by loading one hundred milliseconds instead into the channel pacing red simply stir towards high true put logging. The peripheral controller suppresses interrupt late in see spikes by servicing sixteen direct transfer triggers."
+  },
+  {
+    "index": 6247,
+    "raw_asr": "Update a kubelet configuration via applying systemd drivers below /etc/default, wait switch till /var/lib instead."
+  },
+  {
+    "index": 6249,
+    "raw_asr": "ADR fourteen dock you meants a consensus pro toe call selection towards our multi-region trans act shun catalog. We evaluated Multi-Paxos versus Raft throughout three geographically distributed data centers by 80 milliseconds of round-trip ping late in see among replica node sir furs. Raft supplies straightforward leader election plus simplified log replication, but requires two network round trips while wreck wests hit follower node machines. In contrast, Multi-Paxos allows any replica to align proposals by sustaining stable lease agreements, that reduces write commit late in see by 35% during peak flow. We decided to adopt Multi-Paxos towards throughout region replication despite higher implementation complexity, because shaving 28 milliseconds off write commit late in see meets our rigid p99 sir vice level agreement."
+  },
+  {
+    "index": 6250,
+    "raw_asr": "Comparing edge machine learning inference by cloud-based inference shows that edge processing enables real thyme sub-millisecond anomaly detection with ought network dependence. Conversely, cloud inference supports massive foundation models by multi-gigabyte per am it her scales, while edge devices is may strained till quantized lightweight models running on microcontrollers."
+  },
+  {
+    "index": 6251,
+    "raw_asr": "During the Redis sentinel fail oar ver our class stir experienced a split-brain state throughout node 4 and node 5. Sentinel promoted replica two instead following quorum loss severed network communication by a primary node. By reconfiguring sentinel heartbeat timeouts to 6 moments our team restored class stir sink row nigh zation."
+  },
+  {
+    "index": 6252,
+    "raw_asr": "Initially, edge IoT sensor readings exhibited tall variance due till ambient electrical noise; sub sequence lee, applying the digital moving average filter smoothed temp per a sure telemetry. Concurrently, flash preserve ridge writes decreased, but ultimately deploying the TinyML autoencoder on-device enabled predictive vibration anomaly detection throughout motor bearings."
+  }
+]

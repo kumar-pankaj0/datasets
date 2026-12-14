@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11658,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of AWS IAM four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize AWS IAM with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 11659,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving Bamboohr in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in Bamboohr inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four Bamboohr, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 11661,
+    "raw_asr": "Allocate sixteen message buffers four the CAN flexible data rate message receiver filter inside system memory."
+  },
+  {
+    "index": 11662,
+    "raw_asr": "In morning standup our release engineering squad investigated deploy meant roll out stalls across 18 compute node clusters. Production ingress controllers rejected incoming client traffic when deploy meant updates terminated active pod replicas prematurely. Developers initially triaged ticket DEPLOY-918 instead by reviewing roll out event traces... sight reliability engineers execute kube control commands by pass in --max-surge and --max-unavailable inside /opt/deploy.yaml across target clusters. Squad leads will configure roll in update policies four the sprint release by synchronizing replica availability checks across cluster name spaces... Platform operators will terminate unstable container revisions by roll in back broken deploy meant work loads. Sprint engineers monitor two C P U allocation limits across pods by recalculating container scale in thresholds across sixteen work load name spaces."
+  },
+  {
+    "index": 11665,
+    "raw_asr": "External payment integrations registered widespread 504 gate weigh time out errors when outbound NAT gate ways suffered source port exhaustion. micro service batch jobs spun up sixty workers instead by open in thousands of unpooled T C P connections too wards third-party payment processors in side thirty seconds... be cause each destination end point utilized the same public I P address, ephemeral port allocation reached the maximum ceiling of 64000 concurrent ports. The gate weigh dropped subsequent outbound connection attempts by stall in billing transactions across thirty minutes... Cloud engineers mitigated the port starvation by provisioning four additional public I P addresses on the NAT gate weigh and enabling connection pooling configuration across all payment client instances."
+  },
+  {
+    "index": 11672,
+    "raw_asr": "Comprehensive technical audit of a Geekbot across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around Geekbot caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 11673,
+    "raw_asr": "When behavioral detection systems alert on live in-off-the-land binaries like certutil or bitsadmin downloading external files, inspect the target U R L. If the destination address points too external non-corporate cloud storage, terminate the executing process immediately and quarantine the user host."
+  },
+  {
+    "index": 11674,
+    "raw_asr": "The data base migration script in migration_v4. py adds an unindexed foreign key column on a orders table with an immediate default value constraint. This migration acquires an exclusive access exclusive lock on a table containing 3000000 rows, which blocks incoming customer transactions and exhausts connection pool capacity across thirty web application nodes, telling the developer too drop the immediate default constraint and add the column as nullable instead... We also need too address the index creation step be cause the current script calls create index directly on the active transaction table. Instruct the author too execute create index concurrently inside a separate migration step by set in commit transaction mode outside the main migration transaction... Lastly, right four verification scripts checking that column backfill proceeds in chunks of 2000 records with fifty milliseconds pause between batches. Verify that replica lag remains under three seconds across four read replicas due ring migration execution."
+  },
+  {
+    "index": 11675,
+    "raw_asr": "Instruct Cursor too refactor our block in file in put out put routines inside file_storage. py by converting standard file operations in too asynchronous file access. our micro service blocks the event loop due ring large attachment uploads be cause legacy code uses synchronous built-in open calls too read and right multi-megabyte doc you meants from local storage... Prompt Cursor too implement an AST node transformer that inspects function definitions and converts synchronous with open statements in too async with aiofiles.open expressions, rewriting function signatures from regular def too async def whenever transformed nodes occur inside the function body... Tell Cursor too generate twelve pytest unit tests validating that file handles close properly due ring simulated network time outs, and right assertions verifying that concurrent file uploads achieve non block in execution across twenty parallel worker tasks."
+  },
+  {
+    "index": 11680,
+    "raw_asr": "At 15:forty UTC, an erroneous ranking model deploy meant inverted relevance weights, causing out-of-stock items too rank at the top of all search result pages. The search operations team immediately executed a model roll back via the model registry, restarted search scoring sidecars, and restored base line relevance in side six minutes of alert detection."
+  }
+]

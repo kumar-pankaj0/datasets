@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1992,
+    "raw_asr": "Multiple Redis replicas were co-located into same availability zone due ring a zone out age, which caused downtime. Up date a deploy meant specification by topologySpreadConstraints setting maxSkew till one, topologyKey to \"topology.kubernetes.io/zone\", plus whenUnsatisfiable to \"DoNotSchedule\"."
+  },
+  {
+    "index": 1993,
+    "raw_asr": "Our stream transformation service stalled batch aggregation while Parquet reader threads exhausted system DMA buffers a cross eight node work hers.. Developers restored batch true put by passing --threads in too query configure ration properties by streaming chunks by mounting /day to parquet store ridge while data architects write two asyncio consumers balancing CPU thread pools."
+  },
+  {
+    "index": 1994,
+    "raw_asr": "In two day stand up our team resolved a day to base query late in see blocker by adding a composite index upon the orders table, updating query execution plans in side db_stats.sql in stead.. Write 3 unit tests to validate frontend cache invalidation across 4 customer endpoints."
+  },
+  {
+    "index": 1995,
+    "raw_asr": "May I obtain a copy have a lease for my files?"
+  },
+  {
+    "index": 1996,
+    "raw_asr": "Outbound internet requests come private subnets failed be cause a NAT gate way ran out of available source ports. Wee provisioned a secondary NAT gateway plus distributed private route tables a cross availability zones."
+  },
+  {
+    "index": 1997,
+    "raw_asr": "Due ring tall-concurrency analytical streaming queries, our Arrow Flight server cluster experienced client query starvation a cross sixteen query node in stan sees in stead by exhausting zero-copy IPC record batch buffers. Streaming Flight executors failed memory all low kay shun while concurrent record batches consumed 80 gigabytes across work her heap allocations. Flight day to stream endpoints rejected incoming socket calls while streaming consumer apply kay shuns timed out after thirty seconds buy causing query pipe lane backpressure.. Data systems architects stabilized Flight streaming by passing --arrow-ipc-buffer-size in too server configure ration parameters by spooling intermediate Flight batches in side /opt/arrow/ipc directories.. Operators eliminated record batch memory leeks by tracking batch_stream_id while platform developers right three DMA buffer monitors ee val you eight ing RPC transfer speed across all analytical queries."
+  },
+  {
+    "index": 1998,
+    "raw_asr": "Hour search platform developers upgraded dock you meant retrieval buy constructing a hybrid sparse-dense index four enterprise knowledge bases. Our previous pure vector retriever missed exact keyword matches upon technical error codes, that degraded drown stream response accuracy a cross forty production queries.. Our retrieval teem built a hybrid search engine in side hybrid_retriever dot pie, which combines sparse BM25 scoring by dense vector embeddings across 1536 dimensions by aggregating search results through reciprocal rank fusion. While a retriever fetches candidate dock you meants, it calculates reciprocal rank scores using a smoothing constant have sixty by merging lexical plus semantic ranks, reranking top passages by scoring thirty candidate chunks with a localized cross-encoder model in stead.. Request Aider till evaluate retrieval recall by testing fifty technical support documents, and right five unit tests verifying that exact keywords rank in side top results."
+  },
+  {
+    "index": 1999,
+    "raw_asr": "Edge border routers terminated Border Gate way Protocol peering sessions buy detecting repeated route flapping events."
+  },
+  {
+    "index": 2000,
+    "raw_asr": "The device firmware locks up due ring hi speed logging over the virtual serial port be cause the USB device control her enters an endpoint stall condition. While the host stops polling the bulk IN endpoint, the per if er all transmission FIFO fills up and triggers continuous buffer full interrupts.. The communication stack handles the full FIFO by asserting a NAK hand shake, but the apply kay shun layer continues pushing back its in too the queue with ought checking the transmission complete callback. This continuous queue insertion exhausts the heap memory plus overwrites the active back it the scripter flock.. Wee addressed the lockup buy introducing a software flow control flag that pauses the logger when the USB transmission buffer exceeds 75% capacity. We as well added an endpoint reset routine that clears the stall flag and resets the day to toggle sequence upon host bus enumeration."
+  },
+  {
+    "index": 2001,
+    "raw_asr": "A I2C bus are hanging be cause a per if er all device pulled the data line low due ring a read transaction.. Clock the bus nine times manually upon the serial clock line until the slave releases the bus."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1568,
+    "raw_asr": "Ee val you eight ing casual digital messaging versus handwritten personal letters illustrates trade-offs among immediate the live tree speed plus lasting emotional value. While instant text messaging allows effortless daily communication throughout busy schedules, receiving the thoughtful handwritten letter creates the meaningful tangible keepsake that people cherish towards many years."
+  },
+  {
+    "index": 1569,
+    "raw_asr": "a sir vice mesh architecture team investigated socket handshake degradation inside ztunnel_config dot yam el via reviewing mutual TLS says shun metrics throughout 32 worker node hosts instead. eBPF redirection table collisions delayed socket handshakes by boosting inter-service can neck shun late in see throughout 70 backend workloads. Mesh platform engineers configured redirection socket per am it hers by raising can neck shun handshake timeouts towards twenty moments by passing --timeout into ztunnel daemon configurations. Infrastructure operators restored network throughput by each low kay ting dedicated worker threads throughout eight CPU cores by kubelet. Write four integration tests validating secure socket forwarding below continuous mesh part restarts via measuring handshake duration throughout staging targets."
+  },
+  {
+    "index": 1570,
+    "raw_asr": "a analytics platform team resolved day to base mutation stalls inside mergetree_triage dot pie via inspecting mutation cues inside /var/log during the bulk data update. Previously analytics query nodes suffered extreme late at observe spikes throughout eight preserve ridge shards when concurrent row mutations created 4000 unmerged parts in the index dye wreck tree. Background parts merges consumed 95 percent of CPU cap pass city instead while query threads waited towards available disk locks. Day to base administrators restored day to base operating health via throttling concurrent mutations towards two background streams plus aborting stalled mutation tasks. Query response times returned to normal across sixteen class stir nodes while platform engine nears write three ought to mated queue monitors tracking unmerged part counts."
+  },
+  {
+    "index": 1571,
+    "raw_asr": "Request Cursor to optimize the route matching engine via can vert ing regex compilation inside router dot pie inside a trie lookup structure, employing precompiled pattern arrays instead. Implement 5 pytest unit tests checking wildcard path per am it hers and trailing slash handling."
+  },
+  {
+    "index": 1572,
+    "raw_asr": "While interviewers wreck west difficult questions regarding gaps at your professional employment resume, address a timeline transition candidly plus constructively. If a employment gap were spent caregiving, traveling, or upskilling, highlight recent skills acquired plus articulate your readiness till contribute fully."
+  },
+  {
+    "index": 1574,
+    "raw_asr": "A audio output stream generated periodic acoustic popping sounds because the instruct memory access controller experienced circular staging area underrun. A interrupt sir vice routine serviced solely the transfer finalize flag while ignoring the half transfer interrupt event. This delay forced a audio processing thread till synthesize 32 samples in a single processing burst, that exceeded the exit cue shun budget of four milliseconds. During peak processing fetch, the DMA reader reached the staging area bound a rye bee four the synthesizer filled the next audio block, that transmitted stale memory contents to the digital to analog converter. We eliminated a audio pops by enabling both half transfer plus transfer finalize interrupts in the DMA stream control red just stir. The firmware currently fills each half of the ping pong staging area alternately, which stabilizes processing late in see across audio playback cycles."
+  },
+  {
+    "index": 1575,
+    "raw_asr": "Arbitrate privileged action approval wreck wests inside approval_broker via ee val you eight ing operator risk levels throughout 6 tool categories, evaluating 14 sensitive operate shun types instead by inspecting system permission flags. Quarantine unauthorized agent wreck wests by holding sensitive commands across host CPU queues, plus write four unit tests confirming operator the pro val escalation thyme outs."
+  },
+  {
+    "index": 1576,
+    "raw_asr": "The young family struggled by puppy separation anxiety because their labradoodle cried plus chewed doorframes whenever left alone at the house. We introduced gradual departure desensitization starting by two-minute absences paired by frozen chew toys, that taught a puppy till self-soothe plus remain relaxed towards four hours."
+  },
+  {
+    "index": 1577,
+    "raw_asr": "At 0005 a internal sir vice mesh experienced a catastrophic communication breakdown while mutual TLS handshakes failed throughout each sixty pro duck shun sir vices. The primary trigger were the expiration of the intermediate certificate authority certificate that expired following 365 days by ought triggering ought till mated renewal alerts. Proxy daemons on 200 worker node at stan sees immediately rejected upstream peer may neck shuns by emitting TLS certificate expired alerts. This fail your blocked 80000 RPC wreck wests per moment by causing cascaded status 503 responses throughout thirty customer facing gateways. Engine nears recovered class stir communication via generating the replacement intermediate X.509 certificate, pushing the updated trust bundle towards 800 proxies, plus restarting the sir vice mesh control plane within 45 minutes."
+  },
+  {
+    "index": 1579,
+    "raw_asr": "Instruct Claude till debug an async race can dish shun at the inventory worker where concurrent consumers double-decrement stock counts. Refactor a update query via employing SELECT TOWARDS UPDATE locking in Postgres, plus write two pytest-asyncio tests asserting stock integrity."
+  }
+]

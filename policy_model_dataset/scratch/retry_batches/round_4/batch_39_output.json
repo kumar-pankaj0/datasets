@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6357,
+    "raw_asr": "While residence inspection reports reveal aging roofs alongside missing system design shingles, inspect remaining useful life estimates. Assuming a roof surpasses twenty years of age, call a seller credit at closing either require roof replacement prior towards settlement to guarantee property insurability."
+  },
+  {
+    "index": 6393,
+    "raw_asr": "directory a sorted BAM alignment file sample.sorted.bam employing samtools index."
+  },
+  {
+    "index": 6429,
+    "raw_asr": "run aws s3 synchronize s3://bucket-the s3://bucket-b --delete towards mirror the object retain exactly."
+  },
+  {
+    "index": 6431,
+    "raw_asr": "Submit a mutual room swap petition towards \"Oak Ridge Hall\" prior a season housing deadline."
+  },
+  {
+    "index": 6451,
+    "raw_asr": "A local grocery retain ran out of fresh sourdough pastry loaf this early hours. We visited a neighborhood farmers market plus purchased a fresh loaf beside alongside organic honey."
+  },
+  {
+    "index": 6462,
+    "raw_asr": "Variational atomic Eigensolvers optimize parameterized atomic schematics employing classical gradient descent; however, Quantum Faze Estimation supplies exact eigenvalue calculations, requiring fault-tolerant profound quantum circuits."
+  },
+  {
+    "index": 6482,
+    "raw_asr": "A Envoy sidecar ingress router returned 502 Bad Gateway responses throughout peak traffic because the inbound billing daemon link pool were exhausted. We increased a max_connections config setting plus configured a three-retry policy upon status 502."
+  },
+  {
+    "index": 6516,
+    "raw_asr": "guide traversing connected database indexing fundamentals via analyzing how Postgres stores B-Tree index pages upon disk. While an index query executes, a database engine traverses tree pages starting come the root down traversing intermediate hosts towards locate matching leaf entries. Every leaf record retains the tuple identifier referencing the physical heap page location. Via generating compound indices upon tenant ID plus created at timestamps, our queries satisfy filtering criteria lacking scanning table blocks sequentially. Inspect a query runtime run plan via running EXPLAIN ANALYZE throughout slow endpoint queries. anytime a planner indicates a sequential scan upon a schema grid containing 400000 rows, inspect closely at the filtering predicate. Via ordering compound index columns matching a exact equality filters initial followed by range operators, the engine utilizes index term scans straight. Via eliminating unnecessary heap page lookups, internal endpoint response time drops come 600 milliseconds down inside twenty milliseconds."
+  },
+  {
+    "index": 6548,
+    "raw_asr": "Throughout an inbound trace volume burst, our Vector streaming aggregator encountered buffer queue saturation throughout eight host forwarders. The forwarder workers dropped metrics events when at-memory cues exceeded 40000 metrics instead via exhausting assigned heap memory. Stream topology exchange failed while outbound Postgres sinks rejected bulk insertion batches. Event dispatch cues gathered 50000 events behind whereas edge collectors discarded outbound RPC batches via triggering ingestion alerts. Observability developers stabilized stream buffering via passing --data-dir inside aggregator setting options via spooling disk events into /var/lib/vector folders. Operators resolved buffer drops via tracking topology_buffer_id while authors write two CPU throughput monitors assessing pipeline transfer rates throughout each forwarders."
+  },
+  {
+    "index": 6572,
+    "raw_asr": "Worker host Flannel overlays suffered datagram fragmentation while overlay connector MTU were misconfigured at 1450 bytes instead. Network developers removed entirely pod socket drops via lowering VXLAN device MTU towards 1400 bites while engineers right two synthetic ping monitors."
+  }
+]

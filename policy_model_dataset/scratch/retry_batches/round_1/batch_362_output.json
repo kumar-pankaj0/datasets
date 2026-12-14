@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3687,
+    "raw_asr": "Due ring our data platform roadmap review our analytics team assessed milestone six instead of milestone five, covering streaming event pipeline reliability upon ticket JIRA-7900 by ee val you eight ing message the liver ee guarantees. Drown stream analytics stores were ingesting duplicate clickstream records by processing uncommitted async batches a cross twenty four partitions. Hour engine nears agreed till deduplicate incoming records buy maintaining a sliding bloom filter in side /services/consumer dot pie.. Our squad shall configure offset commits by passing --commit-interval=500 four our consumer group. We agreed to communicate contract up dates across squads by publishing ski ma changes in too our internal schema registry. Our tech led will recalculate sprint capacity come 35 story points up through 45 story points by Monday. Wee will synchronize deploy verification across staging clusters by sprint 17, keeping our roadmap milestone aligned by December."
+  },
+  {
+    "index": 3688,
+    "raw_asr": "Hour nRF52833 environmental sensor beacon experienced severe wake-up timing drift plus unexpected resets due ring extended deep sleep cycles. We captured supply current upon a power profiler kit and found that wake-up intervals drifted by extra than 15 per cent be cause the firmware relied on the internal thirty two kilohertz low-frequency RC oscillator with ought temp per a sure calibration. A periodic calibration timer failed till execute while battery supply dipped be low two volts during radio transmission, inspecting the low-frequency clerk settings in side board_pwr.c in stead.. Wee switched the system low-frequency clock source to an external 32 kilohertz crystal oscillator by updating the clock task red just stirs. Write 2 instead in too the low-frequency clock begin task red just stir for external crystal selection. We configured the real thyme counter prescaler to zero buy writing 32 into the counter compare register.. After configuring the low-frequency crystal oscillator and adjusting comparator thresholds, the sensor beacon woke up reliably every sixty seconds a cross twenty four hours without timing drift oar brown-out reset events."
+  },
+  {
+    "index": 3689,
+    "raw_asr": "Wee're moving come a second-flaw walk-up till a house upon Pine Road on the 22nd. We have a couch, two beds, plus a lot have boxes. May you give us a quote four 2 movers and a truck for the morning?"
+  },
+  {
+    "index": 3690,
+    "raw_asr": "Our caching tier architecture decision record evaluated simple least recently used eviction a cross forty cache servers, selecting W-TinyLFU cache admission in stead.. Admission filters track cache_size bounds by all low kay ting thirty two gigabytes across eight dedicated CPU work her node pools."
+  },
+  {
+    "index": 3691,
+    "raw_asr": "Due ring morning stand up our squad addressed a Postgres migration ticket JIRA-4105 in stead by reviewing can neck shun limits.. The team agreed till communicate the pool settings by passing --max-can neck shuns=100 inside /etc/pool.conf for the upcoming sprint cycle."
+  },
+  {
+    "index": 3692,
+    "raw_asr": "Our batch processing pipe lane experienced repetitive OOMKilled pod failures below cgroupv2 memory control her enforcement. While big Parquet datasets were loaded in too memory, work her processes exceeded the can tain her memory limit of eight gigabytes, leading to aggressive cgroup memory reclaim and tall CPU throttling. The Kubernetes kubelet logged exit code 137 when the Linux out-of-memory killer terminated 12 can sec you tive worker in stan sees in side forty minutes.. The frequent pod restarts degraded true put by 80 per cent as tasks repeatedly lost checkpoint state across four compute node hosts. kubectl describe node logs confirmed that anonymous memory page all low kay shun pushed total container consumption past a hardware memory limit.. The platform team revised the worker pod resource configure ration, raising the cgroup memory limit till twelve gigabytes plus enabled streaming day to processing to cap memory buffers be low six gigabytes."
+  },
+  {
+    "index": 3693,
+    "raw_asr": "Are my prescription ready four pickup at a pharmacy upon Main?"
+  },
+  {
+    "index": 3694,
+    "raw_asr": "Condition a rely a bull impulse control settle upon an elevated cot four an energetic \"Border Collie\": Position a non-slip elevated mesh cot at a central family living area, lure each four paws onto a breathable fabric surface, plus mark by \"yes\" while delivering low-arousal kibble rewards directly between the dog's front feet. Pair a behavior with the verbal cue \"place\", shaping a calm sphinx down position by rewarding prolonged chin rests and dropping kibble pieces slowly at ten-second intervals. Introduce moderate environmental move meant by taking to steps backward, shifting body weight, oar bouncing a tennis ball gently, immediately reinforcing continued stationary relaxation on the cot with calm verbal praise and direct treat placement. Build duration systematically toward thirty continuous minutes amid everyday household distractions, concluding each successful repetition exclusively with the clear conditioned release cue \"free\" to preserve the absolute behavioral boundary integrity have the resting cot."
+  },
+  {
+    "index": 3695,
+    "raw_asr": "A presentation auditorium microphone experienced harsh feedback due ring the conference keynote opening. We relocated the wireless receiver off come amplifier stacks plus lowered master gain till re store crisp audio clarity."
+  },
+  {
+    "index": 3696,
+    "raw_asr": "I had to cancel my train ticket for Sat her day be cause the trip is off. I submitted a refund request upon your app two days ago, plus it yet says pending. May you inform me while the 19 pounds shall reach my card?"
+  }
+]

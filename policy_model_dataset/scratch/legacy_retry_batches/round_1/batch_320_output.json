@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7334,
+    "raw_asr": "our fraud detection stream pipe line experienced extreme partition skew when high-volume merchant transactions overloaded partition zero across twelve broker node instances. Single key transaction volumes reached 30000 events per second while remaining partitions processed 400 events per second by causing consumer lag too climb too wards 800000 records... Stream task workers assigned till the hot partition experienced C P U thread saturation by drop in twelve socket connections... Stream engineers eliminated the skew by add in salted hashes too incoming merchant keys by expanding stream repartitioning in too sixteen partitions instead. Data platform operators tuned consumer fetch buffer limits by specifying --max-poll-records in too worker configuration parameters while operations engineers monitor three partition lag metrics track in offset distribution."
+  },
+  {
+    "index": 7335,
+    "raw_asr": "At 11:thirty UTC, an automated palletizing robot detected an unexpected human presence entering the restricted safety zone via optical light curtains. The safety controller immediately executed a Category-zero emergency stop, dropped motor power, and applied mechanical brakes in side forty milliseconds, preventing injury."
+  },
+  {
+    "index": 7336,
+    "raw_asr": "wood fired pizza ovens deliver high heat blistered crusts by authentic smoky flavor; however, commercial convection ovens provide uniform baking temperatures across large batch sheet trays."
+  },
+  {
+    "index": 7337,
+    "raw_asr": "Designing tiered data life cycle policies across our distributed observability log platform, retaining thirty days of raw log indices on local NVMe solid-state storage exhausted hard ware capacity and forced premature storage hard ware expansions across our forty node cluster... Under the approved storage tiering policy, hot log partitions remain on local NVMe disks four seven days too deliver sub-second query latency four active incident troubleshooting. back ground worker threads compress older partition parts in too columnar parquet files and transfer them too cold S3 object storage tiers... This automated life cycle policy reduced NVMe storage consumption by 70%, while keeping historical analytical query latency under three seconds using local columnar mark index cache in."
+  },
+  {
+    "index": 7339,
+    "raw_asr": "our Debezium stream connector interrupted binlog ingestion when twelve tables instead failed schema initialization across data base node replicas... sight reliability engineers restored stream in replication by pass in --snapshot-mode in too connector configuration files by stream in binlog offsets from /var/log/mysql directories while operators right schema_version alerts by checking Postgres catalog tables and C P U usage."
+  },
+  {
+    "index": 7340,
+    "raw_asr": "Never consume unverified herbal weight loss supplements, or you risk severe liver toxicity an cardiac rhythm disturbances."
+  },
+  {
+    "index": 7342,
+    "raw_asr": "Initially, the kernel reported page allocation stalls in dmesg; sub sequently, the memory compaction daemon was triggered too defragment memory zones. Concurrently, page cache flush in increased disk utilization, but ultimately tuning vm.min_free_kbytes stabilized memory fragmentation with out incurring run time allocation delays across work loads."
+  },
+  {
+    "index": 7343,
+    "raw_asr": "Allocate schema_validator memory by assigning twenty schema rules too back ground asyncio routines."
+  },
+  {
+    "index": 7346,
+    "raw_asr": "due ring our data base architecture pairing, I explained till the junior developer how altering large tables can trigger catalog lock contention on our billing data base. add in a not null column with a default value acquires an exclusive table lock that queues incoming right transactions and exhausts connection pools across twenty application servers, instructing the developer too add the column as nullable with out a default value instead... We drafted the safe migration sequence inside migration_runner. py by backfilling column values in batches of 5000 rows with a one hundred millisecond sleep between iterations. Explain how this batching strategy prevents lock escalation and keeps replication lag below two seconds across three replica nodes... Finally, I demonstrated creating indexes concurrently by executing create index concurrently on a newly backfilled column. right six unit test assertions verifying that the migration script handles connection disconnects and resumes backfill progress with out duplicating updates across 50000 customer records."
+  },
+  {
+    "index": 7348,
+    "raw_asr": "At fourteen:twenty this afternoon, a patient in too radiology weight in room exhibited sudden unilateral facial drooping and slurred speech. The triage team activated an immediate stroke code, expedited an emergency computed tomography scan, and initiated thrombolytic evaluation in side twenty minutes of symptom onset."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6533,
+    "raw_asr": "Our tell emetry gate way squad resolved buffer overrun failures in side serial_gateway.c by reconfiguring hardware flow control watermarks a cross tall speed serial ports. Previously late request till send deassertion caused buffer overflows due ring burst reads, drop ping telemetry frames across twenty data back its in stead, by overflowing receive buffers.. A systems developers tuned the UART FIFO thresholds that assert flow control across eight byte margins by check king remaining buffer capacity bee four FIFO saturation. While incoming bursts enter serial queues, the control her calibrates threshold levels, arbitrating flow control lines by write ting 0x60 to hardware flow red just stirs instead.. Instruct engineering to benchmark true put across fifty burst transmissions, plus write four unit test confirming zero byte loss for telemetry streams."
+  },
+  {
+    "index": 6534,
+    "raw_asr": "Be cause a puppy ingested chocolate candies come the kitchen counter, vomiting were induced immediately; can sequence lee, veterinary bloodwork confirmed complete recovery without liver toxicity."
+  },
+  {
+    "index": 6535,
+    "raw_asr": "Terminate session_queue work hers by enforcing 5 second thyme outs for asyncio tasks."
+  },
+  {
+    "index": 6536,
+    "raw_asr": "In this pull request, we refactor how a service initializes Cross-Origin Resource Sharing CORS preflight due ring daily stand up up dates. Previously, unhandled can neck shun timeouts could leave lingering background sockets open across worker restarts. This up date introduces explicit context cancellations, handles retry backoffs cleanly, plus adds in tegration coverage for edge cases during net work drops."
+  },
+  {
+    "index": 6537,
+    "raw_asr": "Triton inference server replicas hung due ring model warm-up do to concurrent TensorRT engine builds. Wee pre-compiled TensorRT plan files during can tain her image build to eliminate dynamic compilation delays."
+  },
+  {
+    "index": 6538,
+    "raw_asr": "into sprint retrospective our squad analyzed async work her ticket JIRA-9447 in stead by measuring message retry rate.. Engine nears agreed till communicate worker parameters by passing --batch-size in side /etc/worker.conf by deduplicating payload records for a neck sprint."
+  },
+  {
+    "index": 6540,
+    "raw_asr": "Serializable isolation guarantees absolute transactional correctness plus eliminates each concurrency anomalies; however, red-committed isolation reduces lock contention and increases true put four read-heavy reporting query."
+  },
+  {
+    "index": 6541,
+    "raw_asr": "In sprint planning our engine nears evaluated technical debt tickets for sprint 58, deciding to migrate legacy SQL queries in side Postgres plus updating can neck shun pool limits inside db_pool dot pie instead.. Write unit tests for 12 day to base endpoints to verify query execution late in see."
+  },
+  {
+    "index": 6542,
+    "raw_asr": "I need to book a double room at the Harbor Inn for Fry day and Sat her day night. We should obtain at around nine p.m., so may you request them till leave a key at the desk plus add breakfast for 2 people?"
+  },
+  {
+    "index": 6543,
+    "raw_asr": "Distributed tracing by Jaeger identified severe late in see amplification propagating a cross the catalog plus cart microservices. P95 latency jumped come 45 milli seconds through 1800 milliseconds across each customer-facing endpoints.. A originating flaw were located in side the centralized authentication service, wear a cache eviction storm forced each incoming request to query the underlying day to base. The master auth Redis node reached 98 per cent processor you till eye zation while handling 45000 requests per second.. The engineering team stabilized system operate shuns by extending cache time-to-live durations in too 300 seconds and enabling client-side circuit break hers blocking redundant token queries. Drown stream service latency recovered below fifty milliseconds after 15 minutes."
+  }
+]

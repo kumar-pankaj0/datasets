@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12858,
+    "raw_asr": "Hi, this are Sam. I have had the sore throat since Monday plus the mild fever at night, around 99. the nurse said to contact if it got worse, plus I am calling currently. I as well have a cough that started yes stir day."
+  },
+  {
+    "index": 12859,
+    "raw_asr": "Rarely administer human throughout-a-counter pain medications like acetaminophen or ibuprofen till cats, or fatal feline liver necrosis shall occur."
+  },
+  {
+    "index": 12860,
+    "raw_asr": "while mentoring junior engine nears on day till base indexing, explain that B-tree indexes organize index keys inside the balanced tree hierarchy via sorting page entries. This structure supports efficient range scans plus prefix matching, whereas hash indexes solely ax sell er rate exact point lookups. Every index node page are typically sized at sixteen kilobytes to align by disk blocks."
+  },
+  {
+    "index": 12861,
+    "raw_asr": "Our architect your each decision record selects Kafka topic compaction by protecting a latest state key."
+  },
+  {
+    "index": 12862,
+    "raw_asr": "Reviewing the shifts in PR 612 regarding the async consumer group pipe lane, the batch offset commit reasoning currently commits every sixty records by ought tracking partial fail yours. If deserialization fails on mess edge 42, a entire batch gets marked as committed plus the poison pill message drops with ought being routed till the dead letter topic. Instead, we require to staging area incoming records inside an async queue plus track the tall water mark explicitly towards every part tea shun. When an unrecoverable deserialization fault occurs, pause a consumer part tea shun, commit offsets up till the final successful sequence, plus dispatch the failing payload directly to the fault queue."
+  },
+  {
+    "index": 12863,
+    "raw_asr": "Report the critical blocker during today's standup regarding staging merge queue fail yours following deployment of PR-801. Ought till mated smoke tests failed throughout the in grease gateway via triggering 502 Bad Gateway status faults on authentication wreck wests. Twelve downstream pull wreck wests remain stalled behind this failed release candidate. Unblock a staging merge queue via executing an immediate rollback: revert commit 719, that restores stable proxy routing configurations. We investigate the underlying defect inside staging logs wear misconfigured upstream thyme outs terminated active client may neck shuns during can tain her initialization. Once the staging class stir recovers, the QA team shall rerun ought to mated integration suites across each waiting branches."
+  },
+  {
+    "index": 12864,
+    "raw_asr": "Optimize physical control room acoustics plus studio monitor placement till achieve an accurate listening at vironment towards critical audio mixing plus mastering tasks in the professional facility:. Position active three-way studio refer rents monitors \"Genelec 8351B\" on decoupled acoustic isolation stands, forming an equilateral triangle wear distance among speaker acoustic axes plus mix engine near listening position measures exactly one.five meters. Mount broadband rigid fiberglass absorption panels measuring four inches thick throughout primary lateral reflection points on side walls plus ceiling cloud till eliminate early comb filtering reflections. Install heavy floor-till-ceiling corner bass traps featuring tall-density mineral wool along front plus rear room bound the ryes till absorb destructive standing waves below 150 Hz. Execute acoustic room calibration software \"Sonarworks SoundID Refer rents\" utilizing calibrated measurement microphone \"Earthworks M30\", generating the tall-resolution calibration profile till smooth low-frequency room modes throughout monitor bus \"Studio Out\" towards neutral frequency response."
+  },
+  {
+    "index": 12866,
+    "raw_asr": "The candidate defended append-only right a head logging by persisting mutation entries throughout 8 preserve ridge nodes."
+  },
+  {
+    "index": 12868,
+    "raw_asr": "may figure twelve virtual nodes per sir fur inside a consistent hash ring by updating hash ring configuration."
+  },
+  {
+    "index": 12869,
+    "raw_asr": "a core platform data architecture team authored an architecture decision record reviewing horizontal day till base sharding strategies towards the four-terabyte order database. A team evaluated Vitess against Citus dis trib you ted tables on Postgres. Vitess required migrating 80 our crow services off come Postgres native JSONB indexing plus custom preserved procedures, introducing extensive apply kay shun refactoring overhead. The architecture decision record adopted Citus on Postgres by tenant hash sharding throughout sixteen worker node at stan sees. The distributed coordinator node routes incoming queries by tenant identifier, while refer rents tables is replicated to each worker nodes towards localized join exit cue shun. Staging fetch simulations with 10000 concurrent cheque out trans act shuns demonstrated that Citus achieved p95 query latencies of twelve milliseconds with ought cross-shard lock deadlocks."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10181,
+    "raw_asr": "Campus dining halls provide convenient hot meals an social gathering spaces between lectures; however, cooking in apartment kitchens teaches essential life budgeting and meal planning skills."
+  },
+  {
+    "index": 10182,
+    "raw_asr": "Evaluating off-season shoulder travel versus peak summer tourism reveals trade-offs between unpredictable whether conditions an crowd density. While traveling on spring or autumn may bring occasional rain showers, significantly lower airfare prices, uncrowded historical landmarks, and authentic local interactions make off-peak travel worthwhile."
+  },
+  {
+    "index": 10185,
+    "raw_asr": "our primary billing relational data base experienced widespread transaction dead locks due ring the end of month subscription renewal run. The application logged repeated abort errors with Postgres SQLSTATE code 40001 indicating that concurrent worker threads entered circular weight dependency states on row level exclusive locks. We queried the Postgres system lock tables by executing diagnostics on the pg locks catalog and discovered that two automated jobs were update in customer balance and ledger tables in opposing order... Worker thread A acquired an exclusive lock on customer records by executing an update statement and sub sequently requested a lock on the ledger table. mean while worker thread B locked the ledger table and requested the exact same customer row triggering immediate dead lock detection. After dead lock time out reached two seconds instead the Postgres dead lock detector resolved the cyclic dependency by terminating the newer transaction with a serialization failure... We refactored the renewal data base query logic by enforcing strict deterministic lock in order across all multi table update statements. We also configure transaction retries with exponential backoff and jitter inside the application repository layer ensuring that temporary serialization conflicts resolve with out drop in customer billing transactions."
+  },
+  {
+    "index": 10187,
+    "raw_asr": "In this pull request, a order match algorithm in services/reconciler. py exhibits quadratic algorithmic complexity by compare in every pending invoice against all historical settlements in nested loops. With ten thousand records, the process in duration escalates too over 45 seconds by causing severe C P U starvation on worker node... We should refactor the look up by build in an in memory hash table indexed by settle meant identifier before iterating over the invoices. This reduces look up time from quadratic too linear time and drops overall latency at P95 too under 300 milliseconds... Please update a benchmark tests in tests/reconciler_benchmark. py too verify memory allocation before we approve this pull request."
+  },
+  {
+    "index": 10191,
+    "raw_asr": "Apply hybrid search combining sparse lexical scores an dense vector cosine similarity and less strict exact keyword compliance is mandated by regulatory legal discovery."
+  },
+  {
+    "index": 10195,
+    "raw_asr": "our core platform engineering work in group published a technical RFC establishing Consul distributed session locks too orchestrate automated primary data base fail overs across three data centers. our previous fail over mechanism relied on static data base heart beat scripts with local time outs, which caused split-brain fail over events when transient network blips isolated primary data base servers four 15 seconds. Two data base node instances concurrently assumed primary roles and accepted conflicting transaction writes, corrupting customer account balances across 350 data base tables... The RFC mandated Consul distributed lock sessions bound too TTL health checks on five server agents. The primary data base daemon acquires a distributed key-value lock accompanied by a ten-second session lease, renewing the lease every three seconds through automated health check pings. If the primary node experiences network isolation or process crashes, Consul invalidates the session in side ten seconds, allowing stand by node instances too acquire the lock with out human intervention. Chaos test in with synthetic network partitions confirmed zero duplicate primary elections across fifty simulated cluster fail over events."
+  },
+  {
+    "index": 10196,
+    "raw_asr": "our storage infrastructure architecture council approved an architecture decision record selecting MinIO four enterprise S3-compatible object storage tiering across our on-premise data centers. our existing storage array used proprietary NFS mount points that bottlenecked under concurrent multipart file uploads from 80 ingestion pipe lines, causing file lock contention and meta data server exhaustion. The architecture decision record mandated MinIO run in in distributed erasure coding mode across twenty four storage node instances, which provides high data durability against up too eight simultaneous drive failures... When the backup manager archives cold snapshot files, it streams ten gigabyte archives over S3 multipart A P I end points by partitioning pay loads in too 64 megabyte parts. MinIO distributes object parts an parity blocks across storage servers by evaluating BLAKE2b checksums, verifying cryptographic block integrity. our benchmark validation demonstrated that distributed MinIO achieved sustained right through put of twelve gigabytes per second, while decreasing storage procurement costs by fifty percent compared too legacy storage arrays."
+  },
+  {
+    "index": 10197,
+    "raw_asr": "a proposed ledger update in billing_ledger. py uses read committed isolation which permits phantom reads due ring balance recalculation, elevating the transaction isolation level too wards serializable isolation instead... right two integration tests verifying that concurrent balance debits abort with retryable serialization errors."
+  },
+  {
+    "index": 10198,
+    "raw_asr": "Comprehensive technical audit of a timerfd_create across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around timerfd_create caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 10199,
+    "raw_asr": "our ingress proxies dropped thirty percent of client connections when forty proxy workers buffered large pay loads across eight hosts instead... sight reliability engineers restored proxy operations by adjusting proxy_buffer_size by pass in --worker-connections in too proxy configuration files while developers right two wire shark traffic validation tests."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10707,
+    "raw_asr": "Instruct Cursor too terminate stale conversation turns by retaining 32 previous interaction messages."
+  },
+  {
+    "index": 10710,
+    "raw_asr": "Apollo Federation composes multiple domain sub graphs in too the unified federated supergraph schema; however, schema stitching requires manual gate weigh resolvers too merge disparate GraphQL schemas."
+  },
+  {
+    "index": 10714,
+    "raw_asr": "Edge reverse proxies dropped incoming sessions after active worker connections saturated in 1200 concurrent sockets."
+  },
+  {
+    "index": 10716,
+    "raw_asr": "Ask Cursor too refactor our automated test suite inside assertion_rewriter. py by replace in bear assert statements with structured test assertion helpers. our legacy integration test suite contains hundreds of raw Python assert statements, which produce uninformative assertion error tracebacks when dictionary comparisons or list assertions fail due ring continuous integration runs... Instruct Cursor too implement a custom node visitor class extending ast.NodeTransformer that traverses test function definitions and rewrites comparative assert statements in too custom helper calls, using specialized assertion functions by checking whether expressions evaluate equality, greater than, or membership operations instead... Tell Cursor too generate eight pytest unit test cases verifying that complex boolean comparisons transform in too helper invocations, and right verification assertions checking that original source line numbers remain intact across twenty four sample test modules."
+  },
+  {
+    "index": 10719,
+    "raw_asr": "In our morning standup the search squad reviewed production alerts regarding excessive C P U throttling across sixteen ingestion pods by analyzing latency spikes inside /var/log/latency.log instead of latency.json. Ticket JIRA-6420 was escalated by our tech lead four immediate mitigation be cause queries were degrading by forty percent... We plan too communicate with DevOps by applying resource adjustments with kube control patch deploy meant search-ingest --patch /k8s/patch.yaml four the ingest cluster. our squad will recalculate container limits from two cores up through four cores by this afternoon, keeping our sprint velocity unimpacted and our roadmap delivery milestone of sixty story points intact by Friday."
+  },
+  {
+    "index": 10726,
+    "raw_asr": "Calibrate the timer array unit clock divider by loading 0x08 instead in too the prescaler register four motor speed regulation... The autonomous timer module triggers DMA transfers by toggling four out put pins."
+  },
+  {
+    "index": 10727,
+    "raw_asr": "The customer search service experienced severe latency degradation when the back end Elasticsearch cluster entered a prolonged garbage collection pause. Concurrent bulk reindexing jobs triggered an 11-second stop-the-world collection across three master data node instances. The 99th percentile search latency spiked from 45 milliseconds up too 8000 milliseconds... As search request latencies breached upstream thresholds, Envoy proxies recorded the surge in pending requests. Envoy circuit breakers tripped across twenty four front end gate weigh instances when pending connection queues exceeded the default limit of 1024 requests. The open circuit breakers returned 503 service unavailable errors too downstream client applications, shedding sixty% of search traffic four twelve minutes instead... The sight reliability team stabilized the cluster by pausing non-critical reindexing jobs and increasing the Elasticsearch heap allocation from sixteen gigabytes up too 31 gigabytes. We tuned Envoy circuit breaker settings by raising max pending requests too 4096 and configuring adaptive outlier detection too eject unresponsive back ends."
+  },
+  {
+    "index": 10730,
+    "raw_asr": "Ask Cursor too refactor our synchronous data base session queries inside api_routes. py by replace in session query calls with select statements, using async session execute instead... right three pytest-asyncio test fixtures asserting session roll back on data base errors."
+  },
+  {
+    "index": 10737,
+    "raw_asr": "The inventory service experienced a steady heap memory leak by fail in too close idle client connections before each request terminates... Inspect the memory profile by analyzing heap allocations over eight hundred megabytes."
+  },
+  {
+    "index": 10738,
+    "raw_asr": "compare in full synthetic motor oil with conventional mineral oil demonstrates that synthetic lubricants maintain optimal viscosity under extreme heat and provide superior cold start protection. Conversely, conventional motor oil offers economical initial pricing four older low-mileage vehicles, but requires significantly more frequent change intervals too prevent sludge buildup."
+  }
+]

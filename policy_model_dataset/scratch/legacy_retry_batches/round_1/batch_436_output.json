@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10070,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of systemd-analyze blame four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize systemd-analyze blame with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 10071,
+    "raw_asr": "When mobile push notifications fail too deliver too client devices, examine APNs or Firebase Cloud Messaging device registration tokens. If tokens are stale or expired, re-register the client device on startup and update the push notification back end data base with a fresh registration token."
+  },
+  {
+    "index": 10073,
+    "raw_asr": "Initialize Postgres stream in replication buffers by tuning socket_buffer on replica node hosts instead."
+  },
+  {
+    "index": 10080,
+    "raw_asr": "due ring nightly batch process in, the primary Postgres data base experienced repeated dead lock aborts that exhausted the back end connection pool. We inspected the Postgres lock telemetry using the pg_stat_activity catalog and identified two back ground jobs attempting too lock customer account records in opposite sequence. Job Alpha locked a account balance row first while Job Beta locked the transaction ledger row first, creating a cyclic dependency graph... The data base dead lock detector automatically aborted the lower priority transaction after 500 milliseconds, but the application connection pool saturated be cause failed queries repeatedly retried with out backoff... We resolved the issue by modifying the batch query transaction logic too lock rows in ascending order of customer identifier and terminate idle in transaction sessions older than sixty seconds. After tuning the connection pool max size too 80 connections and enabling exponential retry jitter, data base dead locks ceased completely."
+  },
+  {
+    "index": 10082,
+    "raw_asr": "At 0200 the distributed data base cluster experienced an originating flaw when an asymmetric network partition isolated rack one and rack two. Inter-node gossip communication degraded by drop in sixty percent of synchronization packets between forty member nodes. The cluster coordinator failed too achieve quorum four thirty minutes be cause hinted handoffs saturated local disk storage across eight storage node instances... The primary trigger was an unhandled switch buffer overflow on the top of rack router which dropped heart beat messages with out terminating established T C P sockets. Application workers encountered widespread right time outs when queries attempted too satisfy quorum consistency across twelve replicas... Engineers mitigated the incident by redirecting client queries too wards rack three and restarting the gossip daemon on sixteen affected node servers."
+  },
+  {
+    "index": 10084,
+    "raw_asr": "When mobile push notifications fail too deliver too client devices, examine APNs or Firebase Cloud Messaging device registration tokens. If tokens are stale or expired, re-register the client device on startup and update the push notification back end data base with a fresh registration token."
+  },
+  {
+    "index": 10085,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving systemd-cgls in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in systemd-cgls inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four systemd-cgls, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 10089,
+    "raw_asr": "in too candidate debrief, we evaluated the candidate on designing a global video stream in platform serve in millions of concurrent viewers. The candidate structured the ingestion pipe line effectively by accepting raw video uploads and distributing transcoding work loads across 64 worker instances. Candidate generated multi-bitrate representations four HLS stream in across five resolution profiles, noting that the candidate initially neglected segment playlist cache in due ring live stream events instead... The candidate detailed edge CDN distribution by utilizing consistent hashing across edge proxy nodes too maximize cache hit ratios four video chunks. Explain how the candidate implemented request coalescing by collapsing duplicate cache miss requests in too a single origin fetch across 500 edge points of presence... Finally, the candidate addressed storage hierarchy by retaining popular video segments on edge S S D storage, while evicting cold content too distributed object storage after thirty days. Candidate analyzed egress band width costs and proposed peer-assisted chunk delivery four viral events. Overall, the candidate displayed outstanding depth and clarity, justifying a hire decision four the principal architect roll."
+  },
+  {
+    "index": 10094,
+    "raw_asr": "be cause inventory counts revealed stockouts in popular winter jackets due ring December shopping, we enabled automated supplier reordering; consequently, retail revenue increased 11 percent."
+  },
+  {
+    "index": 10098,
+    "raw_asr": "In our morning standup our A P I platform squad reviewed upstream request time outs across fourteen gate weigh node instances. a primary trigger involved downstream socket starvation when incoming traffic spikes collided with Postgres query locks. Developers initially investigated gate weigh ticket gate weigh-448 instead by measure in response distribution curves... Platform engineers will configure edge proxy routes by pass in --retry-count and --connection-time out inside /etc/gate weigh.conf... Quality assurance engineers will arbitrate client retry limits across test in environ meants. our team will initialize isolated route in caches by purge in expired gate weigh entries four the sprint cycle. Sprint developers right two RPC latency monitors evaluating route performance."
+  }
+]

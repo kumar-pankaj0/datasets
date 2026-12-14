@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5612,
+    "raw_asr": "Configure outlier detection in a DestinationRule to eject hosts after 3 can sec you tive 5xx errors."
+  },
+  {
+    "index": 5613,
+    "raw_asr": "A exam sked jewel is English on Monday at 9 in Room 12, and Math on Whens day at 10:30 into gym. You need till bring a pencil, plus a calculator four Math solely."
+  },
+  {
+    "index": 5614,
+    "raw_asr": "Due ring a annual can ply ants penetration test, security analysts discovered an over-privileged IAM role assigned till a public-facing my crow service, allowing unauthorized access to customer backup buckets. The security engineering teem immediately replaced the wildcard policy by an explicit least-privilege IAM policy scoping access strictly too the service-specific bucket prefix plus eliminating exposure a cross assets."
+  },
+  {
+    "index": 5615,
+    "raw_asr": "Configure Postgres can neck shun timeouts buy updating database_config inside /db/client.go."
+  },
+  {
+    "index": 5616,
+    "raw_asr": "Our pay meant in fry structure team evaluated database sharding key strategies for our global ledger cluster. Partitioning solely buy merchant identifier created severe right hotspots be cause hour four largest enterprise merchants accounted four fifty% have total payment volume upon Shard zero.. Wee analyzed range-based sharding by transaction timestamp, but directed each incoming settlement writes till a single active partition, creating disk input-output saturation. Migrating to a composite sharding key combining merchant UUID by payment settlement month distributes records uniformly a cross 64 day to base shards by hashing a compound identifier.. Benchmark results confirmed peak shard CPU you till eye zation dropped come 80% to 25% due ring month-end billing reconciliation."
+  },
+  {
+    "index": 5617,
+    "raw_asr": "Our sprint veil loss city dropped come 45 story points down till thirty story points due ring a final sprint by losing two engine nears to on-call rotations.. We should allocate 20 story points for backend feature tasks and adjust sprint scope in Jira."
+  },
+  {
+    "index": 5618,
+    "raw_asr": "Up date a monthly budget from $50,000 to $65,000. Set to alerts: one at 80% actual spend plus one at one hundred% forecasted spend. Send both too the FinOps channel."
+  },
+  {
+    "index": 5619,
+    "raw_asr": "Store true into AtomicBool using Ordering::Release to signal work her threads."
+  },
+  {
+    "index": 5620,
+    "raw_asr": "Set CONCURRENT_REQUESTS_PER_DOMAIN = four in Scrapy configure ration file \"settings dot pie\"."
+  },
+  {
+    "index": 5621,
+    "raw_asr": "At pull request 488, looking at a distributed lock manager implementation, the current lease renewal goroutine sleeps four thirty seconds with ought checking if the heartbeat failed oar if the lease expired. If net work late in see spikes past the ten second thyme out, the lock releases silently into Redis cluster while the work her continues processing assuming it yet holds exclusive ownership.. Wee should refactor this loop till acquire an atomic lease with a five second TTL plus spin up a background ticker that checks the cancellation channel upon every tick. As well create sure you terminate the renewal routine immediately if the Redis client returns a can neck shun closed error."
+  }
+]

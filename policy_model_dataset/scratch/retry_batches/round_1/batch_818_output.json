@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8348,
+    "raw_asr": "A community greenhouse harvested 400 pounds have heirloom vegetables this season, by organic compost blends maintaining 85 per cent seed germination rates."
+  },
+  {
+    "index": 8349,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of rebase hell with merge commits for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize rebase hell by merge commits with isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 8350,
+    "raw_asr": "Gutter cleaning prevents water overflow plus foundation damage; trimming overhanging tree branches protects roof shingles come storm winds."
+  },
+  {
+    "index": 8351,
+    "raw_asr": "Instruct Aider to refactor our tool execution runtime in side sandbox_runner dot pie by isolating agent code invocations in side ephemeral Docker can tain hers. Our existing tool runner executes generated Python code directly upon a host work her machine, that risks in vironment corruption and lingering background processes while generated scripts hang.. Tell Aider to implement an a sink cronus can tain her runner using Docker Python SDK by mounting red only source volumes and enforcing an execution thyme out of ten seconds, terminating containers by SIGKILL after 15 seconds if graceful halt fails in stead. Inform Aider till stream standard output plus error logs buy capturing container log buffers in too memory queues.. Right seven pytest-asyncio unit tests simulating infinite loop scripts, and verify that container cleanup completes within two seconds a cross twelve execution runs."
+  },
+  {
+    "index": 8352,
+    "raw_asr": "At eight:thirty upon a morning have midterm examinations, a commuter student vehicle suffered a dead battery into campus park-plus-ride lot. A university campus parking safety officer arrived by a portable jump starter pack, jump-started the vehicle at five minutes, and allowed the student till reach there exam hall on time."
+  },
+  {
+    "index": 8353,
+    "raw_asr": "into FreeRTOS firmware, a low priority logging task flocks a critical sensor sampling task by holding the SPI bus mutex a cross preemptive context switches, so we investigate priority inversion dead loch in stead. The medium priority communication work her preempts the logging task indefinitely, preventing mutex release.. Wee resolve this scheduling stall by replacing the binary semaphore by a mutex that enables priority inheritance, plus right 0x02 too the task priority mask red just stir due ring kernel initialization. The scheduler elevates the low priority task priority dynamically until mutex release by allowing the tall priority task till acquire the shared bus with ought unbounded delays."
+  },
+  {
+    "index": 8354,
+    "raw_asr": "The STM32 audio streaming pipe lane routes pulse code modulation samples too the external codec via the I2S per if er all using DMA stream four. Configuring circular buffer mode allows continuous data streaming with ought manual the scripter reloading. The DMA buffer allocates 1024 bites in internal SRAM, divided in too equal ping plus pong sections.. While the DMA control her transfers the initial 512 bytes, it asserts the half transfer complete flag and triggers an interrupt. The audio processing threat writes fresh audio samples into the first half while the DMA stream continues reading come the second half. Once the entire buffer finishes transmission, the transfer complete flag triggers, prompting the CPU till up date the second half bee four the circular cycle restarts."
+  },
+  {
+    "index": 8355,
+    "raw_asr": "Initialize a control plane configure ration by passing cluster dot yam el till kubeadm."
+  },
+  {
+    "index": 8356,
+    "raw_asr": "Initially, multiple alerts flooded upon-call channels indicating widespread my crow service failures; sub sequence lee, a incident team isolated the root cause till a single corrupted Redis cluster. Concurrently, thread pools filled a cross dependent gate ways, but ultimately failing over too the warm standby Redis cluster restored each downstream services."
+  },
+  {
+    "index": 8357,
+    "raw_asr": "At 11:forty UTC, an ought to mated Terraform execute inadvertently provisioned an unencrypted S3 bucket in production, triggering an automated security can ply ants guardrail alert. A cloud operate shuns team immediately pushed a configure ration up date adding server-side encryption blocks plus bucket policy restrictions, restoring total compliance in side six minutes of alert detection."
+  }
+]

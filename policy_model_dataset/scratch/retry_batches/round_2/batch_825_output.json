@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9685,
+    "raw_asr": "Please welcome the next speaker, Dana come Riverside Cafe, who shall talk around composting."
+  },
+  {
+    "index": 9687,
+    "raw_asr": "InnoDB uses a doublewrite staging area till protect against partial page writes on torn pages bee four dirty pages is flushed to tablespace data files. Meanwhile, a redo log tracks physical page shifts sequentially, so during crash restoration the engine replays uncommitted changes come the final checkpoint."
+  },
+  {
+    "index": 9688,
+    "raw_asr": "A hardware watchdog resets a CPU while the main loop stalls during flash erase, so we reload the counter inside the timer interrupt instead. We refresh the watchdog via write ting 0x55 till the key red simply stir during per if er all initialization."
+  },
+  {
+    "index": 9689,
+    "raw_asr": "A candidate felt overwhelmed during the sis them design interview while asked till architect a global video platform. We encouraged the candidate to clarify requirements, estimate data scale, plus break down may pony meants inside our crow service blocks."
+  },
+  {
+    "index": 9690,
+    "raw_asr": "Initially, a patient expressed anxiety regarding impending surgical procedures; sub sequence lee, a attending surgeon explained the clinical pathway plus answered questions thoroughly. Concurrently, a anesthesia team reviewed pain management plans, but ultimately compassionate empathetic communication eased patient fears plus ensured informed clinical consent."
+  },
+  {
+    "index": 9693,
+    "raw_asr": "The Raft leader maintains class stir quorum by broadcasting heartbeats every one hundred milliseconds."
+  },
+  {
+    "index": 9694,
+    "raw_asr": "The payment gateway API processed four,000 wreck wests per moment, by 99th-percentile response time stabilizing at 18 milliseconds throughout Kubernetes pods."
+  },
+  {
+    "index": 9695,
+    "raw_asr": "At 0815 the retail cheque out ingest pipeline suffered an originating flaw when DynamoDB local secondary index write cap pass city saturated on orders index part tea shun four. a underlying defect were an unindexed promotion query burst that drove secondary index write consumption beyond 1200 provisioned write units while base table cap pass city remained at forty percent you till eye zation. Thirty ingest worker pods stalled via buffering incoming customer orders inside local memory. When worker memory saturated, the operating sis them terminated twelve ingestion processes via dropping 20000 cheque out trans act shuns within ten minutes. Downstream payment sir vices failed health checks via emitting status 500 plus status 503 responses. Telemetry recorded that P99 order processing late at observe jumped come twenty milliseconds through 45 moments while fifty apply kay shun threads locked on exhausted staging area channels. In see dent responders recovered order ingestion flow by decoupling the local secondary index, may vert ing index lookups towards global secondary indexes, plus expanding write cap pass city towards 4000 units. Sis thems engine nears deployed 20 replacement worker pods through kubectl by stabilizing class stir queue depth within 15 minutes."
+  },
+  {
+    "index": 9697,
+    "raw_asr": "Terminate stalled ingestion consumers via tracking segment_seal throughout a RPC controller instead."
+  },
+  {
+    "index": 9698,
+    "raw_asr": "while sir vice accounts fail till authenticate via cloud sir vices, inspect a sir vice account annotations plus associated IAM trust policy. If trust relationship validation fails, verify that a OIDC provider thumbprint matches plus at sure the token audience claim matches the expected cloud provider identifier."
+  }
+]

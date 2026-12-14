@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10737,
+    "raw_asr": "The inventory service experienced a steady heap memory leak by failing to close idle client can neck shuns bee four every wreck west terminates. Inspect a memory profile via analyzing heap allocations throughout 800 megabytes."
+  },
+  {
+    "index": 10738,
+    "raw_asr": "Comparing full synthetic motor oil by conventional mineral oil proves that synthetic lubricants sustain optimal viscosity below extreme heat plus provide superior cold begin protection. Conversely, conventional motor oil provides economical starting pricing towards older low-mileage vehicles, but requires significantly extra frequent shift intervals till avert sludge buildup."
+  },
+  {
+    "index": 10739,
+    "raw_asr": "Estimate the auth service refactoring ticket at 5 story points by ee val you eight ing database schema shifts."
+  },
+  {
+    "index": 10740,
+    "raw_asr": "Comprehensive technical audit of scipy throughout our daily standup updates sir vices. across the past quarter, several my crow services reported intermittent deadlock can dish shuns when handling batch imports below tall concurrency. Deep profiling employing per towards mants analysis tools demonstrated that competing thread locks around scipy caused excessive setting switching plus cpu starvation. We refactored a critical path to utilize none block king data structures plus explicit lock ordering, effectively eliminating thread starvation. fetch verification throughout sixty worker in stan sees confirmed that batch processing finalized thirty percent quicker by zero thread dead lochs. Each corresponding integration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 10742,
+    "raw_asr": "A internal employee pulse survey recorded 88 percent favorable ratings towards leadership transparency following a introduction of biweekly executive open-forum question says shuns."
+  },
+  {
+    "index": 10743,
+    "raw_asr": "During a tall true place network stress test, a Rust sir vice experienced memory leaks because cyclic references among nodes wrapped in Arc plus Mutex prevented automatic memory deallocation. We resolved the memory leak by can vert ing the back references to Weak pointers, permitting the refer rents count to reach zero plus guaranteeing that child nodes are dropped cleanly when the parent can tain her goes out of scope."
+  },
+  {
+    "index": 10744,
+    "raw_asr": "Orchestrate dynamic few-shot selection inside exemplar_selector dot pie via assembling at-setting examples based on semantic similarity. a current static few-shot prompt consumes 15000 tokens plus degrades model reasoning while examples do rarely match user queries, selecting three relevant input-output pairs via querying the embedding preserve instead. Instruct a prompt assembler till prepend selected demonstrations above user at struct shuns via formatting input plus output pairs inside structured markdown blocks. Inform a vector index till filter examples via enforcing a similarity threshold of zero.78, capping total exemplar tokens at 2048 tokens instead. Write five pytest unit tests validating dynamic prompt assembly throughout forty test questions, plus measure output reasoning accuracy gains."
+  },
+  {
+    "index": 10745,
+    "raw_asr": "The network security team triaged back it loss surges inside /proc/sys via analyzing network packet dumps during sudden flow spikes. Previously in grease gateways dropped thirty percent of incoming TCP can neck shuns instead throughout 4 perimeter hosts. Engine nears used Wireshark to identify broken TCP window scaling configuration by boosting socket staging area allocations towards sixteen megabytes while developers write 2 can neck shun verification scripts."
+  },
+  {
+    "index": 10746,
+    "raw_asr": "During a international payment gateway rollout, trans act shuns updating user account balances experienced severe retry aborts because concurrent trans act shuns targeted a same range leaseholder. via replacing sequential account keys by multi-column composite keys containing tenant UUID plus user ID, we distributed index ranges throughout each class stir nodes and eliminated trans act shun retry storms."
+  },
+  {
+    "index": 10748,
+    "raw_asr": "the infrastructure rely ability team may duck did an architectural review of serde_yaml towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought each neck, architect your all RFC 142 proposes migrating our event handling to utilize serde_yaml via isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. a team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  }
+]

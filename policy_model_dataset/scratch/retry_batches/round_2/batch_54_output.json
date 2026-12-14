@@ -1,0 +1,42 @@
+[
+  {
+    "index": 632,
+    "raw_asr": "at this pull wreck west, we refactor how a sir vice initializes ECDSA secp256r1 during daily standup updates. Previously, unhandled may neck shun thyme outs might leave lingering background sockets open throughout worker restarts. This update introduces explicit setting cancellations, handles retry backoffs cleanly, plus adds integration coverage towards edge cases during network drops."
+  },
+  {
+    "index": 633,
+    "raw_asr": "Configure sis them prompt compilation passes inside prompt_compiler dot pie by validating dynamic very a bulls throughout sixteen template ski mas, employing 24 bootstrap prompts instead by enforcing strict ski ma constraints. Prune dangling refer rents tags by analyzing template tokens throughout asyncio test routines. Write three unit tests verifying prompt syntax validation."
+  },
+  {
+    "index": 634,
+    "raw_asr": "a morning standup highlighted ongoing blockers related till ECHRNG inside merged payment gateway webhook handler pr. The local at vironment configuration diverged come the staging class stir, causing developer builds till fail silently. We documented the correct in vironment highly a bulls, updated the setup guide, plus shared the fix throughout the engineering track."
+  },
+  {
+    "index": 635,
+    "raw_asr": "a upstream gateway architecture RFC introduces adaptive circuit breakers by isolating slow downstream depend at sees. Failing remote sir vice calls triggered thread exhaustion throughout sixty gateway instances during day till base degradation. Setting fault rate thresholds at twenty percent by 25 pending wreck wests instead protects upstream sir vices by returning immediate cached fallback responses."
+  },
+  {
+    "index": 636,
+    "raw_asr": "The dis trib you ted agent platform team redesigned task planning workflows via transitioning from single-step reasoning loops to hierarchical plan-plus-solve task graphs. Previously our monolithic coding agent attempted to execute entire full-stack feature wreck wests within a single prompt setting, that resulted in abandoned file shifts plus loop termination fail yours throughout 22 intricate refactoring tickets. Our runtime architects developed an agent orchestrator inside plan_orchestrator dot pie, which takes tall-level user standards and generates an immutable directed acyclic exit cue shun plan with discrete depend in see stages. When every exit cue shun stage begins, a orchestrator spawns an ephemeral worker agent by provisioning a narrow sis them prompt containing only relevant tool definitions, isolating execution memory by persisting subtask state inside a local SQLite state day to base instead. Request Aider to benchmark plan-plus-solve exit cue shun throughout 15 full-stack bug reproduction tasks, and write six pytest unit tests confirming that sub-agent fail your events halt downstream execution stages gracefully."
+  },
+  {
+    "index": 638,
+    "raw_asr": "at the morning standup a billing in fry structure squad escalated a critical resource bought each neck on ticket JIRA-8825 instead of ticket JIRA-8820 via examining late in observe spikes during the monthly billing invoice cycle. Sixteen invoice worker pods suffered severe CPU throttling via exhausting CPU quota limits throughout thirty worker nodes. The engine nears plan till recalculate pod resource bounds via executing kubectl patch deployment billing-worker --patch /k8s/autoscale dot yam el towards our staging class stir. The squad agreed till transmit deployment timing throughout squads via updating our release announcement in /docs/billing.md. We shall terminate orphaned background worker processes via running --max=sixteen inside the task runner configuration. We shall allocate 14 story points by dedicating two senior sight rely ability engine nears towards sprint 18, keeping our team committed sprint veil loss city of forty story points on sked jewel by Fry day."
+  },
+  {
+    "index": 639,
+    "raw_asr": "During an unannounced promotional campaign the Kubernetes our crow services experienced inner mittent DNS resolution thyme outs when communicating by external payment API endpoints. Client microservices logged five moment may neck shun timeout ex sip shuns by encountering breakdown till resolve internal plus external domain names. We checked a CoreDNS metrics dashboard plus identified severe wreck west throttling by CoreDNS pod CPU usage peaking at one hundred percent. We inspected a CoreDNS logs plus identified that the default five search domain entries inside can tain her resolv conf files multiplied DNS query volume by a factor of 5 towards every outbound wreck west. every unqualified wreck west traversed multiple Kubernetes search paths bee four hitting authoritative nameservers causing the upstream resolver can neck shun pool to saturate. following query late at observe reached two moments instead client pods dropped trans act shuns by terminating backend wreck wests. To alleviate a DNS resolution bought each neck we can figure node local DNS cache as a daemonset throughout all worker nodes plus adjusted the pod DNS policy by setting ndots to two. We as well route external domain lookups directly to upstream DNS sir furs by bypassing unnecessary Kubernetes class stir domain searches. Following these DNS configuration updates average query late in see dropped to 2 milliseconds and DNS thyme out alerts purged completely."
+  },
+  {
+    "index": 640,
+    "raw_asr": "At-least-once message a live tree ensures zero data loss during network part tea shuns; however, exactly-once processing semantics avert duplicate state updates in downstream relational day till bases."
+  },
+  {
+    "index": 641,
+    "raw_asr": "Comparing single-agent architectures by multi-agent collaboration graphs proves that single agents provide lower inference token late in see plus simpler prompt engineering. Conversely, multi-agent sis thems part tea shun intricate cognitive burdens throughout specialized agent roles, permitting dedicated verification critic agents to catch hallucinations and enhance task success rates."
+  },
+  {
+    "index": 642,
+    "raw_asr": "During morning standup a squad triaged the Postgres migration blocker on ticket JIRA-3108 instead via reviewing the locked index creation. The DBA team agreed till transmit the recent migration plan via passing --skip-lock towards the billing index ski ma update."
+  }
+]

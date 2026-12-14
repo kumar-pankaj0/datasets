@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9777,
+    "raw_asr": "Never store unencrypted user authentication tokens or the P I keys in SharedPreferences, or attackers will extract credentials for rooted devices."
+  },
+  {
+    "index": 9781,
+    "raw_asr": "At twelve:thirty UTC, an erroneous CDN cache invalidation rule flushed all static front end assets, causing origin web servers too overload with asset requests. The web reliability team immediately purged invalid cache headers, restored long-lived Cache-Control headers, and re-primed edge CDN caches in side five minutes of alert notification."
+  },
+  {
+    "index": 9782,
+    "raw_asr": "Calibrate BPF connection track in table limits inside cilium_config.yaml by adjusting hash table entries across 32 worker node hosts instead... Reload CNI daemon configurations with kube control by pass in --dry-run while monitor in packet route drops across eight C P U cores."
+  },
+  {
+    "index": 9783,
+    "raw_asr": "Traits define shared interface behavior through static dispatch an monomorphization; dynamic trait objects allow run time polymorphism using virtual dispatch tables."
+  },
+  {
+    "index": 9790,
+    "raw_asr": "compare in linear periodization with daily undulating periodization demonstrates that linear models provide predictable gradual progression suitable four novice lifters. Conversely, undulating periodization varies intensity and volume daily in side the same training week, preventing neuromuscular accommodation and optimizing strength gains four advanced competitive athletes."
+  },
+  {
+    "index": 9792,
+    "raw_asr": "Initially, smart-contract gas-consumption due ring batch mint in was prohibitively expensive; sub sequently, refactoring storage slots too pack variables in too 32-byte words minimized costly SSTORE operations. Concurrently, optimizing loop calldata lowered execution costs, but ultimately adopting ERC-721A batch mint in reduced per-mint gas fees by 70 percent across the collection."
+  },
+  {
+    "index": 9793,
+    "raw_asr": "Deduplicate system-prompt instruction lines inside prompt_compressor. py by pruning repetitive roll formatting across sixteen template sections, evaluating 26 prompt directives instead by discarding redundant conversational guidelines... Compress system-prompt token usage by cache in precomputed token representations across host C P U memory buffers. right four unit tests confirming compression ratio accuracy."
+  },
+  {
+    "index": 9796,
+    "raw_asr": "Marker signals identify a exact instant of correct canine behavior; delayed reinforcement delivers food rewards in side two seconds of marker delivery."
+  },
+  {
+    "index": 9797,
+    "raw_asr": "The architecture RFC evaluated replace in our poll in-based transactional outbox pattern with Debezium change data capture four publishing order events too Kafka. in too legacy design, twenty four worker instances polled an outbox table every 500 milliseconds. Under peak load of 15000 transactions per second, outbox table contention generated 80% C P U utilization on the primary Postgres data base and introduced 900 milliseconds of end too end event latency... By adopting Debezium with Postgres pgoutput logical decoding, the C D C connector reads change events directly from the right-ahead log with out querying data base tables. This eliminated poll in read amplification and dropped event propagation latency down too forty milliseconds across 32 Kafka topic partitions... However, the C D C architecture introduced new operational trade-offs around right-ahead log disk retention. If the Kafka connector stalls, inactive replication slots block Postgres from recycling WAL segments, which can consume 120 gigabytes of disk storage in side three hours. We mitigated this by configuring slot max size limits and alert thresholds in replication lag."
+  },
+  {
+    "index": 9800,
+    "raw_asr": "Agent orchestrators enforce Pydantic schema validation by rejecting malformed jay son function arguments due ring stream in execution."
+  }
+]

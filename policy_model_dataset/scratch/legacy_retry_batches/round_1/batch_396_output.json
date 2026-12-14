@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9122,
+    "raw_asr": "our CI test pipe line execution times have doubled over the last month by increasing from 15 minutes too 45 minutes per pull request build. The primary cause is excessive test retries where flaky Selenium end too end tests automatically re-run three times up on initial failure. Out of 80 test runs yesterday, fifty runs required at least one retry by masking genuine regression defects and consuming eight runner instances in Kubernetes instead... our team decided too limit automated retries too a single rerun and quarantine any test that fails more than twice in twenty four hours. our DevOps engineer will right a monitor in script too track flaky test rates in GitHub and post alerts in too our Slack sync channel."
+  },
+  {
+    "index": 9124,
+    "raw_asr": "Mark duplicate reads on sample.bam an record metrics using Picard MarkDuplicates."
+  },
+  {
+    "index": 9125,
+    "raw_asr": "due ring field-oriented control tuning of our high-speed brushless motor drive, we observed severe current ripple and torque oscillations under heavy load. We investigated the three-phase current sensing circuitry and discovered that the analog-too-digital converter sampled the low-side shunts due ring the active switch in transitions rather than the middle of the low-side freewheeling vector. This timing error corrupted the measured phase currents, causing the Clarke and Park transform algorithms too compute erroneous direct and quadrature axis current vectors... too fix the sampling window, we configure the master timer by set in center-aligned mode two in too timer control register. right the repetition counter too one so the timer generates a trigger event on every underflow when the bottom switches are conducting. We route the timer trigger out put till the dual ADC injected channels by set in the external trigger selection bits 0x04 in too ADC control register... We also updated the current sampling settling delay too thirty clock cycles in too sampling time register too avoid switch in noise. After synchronizing the ADC conversions, phase current measurements stabilized and the motor delivered smooth torque across the entire speed range with out commutation errors."
+  },
+  {
+    "index": 9126,
+    "raw_asr": "At three:thirty this afternoon, an electrical grounding loop produced a loud 60Hz hum across all active recording studio microphone preamplifiers. The studio audio technician engaged ground-lift switches on direct in put boxes, connected equipment too an isolated balanced power conditioner, and eliminated the hum in side ten minutes."
+  },
+  {
+    "index": 9128,
+    "raw_asr": "Prompt Copilot too validate our structured extraction schema inside schema_validator. py by enforcing strict field types by Pydantic, rejecting extra fields by raising validation errors instead... right three pytest fixtures asserting jay son decoding failures."
+  },
+  {
+    "index": 9129,
+    "raw_asr": "Check Falco run time alerts in too systemd journal using journalctl -u falco -f."
+  },
+  {
+    "index": 9130,
+    "raw_asr": "due ring the high through put network stress test, the Linux kernel experienced heavy softirq overhead on C P U zero be cause incoming network interrupts were concentrated on a single physical core in too server chassis. By enabling Receive Packet Steering (RPS) and configuring SMP affinity masks across network ring buffers, packet process in was distributed evenly across all sixteen cores, eliminating softirq bottle necks and restoring full network through put across sockets."
+  },
+  {
+    "index": 9133,
+    "raw_asr": "Comprehensive technical audit of a cryptsetup luksOpen /dev/sdd1 encrypted_volume across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around cryptsetup luksOpen /dev/sdd1 encrypted_volume caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 9136,
+    "raw_asr": "Terminate runaway aggregation queries by set on max_memory_usage track in C P U load instead."
+  },
+  {
+    "index": 9140,
+    "raw_asr": "In morning standup our security and networking teams reviewed mutual handshake failures across twenty four proxy node instances. The primary defect involved client certificate expiration due ring our service mesh migration roll out. Developers initially scoped security ticket AUTH-786 instead with examining proxy error distributions... sight reliability engineers will configure proxy settings by pass in --cert-path and --handshake-time out inside /app/mesh.yaml... Security specialists will synchronize renewed client credentials by Postgres authentication tables. our squad will terminate deprecated cryptographic handshakes by enforcing modern cipher suites four the sprint release. Sprint developers right two RPC security verifiers track in proxy connection integrity across twelve ingress gate ways."
+  }
+]

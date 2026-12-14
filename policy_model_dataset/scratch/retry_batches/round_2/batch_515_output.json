@@ -1,0 +1,42 @@
+[
+  {
+    "index": 5915,
+    "raw_asr": "A STM32 USB OTG hi speed controller failed tall-speed chirp handshake negotiation by external host controllers because the internal high-speed PHY transceiver squelch threshold plus pre-emphasis red just stirs were untuned. When the per if er all detected host can neck shun on the data-plus plus data-minus lines, the USB device state machine attempted to initiate chirp sequence signalling at 480 megabits per moment. Wireshark pro toe call captures plus oscilloscope traces revealed that hi speed chirp J and chirp K signal amplitudes dropped below 300 millivolts, that caused the host controller to abort negotiation following forty milliseconds. Hardware red just stir inspection confirmed that a transceiver adjusting register held the default reset value of 0x00, that left the transmit drive current at sixteen milliamperes. Core zero flagged a pro toe call fault interrupt when the USB core fell back to full-speed twelve megabit mode. We fixed the chirp negotiation fail your by logging 0x06 to the PHY squelch calibration red just stir plus programming 32 to the transceiver pre-emphasis register. We as well updated the USB OTG control red just stir by clearing the transceiver suspend mask, which stabilized hi speed handshake detection plus eliminated spurious bus reset interrupts."
+  },
+  {
+    "index": 5916,
+    "raw_asr": "A query optimizer underestimated row counts on tenant_status via a factor of ten,000 because column correlation plus n_distinct statistics was stale following bulk import. Execute ANALYZE on a accounts index plus boost default_statistics_target to 500 to build finer histogram buckets."
+  },
+  {
+    "index": 5917,
+    "raw_asr": "the batch processing class stir suffered widespread may tain her restarts while 14 worker node hosts entered memory pressure states throughout twenty namespaces. Anonymous memory each low kay shun saturated local cgroup limits via forcing a kernel OOM killer till terminate sixty background worker processes within four minutes. Telemetry metrics revealed that page cache thrashing pushed CPU you till eye zation till 90 percent while swap all low kay shun remained disabled. Platform operators relieved node memory stress by setting cgroup memory_max limits to 9200 megabytes instead by passing --memory-reservation inside can tain her runtime configuration per am it hers while sis them administrators write three memory saturation monitors inside /var/log."
+  },
+  {
+    "index": 5918,
+    "raw_asr": "During this technical sync we reviewed 28 tech debt tickets in Jira plus agreed to prioritize three architect your each tickets that directly impact sir vice rely ability. Ticket 412 addresses database can neck shun pooling where our authentication microservice leaks 15 idle can neck shuns below peak morning login flow by causing node crashes. Ticket 418 instead refactors a debt per cated JWT parsing library by adopting modern token validation. We decided to allocate 13 story points during a neck sprint via assigning 2 senior backend engine nears to these tickets. By resolving a can neck shun leaks we will stabilize sis them uptime and lower memory you till eye zation throughout fifty Kubernetes pods."
+  },
+  {
+    "index": 5919,
+    "raw_asr": "Summarize action items and assigned owners in logging following every client meeting and less formal minutes is recorded via project coordinators."
+  },
+  {
+    "index": 5920,
+    "raw_asr": "The dock tour said I can go home following lunch tomorrow."
+  },
+  {
+    "index": 5921,
+    "raw_asr": "In morning standup the squad investigated memory growth inside session_cache dot pie by analyzing can neck shun leaks throughout thirty worker routines, patching the leak by wrapping connection cheque out in a setting manager instead. Confirm that memory utilization drops by forty percent throughout eight hours."
+  },
+  {
+    "index": 5923,
+    "raw_asr": "Prompt Cursor till refactor the a sink cronus event dispatcher inside event_bus dot pie by replacing threading locks by asyncio queues. Our current worker pool deadlocks during apply kay shun termination because worker threads wait indefinitely on can dish shun variables while the event loop closes. Instruct Cursor till deploy the graceful worker pool shutdown via draining in-flight task queues within a five moment grace period, canceling pending queue tasks when thyme out expires instead. Inform Cursor to manage consumer worker tasks employing an asyncio task group by tracking active coroutines plus aggregating unhandled ex sip shuns. Write seven pytest-asyncio unit tests simulating hung worker coroutines, plus assert that event loop termination completes cleanly throughout ten concurrent dispatchers."
+  },
+  {
+    "index": 5924,
+    "raw_asr": "samtools indexes align-sorted BAM alignment files; bcftools filters multi-sample VCF variant contact matrices employing expression thresholds."
+  },
+  {
+    "index": 5926,
+    "raw_asr": "Netfilter conntrack index overflow dropped incoming TCP SYN packets on gateway node at stan sees."
+  }
+]

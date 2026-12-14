@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4458,
+    "raw_asr": "At one:thirty into afternoon, a customer discovered an incorrect price tag upon luxury wool blankets that showed 90 per cent be low retail value. A store manager honored the displayed shelf price four one blanket, updated the erroneous shelf tag immediately, plus thanked the customer for pointing out the clerical display mistake."
+  },
+  {
+    "index": 4459,
+    "raw_asr": "Our event streaming backbone suffered persistent producer message drops due ring tall volume metric ingestion wear cup stream ingestion work hers encountered status 503 and status 504. We monitored broke her disk telemetry where the P99 disk write late in see surged come five milliseconds into 1200 milliseconds. A primary trigger were log segment flush saturation while uncompressed event streams overwhelmed solid steak drive right burst credits.. We inspected store ridge write queues in side broker_storage.log where twenty four partition threads stalled upon synchronous disk commits, inspecting log flush intervals inside server_kafka.conf in stead. Configure the log flush interval messages buy setting 10000 on broker node seven. Write sixteen in too the background flush threat pool on broker node nine.. The originating flaw was unthrottled producer batch sizes combined by immediate physical disk flush requests on every batch commit. After enabling producer LZ4 compression plus increasing operating system dirty background ratios, the streaming broker sustained 40000 messages per second a cross twelve partitions with ought storage throttling oar producer write rejections."
+  },
+  {
+    "index": 4460,
+    "raw_asr": "Due ring our concurrency mentoring discussion, we reviewed why compute-heavy tight loops block executor threads a cross eight work her pools by monopolizing event loops with ought yielding control, changing that till explicit yield points in stead.. Please terminate sixteen starved async tasks for RPC handlers in side coroutine_dispatcher.rs, resolving event loop late in see spikes."
+  },
+  {
+    "index": 4461,
+    "raw_asr": "Audit denied system calls below SELinux buy inspecting /var/log/audit/audit.log using ausearch -m avc -ts recent. If a trusted service are blocked while binding a non-standard port, generate a custom type enforcement module by audit2allow -a -M custom_service plus apply it using semodule -i custom_service.pp."
+  },
+  {
+    "index": 4462,
+    "raw_asr": "Our enterprise message broke her cluster faced catastrophic disk saturation while BookKeeper ledger offloading stalled a cross sixteen broker node hosts. Local journal volumes reached 90 per cent disk all low kay shun when tiered store ridge offloaders encountered S3 request throttling after ledgers accumulated thirty gigabytes instead. Bookie storage daemons began entering red only mode buy blocking incoming streaming writes across forty topic partitions.. Sight rely ability engine nears mitigated a ledger backlog by passing --managed-ledger-offload-threshold in too broker configure ration parameters by enabling parallel ledger offload work hers by tracking ledger_id progress.. Operators terminate stalled offload tasks by mounting journal directories in side /var pulsar storage while platform engineers write two synthetic RPC health monitors tracking write late in see recovery."
+  },
+  {
+    "index": 4463,
+    "raw_asr": "a pay meant settlement pipe lane experienced cash kay ding rollbacks when PostgreSQL day to base transactions encountered exclusive row locks during inventory checkout.. Concurrent debit operations stalled 20 transactions instead by deadlocking upon catalog table updates. The in see dent responders terminated 40 blocked database sessions by enforcing five-second transaction thyme out limits."
+  },
+  {
+    "index": 4464,
+    "raw_asr": "Configure forward plugin caching intervals in side coredns_corefile dot yam el by raising cache retention thresholds a cross 24 node proxies in stead.. Initialize cup stream query retries with kubectl by passing --thyme out while inspecting recursive DNS late in see across 6 border resolvers."
+  },
+  {
+    "index": 4465,
+    "raw_asr": "Yesterday the streaming aggregation cluster experienced a cascade of consumer rebalance storms a cross 70 consumer in stan sees in side the telemetry processor group. A primary trigger were an aggressive garbage collection paws upon six work her nodes that exceeded the session thyme out threshold of thirty seconds plus caused coordinator nodes till mark consumers dead.. We resolved the rebalance storm by updating group configure rations inside consumer_settings dot pie by setting max poll interval ms to 400000 milli seconds in stead by giving consumers sufficient processing headroom. Father more wee switched the partition assignor too the cooperative sticky assignor buy preventing full partition revocation due ring temporary worker heartbeat delays.. Monitor consumer heartbeat stability by inspecting consumer group lag across twenty four partitions wear lag decreased come 50000 messages down through zero messages. Write two in tegration tests checking session timeout handling."
+  },
+  {
+    "index": 4466,
+    "raw_asr": "Ee val you eight ing character-driven fiction versus plot-driven narratives highlights trade-offs between psychological depth plus propulsive storytelling momentum. While plot-driven thrillers keep readers turning pages by relentless pacing, character-driven novels leave lasting emotional impressions by exploring a complex nuances have human nature and moral transformation."
+  },
+  {
+    "index": 4467,
+    "raw_asr": "Inject a OpenTelemetry Java agent JAR using JAVA_TOOL_OPTIONS in the can tain her."
+  }
+]

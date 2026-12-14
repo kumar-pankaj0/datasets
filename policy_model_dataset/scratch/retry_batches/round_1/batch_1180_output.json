@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12047,
+    "raw_asr": "My left knee has bin a little sore since I started jogging once more final week. It's never sharp oar anything, simply a dull ache while I go down a stairs, plus it feels better after I sit four a while."
+  },
+  {
+    "index": 12048,
+    "raw_asr": "Mentor a platform engineering teem upon implementing distributed observability using OpenTelemetry SDK instrumentation a cross our Go services. Differentiate between counter metrics for error rates, gauge metrics for active work her threads, plus late in see histograms for endpoint durations. Buy establishing standardized metric naming conventions across each my crow services, our dashboard alerts trigger consistently with ought false alarms.. Configure structured JAY SON logging by injecting trace identifiers, tenant codes, and HTTP route attributes in too every log record. Whenever P99 latency spikes exceed 500 milli seconds on customer cheque out routes, engineers filter logs by trace identifier to correlate downstream day to base queries. By pairing distributed traces with histogram latency metrics, hour team reduces mean time to re solution come 45 minutes down into five minutes."
+  },
+  {
+    "index": 12049,
+    "raw_asr": "I ordered a medium shirt, plus you sent me a small won. May I obtain the right size?"
+  },
+  {
+    "index": 12050,
+    "raw_asr": "Situational interview questions assess hypothetical decision-making below workplace pressure; behavioral questions examine past actual accomplishments plus interpersonal conflicts."
+  },
+  {
+    "index": 12051,
+    "raw_asr": "Our in fry structure reliability team can duck did an architect your all review of EL3HLT for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize EL3HLT by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 12052,
+    "raw_asr": "My brother Sam has bin my best friend for twenty years, plus I am happy two day."
+  },
+  {
+    "index": 12053,
+    "raw_asr": "Right a PyTorch focal loss module by gamma set till four by adjusting tensor exponentials."
+  },
+  {
+    "index": 12054,
+    "raw_asr": "Are their a fine place four pasta near a park that isn't too pricey?"
+  },
+  {
+    "index": 12055,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving ELIBEXEC in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in ELIBEXEC inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for ELIBEXEC, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12056,
+    "raw_asr": "Detailed design proposal for improving ENAVAIL due ring failing third-party sandbox webhook the liver ee.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing ENAVAIL in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, the modular boundary makes it straightforward for engine nears till mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  }
+]

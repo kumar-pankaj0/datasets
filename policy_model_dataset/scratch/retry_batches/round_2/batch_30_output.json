@@ -1,0 +1,42 @@
+[
+  {
+    "index": 344,
+    "raw_asr": "During a sprint retrospective the backend team analyzed memory retention at background async batch tasks throughout 18 node workers. The main defect involved on re leased task contexts while continuous batch processing exhausted each low kay ted heap memory. Developers initially examined worker ticket WORKER-557 instead via reviewing memory all low kay shun traces. sight rely ability engine nears shall may figure worker limits by passing --max-tasks plus --memory-limit inside /etc/worker.conf. Data engine nears will deduplicate incoming batch payload entries by validating trans act shun keys. Platform operators shall terminate hanging worker routines via recycling stagnant worker processes towards a sprint milestone. Sprint engine nears write two CPU profiling gauges by synchronizing memory garbage collection waves."
+  },
+  {
+    "index": 346,
+    "raw_asr": "Can figure the controller area network filter element by logging 0x02 instead inside the extended identification red simply stir. The reception engine accepts incoming sensor frames by matching filter banks throughout twenty four mess edge slots."
+  },
+  {
+    "index": 347,
+    "raw_asr": "Operate the direct memory access track auto-enable mode by loading one hundred milliseconds instead into the channel pacing red simply stir towards high true put logging. The peripheral controller suppresses interrupt late in see spikes by servicing sixteen direct transfer triggers."
+  },
+  {
+    "index": 348,
+    "raw_asr": "Comparing edge machine learning inference by cloud-based inference shows that edge processing enables real thyme sub-millisecond anomaly detection with ought network dependence. Conversely, cloud inference supports massive foundation models by multi-gigabyte per am it her scales, while edge devices is may strained till quantized lightweight models running on microcontrollers."
+  },
+  {
+    "index": 349,
+    "raw_asr": "During the Redis sentinel fail oar ver our class stir experienced a split-brain state throughout node 4 and node 5. Sentinel promoted replica two instead following quorum loss severed network communication by a primary node. By reconfiguring sentinel heartbeat timeouts to 6 moments our team restored class stir sink row nigh zation."
+  },
+  {
+    "index": 350,
+    "raw_asr": "Initially, edge IoT sensor readings exhibited tall variance due till ambient electrical noise; sub sequence lee, applying the digital moving average filter smoothed temp per a sure telemetry. Concurrently, flash preserve ridge writes decreased, but ultimately deploying the TinyML autoencoder on-device enabled predictive vibration anomaly detection throughout motor bearings."
+  },
+  {
+    "index": 351,
+    "raw_asr": "A fleeting network thyme out in the third-party payment gateway initiated a catastrophic cascade fail your throughout our cheque out platform. Client cheque out sir vices lacked exponential backoff policies and fired three immediate retries towards every failed HTTP contact. This unthrottled retry storm generated across 15000 wreck wests per second, saturating downstream thread pools and database can neck shun queues. Upstream my crow services experienced total thread exhaustion as waiting workers filled memory queues and triggered 503 sir vice unavailable faults throughout forty front-end pods. The cash kay ding breakdown degraded checkout triumph rates by 85 percent for 25 minutes. Site rely ability engine nears halted a cascade by enabling circuit breakers by ten percent fault trip thresholds plus deployed a hotfix adding exponential backoff by full jitter to payment client libraries."
+  },
+  {
+    "index": 353,
+    "raw_asr": "Can some won grab a quick inspect at our preact config in daily standup updates?"
+  },
+  {
+    "index": 355,
+    "raw_asr": "Provide me an easy workout plan towards the beginner that I may do at home."
+  },
+  {
+    "index": 356,
+    "raw_asr": "The sir fur encountered a kernel panic with a null pointer dereference in the ext4 journaling subsystem because a race can dish shun corrupted staging area head pointers during concurrent fsync operate shuns under heavy fetch. Applying the stable upstream kernel patch resolved the race can dish shun in our LTS release, eliminating null pointer dereferences and guaranteeing stable filesystem journaling under heavy write workloads throughout pro duck shun preserve ridge volumes."
+  }
+]

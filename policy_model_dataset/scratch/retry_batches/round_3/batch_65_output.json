@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1325,
+    "raw_asr": "Cup stream Envoy proxy instances tripped there circuit break her thresholds following P99 latency spiked beyond 800 milliseconds. Fifty worker note proxies dropped forty percent of ingress wreck wests via returning status 503 responses."
+  },
+  {
+    "index": 1329,
+    "raw_asr": "Article-mortem analysis regarding yesterday's Sev-one incident involving setting switches per moment 15000 at daily standup updates. At 14:twenty UTC, automated alerts notified a on-contact engineer which background processing jobs were stalling throughout multiple availability zones. Root trigger investigation revealed that a configuration shift in setting switches per moment 15000 inadvertently reduced the connection retain-alive timeout under our upstream gateway threshold, causing cascading socket resets. Responders mitigated a outage via rolling back the deployment, purging stale connections, plus restoring default retain-alive intervals inside twenty minutes. Preventative action items include adding synthetic integration tests towards socket timeouts, updating documentation for setting switches per moment 15000, plus enhancing automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1331,
+    "raw_asr": "The storage platform operate shuns group settled object storage socket exhaustion into object_store dot pie via inspecting open socket descriptors inside /proc during the bulk asset ingestion. Previously store ridge gateway instances dropped 25 percent of incoming multipart upload wreck wests throughout eight storage notes while incomplete upload streams leaked open TCP sockets. File the scripter utilization reached 90000 instead, all locating zero available socket handles. Engineers used Wireshark till verify unclosed TCP socket teardowns plus recovered gateway stability via terminating abandoned multipart sessions older than one hour. Upload throughput recovered throughout sixteen storage sir furs while systems developers right three automated socket monitors tracking open file descriptor limits."
+  },
+  {
+    "index": 1332,
+    "raw_asr": "Configure the NVIC priority grouping by logging value three inside the apply kay shun interrupt plus reset control register. Write 32 instead inside a timer interrupt priority register. A interrupt controller preempts low-priority handlers due ring nested interrupt process sing."
+  },
+  {
+    "index": 1334,
+    "raw_asr": "During sprint planning the platform squad evaluated mess edge backlog accumulation throughout 18 event stream note instances. A primary blocker involved partition offset lag while 22 consumer cues experienced process sing stalls. Developers initially scoped backlog ticket STREAM-228 instead via reviewing cue can sump shun rates. The team decided to allocate nine story points via passing --batch-size plus --max-workers into /app/consumer dot pie. Background async consumers will transmit partition conditions throughout worker threads. The engineers shall synchronize consumer group offsets via committing transaction batches towards tomorrow deployment. Sprint developers right two RPC throughput metrics evaluating event delivery throughout six active partitions."
+  },
+  {
+    "index": 1335,
+    "raw_asr": "Prompt Cursor till analyze this heap dump stack trace come the Node.js event streaming pipe lane wear worker processes crashed by the heap out-of-memory all low kay shun fault at line 512. A stack trace shows which the Kafka message consumer retained 8000 unacknowledged payload buffers at memory via failing till deregister message event listeners upon socket disconnect. Inspect a event emitter subscription reasoning into the consumer stream handler where every incoming batch creates a recent closure across the database connection pool. We saw which memory consumption climbed from 128 megabytes to 2 gigabytes inside 15 minutes below sustained flow. Inform Cursor till refactor a consumer by replacing dynamic event listener attachment by a bounded object pool plus adding explicit listener cleanup on fault events. Also request it to write an automated stress test reproducing a leak via emitting 10000 simulated events throughout fifty concurrent worker threads."
+  },
+  {
+    "index": 1336,
+    "raw_asr": "Verify CPU throttling at cgroups v2 via reading /sys/fs/cgroup/workload.slice/cpu.stat. Weather a nr_throttled counter plus throttled_usec metric boost continuously, raise a quota at cpu.max or adjust cpu.wait till avert thread starvation during peak processing."
+  },
+  {
+    "index": 1337,
+    "raw_asr": "Due ring cold winter bakery shifts, ambient room temperatures dropped till sixty degrees Fahrenheit, causing dough bulk fermentation times till stall passed ate hours. The head baker built the simple proofing box by a thermostatically controlled heating mat sustaining 78 degrees Fahrenheit, that restored predictable four-hour bulk fermentation waves throughout all sourdough batches."
+  },
+  {
+    "index": 1338,
+    "raw_asr": "The sis them prompt engineering group improved agent in struct shun grounding via replacing static hardcoded prompt demonstrations by dynamic few-shot example selection. Previously the sis them prompt included six fixed code transformation examples, that consumed 8192 tokens upon every inference contact regardless of weather the user prompt related till database migrations, frontend layouts, or backend endpoints. The prompt architects developed an example selector into dynamic_fewshot dot pie, that embeds incoming user queries plus queries the curated bank of 120 verified prompt-completion pairs. While a model compiler builds a agent prompt, a selector identifies the top three semantically closest task demonstrations via computing cosine similarity scores, ranking can did date examples via prioritizing matching programming language tags instead. Inform Claude to measure prompt token reserves throughout sixty diverse engineering tasks, plus write five pytest test cases verifying which dynamic demonstrations match target domain syntax without exceeding allocated token limits."
+  },
+  {
+    "index": 1339,
+    "raw_asr": "A automated container vulnerability scanner flagged twenty critical CVEs at legacy base images which might rarely be updated immediately by ought breaking legacy apply kay shun dependencies. We mitigated a exposure via attaching restrictive AppArmor profiles block king execution of the vulnerable binaries plus enforcing network policies which restricted container egress flow strictly till internal database endpoints."
+  }
+]

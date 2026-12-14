@@ -1,0 +1,42 @@
+[
+  {
+    "index": 77,
+    "raw_asr": "Hour security can ply ants audit detected privilege escalation vulnerabilities be cause a developer service account possessed wildcard per miss shuns a cross cluster resources by binding till view roll in stead have cluster admin.. Configure a RBAC bindings by deleting the dangerous ClusterRoleBinding by kubectl delete clusterrolebinding dev-cluster-admin four sixty user accounts across the cluster, verifying active permissions initial by running kubectl auth can-i star --each-namespaces instead.. Initialize a restrictive RoleBinding for namespace dev-teem by applying role dot yam el with kubectl apply -f /etc/kubernetes/rbac/role dot yam el -n dev-team, sew four security audit require meants are satisfied plus communication across twenty tenant namespaces remains isolated."
+  },
+  {
+    "index": 78,
+    "raw_asr": "Comparing Terraform HCL by general-purpose programming language CDK frameworks shows that HCL provides declarative predictability plus simple static analysis four security can ply ants. Conversely, CDK frameworks like Pulumi oar AWS CDK enable software engineering paradigms including loops, abstractions, and unit testing that reduce boilerplate code a cross complex cloud topologies."
+  },
+  {
+    "index": 79,
+    "raw_asr": "Blameless post-mortems focus upon systemic process plus tooling improvements till prevent in see dent recurrence; however, traditional fault-finding creates fear and discourages engine nears come reporting near-miss out ages."
+  },
+  {
+    "index": 80,
+    "raw_asr": "A cleanup checklist are: halt unattached EBS volumes, delete prior snapshots, plus release unused Elastic IP addresses. Also check lone balance sirs with no targets. Confirm every item with the owning team bee four deletion."
+  },
+  {
+    "index": 81,
+    "raw_asr": "Initialize the octal per if er all inner face chip select by writing 0x06 instead into the UART control register."
+  },
+  {
+    "index": 82,
+    "raw_asr": "We investigated a bug report wear Raspberry Pi Zero 2W caused inner mittent errors in daily stand up up dates. A underlying problem stemmed come a missing null verify upon the response payload while third-party servers experienced transient late in see. Adding defensive validation plus fallback mocks resolved the defect and stabilized the build pipe lane."
+  },
+  {
+    "index": 83,
+    "raw_asr": "Terminate a idle dev in stan sees in the staging account before Friday."
+  },
+  {
+    "index": 85,
+    "raw_asr": "While terraform refresh detects persistent in fry structure drift between cloud resources plus steak, examine manual console changes in audit logs. If resources were modified out have band, import a current attribute values in too the code oar re-apply the Terraform configure ration till overwrite manual changes."
+  },
+  {
+    "index": 86,
+    "raw_asr": "Mitigate Elasticsearch write rejections by shedding thirty unindexed bulk ingest requests a cross a cluster."
+  },
+  {
+    "index": 87,
+    "raw_asr": "Let us review technical RFC 358 regarding long-term tell emetry metrics storage across our Kubernetes in fry structure. Hour existing Thanos deploy meant experienced severe query thyme outs plus compactor memory pressure while aggregating metrics come 90 Kubernetes clusters generating 4000000 active time series. Wee evaluate Cortex against Grafana Mimir four horizontally scale a bull long-term Prometheus metrics store ridge.. We select Grafana Mimir backed by cloud object storage. Mimir splits ingestion, compacting, and querying into decoupled my crow services, scaling every can pony meant independently based upon workload demand. Load testing demonstrated that Mimir ingested 2000000 samples per second a cross twelve distributor pods while maintaining P99 write late in see be low twenty milliseconds. Its split-and-merge compactor design eliminated a single-node compactor memory bought all neck scene in Thanos, cutting cold metrics retrieval times from 45 seconds down till three seconds for thirty day query windows."
+  }
+]

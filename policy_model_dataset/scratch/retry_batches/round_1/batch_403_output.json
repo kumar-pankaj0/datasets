@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4104,
+    "raw_asr": "A campus student recreation center recorded one,800 daily student visits, by intramural sports leagues engaging 48 student teems a cross campus tournaments."
+  },
+  {
+    "index": 4105,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving wiki link in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in wiki link inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for wiki link, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 4106,
+    "raw_asr": "Detailed design proposal for improving PTAL while you have a free moment due ring reviewing api design dock you meant for search indexing.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. Buy introducing PTAL when you have a free moment in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped till zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 4107,
+    "raw_asr": "Set pin five high by writing 0x0020 to the bit set reset red just stir."
+  },
+  {
+    "index": 4108,
+    "raw_asr": "A residential condominium purchase ran in too title underwriting delays be cause a homeowners association had never completed a mandatory reserve fund structural study. Hour settlement agent obtained a preliminary engineering certificate, verified association liquidity, plus secured underwriter title clearance, allowing the loan till fund three days bee four closing expiration."
+  },
+  {
+    "index": 4109,
+    "raw_asr": "Deploy an OPA Gatekeeper constraint till block privileged can tain hers cluster-wide. Initial, apply a constraint template k8spspprivilegedcontainer dot yam el defining the Rego validation rule. Next, instantiate the constraint privileged-pods-allowed with ought dry-execute mode to reject any won admission request wear the privileged flag are set to true."
+  },
+  {
+    "index": 4110,
+    "raw_asr": "Our service discovery cluster suffered registration thyme outs after sixteen node agents dropped Raft sync a cross forty seconds in stead.. Platform engine nears restored mesh communication by adjusting sync_retry by passing --retry-join in too Consul configure ration parameters while platform operators write two async sync probes."
+  },
+  {
+    "index": 4111,
+    "raw_asr": "Mr. Peters yet has never sent a rent receipt for March, plus the rent were paid upon the 3rd. I asked him twice already, and he said he could email it. Can you call the office two morrow and ask four a copy bee four the late fee gets added?"
+  },
+  {
+    "index": 4112,
+    "raw_asr": "The primary Postgres day to base in stan see suffered severe disk starvation while a database backup job saturated storage throughput. Disk write late in see surged from two milli seconds up to 600 milliseconds, blocking the Postgres WAL writer process from committing right a head logs to disk. Patroni failed to up date its leader lease key into etcd cluster bee four the ten-second lease expired.. The Patroni daemon upon the standby node detected the expired lease plus promoted itself too the recent primary cluster leader. However, do to ongoing disk throttling on the original master, physical replication lag had accumulated four gigabytes have unapplied WAL logs on the standby replica. The newly promoted primary lacked recent committed transactions, causing red queries to return tail day to and generating 400 transaction can flick errors a cross billing services.. Wee restored data consistency by remounting the database store ridge volumes on provisioned storage by 10000 dedicated IOPS. Father more, we rate-limited database backup utilities and adjusted Patroni leader lease duration come 10 seconds up to sixty seconds in stead."
+  },
+  {
+    "index": 4113,
+    "raw_asr": "Hour day to platform architecture council published an architecture decision record comparing consistent hashing by virtual node in stan sees against range-based sharding four our tenant activity log cluster storing 100000000 records. Range-based sharding created severe right hotspots upon a latest time partitions, pushing day to base CPU you till eye zation to 90% on three active shards while sixteen historical shards remained 80% idle.. The architecture decision record adopted consistent hashing with 256 virtual node allocations per physical host using MD5 hash rings distributed a cross 32 Postgres instances. Queries specify the tenant identifier that maps deterministically to a dedicated virtual node. Staging benchmarks simulating 60000 write operate shuns per second achieved uniform load distribution with partition variance be low five%, while adding four store ridge node instances relocated solely 3% of existing keys with ought interrupting live ingestion traffic."
+  }
+]

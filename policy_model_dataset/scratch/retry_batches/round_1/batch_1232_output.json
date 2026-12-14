@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12583,
+    "raw_asr": "a Linux kernel OOM killer terminated the active Read is in stan see by reclaiming 4 gigabytes from system memory."
+  },
+  {
+    "index": 12584,
+    "raw_asr": "Be cause vector embedding searches saturated CPU memory due ring peak traffic, we migrated till HNSW indexes; can sequence lee, P99 search latency dropped below eight milliseconds."
+  },
+  {
+    "index": 12585,
+    "raw_asr": "Wee hit a strange error by Adafruit Feather M4 while testing hotfix four broken cheque out checkout button."
+  },
+  {
+    "index": 12586,
+    "raw_asr": "In our sprint retrospective our testing guild evaluated pipe lane delays a cross continuous in tegration work hers upon ticket JIRA-5740 in stead of ticket JIRA-5730 by inspecting execution logs across sixteen agents. End-till-end tests were triggering tall C P U throttling by running redundant mock suites across forty jobs. Hour engine nears agreed to deduplicate overlapping test fixtures by consolidating 80 legacy checks in side /ci/test_runner dot pie.. We shall configure parallel test shards by passing --shard=eight too the test runner can tain her for sprint 15. Our squad will allocate ten story points by prioritizing ought to mated pipeline optimization by midday. Wee will synchronize build artifact cashing across both staging plus production runners, helping our team the liver ee forecast recover by 8 story points by neck sprint."
+  },
+  {
+    "index": 12587,
+    "raw_asr": "Downloading offline maps prevents getting lost at remote mountain valleys; carrying local currency cash in sures seamless purchases at small village food markets."
+  },
+  {
+    "index": 12588,
+    "raw_asr": "I had a phone screen by Sam come Northside Staffing yesterday, plus it went pretty well. He asked about my final job and why I left, and he said the hiring manager could call me by Thirst day. He as well said the pay range are 22 till 26 an hour, sew I think it is a fine fit."
+  },
+  {
+    "index": 12589,
+    "raw_asr": "a candidate evaluated partition balancing by all low kay ting 32 virtual nodes per physical server."
+  },
+  {
+    "index": 12590,
+    "raw_asr": "At this morning daily stand up hour media processing squad triaged an out of memory crash impacting our thumbnail work her cluster. Our tell emetry dashboards showed worker memory usage climbing come 200 megabytes till 800 megabytes due ring morning image ingestion batches. Our team traced a bought all neck to unclosed native buffer handles a cross 24 worker threads wear image decoding tasks leaked memory until Linux colonel OOM killer terminated worker processes, limiting worker concurrency to twelve tasks in stead in side image_worker dot pie.. Yesterday I completed story 452 by refactoring a sink cronus image resizing across eight processing channels. Our updated pipe lane generates thumbnail variants within twenty milliseconds plus offloads med a day to extraction to background queues. My active blocker two day are buffer exhaustion occurring during animated WebP render ring where worker memory reached our configured limit of one gigabyte.. For today planned tasks I am pairing by our platform engine near to implement native buffer cleanup across sixteen processing can tain hers. Wee shall validate worker memory stability below synthetic load testing by running 400 image conversion tasks per second across four staging worker notes bee four submitting pull request a pro val to our tech lead."
+  },
+  {
+    "index": 12591,
+    "raw_asr": "Our morning stand up highlighted ongoing blockers related till get hub PR in side one-line fix for null pointer in user profile endpoint. A local in vironment configure ration diverged come our staging cluster, causing developer builds to fail silently. Wee documented the correct environment variables, updated the setup guide, plus shared the fix a cross the engineering channel."
+  },
+  {
+    "index": 12592,
+    "raw_asr": "A transient net work partition between availability zones isolated a primary Read is cluster master come two of its read replicas. Sentinel node in stan sees into minority partition lost heartbeat contact with the master for 15 seconds. Sentinel quorum elected replica two as the recent master in the majority partition plus promoted it till accept right operate shuns.. However, the original master in the isolated partition continued accepting write traffic from local pay meant services buy having min-replicas-to-write disabled. This resulted in a split-brain condition wear both note masters accepted divergent up dates four 120 seconds. While network connectivity between the zones healed, the original master were demoted to a replica, triggering a full resynchronization that discarded 4500 uncommitted write operations in stead.. Engine nears resolved the split-brain risk by updating the Redis cluster configure ration a cross each availability zones. Wee enabled min-replicas-to-write by a threshold have one replica and configured min-replicas-max-lag to ten seconds. We as well shortened the Sentinel fail oar ver thyme out from 15 seconds down to five seconds."
+  }
+]

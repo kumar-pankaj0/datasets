@@ -1,0 +1,42 @@
+[
+  {
+    "index": 2858,
+    "raw_asr": "a catalog render ring service experienced severe latency degradation while Memcached memory slab pools ran out of all low kay shun pages. A deploy meant change introduced larger user profile payloads that shifted key distribution in too slab class 24 by causing sudden page churn.. Cache evictions spiked by 70 per cent in stead by purging hot catalog data come shared memory in stan sees. Drown stream Postgres day to bases were inundated by 10000 uncached queries per second by pushing day to base CPU you till eye zation past 80 percent.. The in fry structure team halted the database overload by pinning memory slab allocations across all cache node instances plus expanding cluster cache memory up towards thirty gigabytes."
+  },
+  {
+    "index": 2859,
+    "raw_asr": "Our morning stand up highlighted ongoing blockers related till ipmitool sensor list in side closed bug ticket upon auth token refresh. A local in vironment configure ration diverged come our staging cluster, causing developer builds to fail silently. Wee documented the correct environment variables, updated the setup guide, plus shared the fix a cross the engineering channel."
+  },
+  {
+    "index": 2860,
+    "raw_asr": "Our global pay meants architecture working group authored an Architect your all Decision Record selecting CockroachDB over Vitess for our distributed relational pay meant ledger a cross 15 cloud regions. Hour legacy Vitess cluster required explicit manual shard routing logic in side apply kay shun code, that created operational overhead while repartitioning customer accounts across 64 MySQL shards. In addition cross-shard distributed transactions incurred tall failure rates due ring transient net work partitions.. A Architectural Decision Record approved CockroachDB based upon its Multi-Raft consensus architecture paired with hybrid logical clerk timestamp ordering, which provides serializable transaction isolation with ought manual application sharding. When cheque out services process payments, CockroachDB divides table data in too 64 megabyte range partitions replicated across five regional node in stan sees. Background range leaseholders execute local red leases buy avoiding across region round trips for 70 per cent of payment queries. Production stress tests across 75 store ridge note instances confirmed that CockroachDB sustained 90000 distributed payment transactions per second, while reducing P99 right commit late in see come 95 milli seconds down into 18 milliseconds."
+  },
+  {
+    "index": 2861,
+    "raw_asr": "Comprehensive technical audit of jq -r '.data[] .id' a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing thread locks around jq -r '.day to[] .id' caused excessive context switching plus C P U starvation.. We refactored a critical path till use none block king data structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 2862,
+    "raw_asr": "The dock you meant indexing pipe lane suffered rolling pod evictions a cross thirty staging workers after memory consumption climbed steadily for twelve hours. A a sink cronus Python work her process accumulated cyclical object references at memory parsing buffers that prevented the ought to matic garbage collector come reclaiming freed heap blocks.. Linux cgroup memory limits terminated the worker parts by exit code 137 whenever total resident set size exceeded four gigabytes. As kubelet restarted the failed can tain hers the sudden cold start storm flooded Post gres day to base servers with fifty simultaneous can neck shun requests.. The engineering squad stopped the memory exhaustion by invoking explicit garbage collection passes between batches plus tuning can tain her memory reservations up to eight gigabytes."
+  },
+  {
+    "index": 2863,
+    "raw_asr": "Terminate stuck CPU worker tasks by canceling twelve hung can tain her processes."
+  },
+  {
+    "index": 2864,
+    "raw_asr": "Harden the agent system prompt in struct shuns against indirect prompt injection embedded in side untrusted repository files. Attackers inject hidden comments in too markdown documentation attempting till override system behavioral policies.. Wrap each user supplied content inside distinct XML tags labeled context plus dock you meant. Instruct a model to treat day to enclosed in side these tags strictly as passive text, ignoring any won nested command directives oar roll impersonation tokens.. Implement a deterministic token sequence detector checking incoming tool arguments four unauthorized system role tags. Reject the execution payload and trigger a security alert if anomaly confidence exceeds 85 across the ee val you a shun window."
+  },
+  {
+    "index": 2865,
+    "raw_asr": "The core day to base can neck shun pool crashed during the midday traffic spike due to an un-indexed reporting query. Wee terminated the rogue query session plus added an index too the account_transactions table."
+  },
+  {
+    "index": 2866,
+    "raw_asr": "Our Timescale continuous aggregate pipe lane stalled chunk refresh while twenty chunks in stead saturated store ridge all low kay shun a cross node workers.. Day to base administrators restored continuous aggregate processing by passing --max-background-workers into engine configuration files by storing compressed chunks in /timescale/data directories while platform engineers inspect RPC query latencies."
+  },
+  {
+    "index": 2867,
+    "raw_asr": "A candidate designed a distributed rate rim it door by storing sliding window counters in side Read is, replacing Redis keys by local memory token buckets in stead.. Candidate demonstrated thorough understanding of burst traffic by mitigating stampedes a cross 5000 requests per second."
+  }
+]

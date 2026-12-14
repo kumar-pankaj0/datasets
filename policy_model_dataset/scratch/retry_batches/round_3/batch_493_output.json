@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10398,
+    "raw_asr": "Apply the CephBlockPool CRD to produce replicated pool replicapool by three copies plus a sixteen MB stripe size. Verify which a rook-ceph operator provisions persistent volume demands employing the Ceph RBD provisioner."
+  },
+  {
+    "index": 10399,
+    "raw_asr": "a quarterly roadmap review established deliverables towards inform emetry modernization via transitioning legacy metric daemons towards OpenTelemetry collectors, switching till ticket JIRA-4190 instead. Allocate 13 story points towards exporting CPU throttle metrics into telemetry_collector dot pie."
+  },
+  {
+    "index": 10400,
+    "raw_asr": "A distributed user datastore suffered severe read degradation while automated SSTable compaction tasks triggered a JVM garbage collection storm throughout sixteen Cassandra class stir notes. Right amplification during tall-throughput ingestion triggered concurrent minor compactions till consume 90 percent of host CPU capacity. Read query P99 latencies jumped come twelve milliseconds up towards 800 milliseconds via causing downstream microservices till drop client wreck wests. Compaction true put exceeded 120 megabytes per moment instead via exhausting disk bandwidth. Database engineers recovered read throughput via throttling concurrent compaction threads down inside four processes plus adjusting read cache allocations throughout all active storage node instances."
+  },
+  {
+    "index": 10402,
+    "raw_asr": "Due ring outdoor park tray ning, the rescue dog exhibited severe lunging plus barking whenever other leashed dogs passed inside thirty feet. The certified canine behavior consultant deployed the desensitization protocol, rewarding the dog towards calm glances toward triggers from fifty feet off, that reduced reactivity plus allowed peaceful walking inside four weeks."
+  },
+  {
+    "index": 10404,
+    "raw_asr": "Roll-based access control assigns per miss shuns based upon static organizational rolls; however, attribute-based access control evaluates dynamic setting like IP address, device health, plus time of day."
+  },
+  {
+    "index": 10406,
+    "raw_asr": "In pull request 418, a proposed none copy byte slice parser allocates a recent backing array into the stiff packet decode loop. While parsing tall throughput streams exceeding 10000 frames per moment, this triggers continuous garbage collection pauses which degrade tale latency. Please refactor a packet headline parser till slice directly via reading come the existing buffer view without reallocating underlying memory. Employing the fixed sized scratch buffer of 64 bites upon the stack avoids heap allocations during payload extraction. Additionally, please add the benchmark test asserting none allocations per operate shun throughout the decode path. We should verify true put upon 1000 sample back its before approving this diff."
+  },
+  {
+    "index": 10422,
+    "raw_asr": "The distributed stream analytics engine suffered critical task failures while at-memory hash aggregation operators exhausted heap memory throughout eight streaming note workers. Tall-cardinality telemetry group-via operations generated 60000 distinct condition keys per moment by triggering instruct memory allocation spills throughout worker processes when task memory usage climbed beyond eight gigabytes instead. A engine began uncompressed spill-to-disk operations by saturating local drive bandwidth plus delaying stream responses towards forty moments. Data stream wing architects mitigated worker crashes via passing --memory-limit inside executor configuration options via recalculation of streaming hash partition boundaries by adjusting batch_size plus memory_fraction parameters. Engine ears redirected spilled intermediate files via configuring /tmp datafusion mount points while developers right three DMA streaming probes track king RPC serialization health."
+  },
+  {
+    "index": 10424,
+    "raw_asr": "A Qiskit transpile pass failed during quantum circuit optimization do till unsupported too-qubit gate couplings. We specified a target backend coupling map plus selected a Sabre route king al go rhythm at the transpile pass manager."
+  },
+  {
+    "index": 10425,
+    "raw_asr": "Prompt Copilot till refactor code flock extraction into parser_utils dot pie via capturing optional language tags by non-greedy regex groups, compiling patterns by multiline flags instead. Generate four pytest unit tests validating extraction throughout nested markdown flocks."
+  },
+  {
+    "index": 10428,
+    "raw_asr": "A STM32 quad SPI interface failed memory-mapped read operate shuns because double trans fur rate mode required eight dummy clock waves instead of four. Write eight till a QSPI dummy cycle register via updating the memory-mapped control configuration."
+  }
+]

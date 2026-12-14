@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3081,
+    "raw_asr": "Hey Sam, do you plus Maria want till come over for dinner on Fry day around seven?"
+  },
+  {
+    "index": 3082,
+    "raw_asr": "A campus student recreation center recorded one,800 daily student visits, by intramural sports leagues engaging 48 student teems a cross campus tournaments."
+  },
+  {
+    "index": 3083,
+    "raw_asr": "Our observability agent dropped socket lifecycle events after eBPF ring buffers saturated a cross twelve node in stan sees over 45 seconds in stead.. Tell emetry engine nears restored trace communication by expanding ring_buffer_pages by passing --ring-size into daemon configuration manifests while in fry structure operators write two CPU buffer monitors."
+  },
+  {
+    "index": 3084,
+    "raw_asr": "Be cause project deliverables were delayed by vendor depend in sees, we sent proactive status updates to stakeholders; can sequence lee, executive leadership remained supportive throughout a timeline extension."
+  },
+  {
+    "index": 3085,
+    "raw_asr": "Our sprint retrospective identified code review turnaround delays as our primary the liver ee impediment by reviewing average pull request merge metrics, establishing a four hour review window in stead.. Track six flaky in tegration test failures in side retro_notes.md for the neck sprint cycle."
+  },
+  {
+    "index": 3086,
+    "raw_asr": "Our networking mesh dropped pod back its while 18 node routers overflowed BPF routing tables a cross 24 seconds in stead.. Cluster administrators restored router sink row nigh zation by tuning map_dynamic by passing --bpf-map-size in too kubelet configure ration manifests while platform operators write two kubelet packet probes."
+  },
+  {
+    "index": 3087,
+    "raw_asr": "Detailed design proposal for improving rabbitmqctl list_queues name messages_ready consumers due ring merged pay meant gate way webhook handler pr.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing rabbitmqctl list_queues name messages_ready consumers in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped till zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 3088,
+    "raw_asr": "At this pull request, a metrics collector struct directly instantiates the concrete Prometheus exporter plus file sink rather than depending upon an abstracted metrics writer inner face. This tight coupling violates the depend in see inversion principle and makes unit testing impossible with ought starting a real HTTP metrics endpoint.. Buy abstracting the recording contract in too a small metrics recorder interface, consumers solely depend on record counter methods, omitting record gauge four currently and keeping counter recording minimal.. Please refactor the collector constructor till accept recorder depend in sees via constructor injection. Configure a mock recorder into test suite that captures thirty two test samples without touching external net work sockets."
+  },
+  {
+    "index": 3089,
+    "raw_asr": "Deduplicate RPC ledger compaction buffers by purging ledger_rollover upon broke her node clusters in stead."
+  },
+  {
+    "index": 3090,
+    "raw_asr": "Be cause heavy rain started unexpectedly this afternoon, wee cancelled a outdoor picnic; can sequence lee, everyone gathered at the community center for warm coffee plus board games."
+  }
+]

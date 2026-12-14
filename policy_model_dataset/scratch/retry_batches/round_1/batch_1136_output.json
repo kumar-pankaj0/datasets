@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11601,
+    "raw_asr": "A rapid memory leak in side our real thyme event router triggered severe node-level thrashing a cross our production cluster. An unbounded map structure held inactive WebSocket session pointers, preventing Go garbage collection cycles come releasing heap all low kay shun. Memory usage surged from two gigabytes till four gigabytes in side thirty minutes, saturating the part cgroup limit.. While the host colonel ran out of memory, note-level memory pressure forced the eviction of sixteen auxiliary demon parts bee four the main router process were terminated buy the out-of-memory killer. This sudden eviction cascade disrupted cluster net work routing plus dropped 20000 active WebSocket can neck shuns four 15 minutes.. The backend engineering team patched the session manage meant map by implementing a 30 second idle thyme out and configured pprof heap profiling endpoints for ought to mated memory tracking."
+  },
+  {
+    "index": 11602,
+    "raw_asr": "They started digging up hour street upon Monday. A noise starts at seven every morning plus goes until five; the whole sidewalk are closed, so I have till walk around the block to obtain too the bus halt. They say it'll take three weeks."
+  },
+  {
+    "index": 11603,
+    "raw_asr": "Kafka broke her-2 went out of sync with the topic leader due to excessive disk write late in see. We tuned log.flush.interval.messages plus migrated consumer offsets to hi speed solid-state store ridge."
+  },
+  {
+    "index": 11604,
+    "raw_asr": "Instruct a contributor till replace linear array scans by using a hash set by sixteen preallocated buckets."
+  },
+  {
+    "index": 11605,
+    "raw_asr": "Our RFC benchmark shows that G R P C reduces p99 cereal eye zation late in see by 40% compared till REST over HTTP/2.. a my crow service cluster should adopt protocol buffers for internal inter-service communication while preserving REST endpoints for external client access."
+  },
+  {
+    "index": 11606,
+    "raw_asr": "Comprehensive technical audit of kubectl rollout status deploy meant/api a cross our daily stand up up dates services.. Over a past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing thread locks around kube control rollout status deployment/A P I caused excessive context switching and C P U starvation.. We refactored the critical path till use none block king data structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites plus monitoring dashboards have been updated."
+  },
+  {
+    "index": 11607,
+    "raw_asr": "Verify a boundary index operate shun for off-by-one errors while reading buffer capacity 16."
+  },
+  {
+    "index": 11608,
+    "raw_asr": "At this pull request, a rate limiting middleware in rate_limiter dot pie introduces a critical race condition due ring burst traffic processing. The author up dates token bucket capacities by using non-atomic integer reads plus writes, that allows thirty concurrent work her threads to bypass rate limits, instructing the contributor to refactor bucket updates by using atomic compare-and-swap operate shuns in stead.. The pull request as well sets global burst thresholds with ought accounting for distributed cluster note boundaries, which leads to C P U throttling a cross eight drown stream RPC services. Guide the author till configure per-in stan see burst quotas by partitioning the global limit across active in stan sees.. Lastly, write four stress test cases in side limiter_test dot pie simulating 5000 requests across sixteen client threads. Verify that rejected requests return status 429 without leaking ungrounded token all low kay shun beyond sixty requests per second."
+  },
+  {
+    "index": 11609,
+    "raw_asr": "Due ring yesterday's deploy meant for daily stand up updates, our telemetry flagged an unexpected issue by mpstat -P ALL one three. The work her threads failed till process incoming requests properly, causing a temporary delay at event the liver ee. We temporarily rolled back the feature flag, patched the handling logic, plus verified that each drown stream cues drained cleanly bee four reopening the route."
+  },
+  {
+    "index": 11610,
+    "raw_asr": "In technical RFC 162, we evaluate day to base replication mechanisms for search catalog indexing.. We select Debezium change data capture upon Post gres logical decoding in stead of polling tables every five minutes, eliminating tall query overhead a cross twelve database read replicas."
+  }
+]

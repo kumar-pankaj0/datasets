@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3500,
+    "raw_asr": "Allocate a FreeRTOS recursive mutex by initializing a mutex handle with priority inheritance enabled. right forty ticks instead in too the acquisition time out parameter... The scheduler boosts thread priority due ring shared resource access across conflicting tasks."
+  },
+  {
+    "index": 3505,
+    "raw_asr": "right the value 0x02 in too the UART baud rate register."
+  },
+  {
+    "index": 3506,
+    "raw_asr": "due ring the scheduled maintenance window our Spark stream in application failed too recover state across forty stream micro batches. The issue stemmed from an uncommitted right ahead log entry on the distributed storage layer where executor three crashed while persisting batch offset 56... We repaired the stream in pipe line meta data by run in the offset repair routine inside checkpoint_recovery. py by roll in back the active stream batch pointer too offset 55. Additionally we configured state store retention by allocate in 32 gigabytes across RocksDB local disk instances by avoiding state check point serialization stalls due ring high velocity micro batch executions... Communicate the recovery status till the data operations team by documenting offset verification across sixteen Kafka in put partitions where zero records were duplicated. right two unit tests verifying check point offset replay."
+  },
+  {
+    "index": 3507,
+    "raw_asr": "due ring morning standup our back end squad triaged connection pool saturation across our Postgres data base node cluster. The primary impediment occurred when active client requests exceeded pool capacity across twelve data base replicas. Developers initially reviewed sprint ticket DB-118 instead with reviewing connection latency charts... sight reliability engineers will configure pooling parameters by pass in --pool-size and --idle-time out inside /etc/pgbouncer.conf across active data base worker node instances... our platform operators will terminate dead client sockets by resetting abandoned application sessions four the upcoming release. data base administrators inspect transaction locks. Sprint engineers right two C P U utilization monitors by recalculating connection acquisition latency."
+  },
+  {
+    "index": 3510,
+    "raw_asr": "At 09:forty UTC, an automated cloud cost anomaly rule detected a sudden 600 percent spike in data egress charges on an edge S3 bucket. The cloud FinOps on-call engineer investigated the origin, identified an un-cached public soft ware asset, and configured CloudFront distribution cache in too resolve the egress surge in side eight minutes."
+  },
+  {
+    "index": 3512,
+    "raw_asr": "Sibling rivalry between our two elementary school children escalated in too frequent arguments over shared toys an computer gaming time in too afternoons. We established a visual turn-take in timer system, created separate personal storage bins four prized possessions, and coached both children in calm conflict resolution, which cut arguments by over half."
+  },
+  {
+    "index": 3514,
+    "raw_asr": "Live incident triage identified 504 gate weigh time out spikes across our edge HAProxy load balancers when active back end connection queues reached 1800 pending requests instead... sight reliability engineers cleared upstream queue congestion by reload in the HAProxy configuration and raising server connection limits from one hundred up through 400 connections."
+  },
+  {
+    "index": 3517,
+    "raw_asr": "Set refresh_interval too 30s due ring the bulk load, than set it back too 1s afterward. Otherwise, search will be slow four the hole backfill be cause each refresh creates a new segment."
+  },
+  {
+    "index": 3518,
+    "raw_asr": "due ring outdoor park training, a rescue dog exhibited severe lunging and barking whenever other leashed dogs passed in side thirty feet. our certified canine behavior consultant implemented the desensitization protocol, rewarding the dog four calm glances toward triggers from fifty feet away, which reduced reactivity and allowed peaceful walking in side four weeks."
+  },
+  {
+    "index": 3522,
+    "raw_asr": "due ring the foundation model pre-training phase, an optical transceiver fault on leaf switch three dropped InfiniBand links across eight compute nodes, triggering all-reduce collective communication dead locks. The ML cluster orchestrator detected node heart beat failures, evicted faulty worker instances, and resumed training from the most recent optimizer state check point in side four minutes."
+  }
+]

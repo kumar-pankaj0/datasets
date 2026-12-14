@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9478,
+    "raw_asr": "May you take the old paint tins to the tip on Sat her day?"
+  },
+  {
+    "index": 9479,
+    "raw_asr": "Till craft compelling fictional stories plus engage readers come opening lines to concluding chapters, implement these essential storytelling principles: Establish tall stakes and clear protagonist desires in side a opening three pages to hook reader emotional investment and narrative interest. Introduce escalating external obstacles and internal emotional flaws that force characters to create difficult irreversible life choices. In sure that story climaxes resolve through deliberate protagonist action rather than fortunate coincidences oar passive lucky interventions."
+  },
+  {
+    "index": 9480,
+    "raw_asr": "Initially, security analysts struggled till connect isolated alerts a cross disparate security products; sub sequence lee, implementing a centralized SIEM correlation engine linked network telemetry by endpoint anomalies. Concurrently, threat context deepened, but ultimately deploying ought to mated SOAR contain meant playbooks reduced adversary dwell time come hours to below five minutes."
+  },
+  {
+    "index": 9482,
+    "raw_asr": "At 07:15 UTC, an edge gate way fleet experienced inner mittent disconnects come AWS IoT Core be cause an expired X.509 root certificate rejected TLS hand shakes. a IoT operate shuns team triggered an ought to mated bootstrap fallback, pushed the renewed root CA certificate over cellular SMS, plus restored secure MQTT tell emetry in side six minutes."
+  },
+  {
+    "index": 9483,
+    "raw_asr": "Verify patient eye dentity using two distinct clinical identifiers bee four administering any won prescription medication and less emergency trauma protocols require immediate resuscitation."
+  },
+  {
+    "index": 9484,
+    "raw_asr": "Engine nears isolated the memory leak in side the cache tier by disabling active compression a cross 8 replicas."
+  },
+  {
+    "index": 9485,
+    "raw_asr": "a production Airflow scheduler encounters a persistent dead loch during an ought to mated backfill of \"financial_backfill_dag\" because sixty historical DAG runs triggered simultaneously and exhausted med a day to database connections. Drown stream task in stan sees hang indefinitely in queued states while waiting upon an ExternalTaskSensor depend in see that cannot sked jewel execution slots due to worker process starvation and metadata lock contention. Up date airflow.cfg below the day to base section to set sql_alchemy_pool_size to 32 and raise sql_alchemy_max_overflow to forty to prevent can neck shun pool exhaustion during peak backfills. Reconfigure \"financial_backfill_dag\" by setting max_active_runs=three plus max_active_tasks=sixteen on the DAG object to restrict concurrent task execution a cross the Celery cluster due ring tall-volume backfill operate shuns. Refactor each blocking instances have ExternalTaskSensor to utilize mode=\"reschedule\" in stead of poke sew work her slots and execution threats release cleanly between polling checks. Establish a dedicated Airflow resource constraint named \"ingestion_pool\" by twenty slots into UI, assigning all database extraction tasks and external query operations to that isolated execution boundary."
+  },
+  {
+    "index": 9486,
+    "raw_asr": "Message broke hers halted publishing operate shuns after five queue node partitions accumulated unacknowledged messages a cross forty seconds in stead.. In see dent responders terminate blocked consumer threads by purging queue_backlog before systems teams configure CPU threshold limits."
+  },
+  {
+    "index": 9487,
+    "raw_asr": "Synchronize ingestion tables by checking wal_offset a cross the RPC stream in stead."
+  },
+  {
+    "index": 9489,
+    "raw_asr": "Hour he vent driven RFC evaluated Kafka against RabbitMQ for audit stream processing. Kafka stores immutable commit logs by persisting raw events for sixty days at partition store ridge.. rabbit em cue deletes messages upon consumer acknowledgement, that prevents a sink cronus event replay a cross reporting replicas."
+  }
+]

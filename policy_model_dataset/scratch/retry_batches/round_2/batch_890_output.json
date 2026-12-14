@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10468,
+    "raw_asr": "The chore list towards this week: Noah does dishes Monday plus Whens day, Mia does the recycling Choose day and Friday, and both of them require to put their laundry off bee four Sat her day. If they finish everything, they obtain a ten dollar allowance."
+  },
+  {
+    "index": 10469,
+    "raw_asr": "The Redis class stir in see dent occurred during an ought to mated hash slot rebalancing operate shun among shard four plus shard seven. A class stir resharding script initiated slot migration towards hash slots 5460 through 5500 throughout node port 6379 plus node port 6380. The fleeting network part tea shun interrupted class stir communication during the transfer of slot 5482, leaving the hash slot stuck at an importing state on the target node. Client wreck wests targeting keys inside slot 5482 encountered continuous request redirects and class stir down faults. Redis class stir proxy in stan sees queued pending read wreck wests until staging area memory reached 90%, triggering out-of-memory key evictions on 14 caching instances. Late in see monitors recorded p99 response times climbing from two milliseconds to 850 milliseconds. We restored class stir availability by manually can neck ting to node port 6379 plus issuing class stir setslot commands to fix the corrupted slot assignment. We purged the stale importing flag on the target node plus forced shard four to retain ownership of slot 5482 bee four resuming ought to mated migration."
+  },
+  {
+    "index": 10471,
+    "raw_asr": "To guarantee fault tolerance and high availability in large-scale distributed Ceph preserve ridge class stirs, deploy these architect your all practices throughout nodes:. Can figure fail your domains at a rack or host level within the CRUSH map till guard against physical rack power outages. Enforce minimum replication size of three copies throughout distinct physical store ridge fail your domains towards data durability. Sked jewel deep scrubbing routines strictly during off-peak hours to prevent storage I/O contention with pro duck shun workloads across class stirs."
+  },
+  {
+    "index": 10472,
+    "raw_asr": "The dock you meant processing pipeline received status 503 slow down responses from object preserve ridge following workers exceeded 4000 write operate shuns per second. The ingest orchestrator throttled incoming batch tasks by delaying part tea shun commits towards 15 moments."
+  },
+  {
+    "index": 10473,
+    "raw_asr": "During quarterly roadmap review our platform squad addressed may tain her throttling alerts throughout 24 class stir node instances. The main defect involved horizontal autoscaler flapping when apply kay shun you till eye zation reached 80 percent throughout eight namespace pods. at fry structure engineers triaged scaling ticket SCALE-335 instead by reviewing autoscaler events. Class stir operators execute kubectl --target-cpu plus --grace-period inside /var/deploy dot ess aitch across pro duck shun deployments. Site rely ability engine nears will calibrate pod scaling bounds by adjusting replica thresholds. The squad shall terminate unneeded staging pods towards the milestone release. Sprint engineers write 2 CPU telemetry gauges by recalculating target metric you till eye zation."
+  },
+  {
+    "index": 10474,
+    "raw_asr": "Setup may strained token generation inside schema_sampler dot pie by compiling JSON ski ma rules across thirty two regex state transitions, enforcing deterministic grammar constraints instead. Prune illegal vocabulary logits via ee val you eight ing candidate token masks throughout host CPU threads. Write four unit tests verifying structured payload validation."
+  },
+  {
+    "index": 10475,
+    "raw_asr": "During tall volume event ingestion, our stream processing class stir suffered repeated checkpoint alignment fail yours throughout twenty four Flink task supervisors. Bear ear alignment timeouts reached 6000 milliseconds on twelve stateful stream operators by blocking incoming mess edge consumption throughout fifty Kafka topic part tea shuns. P99 pipe lane late at observe spiked from one hundred milliseconds up through 5200 milliseconds by forcing upstream event buffers inside memory saturation. Our postmortem confirmed a underlying trouble stemmed from concurrent RocksDB state compaction jobs saturating disk write banned by on 10 preserve ridge node in stan sees. On-contact in see dent responders stabilized the streaming pipe lane by isolating heavy compaction threads employing updated resource profiles plus expanding task manager heap memory from four gigabytes up through eight gigabytes instead. In fry structure engine nears distributed state snapshots across four distinct firm state arrays while platform developers write three Flink metric probes by alerting on bear ear alignment delay exceeding 500 milliseconds."
+  },
+  {
+    "index": 10476,
+    "raw_asr": "A poem idea are around a lighthouse keeper who talks till a fog because the ships ceased coming years ago. I want it till be quiet plus repetitive, a way the sea are, plus maybe end on him lighting the lamp anyway even though nobody sees it. I do rarely want it rhyming."
+  },
+  {
+    "index": 10477,
+    "raw_asr": "Reviewing ring_queue dot pie reveals a severe multi threaded per for mants bought all neck by placing head and tail queue pointers on adjacent memory locations. When four producer threads plus 4 consumer threads access a queue simultaneously, CPU cores invalidate shared L1 cache lines throughout 64 byte cache bound a ryes via degrading true put from 2000000 down inside 200000 operate shuns per moment, separating head and tail pointers by adding 64 bytes of cache line padding among queue fields instead. The contributor also used plain fetch operate shuns with ought acquire release memory semantics that permits out of order memory reads. Advise a author till can figure atomic memory orderings via applying release semantics on enqueue plus acquire semantics on dequeue. Finally, write four tall contention benchmarks inside queue_test dot pie running eight threads via confirming that padded queues sustain 2000000 operate shuns per moment."
+  },
+  {
+    "index": 10478,
+    "raw_asr": "Initially, client apply kay shuns observed elevated read late at observe from the distributed storage class stir; sub sequence lee, storage metrics identified slow OSDs caused by bad sectors on spinning disks. Concurrently, replication backfill started, but ultimately replacing a failing drive recovered normal cluster I/O late in see."
+  }
+]

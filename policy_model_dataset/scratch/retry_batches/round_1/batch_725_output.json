@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7396,
+    "raw_asr": "Our production cluster experienced severe workload starvation when an unthrottled batch analytics pipe lane submitted 500 high prior tea pods configured with PriorityClass 1000000 a cross 18 compute node in stan sees. A Kubernetes scheduler preemption engine repeatedly evicted lower-priority customer-facing service buy generating 250 eviction event per minute. Critical web my crow services entered CrashLoopBackOff states while evicted pods exhausted node memory limits by triggering cash kay ding restarts across thirty namespaces.. Platform administrators stabilized cluster scheduling by applying resource quotas upon batch priority class plus reducing batch pod priority towards one hundred in stead.. Cluster operators terminated rogue batch job through kubectl by --cascade orphan by freeing compute resources while scheduling engine nears right three admission webhooks by restricting PriorityClass assignments till authorized system namespaces."
+  },
+  {
+    "index": 7397,
+    "raw_asr": "Due ring the sudden winter freeze final month, several neighborhood households experienced frozen exterior water supply pipes as temp per a sures dropped be low zero degrees overnight. Buy applying warm air come a handheld hair dryer and leaving indoor faucets dripping slightly and till sunrise, wee safely thawed a supply line with ought suffering burst copper pipes."
+  },
+  {
+    "index": 7398,
+    "raw_asr": "a physics engine crashed due ring character ragdoll collisions do to infinite force calculations. Wee clamped maximum contact impulse forces plus added collision damping to character skeletal joints."
+  },
+  {
+    "index": 7399,
+    "raw_asr": "Never execute full table scans a cross multi-terabyte day to lake table with ought applying partition filters, or cloud analytical query costs shall surge dramatically."
+  },
+  {
+    "index": 7400,
+    "raw_asr": "Due ring morning stand up our day to base engineering guild triaged a severe query late in see escalation upon ticket JIRA-4620 instead of ticket JIRA-4610 by reviewing replication delay across twelve read replicas. Read query stalled be cause long-run ring analytics transactions held shared locks on our primary Postgres cluster. Our team shall configure state meant limits by passing --statement-thyme out=30 in side /etc/postgresql/postgresql.conf for immediate staging deploy meant.. Our squad agreed to communicate transaction isolation policies a cross squads by updating /docs/database.md. Wee will terminate idle backend sessions buy scheduling an ought to mated cleanup cron job for sprint 13. Our tech lead will recalculate sprint veil loss city come forty story points down through thirty story points by two morrow, keeping our committed roadmap commitments realistic."
+  },
+  {
+    "index": 7401,
+    "raw_asr": "To build accessible tall-per for mants modern web frontend apply kay shuns, in force these foundational engineering standards a cross each development repositories: Enforce Web Content Accessibility Guidelines AA can ply ants, including keyboard navigation, ARIA attributes, and sufficient color contrast across all UI screens. Optimize a critical render ring path buy inlining critical CSS, preloading hero fonts, plus deferring non-essential third-party analytics scripts till background thread. Implement ought to mated accessibility and visual regression testing using axe-core and Playwright across continuous in tegration pull requests bee four deployment."
+  },
+  {
+    "index": 7402,
+    "raw_asr": "Upon Sun day I am cooking rice plus beans for a week and roasting a tray of vegetables. I shall portion it in too 5 can tain hers and freeze two of them for later in the week."
+  },
+  {
+    "index": 7403,
+    "raw_asr": "Benchmarking gRPC communication streaming protocols against periodic HTTP polling for real thyme tell emetry pipe lanes, the legacy architecture polled REST endpoints every 500 milli seconds across 10000 connected gateway node in stan sees, creating excessive TLS handshake overhead plus server can neck shun churn.. Bidirectional gRPC streaming multiplexes continuous sensor telemetry over long-lived HTTP/two TCP transport can neck shuns. Binary protocol buffer cereal eye zation reduced telemetry payload size by sixty% compared till JSON encoding, while server stream wing enabled instant push the liver ee of remote configure ration up dates.. The architecture review approved bidirectional gRPC streaming, lowering gate way banned with consumption to twenty megabytes per hour and sustaining 80000 concurrent streaming connections per ingest cluster."
+  },
+  {
+    "index": 7404,
+    "raw_asr": "Reviewing pull request 512, a lock free enqueue routine uses relaxed memory ordering upon the tail pointer store. Below heavy concurrent contention by 32 producer thread, consumer threads observe tail node pointers plus dereference uninitialized memory.. Please change the compare and swap memory order come relaxed till release ordering on the tail pointer up date, and use acquire ordering on the queue head lode. This establishes a proper synchronizes with relationship between producer and consumer threads.. Father more, the spin retry loop spins with ought thread pause in struct shuns, causing CPU core saturation due ring contention spikes. Please insert a CPU relax hint in side the retry loop after ten failed swap attempts."
+  },
+  {
+    "index": 7405,
+    "raw_asr": "Inform Copilot till implement an AST code transformation routine in side telemetry_injector dot pie by detecting print function calls plus re place sing them by logger debug invocations. Hour legacy service repository contains hundreds have debug print state meants scattered throughout business logic function, that pollute standard output due ring ought to mated test runs.. Request Copilot to construct an AST node transformer that visits call nodes, checks if a function identifier equals print, and substitutes a call node targeting logger.debug, preserving original print arguments as positional message parameters in stead. Tell Copilot to format keyword arguments buy cereal eye zing extra context in too dictionary literals.. Write six pytest unit test verifying that nested print calls inside comprehension expressions transform correctly a cross 18 source files."
+  }
+]

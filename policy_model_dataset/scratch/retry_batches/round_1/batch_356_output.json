@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3627,
+    "raw_asr": "When client apply kay shuns report can neck shun-refused errors during peak traffic, inspect the PgBouncer log for max client can neck shuns reached warnings across the connection pool. If connection exhaustion occurs, raise max_client_conn at pgbouncer.ini and configure idle_transaction_timeout = 60 to reclaim orphaned connections ought to matic lee bee four backend pool starvation occurs."
+  },
+  {
+    "index": 3628,
+    "raw_asr": "Upon a nRF52840 SoC, the BLE radio back it transmission misses strict timing deadlines while software handles radio ramp up interrupts a cross frequency channels, sew we link hardware PPI events in stead. Software interrupt late in see introduces unpredictable execution jitter due ring frequency hopping, that causes frequent per if er all can neck shun drops.. We configure the hardware programmable peripheral interconnect by writing 0x01 till the channel enable register during radio initialization. The hardware timer compare event triggers the radio begin task directly over the interconnect bus buy bypassing the C P U completely, eliminating scheduling latency during packet transmission across active advertising intervals."
+  },
+  {
+    "index": 3629,
+    "raw_asr": "A retail department store experienced severe stock discrepancies between online catalog availability plus actual stockroom inventory upon designer handbags. Wee deployed RFID inventory tracking tags a cross each merchandise shelves, can duck did a comprehensive cycle count, and synchronized inventory systems, that eliminated canceled online orders and restored customer confidence."
+  },
+  {
+    "index": 3630,
+    "raw_asr": "We investigated a bug report wear GigaDevice GD32VF103 caused inner mittent errors in daily stand up updates. A underlying problem stemmed come a missing null verify upon the response payload while third-party servers experienced transient late in see. Adding defensive validation plus fallback mocks resolved the defect and stabilized the build pipe lane."
+  },
+  {
+    "index": 3631,
+    "raw_asr": "Comparing forward render ring by deferred rendering shows that forward rendering excels at hardware anti-aliasing plus transparent material rendering with lower memory usage. Conversely, deferred shading decouples scene geometry come light wing calculate shuns, allowing thousands of dynamic lights till illuminate complex game in vironments with ought multiplying draw call overhead."
+  },
+  {
+    "index": 3632,
+    "raw_asr": "I need to book a double room at the Harbor Inn for Fry day and Sat her day night. We should obtain at around nine p.m., so may you request them till leave a key at the desk plus add breakfast for 2 people?"
+  },
+  {
+    "index": 3633,
+    "raw_asr": "In this morning stand up our real thyme messaging squad triaged an escalating memory leak affecting our WebSocket gate way cluster. Production telemetry showed memory consumption climbing by 500 megabytes every two hours across twelve can tain her in stan sees. Yesterday afternoon wee captured memory heap dumps plus identified orphaned subscriber channels that failed till deregister upon client disconnection.. Two day I am addressing ticket 534 in side socket_manager dot pie, implementing explicit channel teardown callbacks buy removing event listeners whenever net work sockets terminate. Local regression testing indicates that can neck shun cleanup eliminates memory growth while sustaining 20000 active concurrent WebSocket can neck shuns with ought socket stalls.. My active blocker are waiting for the load testing in vironment to finish upgrading its network driver bee four deploying our release candidate. As soon as a staging cluster becomes available, I shall execute a four hour stress test a cross eight work her instances to verify memory stability."
+  },
+  {
+    "index": 3634,
+    "raw_asr": "May you take the old paint tins to the tip on Sat her day?"
+  },
+  {
+    "index": 3635,
+    "raw_asr": "Our edge in grease tier experienced widespread client download failures while ENGINE X proxy parts began truncating big binary payloads. Drown stream clients received status 502 bad gateway errors when downloading can tain her images larger than 32 megabytes instead. Ingress metrics recorded elevated buffer spill events buy writing intermediate chunks till slow host disk store ridge. Proxy work hers exhausted available temporary disk space a cross forty work her node in stan sees.. a originating flaw stemmed come default proxy buffer settings inside the Kubernetes ingress configuration. Cup stream buffering were enabled by restrictive memory limits, that forced proxy demons to buffer streaming responses onto disk rather than streaming directly to clients. When concurrent downloads surged disk write cues stalled and caused upstream read thyme outs.. Site rely ability engine nears applied an emergency hotfix by updating the ingress ConfigMap using kube control. Operators increased proxy buffer size towards 64 megabytes plus enabled chunked transfer pass-through four binary download routes. Traffic stabilized immediately across 800 edge clients."
+  },
+  {
+    "index": 3636,
+    "raw_asr": "Reviewing telemetry_proxy dot pie indicates that streaming RPC handlers buffer outgoing spans with ought window flow control. While drown stream collectors slow down, memory consumption climbs come fifty megabytes up through two gigabytes in side four minutes by triggering out of memory crashes, configuring stream flow control by honoring client read acknowledgments in stead.. Tell the developer till synchronize chunk the liver ee a cross eight work her channels."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11368,
+    "raw_asr": "Configure four can neck shun retry intervals by updating Postgres driver limits inside database_client.rs."
+  },
+  {
+    "index": 11369,
+    "raw_asr": "In stand up this morning our API gate way squad triaged elevated error rate on our federated GraphQL service. Our alert dashboards reported status 504 gateway thyme out errors impacting 14 per cent of user profile requests due ring peak morning traffic. Our in vestigation revealed that user subgraph resolvers encountered query thyme outs while resolving nested relational fields a cross 32 day to base can neck shuns, rolling back release 320 in stead inside our deployment pipeline by running kubectl rollout undo deployment graphql-gateway.. Yesterday our team completed story 644 that implemented custom query complexity validation across six downstream my crow services. Legacy profile resolvers failed to process nested query in side our two second deadline, causing client can neck shun pools to saturate. Our platform lead verified that active memory consumption reached 86 percent upon four gateway nodes bee four our ought to mated health checks restarted degraded can tain hers.. For two day active task I am coordinating by DevOps to validate our rollback checklist across sixteen staging pods. Wee shall execute synthetic regression test buy replaying 1500 simulated query payloads through a gateway. Please flag any won unexpected error rate spikes on our in see dent channel while we finalize our re solution plan."
+  },
+  {
+    "index": 11370,
+    "raw_asr": "As discussed in our engineering stand up, the release branch freeze for version two.four begins this Whens day at six into evening by locking the staging deploy meant pipe lane. Developers must merge each remaining feature pull requests by five at the afternoon be cause any won pull request submitted after the cutoff shall be bumped too the next release cycle. Our release coordinator will branch release/v2.4 come main plus trigger ought to mated smoke tests a cross 25 in tegration node in stan sees.. If a blocking defect are identified due ring regression testing, engine nears must submit a hotfix pull request against main initial and request 2 staff engine near reviews instead before cherry picking the commit. Wee need to coordinate with the DevOps team by verifying that Docker can tain her images build cleanly with ought caching errors."
+  },
+  {
+    "index": 11371,
+    "raw_asr": "I am trying till return a drill I bought at your Eastside store about three weeks ago. I lost a receipt, but I paid by my debit card ending at 4421. May you inspect up the purchase plus inform me if I can yet return it?"
+  },
+  {
+    "index": 11372,
+    "raw_asr": "Write data lake table at Parquet format using Zstandard compression and less drown stream legacy systems require delimited CSV format for compatibility."
+  },
+  {
+    "index": 11373,
+    "raw_asr": "Research a hiring company mission, values, and recent product launches bee four the interview and less the screening call are an exploratory recruiter outreach."
+  },
+  {
+    "index": 11374,
+    "raw_asr": "Our observability engineering team analyzed autoscaling delays a cross 30 my crow service deployments by reviewing custom_metrics_adapter.log. The Horizontal Pod Autoscaler failed to calculate target replica counts be cause Prometheus metric query timed out at 5000 milli seconds due ring sudden traffic surges. We inspected metric cache latencies in side /var/log/adapter dot jay son, switching to metric_rules dot yam el in stead to evaluate query ee val you a shun windows. Service queues accumulated 1200 unprocessed RPC messages across six edge clusters.. Improving horizontal scale wing responsiveness for distributed service, we executed kubectl patch --namespace monitor ring deploy meant custom-metric-adapter by updating query thyme out settings. Wee adjusted metric scraping intervals inside adapter_config dot yam el, configuring local query response cashes till allocate additional work her routines across four tell emetry nodes."
+  },
+  {
+    "index": 11375,
+    "raw_asr": "A career fare at the community center were actually useful. I talked till four employers, plus two of them took my resume. The hotel near the park are hiring four a receptionist, and the grocery store needs evening stockers. I gave my number too the hotel person, and she said some won could call this week."
+  },
+  {
+    "index": 11376,
+    "raw_asr": "I gave Luna her flea drops, but she keep scratching her neck. Are that normal?"
+  },
+  {
+    "index": 11377,
+    "raw_asr": "Comprehensive technical audit of staging is on fire a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing thread locks around staging are upon fire caused excessive context switching plus cpu starvation.. We refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. each corresponding in tegration test suites and monitor ring dashboards have been updated."
+  }
+]

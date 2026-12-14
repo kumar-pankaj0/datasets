@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10181,
+    "raw_asr": "Campus dining halls provide convenient hot meals plus social gathering spaces among lectures; however, cooking at apartment kitchens teaches essential life budgeting plus meal planning skills."
+  },
+  {
+    "index": 10182,
+    "raw_asr": "ee val you eight ing off-season shoulder travel versus peek summer tourism reveals trade-offs among unpredictable whether may dish shuns plus crowd density. While traveling at spring or autumn may bring occasional rain showers, significantly lower airfare prices, uncrowded historical landmarks, plus authentic local interactions produce off-peek travel worthwhile."
+  },
+  {
+    "index": 10183,
+    "raw_asr": "Detailed design proposal towards enhancing thanos query --http-address=zero.zero.zero.zero:10902 due ring closed bug ticket upon auth token refresh. The current implementation relies upon monolithic condition synchronization, that creates severe contention during peak customer activity. Via introducing thanos query --http-address=zero.zero.zero.zero:10902 into our distributed processing topology, we decouple read operations from write transactions plus guarantee rigid ordering throughout concurrent execution threads. Starting fetch tests indicate which throughput increased by forty percent while fault rates dropped to none during synthetic spike scenarios. In addition, a modular boundary makes it straightforward towards engineers till mock dependencies plus write comprehensive unit tests. We invite feedback come a platform engineering team regarding operational monitoring plus day to base migration steps."
+  },
+  {
+    "index": 10185,
+    "raw_asr": "The primary billing relational database experienced widespread transaction dead lochs due ring the end of month subscription renewal execute. A application logged repeated abort faults by Postgres SQLSTATE code 40001 indicating which concurrent worker threads entered circular wait dependency conditions upon row level exclusive locks. We queried a Postgres system lock tables via executing diagnostics upon the pg locks catalog plus discovered which two automated jobs was updating customer balance and ledger tables at opposing order. Worker thread The acquired an exclusive loch upon customer records via executing an update statement plus subsequently requested a lock on the ledger index. Meanwhile worker threat B locked a ledger index plus requested the exact same customer row triggering immediate dead loch detection. Following deadlock timeout reached two moments instead the Postgres deadlock detector settled the cyclic dependency by terminating the newer transaction by a serialization breakdown. We refactored a renewal database query reasoning by enforcing rigid deterministic locking order throughout all multi index update statements. We also configure transaction retries by exponential backoff plus jitter into a application repository layer guaranteeing which temporary serialization conflicts resolve without dropping customer billing transactions."
+  },
+  {
+    "index": 10187,
+    "raw_asr": "At this pull wreck west, a order match algorithm at sir vices/reconciler dot pie exhibits quadratic algorithmic complexity via comparing every pending invoice against each historical settlements in nested loops. By 10000 records, a processing duration escalates till across 45 moments by causing severe CPU starvation on worker node. We should refactor a lookup via building an at-memory hash index indexed by settlement identifier before iterating across the invoices. This reduces lookup time come quadratic till linear time plus drops overall late in see at P95 to below 300 milliseconds. Please update a benchmark tests at tests/reconciler_benchmark dot pie till verify memory allocation bee four we approve this pull wreck west."
+  },
+  {
+    "index": 10188,
+    "raw_asr": "Because physical qubit coherence times degraded do till thermal environmental noise, quantum condition fidelity dropped; can sequence lee, we applied dynamic decoupling pulses till suppress decoherence faults."
+  },
+  {
+    "index": 10193,
+    "raw_asr": "The distributed streaming message pipeline degraded while broker node four ceased acknowledging incoming batch productions. P99 message publish latency jumped from five milliseconds to thirty moments instead. Consumer groups stalled throughout 24 analytics topics because a broker missed ZooKeeper heartbeats. The cluster coordinator declared broker note four dead and initiated an crisis partition rebalance throughout six remaining cluster brokers. In see dent investigation identified the primary trigger as severe disk right cue saturation upon the broker commit log volume. The background compaction process were triggered during peak ingestion hours, that consumed each available disk bandwidth. Disk right latency spiked till 2000 milliseconds and starved operating sis them page cash flushes. Operations engineers recovered class stir throughput via throttling the background log cleaner threats and raising the broker says shun timeout towards 90 moments. The engineering team as well updated deploy meant templates via provisioning dedicated NVMe drives towards Kafka log segments."
+  },
+  {
+    "index": 10195,
+    "raw_asr": "The core platform engineering working group published the technical RFC establishing Consul distributed session locks till orchestrate automated primary database failovers throughout three data middles. Our prior failover mechanism relied on static database heartbeat scripts by local timeouts, that triggered split-brain failover events when fleeting network blips isolated primary database servers towards 15 moments. Too database note instances concurrently assumed primary rolls and accepted conflicting transaction rights, corrupting customer account balances throughout 350 database tables. The RFC mandated Consul distributed loch sessions bound till TTL health checks upon five server agents. The primary database daemon acquires the distributed key-value lock accompanied via a 10-moment session lease, renewing the lease every three moments throughout automated health verify pings. Weather the primary note experiences network isolation or process crashes, Consul invalidates the session inside ten moments, permitting standby node instances till acquire the lock without human intervention. Chaos testing by sin that tick network part tea shuns confirmed none duplicate primary elections throughout fifty simulated cluster failover events."
+  },
+  {
+    "index": 10196,
+    "raw_asr": "The storage infrastructure architecture counsel granted an architecture decision record selecting MinIO towards enterprise S3-compatible object storage tiering throughout our on-premise data middles. The existing store ridge array used proprietary NFS mount points which bottlenecked below concurrent multipart file uploads come 80 ingestion pipelines, causing file loch contention and metadata sir fur exhaustion. The architecture decision record mandated MinIO running at distributed erasure coding mode throughout 24 storage node instances, that supplies tall data durability against up till eight simultaneous drive failures. While a backup manager archives cold snapshot files, it streams ten gigabyte archives across S3 multipart API endpoints via partitioning payloads inside 64 megabyte parts. MinIO distributes object parts and parity flocks throughout storage servers via evaluating BLAKE2b checksums, verifying cryptographic flock integrity. The benchmark validation proved which distributed MinIO achieved sustained write throughput of twelve gigabytes per moment, while decreasing storage procurement costs via fifty percent compared to legacy storage arrays."
+  },
+  {
+    "index": 10199,
+    "raw_asr": "Our ingress proxies dropped thirty percent of client connections when forty proxy workers buffered big payloads throughout eight hosts instead. Site reliability engineers recovered proxy operations via adjusting proxy_buffer_size by passing --worker-connections inside proxy can figure a shun files while developers right two Wireshark flow validation tests."
+  }
+]

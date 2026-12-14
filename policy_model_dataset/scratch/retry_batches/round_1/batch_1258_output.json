@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12852,
+    "raw_asr": "A postoperative patient experienced sudden drop at blood oxygen saturation due ring recovery. Wee repositioned the patient's airway, started supplemental oxygen via nasal cannula, plus notified the attending physician."
+  },
+  {
+    "index": 12853,
+    "raw_asr": "At 15:forty UTC, an erroneous ranking model deploy meant inverted relevance weights, causing out-have-stock items till rank at a top of each search result pages. The search operate shuns teem immediately executed a model rollback via the model registry, restarted search scoring sidecars, plus restored baseline relevance in side six minutes of alert detection."
+  },
+  {
+    "index": 12855,
+    "raw_asr": "Guide a apprentice through optimistic concurrency control in side document_repository dot pie by demonstrating how version counters prevent lost up dates with ought pessimistic row locks. Every dock you meant record maintains an integer version stamp that increments upon every mutation. While two concurrent sessions up date the same document, Postgres checks that the version matches the red steak buy aborting the second transaction when version numbers die verge, instructing the mentee till rap update mutations inside a retry loop by attempting re-read plus re-apply logic up through five attempts in stead.. Explain how exponential backoff jitter decorrelates retry storms a cross thirty concurrent work hers. Advise the developer to record collision rate metrics by monitoring optimistic lock contention.. Lastly, right four in tegration tests inside document_test dot pie launching ten parallel writers against 5 shared dock you meants by verifying that each updates commit successfully without lost updates."
+  },
+  {
+    "index": 12856,
+    "raw_asr": "Debrief a candidate per for mants across our senior infrastructure system design interview. The candidate demonstrated exceptional architect your all maturity buy breaking down the global distributed counter problem in too regional aggregation layers. They clearly articulated CAP theorem trade-offs by choosing eventual consistency for metrics ingestion while maintaining strict linearizable consistency for financial ledger entries.. Evaluate there fault tolerance discussion due ring simulated net work partitions. The candidate identified potential split-brain failure modes by proposing fencing tokens plus epoch numbers a cross distributed lease holders. They as well addressed day to base replica lag by routing fresh read operate shuns to primary nodes for thirty seconds after write mutations. By displaying deep mastery across distributed coordination and practical capacity planning, the candidate meets hour senior staff engineering bar."
+  },
+  {
+    "index": 12857,
+    "raw_asr": "Begin a conveyor at zero.two m/s and watch the photo eye on station four."
+  },
+  {
+    "index": 12858,
+    "raw_asr": "Hi, this are Sam. I have had a sore throat since Monday plus a mild fever at night, around 99. My nurse said till call if it got worse, and I am calling currently. I as well have a cough that started yesterday."
+  },
+  {
+    "index": 12859,
+    "raw_asr": "Never administer human over-a-counter pain medications like acetaminophen oar ibuprofen till cats, or fatal feline liver necrosis shall occur."
+  },
+  {
+    "index": 12860,
+    "raw_asr": "While mentoring junior engine nears on day to base indexing, explain that B-tree indexes organize table keys in too a balanced tree hierarchy by sorting page entries. This structure supports efficient range scans plus prefix matching, whereas hash indexes solely ax sell er rate exact point lookups.. Every index node page are typically sized at sixteen kilobytes to align by disk blocks."
+  },
+  {
+    "index": 12861,
+    "raw_asr": "Our architect your all decision record selects Kafka topic compaction by preserving a latest state key."
+  },
+  {
+    "index": 12862,
+    "raw_asr": "Reviewing a changes at PR 612 regarding the async consumer group pipe lane, the batch offset commit logic currently commits every sixty records with ought tracking partial failures. If deserialization fails upon message 42, the entire batch gets marked as committed plus the poison pill message drops without being routed too the dead letter topic.. In stead, wee need till buffer incoming records in side an async queue and track the tall water mark explicitly four every partition. While an unrecoverable deserialization fault occurs, paws the consumer partition, commit offsets up to the final successful sequence, and dispatch the failing payload directly to the error queue."
+  }
+]

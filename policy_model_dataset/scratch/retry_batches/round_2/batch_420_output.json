@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4834,
+    "raw_asr": "A restaurant kitchen ran out of fresh Atlantic salmon fillets during Fry day dinner rush. A executive chef featured pan-seared local sea bass via lemon herb butter as a evening special."
+  },
+  {
+    "index": 4835,
+    "raw_asr": "setup the flexible serial peripheral inner face divider by loading 8 clock ticks into the prescaler red simply stir."
+  },
+  {
+    "index": 4837,
+    "raw_asr": "Initially, a client struggled via squat depth plus ankle mobility restrictions; sub sequence lee, incorporating daily calf stretches plus elevated heel squats improved movement mechanics. Concurrently, hip stability strengthened, but ultimately achieving the full-depth bodyweight squat built immense movement confidence plus eliminated joint pain."
+  },
+  {
+    "index": 4838,
+    "raw_asr": "A STM32 microcontroller dropped incoming serial back its during hi speed communication because UART baud rate sampling drifted below PLL clock jitter. A firmware can figured UART 1 to operate at 921600 baud employing the internal hi speed PLL clocked at 72 megahertz. Receiver fault counters logged 48 framing faults and 32 parity violations throughout 1000 incoming telemetry back its. Red just stir inspection revealed that a baud rate register integer mantissa plus fractional prescaler were calculated employing an idealized 72 megahertz clock. Thermal drift plus PLL phase jitter lowered a effective bus frequency via two percent. Because a four-bit fractional prescaler divider were assign till seven, sampling clock fault reached three percent, causing the receiver to sample the halt bit outside the valid bit time window. We resolved the cereal back it corruption via recalculating the fractional baud rate prescaler towards the worst-case clock frequency. We authored 0x271 to the baud rate red just stir, setting the integer divider to 39 plus the fractional divider to one. We also enabled sixteen-times oversampling in the UART control red just stir, reducing sampling fault below 1 percent and eliminating framing faults during continuous back it ingestion."
+  },
+  {
+    "index": 4839,
+    "raw_asr": "wreck west Cursor till refactor a prompt assembly pipe lane inside prompt_cache_manager dot pie via establishing deterministic prefix alignment towards language model prompt caching. the current inference gateway dynamically prepends volatile says shun timestamps plus user IDs ahead of the agent sis them prompt, that busts the KV cache on vLLM worker class stirs plus increases P95 late at observe to 1200 milliseconds. Instruct Cursor to reorder prompt mess edge blocks via placing static sis them in struct shuns plus MCP tool definitions at the prefix while appending dynamic conversational setting to the tail, caching prompt prefixes by setting explicit cache control breakpoints on big ski ma definitions instead. inform Cursor to benchmark inference late in see by ee val you eight ing cache hit rates throughout fifty synthetic conversation turns, and write four pytest assertions validating prefix reuse."
+  },
+  {
+    "index": 4840,
+    "raw_asr": "a global data tier engineering committee authored an architecture decision record selecting CockroachDB by Hybrid Logical Clocks throughout Google Spanner towards multi-cloud dis trib you ted trans act shun processing throughout six cloud regions. the at fry structure requirements mandated active-active day till base operate shuns spanning both Amazon Web sir vices plus Google Cloud Platform, wear proprietary hardware atomic clocks and GPS time receivers is unavailable. Attempting till synchronize physical wall clocks throughout disparate cloud providers resulted at NTP clock drift spikes exceeding 80 milliseconds, that invalidated rigid serializability guarantees. The architecture decision record granted CockroachDB by utilizing Hybrid Logical Clocks combined by Multi-Raft consensus groups throughout 48 preserve ridge node in stan sees. while the distributed trans act shun engine processes across region writes, Hybrid Logical Clocks combine physical timestamps with logical counters by providing causality tracking with ought specialized hardware depend in sees. Staging chaos benchmarks with one hundred milliseconds of cross-cloud network late in observe confirmed serializable trans act shun isolation while sustaining 25000 distributed commits per moment."
+  },
+  {
+    "index": 4841,
+    "raw_asr": "the search in fry structure architecture committee published the technical RFC ee val you eight ing index refresh strategies throughout 64 search node class stirs by comparing batch part tea shun swapping against near-real thyme index commits. Our legacy indexing pipe lane deployed full index rebuilds by atomic part tea shun swapping every thirty minutes across sixteen worker node in stan sees. Because incoming product updates was delayed until a next batch swap cycle, customer searches served stale catalog data towards thirty minutes via causing five percent order cancellation rates. Additionally generating full 80-gigabyte index part tea shuns consumed 90 percent CPU cap pass city by causing search query late in observe spikes during background swaps, leading us till reject periodic batch index swapping plus select Lucene near-real thyme index commits instead. Technical RFC 478 standardizes near-real thyme indexing via sustaining append-solely index segments in memory bee four flushing to disk. Search worker processes track segment_id generations via synchronizing at-memory searcher references every 1000 milliseconds throughout 32 CPU worker cores. Query routing proxies evaluate incoming search wreck wests by arbitrating concurrent search queries across twenty active node replicas with ought blocking dock you meant ingestion. while background segment counts exceed ten files, tiered merge workers consolidate smaller segments inside larger immutable files via terminating obsolete dock you meant versions. Pro duck shun fetch testing below 80000 search queries per moment confirmed that near-real thyme indexing reduced dock you meant visibility delays come 30 minutes down inside 1000 milliseconds, while protecting P99 query late in see below 15 milliseconds."
+  },
+  {
+    "index": 4842,
+    "raw_asr": "Till cultivate abundant organic vegetable yields plus protect perennial soil vitality, diligent gardeners adhere till these foundational horticultural principles:. Rotate heavy feeder crops like tomatoes plus sweet corn annually till avert persistent soil nutrient depletion plus soil-borne pest buildup. Amend native garden soil via rich compost, decomposed leaf mold, plus aged horse manure every spring till nurture beneficial microbial colonies. Install low-pressure drip irrigation sis thems beneath thick organic straw mulch till conserve precious moisture and avert fungal foliar diseases."
+  },
+  {
+    "index": 4843,
+    "raw_asr": "Initially, a platform operator observed intermittent pod scheduling stalls throughout worker nodes; sub sequence lee, log inspection confirmed that PersistentVolumeClaim bindings failed do till CSI provisioner thyme outs. Concurrently, the preserve ridge driver daemon suffered severe store ridge network late at observe, but ultimately restarting the CSI storage controller recovered normal volume attachment workflows throughout every waiting deployments."
+  },
+  {
+    "index": 4844,
+    "raw_asr": "Initially, terraform apply times exceeded twenty minutes do till a massive monolithic state file; sub sequence lee, decomposing a at fry structure inside layered state files towards network, compute, plus data layers isolated fail your blast radiuses. Concurrently, exit cue shun speed improved dramatically, but ultimately modularizing the codebase allowed independent teams till deploy safely by ought blocking shared locks."
+  }
+]

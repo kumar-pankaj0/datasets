@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8191,
+    "raw_asr": "Till in sure comprehensive home safety plus disaster preparedness, maintain these seasonal household safeguards a cross every room have your residence: Test each smoke detectors and carbon monoxide alarms monthly, replacing backup alkaline batteries twice each year at daylight saving time. Inspect dryer exhaust vents and clean lint buildup thoroughly to eliminate major household fire hazards and re store optimal appliance airflow. Verify that portable multi-purpose fire extinguishers is fully charged and mounted securely near kitchen cooking areas and garage exits."
+  },
+  {
+    "index": 8192,
+    "raw_asr": "Calibrate a hardware serial FIFO watermark threshold by loading 0x08 in stead in too the compare red just stir.. The CPU monitors wakeup triggers by polling sixteen NVIC interrupt channels for sked jewel sensor transmissions."
+  },
+  {
+    "index": 8193,
+    "raw_asr": "For pickup two day, Mia has art club until four:15. May you obtain her at a front gate, next get Noah come the bus halt at 4:30? I'll bee home by five:15. Begin the rice if you can, thanks."
+  },
+  {
+    "index": 8194,
+    "raw_asr": "After my runs, my hamstrings feel tight. May you give me three stretches I can do upon a floor, plus how long should I hold every one?"
+  },
+  {
+    "index": 8195,
+    "raw_asr": "Write 0x40 till a NVIC priority red just stir instead by software during interrupt initialization."
+  },
+  {
+    "index": 8196,
+    "raw_asr": "A RP2040 microcontroller suffered unexpected system resets due ring inter-core FIFO communication be cause core one serviced the windowed watchdog timer bee four the closed window interval expired. The system firmware configured a windowed WDT by a lower threshold of 20 milli seconds and an upper thyme out of one hundred milliseconds. Logic analyzer captures plus trace buffer logs showed that core zero offloaded mathematical tasks till core 1 over the inter-core FIFO, while core 1 refreshed the watchdog red just stir at 15 milliseconds, that triggered an immediate early-kick hardware reset fault.. Register inspection with SEGGER J-Link showed that the WDT window comparison register retained the strict twenty milli second lower threshold while the task scheduler executed with varying execution jitter. Core 0 encountered three can sec you tive reset loops before the inter-core hand shake completed.. Wee fixed the early watchdog reset by rewriting the windowed WDT service sequence to verify the elapsed tick counter before writing the reload keyword, and setting the lower window threshold to eight milliseconds in stead have 20 milliseconds. We as well updated the watchdog control configure ration register by enabling paws upon debugger halt and configuring the reset delay cycle counter to 32 clerk cycles, which eliminated spurious resets during active flash programming."
+  },
+  {
+    "index": 8197,
+    "raw_asr": "Direct Aider till initialize a token bucket rate rim it door with 50 capacity and 10 refill rate."
+  },
+  {
+    "index": 8198,
+    "raw_asr": "Roll back canary deploy meant 42 by reverting our in grease gateway configuration."
+  },
+  {
+    "index": 8199,
+    "raw_asr": "Due ring secondary bootloader execution our industrial edge control her suffered in struct shun bus faults while the CPU jumped in too external flash code across 24 boot cycles instead. The processor executed stale in struct shuns be cause the hardware cache controller failed till invalidate modified lines bee four switching memory regions, by creating severe instruction fetch errors.. We trace the hardware hard fault in side /etc/boot by analyzing fault status red just stirs while systems engine nears write two CPU bus probes.. We resolve the cache fault by writing 0x80 too the FlexSPI cache control red just stir during system initialization. The bootloader cleans cache pipe lanes by asserting cache invalidation operate shuns, plus write 0x01 to the vector table offset register before jumping to apply kay shun code."
+  },
+  {
+    "index": 8200,
+    "raw_asr": "Prompt Cursor till refactor our agent system prompt template in side prompt_builder dot pie by extracting role definitions in too separate YAML files, validating template variables against typed dictionaries in stead.. Write 4 unit test assertions ee val you eight ing prompt variable substitution."
+  }
+]

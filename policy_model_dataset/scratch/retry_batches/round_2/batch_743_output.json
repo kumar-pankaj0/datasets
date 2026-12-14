@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8674,
+    "raw_asr": "During a flash sales event the order management inventory day till base encountered escalating trans act shun rollbacks by hitting InnoDB deadlocks. Fifty concurrent cheque out workers executed bulk updates against a product inventory index via scanning non-unique secondary indexes. Because trans act shuns acquired overlapping gap locks throughout sixty database rows, the preserve ridge engine aborted forty transactions per moment by fault code 1205 trans act shun deadlock detected. The resulting retry storm saturated 80 active database may neck shuns by filling the can neck shun pool backlog towards twenty minutes. The day to base administration team resolved the locking contention by altering table indexes to enforce unique composite keys, restructuring trans act shun batches into deterministic primary key order, plus lowering the lock wait timeout per am it her to 15 moments."
+  },
+  {
+    "index": 8675,
+    "raw_asr": "Towards sprint planning the team estimated ticket JIRA-5309 instead via reviewing queue backpressure throughout eight async consumers. We agreed till allocate six story points via passing --workers inside /app/worker dot pie while the squad shall synchronize consumer group offsets towards tomorrow release."
+  },
+  {
+    "index": 8676,
+    "raw_asr": "On a RISC-V platform, a platform level interrupt controller fails till trigger core traps while multiple external per if er each interrupts assert concurrently, so we investigate unresolved interrupt claim completion sequences instead. The core hangs at an infinite loop because the interrupt handler returns by ought clearing the active interrupt eye dentity come the claim red just stir. We repair the trap handler by reading the PLIC claim red just stir plus write 0x01 till the priority threshold red just stir during sis them initialization. A processor completes the interrupt cycle by logging the claimed interrupt identifier back to the completion red just stir bee four re enabling global machine interrupts."
+  },
+  {
+    "index": 8677,
+    "raw_asr": "A ESP32 edge sensor node failed till reconnect to a Wi-Fi access point following deep sleep. We initialized a Wi-Fi radio in station mode plus preserved BSSID credentials in non-volatile preserve ridge."
+  },
+  {
+    "index": 8679,
+    "raw_asr": "Truncate a prefix cache entry while conversational setting crosses 16384 tokens."
+  },
+  {
+    "index": 8682,
+    "raw_asr": "While unexpected medical bills arrive at a mail via balance-due notices, examine a itemized summary against insurance explanation of benefits. If the provider billed you towards covered at-network sir vices, contact the billing dee part meant till correct the insurance claim code bee four paying out of pocket."
+  },
+  {
+    "index": 8683,
+    "raw_asr": "The background worker architecture decision record chose RabbitMQ throughout Redis Streams towards transactional order processing. RabbitMQ supplies native dead letter exchanges plus manual consumer acknowledgments by routing failed mess edges to quarantine queues following three the live tree attempts."
+  },
+  {
+    "index": 8684,
+    "raw_asr": "at this technical screening interview we solved an algorithmic challenge by detecting waves within directed depend in observe graphs representing software pack edge compilation pipe lanes. a baseline approach executed recursive depth-starting search by tagging graph vertices by visited boolean flags, but recursion depth overflowed contact stacks while processing deep graphs containing 20000 depend in see edges. We refactored a graph traversal via implementing Kahn topological sorting al go rhythm, counting in-degree values towards each directed graph vertices instead. while the al go rhythm initializes vertex queues it pushes every nodes by in-degree zero inside an asyncio processing queue. During every iteration the worker extracts the graph vertex, appends the vertex identifier till the resolved build order array, plus decrements adjacent neighbor in-degree counters throughout eight pack edge modules, aborting graph traversal by raising a cyclic depend in see ex sip shun when processed nodes do rarely equal total graph vertices instead. Finally we benchmarked topological sorting per for mants by measuring exit cue shun duration throughout 128 synthetic depend in see graphs containing 500 pack edge nodes. the iterative queue implementation successfully resolves depend in see ordering in linear time by ought risking recursion stack exhaustion throughout sixteen compilation workers."
+  },
+  {
+    "index": 8686,
+    "raw_asr": "Can I book the nail trim towards my dog Cooper, maybe Sat her day morning?"
+  },
+  {
+    "index": 8688,
+    "raw_asr": "At your pull wreck west review on queue_node.rs, the head pointer swap creates the data race throughout eight CPU threads, switching till atomic compare-plus-swap instead. Please synchronize memory ordering by employing sequentially consistent operate shuns throughout 4 worker channels."
+  }
+]

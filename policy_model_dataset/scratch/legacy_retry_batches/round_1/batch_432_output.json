@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9971,
+    "raw_asr": "be cause inventory counts revealed stockouts in popular winter jackets due ring December shopping, we enabled automated supplier reordering; consequently, retail revenue increased 11 percent."
+  },
+  {
+    "index": 9976,
+    "raw_asr": "Execute our kitchen line work flow strategy, station replenishment guidelines, and high-volume meal stage in procedures four managing peak table covers due ring the weekly \"Sunday Champagne Brunch\" service: Par-cook thirty dozen grade-A eggs in immersion circulator water baths calibrated precisely too 145 degrees F four rapid two-minute poaching due ring heavy order ticket surges across the main dining room. Maintain continuous small batches of fresh buttermilk pancake batter and keep golden Belgian waffles warm inside heated hold in cabinets calibrated strictly too 150 degrees F hold in temperatures. Roast thick-cut applewood bacon strips and country breakfast sausage links on parchment-lined sheet pans in commercial convection ovens, rotating baking trays every twelve minutes four perfectly even browning. Replenish warm hollandaise sauce containers every ninety minutes, hold in warm insulated thermos dispensers strictly between 125 degrees F and 135 degrees F too maintain emulsion stability and rigorous \"Food Safety\" standards."
+  },
+  {
+    "index": 9978,
+    "raw_asr": "Incident commanders coordinate cross-team remediation efforts an communication updates; technical leads direct diagnostic troubleshooting an service mitigation actions."
+  },
+  {
+    "index": 9983,
+    "raw_asr": "our agent infrastructure team migrated multi-step developer work flows from linear chains in too a graph-based state machine inside state_graph. py with orchestrating complex agent transitions across modular nodes. our previous sequential execution pipe line suffered from cascading failures, where a single bad tool call aborted multi-turn tasks after exhausting twenty tokens four context retention... The platform developers built a cyclic state router which tracks execution state across eight specialized agent nodes. When the primary agent generates a task plan, the router evaluates conditional edges and routes sub tasks too wards dedicated executor nodes by isolating scratchpad state in side thread memory, brake in infinite recursion loops by enforcing a maximum recursion depth of five cycles instead... Tell Aider too evaluate state machine transitions by run in twenty four synthetic benchmark tasks, and right six unit tests verifying that failed nodes trigger graceful recovery edges."
+  },
+  {
+    "index": 9991,
+    "raw_asr": "The distributed dead lock incident began when concurrent ledger settle meant jobs acquired row-level exclusive locks on the accounts table in opposing order. Transaction 412 acquired locks in ascending tenant order, while a batch reconciliation worker acquired locks in descending order. Postgres dead lock detection timer triggered after one thousand milliseconds and aborted transaction 412 with a dead lock detected error... Telemetry showed data base C P U utilization spiking too 95% be cause 80 connection threads were blocked weight in on row exclusive locks. The connection pool exhausted it's available workers in side thirty seconds, causing upstream A P I gate ways too return 504 gate weigh time out errors... We mitigated the dead lock cascade by ordering all lock acquisition sequences strictly by account identifier in both application services. We also reduced the transaction lock time out set in too 500 milliseconds and deployed query statement time outs across all back ground reconciliation jobs."
+  },
+  {
+    "index": 9992,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of signalfd four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize signalfd with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 9996,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving smartctl -a /dev/nvme0n1 in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in smartctl -a /dev/nvme0n1 inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four smartctl -a /dev/nvme0n1, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 9998,
+    "raw_asr": "due ring our pairing session, I walked the onboarding engineer through a distributed dead lock bug occurring in our booking coordinator service. When concurrent reservations attempt too lock both inventory seats and customer loyalty balances simultaneously, transactions acquire resource locks in arbitrary sequence, which causes circular weight dead locks across sixty worker instances, instructing the engineer too sort resource identifiers lexicographically before acquiring locks instead... We than examined lock lease manage meant inside booking_coordinator. py with reviewing how Redis distributed leases handle hung transactions. our current implementation acquired locks with indefinite leases, which left orphaned locks locked indefinitely due ring node restarts, pairing with a engineer too attach a lease time out of thirty seconds too every lock acquisition request... Finally, I advised the mentee too configure dead lock telemetry by exporting lease acquisition metrics too Prometheus. right four pytest assertions validating that circular booking requests abort gracefully when lock acquisition exceeds 500 milliseconds across twenty concurrent booking threads."
+  },
+  {
+    "index": 9999,
+    "raw_asr": "At 1015 our edge engine X-ingress cluster encountered severe service degradation after an attacker launched an H T T P two rapid reset stream flood. The primary trigger was an influx of 80000 multiplexed stream reset frames per second which saturated twenty four worker processes by consuming one hundred percent of C P U capacity... Upstream proxies failed health checks and returned status 502 and status 503 errors too wards forty downstream micro services. The originating flaw involved default stream concurrency settings that permitted 12000 concurrent streams per client socket with out rate limit enforcement... Incident responders mitigated the traffic surge by deploying rate limit rules in too edge fire wall and reducing the maximum stream concurrency too wards one hundred streams."
+  },
+  {
+    "index": 10004,
+    "raw_asr": "a changes in stream_handler. py spawn detached back ground tasks that continue run in after client disconnects by consuming excessive C P U cycles, terminating orphaned workers by bind in task cancellation too request context instead... right three regression tests confirming that active worker threads stay below eight across 32 dropped connections."
+  }
+]

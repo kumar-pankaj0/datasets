@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8945,
+    "raw_asr": "A event consumer group triggered an unexpected part tea shun rebalance following worker note 18 missed consecutive heartbeat intervals. P99 message processing latency increased for four minutes throughout twenty active topics."
+  },
+  {
+    "index": 8946,
+    "raw_asr": "The Kubernetes DNS resolution infrastructure degraded while batch worker pods launched 65000 queries per moment against CoreDNS in stan sees. Client applications suffered lookup thyme outs plus returned status 503 Service Unavailable faults throughout 24 downstream services. A primary trigger were uncached address lookups initiated via 150 unthrottled worker pods, that exhausted UDP socket buffers plus saturated CPU cores. Performance profiles plus metric dashboards showed which CoreDNS CPU utilization reached 98 percent while query drop counters spiked passed 18000 back its per moment plus P99 lookup latency surged come two milliseconds towards 2500 milliseconds. Incident responders mitigated a storm via isolating thirty worker pods instead via terminating aggressive batch pods. Platform operators relieved query congestion via configuring local caching guidelines into /etc/coredns dot yam el across kubectl while cluster reliability engineers write four automated query latency monitors till track DNS health throughout thirty worker note hosts."
+  },
+  {
+    "index": 8950,
+    "raw_asr": "Due ring a international industry summit keynote, a venue projection screen failed entirely thirty moments inside a opening remarks, plunging the stage inside darkness. Rather than pausing at confusion, a keynote speaker stepped toward a front edge of the stage, projected there voice warmly, plus delivered the entire talk come mem a rye, earning a standing ovation come 500 attendees."
+  },
+  {
+    "index": 8951,
+    "raw_asr": "The platform infrastructure squad settled quad flash timing skew into flash_timing.c via adjusting input delay lines throughout external SPI flash memory. Previously tall temperature operations triggered intermittent read failures during code execution, dropping data packets throughout sixteen memory sectors instead, via corrupting quad data fazes. A hardware engineers deployed OpenOCD JTAG scripts that inspect peripheral timing registers throughout 32 flash flocks via measuring propagation delays bee four boot execution. While a core initializes external flash, the controller calibrates timing phases, sharing diagnostic delay values via logging 0x10 till delay register banks instead. Execute esptool --flash-mode qio to verify partition headers throughout forty read cycles, plus write four unit tests confirming flash integrity towards production firmware."
+  },
+  {
+    "index": 8952,
+    "raw_asr": "My delivery was set for tomorrow between ten and two, yet I possess a doctor appointment. Can I move it till Thursday morning sometime following nine? The order is towards the desk lamp plus the two side tables."
+  },
+  {
+    "index": 8953,
+    "raw_asr": "Request Cursor till optimize the slow Postgres subscription billing query which takes 4000 milliseconds to execute throughout 800000 customer ledger records. A execution plan generated via EXPLAIN ANALYZE reveals which Postgres performs two sequential index scans upon the subscriptions table by filtering on status active plus renews at timestamp without employing an index. Request Cursor till refactor a slow query by replacing the correlated subquery by a common index expression which joins the customer accounts table by account ID plus aggregates billing totals by employing SUM window functions. Generate an Alembic day to base migration script which adds the composite B-tree index upon the status plus renews at columns. Create which a partial index where status equals active to lower index size by fifty%. Also instruct Cursor till verify which Postgres switches from sequential scan to index condition bitmap scan via logging eight unit test queries asserting execution time drops under fifty milliseconds."
+  },
+  {
+    "index": 8955,
+    "raw_asr": "Basically calibrate a octal flash read sample delay by loading sixteen clock steps instead inside the adjusting register. The RISC-V core accelerates memory exit cue shun via logging 0x0c inside the latency control register towards synchronized bus reads."
+  },
+  {
+    "index": 8956,
+    "raw_asr": "Rarely execute heavy pathfinding or physics raycasts synchronously upon a mane render ring loop, or frame hitching shall destroy immersion towards players."
+  },
+  {
+    "index": 8957,
+    "raw_asr": "At nine:thirty this morning, the prospective home buyer discovered an undisclosed boundary encroachment come the neighbor's fence due ring final land survey review. A real estate broker coordinated an crisis boundary line agree meant by the neighboring homeowner, logged the agreement with the county clerk, plus preserved the sale closing timeline."
+  },
+  {
+    "index": 8960,
+    "raw_asr": "Prompt Cursor till refactor the conversational setting compiler into context_orchestrator dot pie via compressing older tool invocation outputs while conversation history exceeds token limits. The production agent workflow accumulates extensive tool execution logs due ring multi-turn debugging says shuns, that quickly consumes 8192 tokens plus triggers setting window overflow during drown stream code generation. Inform Cursor till deploy an AST-based setting pruner by replacing raw tool execution traces by compact signature summaries whenever context usage crosses 75% threshold, retaining finalize execution outputs solely towards the most recent three tool invocations instead. Request Cursor till benchmark token compression by measuring token reserves throughout 24 conversation logs, and right four pytest unit tests asserting which pruned message sequences preserve essential variable definitions."
+  }
+]

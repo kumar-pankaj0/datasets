@@ -1,0 +1,42 @@
+[
+  {
+    "index": 0,
+    "raw_asr": "Our engineering council granted NATS JetStream persistence towards the sink cronus messaging by replacing RabbitMQ quorum cues."
+  },
+  {
+    "index": 2,
+    "raw_asr": "Pro duck shun microservices experienced intermittent five moment DNS resolution timeouts when communicating throughout namespaces. We captured network back it traces employing tcpdump plus wireshark on the worker node plus identified dropped UDP back its on port 53. The root cause was Linux can neck shun tracking index race can dish shuns where simultaneous A plus AAAA queries by glibc triggered conntrack drops in the CNI network stack. The 5 second late in see panel tee happened because the resolver client waited towards the default timeout before retrying throughout TCP. Till mitigate a lookup fail yours, we can figure NodeLocal DNS via deploying a DaemonSet on every worker node plus adjusted the resolve configuration to route DNS lookups to the local loopback cache address at 169.254.twenty.ten. We as well updated the deployment part DNS configuration by setting ndots to 1, lowering iterative search domain traversals and stabilizing resolution late in see below forty milliseconds."
+  },
+  {
+    "index": 5,
+    "raw_asr": "inform Windsurf to refactor our tool exit cue shun at vironment inside sandbox_runner dot pie by isolating autonomous Bash and Python script exit cue shun within ephemeral Docker may tain hers. a coding agent currently spawns subprocess commands directly on the host development machine, that exposes in vironment secrets plus risks runaway processes during recursive file search operate shuns. Instruct Windsurf to deploy containerized command exit cue shun by mounting temporary workspaces by read-only volume per miss shuns and restricting network egress towards localhost ports, terminating long-running commands by enforcing a hard thyme out of thirty moments on can tain her processes instead. request Windsurf to test sandbox security by simulating sixteen privilege escalation attempts, and write 4 pytest assertions verifying that restricted in vironment highly a bulls remain inaccessible from inside can tain her sandboxes."
+  },
+  {
+    "index": 6,
+    "raw_asr": "The can pony meant keeps re-rendering forever because the useEffect depends on an object literal that is re produce ted on every render. Wrap that object in useMemo or move it outside a can pony meant to retain the depend in see stable. Also check that you are not setting state on can dish shun ally inside the effect."
+  },
+  {
+    "index": 8,
+    "raw_asr": "Enable a peripheral clock by setting bit twelve in the memory-mapped clock gating red simply stir. Write a data sink row nigh zation barrier instruction by executing the ISB barrier instead. The memory-mapped peripheral red just stirs accept subsequent write operate shuns."
+  },
+  {
+    "index": 9,
+    "raw_asr": "Explain till a recent team member how stale cash entries occur during tall write true put inside catalog_cache dot pie via failing to invalidate cache keys following product updates, replacing cache aside by implementing write through caching throughout four inventory nodes instead. Write two unit tests confirming that updated prices reflect immediately throughout each cash reads."
+  },
+  {
+    "index": 10,
+    "raw_asr": "RabbitMQ mess edge queues in a notifications class stir backed up to 40000 pending tasks following dead letter exchange consumers encountered unhandled JSON parsing ex sip shuns. A broker throttled civic sure channels by enforcing memory alarms."
+  },
+  {
+    "index": 11,
+    "raw_asr": "Article-mortem analysis regarding yesterday's Sev-one at observe dent involving CalendarBot in daily standup updates. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs were stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in CalendarBot inadvertently lowered the may neck shun retain a life timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for CalendarBot, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12,
+    "raw_asr": "On modern Linux kernel nodes running COS or CoreOS, kernel headlines is unavailable towards compiling a Falco kernel module. Can figure Falco to utilize a modern eBPF probe via setting engine.kind: modern_ebpf in /etc/falco/falco dot yam el, then verify that Falco loads the ring staging area with ought kernel taint warnings."
+  },
+  {
+    "index": 13,
+    "raw_asr": "Detailed design proposal towards enhancing GigaDevice GD32F303 during finalized per for mants profiling on redis cache keys. Our current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. via introducing GigaDevice GD32F303 inside our distributed processing topology, we decouple read operate shuns from write trans act shuns plus guarantee rigid ordering throughout concurrent exit cue shun threads. Starting fetch tests indicate that true place increased via forty percent while fault rates dropped to zero during synthetic spike scenarios. In addition, a modular bound a rye makes it straightforward for engineers to mock depend in sees and write comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitoring plus day to base migration steps."
+  }
+]

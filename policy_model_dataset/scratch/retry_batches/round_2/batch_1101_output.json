@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12985,
+    "raw_asr": "During this in observe dent article-mortem our platform team reviewed the global cheque out outage that occurred yesterday afternoon. The primary trigger was can neck shun pool exhaustion on our primary Postgres database instance when concurrent transactions exceeded 1200 can neck shuns. Client cheque out wreck wests backed up throughout forty apply kay shun pods, causing P99 late in see to spike above 800 milliseconds, plus downstream services began receiving status 500 and status 503 faults which triggered an aggressive retry storm against our checkout sir vice. Inspect pool size inside db_config dot yam el instead of restarting a day to base nodes directly. Our on-contact engine near intervened by enabling circuit breakers on the edge gateway, that shed thirty percent of incoming flow plus stabilized downstream communication. Write in see dent documentation inside post_mortem dot yam el by recording the timeline throughout eight incident responders. Our action items include lowering client retry budgets to three attempts and configuring can neck shun pooling limits throughout sixteen backend sir vices."
+  },
+  {
+    "index": 12986,
+    "raw_asr": "At today morning standup I finalized ticket 406 via adding the composite index on customer ID instead of updating query filters on the orders index. My active blocker are index lock contention during ski ma updates throughout twenty worker processes, plus we require to validate index creation during off-peak hours."
+  },
+  {
+    "index": 12987,
+    "raw_asr": "article-mortem analysis regarding yes stir day's Sev-1 at observe dent involving ERANGE in urgent pings plus instruct mentions. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs were stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in ERANGE inadvertently lowered the may neck shun retain a life timeout below our upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for ERANGE, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12988,
+    "raw_asr": "On Monday I tried till impress the client via ordering coffee at Italian, plus I asked towards a latte instead of a index. The waiter was highly kind plus simply pointed at a free seat. I sat down plus ordered coffee at English, a normal way. My client laughed towards a firm minute."
+  },
+  {
+    "index": 12989,
+    "raw_asr": "a morning standup highlighted ongoing blockers related till ERFKILL inside one-line fix towards null pointer at user profile endpoint. The local at vironment configuration diverged come the staging class stir, causing developer builds till fail silently. We documented the correct in vironment highly a bulls, updated the setup guide, plus shared the fix throughout the engineering track."
+  },
+  {
+    "index": 12990,
+    "raw_asr": "Bee four you execute a memory capture, create sure winpmem are signed plus the output path has enough free space, at least the size of physical RAM plus ten percent. Do never write to a evidence drive. Record a tool version plus the UTC begin time."
+  },
+  {
+    "index": 12991,
+    "raw_asr": "setup a nRF52 BLE radio interrupt in the NVIC by write ting bit zero to the radio INTENSET red simply stir. assign the interrupt priority level to priority 1 in the priority red just stir. When packet transmission finishes, the radio per if er all triggers the END event plus wakes the mesh node."
+  },
+  {
+    "index": 12992,
+    "raw_asr": "Design a distributed URL shortener via separating a ingestion write path from the tall true place read path. Instead of computing MD5 hashes plus handling collision retries, the architecture provisions unique integer identifiers employing a centralized ticket sir vice execute ring throughout three dedicated in stan sees. every ticket sir vice in stan see reserves an integer range block of 1000000 keys inside local memory via eliminating synchronous day to base locks during token generation. Convert a assigned integer identifier inside a compact seven character token via applying Base62 encoding towards clean alphanumeric characters. We route incoming read wreck wests through an in-memory Redis class stir caching a top twenty percent of active links. By serving 80 percent of read wreck wests directly from cache memory, we retain P99 read late in see below five milliseconds while day to base replicas handle cache misses."
+  },
+  {
+    "index": 12993,
+    "raw_asr": "Wood-fired pizza ovens deliver tall-heat blistered crusts via authentic smoky flavor; however, commercial convection ovens provide uniform baking temp per the sures throughout big batch sheet trays."
+  },
+  {
+    "index": 12994,
+    "raw_asr": "Apply hybrid search combining sparse lexical scores plus dense vector cosine similarity and less rigid exact keyword may ply ants are mandated via regulatory legal discovery."
+  }
+]

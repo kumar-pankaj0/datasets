@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1917,
+    "raw_asr": "A seccomp profile blocked an unlisted ioctl sis them contact required via the hardware monitoring agent. We updated a seccomp JSON profile till whitelist a specific ioctl command plus redeployed the security daemon."
+  },
+  {
+    "index": 1918,
+    "raw_asr": "Comparing fixed-rate mortgages via adjustable-rate loans shows which fixed-rate mortgages loch at stable monthly principal plus interest payments towards thirty years. Conversely, adjustable-rate mortgages offer lower introductory interest rates due ring starting years, yet carry monetary risk weather trading interest rates rise while rate caps reset."
+  },
+  {
+    "index": 1920,
+    "raw_asr": "A Kubernetes kubelet upon worker node four invoked the Linux out-of-memory killer following staging area allocation exceeded memory limits below cgroupv2. A kernel terminated a container by exit code 137 while resident usage reached 1024 megabytes."
+  },
+  {
+    "index": 1921,
+    "raw_asr": "The primary Postgres database triggered an crisis autovacuum freeze throughout twenty tables following transaction age exceeded 2000000 transactions. A database engine blocked incoming write operate shuns towards forty moments until workers finished freezing the catalog relations."
+  },
+  {
+    "index": 1923,
+    "raw_asr": "Detailed design proposal towards enhancing passing a baton during closed bug ticket upon auth token refresh. The current implementation relies upon monolithic condition synchronization, that creates severe contention during peak customer activity. Via introducing passing the baton inside our distributed processing topology, we decouple read operations from write transactions plus guarantee rigid ordering throughout concurrent execution threads. Starting fetch tests indicate which throughput increased by forty percent while fault rates dropped to none during synthetic spike scenarios. In addition, a modular boundary makes it straightforward towards engineers till mock dependencies plus write comprehensive unit tests. We invite feedback come a platform engineering team regarding operational monitor ring plus database migration steps."
+  },
+  {
+    "index": 1925,
+    "raw_asr": "Comprehensive technical audit of pegged at 100 percent cpu usage throughout the day lee standup updates sir vices. Across a past quarter, several microservices reported intermittent deadlock conditions when handling batch imports below tall concurrency. Profound profiling employing performance analysis tools proved that competing thread locks around pegged at 100 percent cpu usage triggered excessive setting switching plus cpu starvation. We refactored a critical path till utilize non-blocking data structures plus explicit loch ordering, effectively eliminating thread starvation. Fetch verification throughout sixty worker instances confirmed that batch processing finalized thirty percent faster with none thread deadlocks. Each corresponding integration test suites plus monitoring dashboards possess been updated."
+  },
+  {
+    "index": 1926,
+    "raw_asr": "The Cassandra database cluster experienced read query timeouts when twenty node storage daemons scanned excessive tombstones throughout fifty moments instead. Database administrators recovered storage operations via adjusting tombstone_threshold by passing --repair-timeout inside Cassandra can figure a shun manifests while reliability engineers right two RPC read latency probes."
+  },
+  {
+    "index": 1927,
+    "raw_asr": "An accidental delete statement deleted active user profiles come the silver Delta Lake index at production. Restore the previous can dish shun employing Delta time travel. Query a log history by DESCRIBE HISTORY silver.users till identify a commit version prior to deletion. Restore the index by RESTORE TABLE silver.users TILL VERSION AS OF 42."
+  },
+  {
+    "index": 1928,
+    "raw_asr": "Our distributed CockroachDB cluster suffered query stalls following sixteen node leaseholders missed heartbeat checks throughout 50 moments instead. Incident responders recovered range communication via extending lease_holder_timeout by passing --election-timeout inside class stir configuration settings while database engineers right two RPC probe monitors."
+  },
+  {
+    "index": 1931,
+    "raw_asr": "To maintain strict clinical infection control plus guarantee patience safety throughout hospital wards, enforce these foundational medical standards:. Perform rigorous hand hygiene employing soap plus water or alcohol-based rub before and following every patience contact throughout all clinical shifts. Adhere strictly till contact, droplet, plus airborne isolation precautions when treating patiences by communicable infectious pathogens at dedicated rooms. Disinfect each reusable diagnostic medical equipment, including stethoscopes plus blood pressure cuffs, among patience examinations without ex sip shun."
+  }
+]

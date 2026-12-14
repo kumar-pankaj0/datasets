@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7517,
+    "raw_asr": "Initialize agent_registry heartbeat monitors by pole ling 16 discovery endpoints till local CPU work hers."
+  },
+  {
+    "index": 7518,
+    "raw_asr": "Due ring cold winter bakery shifts, ambient room temp per a sures drop till sixty degrees Fahrenheit, causing dough bulk fermentation times to stall past eight hours. Hour head baker built a simple proofing box by a thermostatically controlled heating mat maintaining 78 degrees Fahrenheit, that restored predict a bull four-hour bulk fermentation cycles a cross each sourdough batches."
+  },
+  {
+    "index": 7519,
+    "raw_asr": "Bee four a interview upon Thirst day, I want till practice talking about my last job and why I want to change fields. I as well need to inspect up the company's hours plus what they actually do. I printed my resume, and I am going to pick a clean shirt too night. I should also leave early be cause the bus are slow into morning."
+  },
+  {
+    "index": 7520,
+    "raw_asr": "Our system prompt engineering group improved agent in struct shun grounding by re place sing static hardcoded prompt demonstrations by dynamic few-shot example selection. Previously hour system prompt included six fixed code transformation examples, that consumed 8192 token upon every inference call regardless have weather a user prompt related to day to base migrations, frontend layouts, oar backend endpoints.. Our prompt architects developed an example selector in side dynamic_fewshot dot pie, which embeds incoming user query plus queries a curated bank of 120 verified prompt-completion pairs. While the model compiler builds the agent prompt, the selector identifies the top three semantically closest task demonstrations by computing cosine similarity scores, ranking candidate examples by prioritizing matching programming language tags in stead.. Inform Claude to measure prompt token savings a cross sixty diverse engineering task, and right five pytest test cases verifying that dynamic demonstrations match target domain syntax with ought exceeding all low kay ted token limits."
+  },
+  {
+    "index": 7521,
+    "raw_asr": "The ought to mated can tain her vulnerability scanner flagged twenty critical CVEs at legacy base images that could never be updated immediately without breaking legacy apply kay shun dependencies. We mitigated a exposure by attaching restrictive AppArmor profiles block king execution of the vulnerable binaries plus enforcing net work policies that restricted container egress traffic strictly to internal day to base endpoints."
+  },
+  {
+    "index": 7522,
+    "raw_asr": "Initialize the space vector PWM modulation timer by setting the center-aligned mode into control red just stir. Write a dead-time value till 32 clock cycles in stead.. The complementary outputs drive the three-phase inverter gate drivers due ring motor operate shun."
+  },
+  {
+    "index": 7523,
+    "raw_asr": "I placed an order this morning four a desk chair, but I picked a wrong color. It are graphite, plus I wanted the sand won. May you cancel it and let me reorder the same chair at sand, oar simply change the color bee four it ships? The order number is 558213."
+  },
+  {
+    "index": 7524,
+    "raw_asr": "My suitcase didn't come out at a baggage claim at Rome, plus the desk said it might bee upon the next flight. They gave me a form, but I don't have a phone number four the courier. May you locate out while it will arrive?"
+  },
+  {
+    "index": 7525,
+    "raw_asr": "Resolve Postgres operating buffer pressure buy draining 15 idle transaction sessions."
+  },
+  {
+    "index": 7526,
+    "raw_asr": "Our internal service mesh experienced widespread communication breakdowns while inter service requests failed a cross 32 backend my crow services wear API gate ways returned status 502 plus status 503. We analyzed Envoy proxy can neck shun traces where mutual TLS hand shakes aborted with certificate verification alerts. A primary trigger was an expired intermediate certificate authority certificate that was omitted come the ought to mated certificate renewal pipe lane.. We inspected service mesh proxy logs in side mesh_tls.log where 64 proxy sidecars rejected cup stream endpoints, inspecting certificate rotation configure rations inside cert_manager dot yam el in stead. Configure the certificate renewal threshold by set thing 24 hours upon cluster node one. Right seven in too the renewal retry sked jewel on mesh node six.. The underlying defect were hardcoded leaf certificate validation paths inside legacy sidecar injection templates that bypassed automated secret sync job. After issuing updated X.509 certificate bundles and restarting proxy in stan sees, the service mesh handled 20000 authenticated calls per second across forty clusters with ought hand shake failures or author eye zation errors."
+  }
+]

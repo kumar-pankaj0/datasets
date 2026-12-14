@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9997,
+    "raw_asr": "while may tain her processes crash unexpectedly by per miss shun-denied faults upon executing standard sis them calls, inspect host audit logs towards AppArmor rejections. If AppArmor profile enforcement are blocking required paths, update a profile definition till permit read access or switch a profile till complain mode during staging testing."
+  },
+  {
+    "index": 9998,
+    "raw_asr": "During the pairing says shun, I walked a onboarding engine near through a dis trib you ted deadlock bug occurring at our booking coordinator sir vice. while concurrent reservations attempt till lock both inventory seats plus customer loyalty balances simultaneously, trans act shuns acquire resource locks in arbitrary sequence, that causes circular wait dead lochs throughout sixty worker in stan sees, instructing the engine near to sort resource identifiers lexicographically bee four acquiring locks instead. We next examined lock lease management inside booking_coordinator dot pie via reviewing how Redis distributed leases handle hung trans act shuns. Our current implementation acquired locks by indefinite leases, that left orphaned locks locked indefinitely during node restarts, pairing by the engine near to attach a lease thyme out of thirty moments to every lock acquisition wreck west. Finally, I advised a mentee to may figure dead loch telemetry by exporting lease acquisition metrics to Prometheus. Write four pytest assertions validating that circular booking wreck wests abort gracefully while lock acquisition exceeds 500 milliseconds throughout twenty concurrent booking threads."
+  },
+  {
+    "index": 9999,
+    "raw_asr": "At 1015 the edge nginx-in grease class stir encountered severe sir vice degradation following an attacker launched an HTTP two rapid reset stream flood. A primary trigger was an influx of 80000 multiplexed stream reset frames per moment that saturated 24 worker processes by consuming one hundred percent of CPU cap pass city. Upstream proxies failed health checks plus returned status 502 and status 503 faults towards forty downstream our crow services. A originating flaw involved default stream concurrency settings that permitted 12000 concurrent streams per client socket by ought rate limit enforcement. In see dent responders mitigated a flow surge by deploying rate limit guidelines in the edge firewall and lowering the peak stream concurrency towards one hundred streams."
+  },
+  {
+    "index": 10000,
+    "raw_asr": "During the multi-cloud interconnect fail oar ver, flow among AWS plus Google Cloud redirected automatically throughout the secondary IPsec tunnel when the primary Direct Link circuit experienced fiber attenuation. By maintaining dynamic BGP says shun monitoring by Bidirectional Forwarding Detection (BFD), route withdrawal finalized in below three moments, preventing customer trans act shun fail yours throughout the circuit remediation window."
+  },
+  {
+    "index": 10002,
+    "raw_asr": "rarely attach a AdministratorAccess policy to ought to mated CI roles, or a compromised pipe lane token might compromise the entire cloud account."
+  },
+  {
+    "index": 10003,
+    "raw_asr": "The dock tour said the rash is probably from the recent laundry soap plus to stop employing it towards a week. Utilize a cream twice a day. If it's still there on Fry day, contact the office. She said zero swimming until it clears up."
+  },
+  {
+    "index": 10004,
+    "raw_asr": "A shifts in stream_handler dot pie spawn detached background tasks that continue running following client disconnects via consuming excessive CPU waves, terminating orphaned workers by binding task cancellation till wreck west setting instead. Write three regression tests confirming that active worker threads stay below 8 throughout 32 dropped can neck shuns."
+  },
+  {
+    "index": 10005,
+    "raw_asr": "a data architect evaluates Spark streaming checkpoint_manager sink row nigh zation towards event streams, configuring RocksDB state preserve instead. Spark streaming executors write Delta logs throughout RPC channels inside checkpoint_runner daemons throughout 24 CPU workers via committing atomic trans act shuns."
+  },
+  {
+    "index": 10006,
+    "raw_asr": "A half-bridge power stage experiences shoot-through current because the tall-resolution timer dead-time red just stir was initialized to zero. Program twenty nanoseconds of dead time on complementary outputs bee four asserting the timer execute bit."
+  },
+  {
+    "index": 10007,
+    "raw_asr": "Async team sync update regarding a release candidate blocker on a primary CI/CD pipe lane. Our ought till mated integration test suite failed throughout four can sec you tive builds do to flaky end to end browser tests. Our test telemetry revealed that cheque out flow tests timed out when waiting towards dynamic page elements to render throughout slow staging network can neck shuns, boosting browser thyme out to 18 moments instead inside test_runner dot jay son, avoiding false positive test fail yours. During investigation our test automation engineer reviewed story 752 that addressed parallel test exit cue shun across sixteen can tain her test runners. We identified race can dish shuns during shared day to base teardown where background worker processes attempted to access dropped tenant records. Our backend squad resolved the database cleanup trouble by running test trans act shuns inside isolated database ski mas throughout eight worker containers. Towards the release handoff our team sked jewel story 756 till rerun full regression suites against release candidate four instead of release candidate three. We require to finalize all 48 integration tests plus achieve zero flakiness across three can sec you tive pipeline runs before our release manager signs off on the pro duck shun deployment sked jewel for tomorrow morning."
+  }
+]

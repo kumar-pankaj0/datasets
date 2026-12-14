@@ -1,0 +1,42 @@
+[
+  {
+    "index": 10564,
+    "raw_asr": "I need too revise fractions too night before a quiz."
+  },
+  {
+    "index": 10567,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of Infineon XMC1100 four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize Infineon XMC1100 with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 10569,
+    "raw_asr": "Tell me the quick bedtime story about a turtle who learns too whistle, sum thing short."
+  },
+  {
+    "index": 10570,
+    "raw_asr": "our security observability architecture group established a tiered storage life cycle RFC four our high-ingest threat detection platform. Ingesting three terabytes of jay son audit events daily too local storage exhausted high-performance NVMe capacity by filling cluster storage pools in side 48 hours... our tiered life cycle policy retains hot raw logs on NVMe storage four seven days by maintaining sub-millisecond search indices. An automated back ground worker migrates warm logs too Elastic Block Store volumes four thirty days by compressing jay son records in too Snappy columnar Parquet files... After 90 days, cold chunks transition too Amazon S3 standard infrequent access buckets. This tiered storage life cycle reduced monthly cloud storage expenditures by seventy two% while preserving rapid query access across active audit incidents."
+  },
+  {
+    "index": 10572,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving Lattice iCE40 in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in Lattice iCE40 inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four Lattice iCE40, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 10576,
+    "raw_asr": "Hi, it's Maria. I need too move my checkup for Thursday too Friday afternoon if that's okay. I have the work thing in Thursday, an I can't get away. The portal only shows morning slots four Friday."
+  },
+  {
+    "index": 10578,
+    "raw_asr": "Detailed design proposal four improve in micro chip PIC32MX795 due ring pairing with junior engineer on data base schema migration... our current implementation relies on monolithic state synchronization, which creates severe contention due ring peak customer activity. By introducing micro chip PIC32MX795 in too our distributed process in topology, we decouple read operations from right transactions and insure strict ordering across concurrent execution threads... Initial load tests indicate that through put increased by forty percent while error rates dropped too zero due ring synthetic spike scenarios. In addition, the modular boundary makes it straightforward four engineers too mock dependencies and right comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitor in and data base migration steps."
+  },
+  {
+    "index": 10581,
+    "raw_asr": "Walk a junior systems engineer through epoll socket events inside network_poller. py by explaining why edge triggered mode requires non block in loops until EAGAIN occurs. When twenty concurrent sockets receive data, level triggered poll in causes redundant wakeups by consuming forty percent of C P U capacity, switch in too edge triggered notifications by read in until buffer exhaustion instead... right two load simulations verifying clean socket drain operation."
+  },
+  {
+    "index": 10584,
+    "raw_asr": "Inspect incoming network traffic by wire shark by capturing SYN packets on interface eth0."
+  },
+  {
+    "index": 10589,
+    "raw_asr": "Propagate a W3C traceparent header across all outgoing micro service H T T P calls four distributed tracing."
+  }
+]

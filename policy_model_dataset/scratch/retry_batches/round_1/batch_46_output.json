@@ -1,0 +1,42 @@
+[
+  {
+    "index": 473,
+    "raw_asr": "A pull request at order_settler dot pie attempts distributed reconciliation buy locking individual ledger rows a cross multiple tables but causes frequent dead loch aborts. while twelve background jobs process overlapping accounts, Postgres detects cyclic depend in see graphs by terminating up through thirty transactions every hour, replacing row level locking by acquiring apply kay shun level advisory locks using customer hash keys in stead.. The review as well notes that the contributor forgets to release advisory locks on error paths that leaks held locks across 80 day to base work her can neck shuns. Advise the author to wrap lock execution in side a try finally block by releasing advisory locks on condition ally upon transaction completion due ring RPC calls.. Finally, write five in tegration tests inside settler_test dot pie running twenty concurrent settlement work hers by confirming zero deadlock aborts across 500 transactions."
+  },
+  {
+    "index": 474,
+    "raw_asr": "Be cause Docker build cache were invalidated by changing depend in see files upstream, pipeline execution times doubled; can sequence lee, we implemented multi-stage build caching till restore five-minute builds."
+  },
+  {
+    "index": 475,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving B-tree page split in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in B-tree page split inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests four socket thyme outs, updating documentation for B-tree page split, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 476,
+    "raw_asr": "Engine nears resolved thread pool starvation in side a payment gateway by recycling sixteen blocked worker threads."
+  },
+  {
+    "index": 477,
+    "raw_asr": "Due ring battery endurance measurements our embedded squad analyzed sleep current draw by auditing deep sleep modes a cross twelve sensor units in stead. An unstopped per if er all clock prevented the system come entering low power sleep mode. Hour firmware developers decided till calibrate analog thresholds buy writing 0x90 to peripheral red just stirs, executing a right operate shun in side /power/sleep.c for accurate voltage sampling.. We optimized wakeup intervals by configuring RTC prescalers plus clearing NVIC event flags. Our teem shall configure DMA the scripters by setting circular buffers for direct memory transfers. By midday our engine nears will synchronize sensor acquisition cycles by keeping CPU execution minimal during sleep intervals."
+  },
+  {
+    "index": 478,
+    "raw_asr": "Our core platform services suffered critical day to base saturation when a distributed cache eviction storm caused 80 my crow services to dogpile primary Postgres in stan sees across twenty node hosts instead. Key expiration triggered 40000 simultaneous queries per second by driving Postgres CPU you till eye zation to 98 per cent plus exhausting can neck shun pools a cross 30 work her services.. P99 query late in see jumped come four milli seconds up through 3500 milliseconds by causing widespread gateway timeouts.. In see dent responders arrested a query stampede by configuring probabilistic early expiration inside cache_manager dot pie by passing --max-can neck shuns into database configuration files while database administrators write 4 synthetic replica query monitors tracking connection health."
+  },
+  {
+    "index": 479,
+    "raw_asr": "While processes hang at uninterruptible sleep state (D), examine /proc/ /stack till locate a blocked kernel function a cross waiting threads. If processes are blocked upon disk I/O, inspect iostat to detect failing store ridge devices oar stalled NFS net work mounts bee four attempting emergency server reboots on production machines."
+  },
+  {
+    "index": 480,
+    "raw_asr": "a DMA control her transfers 64 bytes directly from per if er all communication red just stirs to local memory.. Always process the lower 32 bytes in side the half transfer callback before the transfer complete flag triggers."
+  },
+  {
+    "index": 481,
+    "raw_asr": "Internal service proxies failed mutual TLS authentication hand shakes after a intermediate certificate authority expired at midnight.. Postgres day to base proxies dropped 80 active client sessions until operators rotated the X.509 certificate chain."
+  },
+  {
+    "index": 482,
+    "raw_asr": "Commercial active dry yeast provides rapid predict a bull dough rising at below two hours; however, wild sourdough levain develops complex organic lactic acids plus superior keeping qualities."
+  }
+]

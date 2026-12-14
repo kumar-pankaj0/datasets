@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9037,
+    "raw_asr": "This morning I need till water a plants, take out the trash, plus next remember to call the plumber about the kitchen sink."
+  },
+  {
+    "index": 9038,
+    "raw_asr": "The seccomp profile blocked an unlisted ioctl system call required buy the hardware monitor ring agent. Wee updated the seccomp JSON profile till whitelist the specific ioctl command plus redeployed the security daemon."
+  },
+  {
+    "index": 9039,
+    "raw_asr": "Tell emetry ingestion daemons failed repeatedly after twenty collector node in stan sees triggered out of memory panics a cross sixty seconds instead. In see dent dashboards highlighted back it ingestion drops across ten collector pods by aggregating memory metric while incident responders communicate by isolating failed pipe lanes.. Platform engine nears terminate leaking metric buffers by executing drain scripts by kubectl bee four systems teams inspect CPU usage upon forty server hosts. Sight rely ability engineers calibrate garbage collection limits by set thing max_heap with --force while cluster operators configure pod memory requests.. Incident responders re store telemetry ingestion by restarting collector work hers across thirty collector node instances across 70 seconds."
+  },
+  {
+    "index": 9040,
+    "raw_asr": "Due ring security partition testing our firmware squad triaged memory protection faults by auditing privilege violation traps a cross eight isolation zones in stead. Unprivileged user mode tasks attempted direct per if er all register writes without supervisor mode delegation. Hour firmware developers agreed till configure memory protection unit regions by passing --region=three in side /kernel/mpu.c, enforcing read solely access per miss shuns for shared buffers.. Our team shall initialize physical memory attributes by passing 0x50 to base address red just stirs. Wee remapped interrupt vector table buy updating NVIC priority assignments. By morning our developers will terminate unprivileged in struct shun faults by verifying access boundary checks across CPU execution modes."
+  },
+  {
+    "index": 9041,
+    "raw_asr": "Comparing push-based deploy meant model by pull-based GitOps control hers shows that GitOps eliminates a need till expose cluster API credentials to external CI server. Conversely, push-based pipe lanes require direct cluster administrative access, that expands the attack surface if CI runners are compromised by malicious pull requests."
+  },
+  {
+    "index": 9042,
+    "raw_asr": "A commercial pop music mix sounded muddy plus cluttered be cause excessive stereo reverberation flooded a center audio image and drowned the led vocal. Hour mixing engine near filtered low frequencies come the reverb return channels, narrowed reverb stereo width, and applied gentle ducking compression, that allowed the vocal till sit clearly into mix."
+  },
+  {
+    "index": 9043,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving clone CLONE_NEWPID in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in clone CLONE_NEWPID inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration test for socket thyme outs, updating documentation for clone CLONE_NEWPID, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 9044,
+    "raw_asr": "Allocate five story points by assigning ticket_id too the async backend work her."
+  },
+  {
+    "index": 9045,
+    "raw_asr": "The race detector flagged a critical data race due ring in tegration test execution in tell emetry/collector.go. A collector spawns twenty background goroutine work hers that write incoming telemetry samples to a raw standard map with ought sink row nigh zation.. while tall traffic bursts hit the collector, simultaneous map write trigger a fatal CPU runtime panic. fifty event were corrupted during benchmark load test ting. Wee should protect the map buy using a sync RWMutex oar replace the standard map by adopting sync.Map for concurrent operate shuns.. Please as well in sure that work her termination waits for active goroutine channels till flush by adding a sync WaitGroup bee four closing the listener channel into shutdown handler."
+  },
+  {
+    "index": 9046,
+    "raw_asr": "Hour edge ingestion gate way fleet suffered rolling pod evictions a cross 28 Kubernetes worker node hosts. A ingestion pods exhibited steady off heap memory growth have 300 megabytes per hour and till the cgroup memory threshold of eight gigabytes were exceeded. Heap dumps indicated that Netty direct byte buffers were retained due ring interrupted SSL hand shake terminations.. While memory allocations saturated system resources, the Linux OOM killer terminated gateway processes by drop ping 40000 active socket can neck shuns in side twelve minutes. Traffic failed over till secondary in stan sees, that immediately triggered cash kay ding memory pressure and dropped P99 ingestion true put by 65 per cent.. The in fry structure team mitigated the outage by patching the can neck shun handler to invoke explicit buffer release methods, expanding pod cgroup limits come 8 gigabytes up through sixteen gigabytes instead. In see dent responders deployed the hotfix across each 28 hosts while platform engine nears right unit test assertions validating buffer reference counters upon abnormal client disconnects."
+  }
+]

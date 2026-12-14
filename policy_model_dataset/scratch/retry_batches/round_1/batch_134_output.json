@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1371,
+    "raw_asr": "Kafka ingestion topic tell emetry suffered consumer lag a cross partition eight due ring peak streaming traffic.. We examined broke her consumer group metrics wear partition lag exceeded 12000 messages, so assign consumer partition balance in too four work hers in stead for parallel consumption as a stream processor resumed message processing by committing offset 48 across partition 8."
+  },
+  {
+    "index": 1372,
+    "raw_asr": "ZooKeeper ensemble node two declared a quorum drop after twenty missed follower tick pulses buy rejecting nine client sessions."
+  },
+  {
+    "index": 1373,
+    "raw_asr": "Use the Tokio a sink cronus runtime for high-concurrency net work I/O unless low-late in see CPU-bound systems require synchronous dedicated worker threads."
+  },
+  {
+    "index": 1374,
+    "raw_asr": "Teach a apprentice till decorrelate retry spikes by adding full jitter a cross five retry attempts."
+  },
+  {
+    "index": 1375,
+    "raw_asr": "Due ring hour backlog refinement session a vector search squad groomed ticket JIRA-2160 regarding approximate nearest neighbor index caching a cross eight embedding spaces. Our current in-memory cache struggles during query surges be cause concurrent work her routines contend for memory banned with, driving up P99 retrieval late in see by 65 milliseconds. Wee analyzed threat contention bought all necks in side vector_search dot pie buy profiling thread locks across forty worker pools, focusing upon ticket JIRA-3480 covering tiered cache invalidation in stead.. Our squad decomposed the feature scope in too three discrete engineering tasks, estimating 8 story points for building an LRU eviction policy plus five story points for exporting CPU saturation tell emetry into Prometheus. Our lead engine near set strict acceptance criteria requiring that cache hits return in side four milli seconds across 99 per cent of queries while preventing worker routine starvation. We all low kay ted 13 story points four ticket 3480 during our sprint planning session, providing ample capacity for load verification across twenty four test shards."
+  },
+  {
+    "index": 1376,
+    "raw_asr": "A tell emetry ingestion RFC compares he vent driven streaming buy Apache Kafka against batch processing by Apache Spark four processing 30000 sensor events per second. Our legacy batch pipe lane loads events in too Postgres every 15 minutes, but suffers come tall memory spikes plus stale analytics dashboard views due ring peak loads.. The benchmark confirms that Kafka streaming delivers p99 end-to-end late in see be low 200 milli seconds, whereas Spark micro-batching averages eight seconds. By adopting Kafka event streams, the ingestion work her may publish events directly till drown stream alert consumers with ought waiting for batch window completion.. We wreck a mend transitioning our telemetry pipeline to event streaming while retaining hourly batch jobs for cold day to aggregation."
+  },
+  {
+    "index": 1377,
+    "raw_asr": "A iOS app crashed upon startup after updating the SQLite day to base ski ma due to a missing migration block. We implemented an ought to mated database migration plan and verified upgrade tests a cross test devices."
+  },
+  {
+    "index": 1378,
+    "raw_asr": "Batch day to base requests using DataLoader at GraphQL resolvers and less querying single-record primary keys by local in-memory caches."
+  },
+  {
+    "index": 1379,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving fsync system call in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in fsync system call inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for fsync system call, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1380,
+    "raw_asr": "Up date the monthly budget from $fifty,000 to $65,000. Set to alerts: one at 80% actual spend plus one at one hundred% forecasted spend. Send both too the FinOps channel."
+  }
+]

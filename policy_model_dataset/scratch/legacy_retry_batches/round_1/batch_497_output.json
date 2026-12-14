@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11588,
+    "raw_asr": "Last night I dreamed I was late from train, but my suitcase kept turning on too a small dog."
+  },
+  {
+    "index": 11590,
+    "raw_asr": "too establish robust enterprise observability across distributed cloud-native micro services, enforce these foundational operational monitor in standards across all clusters: Implement standard golden signals monitor in, track in request latency percentiles, traffic volume, error rates, and resource saturation across all run in services. Enforce automated trace context propagation across all H T T P and gRPC transport clients and asynchronous message headers through out a service mesh. Configure dynamic log sampling policies in collectors too retain all error logs while drop in repetitive informational debug lines too control storage costs."
+  },
+  {
+    "index": 11598,
+    "raw_asr": "our check out payment gate weigh experienced an incident by returning 503 service unavailable errors due ring the afternoon flash sale. Client requests backed up rapidly, push in P99 latency from 200 milliseconds through 4200 milliseconds across eight gate weigh instances. The connection pool be came saturated by exhausting all 200 data base client connections in side four minutes... The originating flaw stemmed from unindexed customer ledger look ups hold in transaction locks due ring external banking verification calls. The data base worker threads stalled while weight in on row-level right locks, which forced the upstream circuit breaker in too an open failure state, block in further incoming transactions... The on-call engineers mitigated the out age by scale in the connection pool from 200 through 400 connections and deploying PgBouncer poolers across all eight gate weigh hosts. Latency stabilized at 140 milliseconds after drain in stuck transactions."
+  },
+  {
+    "index": 11600,
+    "raw_asr": "too insure vehicle safety longevity and optimal fuel economy, adhere too these foundational automotive maintenance standards across you're vehicle life cycle: Change engine motor oil and replace oil filters strictly at scheduled mileage intervals using manufacturer specified viscosity ratings. Inspect brake pads, rotors, and hydraulic fluid clarity twice annually, replace in pads when friction material wears below three millimeters. Check tire tread depth and rotate tires every six,000 miles too insure uniform tread wear and prevent dangerous hydroplaning risks."
+  },
+  {
+    "index": 11601,
+    "raw_asr": "the rapid memory leak inside our real time event router triggered severe node-level thrashing across our production cluster. An unbounded map structure held inactive WebSocket session pointers, preventing Go garbage collection cycles for releasing heap allocation. Memory usage surged from two gigabytes too four gigabytes in side thirty minutes, saturating the pod cgroup limit... When the host kernel ran out of memory, node-level memory pressure forced the eviction of sixteen auxiliary daemon pods before the main router process was terminated by a out-of-memory killer. This sudden eviction cascade disrupted cluster network route in and dropped 20000 active WebSocket connections four 15 minutes... The back end engineering team patched the session manage meant map by implementing a thirty second idle time out and configured pprof heap profile in end points four automated memory track in."
+  },
+  {
+    "index": 11603,
+    "raw_asr": "Kafka broker-two went out of sync with a topic leader do too excessive disk right latency. We tuned log.flush.interval.messages and migrated consumer offsets too high-speed solid-state storage."
+  },
+  {
+    "index": 11606,
+    "raw_asr": "Comprehensive technical audit of kube control roll out status deploy meant/api across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around kube control roll out status deploy meant/api caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 11608,
+    "raw_asr": "In this pull request, the rate limiting middle ware in rate_limiter. py introduces a critical race condition due ring burst traffic process in. The author updates token bucket capacities by using non-atomic integer reads and writes, which allows thirty concurrent worker threads too bypass rate limits, instructing the contributor too refactor bucket updates by using atomic compare and swap operations instead... The pull request also sets global burst thresholds with out accounting four distributed cluster node boundaries, which leads too C P U throttling across eight downstream RPC services. Guide the author too configure per-instance burst quotas by partitioning the global limit across active instances... Lastly, right four stress test cases inside limiter_test. py simulating 5000 requests across sixteen client threads. Verify that rejected requests return status 429 with out leaking ungrounded token allocation beyond sixty requests per second."
+  },
+  {
+    "index": 11609,
+    "raw_asr": "due ring yesterday's deploy meant four daily standup updates, our telemetry flagged an unexpected issue with mpstat -P ALL one three. The worker threads failed too process incoming requests properly, causing a temporary delay in event delivery. We temporarily rolled back the feature flag, patched the handle in logic, and verified that all downstream queues drained cleanly before reopening the route."
+  },
+  {
+    "index": 11611,
+    "raw_asr": "Create the budget alert at 80% of a monthly forecast."
+  }
+]

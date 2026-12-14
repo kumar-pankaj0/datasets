@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6341,
+    "raw_asr": "Our prompt ee val you a shun team investigated inconsistent scoring patterns in side judge_evaluator dot pie while comparing automated judge outputs against human ratings. A evaluator graded prompt outputs a cross five rubrics upon a scale come one through 5, but judge ratings die verged significantly across thirty two candidate prompts.. Till address this grading drift, we tightened rubric definitions by embedding few-shot calibration exemplars in too the judge system prompt. The evaluator calculates inter-annotator consistency using Cohen kappa metrics buy comparing model ratings against expert annotations across one hundred evaluation runs.. By enforcing explicit chain have thought rationales bee four scoring, the evaluator improved agree meant metrics substantially. The calibrated judge pipe lane reached consistent alignment towards four independent evaluators with ought score saturation or grading variance."
+  },
+  {
+    "index": 6342,
+    "raw_asr": "Till propagate vigorous healthy fruit tree cuttings successfully through softwood oar hardwood propagation methods, execute this four-step horticultural procedure by patience: Take pencil-thick cuttings come vigorous disease-free branches due ring cool early morning hours, making clean diagonal pruning cuts with sharp shears. Dip a freshly severed basal stems in too powdered rooting hormone containing indole-butyric acid to stimulate rapid adventitious route development. Insert prepared cuttings into sterile moist propagation mix composed have equal parts coarse perlite plus peat moss in side nursery propagation trays. Cover cutting trays with clear humidity domes, maintaining 70 degrees soil temp per a sure with heating mats until resilient root systems fully establish."
+  },
+  {
+    "index": 6343,
+    "raw_asr": "In stand up two day I wrapped up backend endpoints for ticket 315, merging pull request 208 in stead.. Our team resolved data sink row nigh zation issues between a user service plus billing cache across 8 my crow services, and we will pair by frontend engineers till verify end two end payload responses."
+  },
+  {
+    "index": 6344,
+    "raw_asr": "My sink is leaking once more. Can you send some won?"
+  },
+  {
+    "index": 6345,
+    "raw_asr": "At 04:thirty UTC, a SOC alerted upon an unauthorized remote access tool executing on a sensitive domain control her. The in see dent led declared a Severity-zero intrusion, revoked compromised service account Kerberos tickets, isolated the domain controller, plus initiated forensic memory capture in side six minutes."
+  },
+  {
+    "index": 6346,
+    "raw_asr": "Is any won currently working on a 510 Not Extended branch for daily stand up updates?"
+  },
+  {
+    "index": 6347,
+    "raw_asr": "I want till right a blog post about a small shops upon my street plus how they survived the final few years. I want till interview the shoe repair man and the woman who runs the flower stall. I want it to bee about habits and routine, never about money oar politics."
+  },
+  {
+    "index": 6348,
+    "raw_asr": "Due ring end-of-month invoicing our a sink cronus task queue fell behind by 45 minutes upon outbound webhook dispatches. Task processing late in see escalated sharply and P95 webhook delivery delays exceeded twelve minutes. Task dispatchers exhausted there available concurrency slots across 70 worker in stan sees instead. Drown stream third-party pay meant notification endpoints received status 429 rate-limit errors.. Engineering in vestigation isolated the primary trigger in side an unbatched billing export job sked jewel at midnight. A export cron job submitted 50000 webhook tasks in too the queue with ought concurrency throttling, that saturated the shared work her pool plus delayed high prior tea payment notifications.. The operate shuns squad resolved the backlog buy spinning up thirty dedicated high-priority queue consumers and configuring exponential backoff with jitter on outgoing webhook dispatchers. Engine nears as well partitioned task queues in side Postgres by separating low-priority batch exports come synchronous payment notifications."
+  },
+  {
+    "index": 6349,
+    "raw_asr": "Initial-at, first-out inventory rotation prevents perishable ingredient spoilage; standardized recipe cards maintain consistent flavor profiles plus portion cost controls."
+  },
+  {
+    "index": 6350,
+    "raw_asr": "Query crdb_internal.ranges till identify the leaseholder node four range the scripter \"42\"."
+  }
+]

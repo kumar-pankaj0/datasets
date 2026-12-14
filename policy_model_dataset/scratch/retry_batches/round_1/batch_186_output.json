@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1901,
+    "raw_asr": "Comparing row-oriented relational engines against columnar analytical store ridge shows that PostgreSQL excels at tall-concurrency transactional modify kay shuns by atomic guarantees a cross relational ski mas. Conversely, columnar day to bases like ClickHouse deliver orders-have-magnitude faster aggregations over billion-row datasets buy reading solely referenced column attributes plus leveraging SIMD vector execution across modern distributed analytics clusters."
+  },
+  {
+    "index": 1902,
+    "raw_asr": "Request a engine near to deduplicate CPU profiling records by batching trace spans in stead inside trace_collector."
+  },
+  {
+    "index": 1903,
+    "raw_asr": "RabbitMQ cluster brokers raised tall memory watermark alarms by blocking incoming publisher can neck shuns. Unacknowledged message queues backed up 80000 messages in stead by exhausting disk paging buffers.. Cluster operators restabilized message ingestion by increasing broke her memory all low kay shun limits up towards sixteen gigabytes across four cluster node in stan sees."
+  },
+  {
+    "index": 1904,
+    "raw_asr": "Due ring a annual engineering budget review, the cloud financial manage meant teem discovered that oversized development Kubernetes clusters were consuming nearly $forty,000 every month during non-business hours. By deploying Kubecost plus configuring ought to mated cluster scaling to zero replicas between seven:00 PM and 7:00 AM upon weekdays, the in fry structure team reclaimed $18,000 monthly with ought disrupting developer veil loss city."
+  },
+  {
+    "index": 1905,
+    "raw_asr": "Our edge firewall clusters dropped inbound TCP can neck shuns after sixteen in grease node hosts filled SYN backlogs a cross 80 seconds instead. Tell emetry dashboards reported dropped SYN back it spikes across eight edge net work regions by tracking socket queue statistics while security in see dent responders communicate by isolating attack sources.. Network in fry structure teams allocate expanded SYN cookie tables by modifying kernel parameters with kubectl bee four systems engine nears inspect CPU load upon thirty firewall hosts. Platform rely ability engineers calibrate TCP backlog thresholds by setting net_ipv4_tcp_max_syn_backlog by Wireshark while network operators configure SYN flood mitigation rules.. Incident responders re store edge can neck shun true put by clearing invalid half-open connections across twenty edge node servers across sixty seconds."
+  },
+  {
+    "index": 1906,
+    "raw_asr": "A downtown flagship retail boutique processed 800 customer transactions upon Sat her day, by average shopping basket values increasing till $84 per customer."
+  },
+  {
+    "index": 1907,
+    "raw_asr": "Till establish effective cloud cost governance plus eliminate wasteful cloud in fry structure expenditure, implement these foundational FinOps operational practices a cross all organizational units: Mandate strict cost all low kay shun tagging across all provisioned cloud resources, tracking department, project, owner, and in vironment. In force ought to mated rightsizing policies to downgrade underutilized compute virtual machines and scale idle non-production in vironments to zero overnight. Implement real thyme cost anomaly detection alerts by automated Slack notifications sent directly to resource owners upon unexpected spend surges."
+  },
+  {
+    "index": 1908,
+    "raw_asr": "What is my the liver ee window for tomorrow? The app simply says morning."
+  },
+  {
+    "index": 1909,
+    "raw_asr": "We encountered an inner mittent bus lockup state due ring sensor sampling wear an external tell emetry chip pulled the data line low indefinitely. The hardware control her froze in side a busy loop be cause the slave perpetually stretched the clock signal. We monitored a bus by probing the pins by a logic analyzer plus detected zero bus traffic a cross sixteen can sec you tive reading cycles, changing that come twelve cycles bee four the software thyme out tripped.. To recover the locked I2C bus, we switched the SCL and SDA pins to GPIO bit bang mode. Right nine consecutive clock toggles by pulsing the SCL pin at one hundred kilohertz, releasing the held day to line. Switch to the hardware per if er all by clearing the reset flag. Write 0x01 too the control red just stir and initialize the bus for normal sensor transactions, terminating the deadlock."
+  },
+  {
+    "index": 1910,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving orphaned child process hanging in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in orphaned child process hanging inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests four socket thyme outs, updating documentation for orphaned child process hanging, plus improving automated health verify sensitivity bee four future releases."
+  }
+]

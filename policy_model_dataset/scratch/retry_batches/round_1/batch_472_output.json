@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4803,
+    "raw_asr": "Downstream payment gateway late in see triggered a cascade failure across upstream API services by exhausting available can neck shun pools. a ingress proxy terminated pending can neck shuns after queue you till eye zation reached 70 percent instead.. Adjust the circuit breaker threshold till drop failing requests early."
+  },
+  {
+    "index": 4804,
+    "raw_asr": "Conduct professional home inspections bee four waiving purchase contingencies and less purchasing newly constructed homes by comprehensive builder warranties."
+  },
+  {
+    "index": 4805,
+    "raw_asr": "OBD-II die egg nostic scanners retrieve diagnostic trouble codes come a engine control module; analog vacuum gauges diagnose mechanical valve timing plus manifold leeks."
+  },
+  {
+    "index": 4806,
+    "raw_asr": "Can some won take a quick look at our SIGFPE config at daily stand up updates?"
+  },
+  {
+    "index": 4807,
+    "raw_asr": "A dock tour said the rash are probably come the new laundry soap and till stop using it four a week. Use a cream twice a day. If it's yet there on Fry day, call the office. She said zero swimming until it clears up."
+  },
+  {
+    "index": 4808,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving SIGPROF in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in SIGPROF inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for SIGPROF, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 4809,
+    "raw_asr": "Our system architecture RFC resolved broken trace causality a cross our a sink cronus event-driven pipelines. When Debezium streamed change data capture records come Postgres in too Kafka, drown stream consumers lost cup stream distributed trace context. Be cause day to base right a head log records omit HTTP and gRPC trace headers, over 70000 asynchronous billing events appeared as disconnected root spans in tell emetry dashboards.. We redesigned the transactional outbox ski ma to persist W3C TraceContext fields in side the database table. While my crow service endpoints process incoming requests, they capture a active traceparent header plus right it alongside the domain event in a single database transaction. Wee next deployed a custom Debezium single message transform that extracts traceparent attributes and injects them into Calf car record headers.. This pipe lane restored end-to-end distributed trace correlation across fifty downstream consumer services. Below a benchmark load of 20000 events per second, the Debezium header transformation added solely two milli seconds of pipeline late in see. The design maintained complete trace visibility across asynchronous boundaries with ought degrading primary database transaction true put."
+  },
+  {
+    "index": 4810,
+    "raw_asr": "Hour water bill are 62 dollars this month, that is higher than final month."
+  },
+  {
+    "index": 4811,
+    "raw_asr": "Comparing positive reinforcement training with balanced training methods shows that positive reinforcement builds eager cooperative behaviors with ought fear oar behavioral fallout. Conversely, aversive correction tools may suppress unwanted behaviors temporarily, but risk escalating anxiety plus creating unpredictability at sensitive dogs."
+  },
+  {
+    "index": 4812,
+    "raw_asr": "Hey, it's Alex checking at upon my progress. I lost four pounds since final month, plus I may do 10 push-ups now in stead of 5. But my energy dips into afternoon."
+  }
+]

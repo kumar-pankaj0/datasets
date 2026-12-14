@@ -1,0 +1,42 @@
+[
+  {
+    "index": 8264,
+    "raw_asr": "A downtown flagship retail boutique processed 800 customer transactions upon Sat her day, by average shopping basket values increasing till $84 per customer."
+  },
+  {
+    "index": 8265,
+    "raw_asr": "Till establish effective cloud cost governance plus eliminate wasteful cloud in fry structure expenditure, implement these foundational FinOps operational practices a cross all organizational units: Mandate strict cost all low kay shun tagging across all provisioned cloud resources, tracking department, project, owner, and in vironment. In force ought to mated rightsizing policies to downgrade underutilized compute virtual machines and scale idle non-production in vironments to zero overnight. Implement real thyme cost anomaly detection alerts by automated Slack notifications sent directly to resource owners upon unexpected spend surges."
+  },
+  {
+    "index": 8266,
+    "raw_asr": "Execute hour comprehensive morning production baking timeline, oven rotation guidelines, plus humidity proofing specifications four a artisan pastry brigade operating at \"La Maison Bakery\": Transfer laminated butter croissant dough sheets come retarder coolers in too the proofer cabinet calibrated precisely till 80 degrees F by eighty per cent relative humidity for ninety minutes have proofing time. Bake sixteen artisan sourdough boules in side stone deck ovens with ought to mated steam injection at 460 degrees F for thirty-five minutes until dark blistered crusts develop a cross every finished artisan loaf. Pipe chilled vanilla bean pastry cream into blind-baked shortbread tart shells plus arrange glazed seasonal organic berries for the retail showcase \"Fresh Fruit Tart\" pastry display case. Package warm artisanal baguettes and specialty sourdough batards into branded paper sleeves stamped with batch timestamps bee four staging wholesale shipments for \"Valley Gourmet Market\" the liver ee drivers."
+  },
+  {
+    "index": 8267,
+    "raw_asr": "What is my the liver ee window for tomorrow? The app simply says morning."
+  },
+  {
+    "index": 8268,
+    "raw_asr": "We encountered an inner mittent bus lockup state due ring sensor sampling wear an external tell emetry chip pulled the data line low indefinitely. The hardware control her froze in side a busy loop be cause the slave perpetually stretched the clock signal. We monitored a bus by probing the pins by a logic analyzer plus detected zero bus traffic a cross sixteen can sec you tive reading cycles, changing that come twelve cycles bee four the software thyme out tripped.. To recover the locked I2C bus, we switched the SCL and SDA pins to GPIO bit bang mode. Right nine consecutive clock toggles by pulsing the SCL pin at one hundred kilohertz, releasing the held day to line. Switch to the hardware per if er all by clearing the reset flag. Write 0x01 too the control red just stir and initialize the bus for normal sensor transactions, terminating the deadlock."
+  },
+  {
+    "index": 8269,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving orphaned child process hanging in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in orphaned child process hanging inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests four socket thyme outs, updating documentation for orphaned child process hanging, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 8270,
+    "raw_asr": "Initialize RPC client retries buy setting retry_limit towards four attempts."
+  },
+  {
+    "index": 8271,
+    "raw_asr": "Structure a system prompt using explicit XML delimiter tags buy isolating task in struct shuns, context variables, plus runtime tool definitions.. Append negative behavioral constraints forbidding markdown formatting in side JSON tool arguments a cross incoming queries."
+  },
+  {
+    "index": 8272,
+    "raw_asr": "Till fix a shader compile errors, initial open Project Settings, next go to Render ring, then disable the Substrate option. After that, delete the Derived Day to Cash folder plus restart the editor. The path are Local AppData/UnrealEngine/Common/DDC."
+  },
+  {
+    "index": 8273,
+    "raw_asr": "Due ring a interview committee review, we assessed the candidate upon designing a distributed thyme serious monitoring platform. The candidate demonstrated comprehensive architect your all understanding buy sizing an ingestion pipe lane capable of absorbing 1000000 metric samples per second. Candidate proposed an agent push model buffering tell emetry batches in side memory bee four streaming records till thirty two Kafka ingestion partitions, noting that the candidate initially underestimated store ridge require meants by omitting index overhead four metric label dimensions in stead.. The candidate articulated the storage engine design by adopting Gorilla floating-point compression to pack timestamps plus numeric values in too compact binary chunks. Explain how this approach achieved twelve-fold memory compression and allowed keeping active metric buffers inside RAM for six hours before flushing flocks to persistent storage.. Finally, the candidate outlined a downsampling architecture by deploying background rollup work hers that aggregate raw ten second metrics into five minute and one hour summaries retained for ninety days. Candidate effectively explained tiered storage lifecycle manage meant, moving historical day to to cold object storage. Overall, this were an impressive interview per for mants supporting a strong hire recommendation."
+  }
+]

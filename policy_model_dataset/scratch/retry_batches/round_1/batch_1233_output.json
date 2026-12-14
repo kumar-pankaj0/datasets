@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12593,
+    "raw_asr": "To in sure rigorous food safety can ply ants and culinary excellence in commercial restaurant kitchens, adhere to these essential operational practices: Monitor and log commercial refrigeration temp per a sures twice daily, ensuring store ridge compartments remain be low forty degrees Fahrenheit at each times. In force strict color-coded cutting bored protocols separating raw poultry, red meats, raw seafood, plus ready-till-eat produce due ring prep hours. Calibrate digital bimetallic stem food thermometers daily using ice water slurries to ensure precise internal cooking temp per a sure measurements a cross stations."
+  },
+  {
+    "index": 12594,
+    "raw_asr": "Be cause a refrigerator water filter reached six months have use, water flow slowed till a trickle; can sequence lee, wee replaced the carbon cartridge to restore normal dispensing pressure."
+  },
+  {
+    "index": 12595,
+    "raw_asr": "Initialize a low-energy universal a sink cronus receiver-transmitter receive ring buffer by loading 1024 bytes in stead into the buffer size red just stir.. The per if er all engine handles continuous beacon payloads by servicing interrupt requests across eight direct memory access descriptors."
+  },
+  {
+    "index": 12596,
+    "raw_asr": "Call a Iceberg rewrite_data_files procedure at Spark SQL till compact small data files."
+  },
+  {
+    "index": 12597,
+    "raw_asr": "Comprehensive technical audit of Gowin GW1N a cross our urgent pings and direct mentions services.. Over the past quarter, several my crow services reported inner mittent dead loch conditions while hand ring batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around Gowin GW1N caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. each corresponding in tegration test suites and monitor ring dashboards have been updated."
+  },
+  {
+    "index": 12598,
+    "raw_asr": "Technical RFC 63 evaluates Consul template reloads against etcd watch streams four dynamic service configure ration, adopting etcd watch streams in stead.. etcd watch streams stream configuration revisions over RPC channels in side config_manager daemons buy eliminating process restarts a cross 64 node in stan sees."
+  },
+  {
+    "index": 12599,
+    "raw_asr": "In our cross-squad stand up between pay meants plus core banking we coordinated the RPC inner face migration sked jewel upon ticket JIRA-3458 in stead of ticket JIRA-3450 by reviewing protobuf schema revisions. The payments service were blocked by can neck shun resets while requesting account balances a cross 32 internal endpoints. We shall configure gRPC client keepalive probes by set thing --keepalive-time=ten in side /proto/pay meant.proto.. Our squad will terminate debt per cated v1 endpoints buy the end of sprint twelve, freeing up sixteen story points for ledger reconciliation tech debt. Wee agreed till communicate contract up dates across squads by publishing generated bindings in too our internal registry, keeping our release milestone aligned by the third quarter roadmap commitments by Fry day."
+  },
+  {
+    "index": 12600,
+    "raw_asr": "A ESP32 firmware experienced inner mittent panic restarts do to task watchdog timer expiration on Core one due ring tall-rate telemetry logging. In vestigating the panic backtrace showed that a computational tell emetry filter task created using xTaskCreatePinnedToCore by priority five monopolized Core 1. The task executed an uninterrupted matrix calculate shun loop with ought yielding the CPU too the scheduler.. Be cause the telemetry work her never entered a blocked state, the FreeRTOS IDLE1 task upon Core 1 were starved of execution slices for over 5000 milli seconds. This condition prevented the idle hook come feeding the watchdog timer, that triggered the hardware abort. Inserting a none block king vTaskDelay call with ten ticks in side the inner process sing loop allowed the IDLE1 task to reset the watchdog."
+  },
+  {
+    "index": 12601,
+    "raw_asr": "In hour sprint planning estimation session wee reviewed our story point sizing rubric be cause three eight-point tickets spilled over come sprint 23 in too sprint 24. A retrospective discussion showed that developers struggled buy estimating tickets containing both frontend UI plus backend day to base migration work in a single card. We agreed that any won story estimated at eight points oar 13 points must be decomposed into smaller user stories have two or 3 points in stead.. By splitting tickets by functional domain we may track daily veil loss city extra accurately and identify implementation blockages bee four the midpoint of the sprint. We shall up date our estimation guide in Jira and test this sizing approach a cross forty story points due ring the next sprint."
+  },
+  {
+    "index": 12602,
+    "raw_asr": "Remove a sked jewel task named UpdaterX, next rotate the local admin password."
+  }
+]

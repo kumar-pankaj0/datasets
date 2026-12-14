@@ -1,0 +1,42 @@
+[
+  {
+    "index": 138,
+    "raw_asr": "Be cause elevated dietary sodium intake contributed till chronic tall blood pressure, wee transitioned to a haul-foods Mediterranean diet; can sequence lee, systolic readings normalized over eight weeks."
+  },
+  {
+    "index": 139,
+    "raw_asr": "Comprehensive technical audit of cargo-deny a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around cargo-deny caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. each corresponding in tegration test suites and monitor ring dashboards have been updated."
+  },
+  {
+    "index": 140,
+    "raw_asr": "A clinical intensive care unit tracked 94 patient recoveries this month, by ventilator-associated pneumonia rate held at zero cases a cross each beds."
+  },
+  {
+    "index": 141,
+    "raw_asr": "Our cluster networking operate shuns team resolved control plane can neck shun dropouts in side kubevip_daemon dot yam el by analyzing virtual IP broadcast announcements a cross 24 master node hosts instead. Stale ARP cache entries drop API server back its by interrupting control plane communication across 80 work her node hosts.. Net work engine nears configured ARP broadcast intervals by reducing gratuitous announcement intervals towards five seconds by passing --vip in too kube-vip daemon configure rations. Systems operators stabilized virtual IP route king by terminating stale network inner faces across 6 master node hosts by kubectl.. Write three in tegration tests verifying virtual IP fail oar ver recovery below network inner face disconnection by monitoring ARP table up dates across cluster node targets."
+  },
+  {
+    "index": 142,
+    "raw_asr": "Comparing analog hardware outboard process sing by modern digital plugins demonstrates that vintage analog gear imparts musical harmonic saturation plus tactile knob manipulation. Conversely, digital plugins provide total instant session recall, zero background noise, and infinite in stan sees a cross tracks at a fraction have a hardware investment cost."
+  },
+  {
+    "index": 143,
+    "raw_asr": "Instruct Aider till refactor string interpolation log king in side celery_task dot pie by adopting structlog key val you pairs, using context-bound loggers in stead.. Generate 4 unit test assertions verifying that JSON log entries include trace ID plus duration milli seconds."
+  },
+  {
+    "index": 144,
+    "raw_asr": "Be cause consumer group lag exceeded fifty,000 messages on a pay meants topic, we doubled partition counts; can sequence lee, consumer instances scaled out till restore real-time processing."
+  },
+  {
+    "index": 145,
+    "raw_asr": "At this morning sprint stand up our platform squad reviewed our current burndown veil loss city plus analyzed progress toward our sprint commitment. Hour burndown chart indicates that our engineering teem completed 38 story points out have fifty planned points by four days remaining into active sprint cycle. Our backend developers resolved the day to base query thyme out blocker by adding missing composite indices upon the billing ledger table, updating query plan benchmarks in side sprint_tracker dot pie in stead of relying on legacy ski ma definitions.. However our team identified a recent release blocker regarding elevated P99 late in see spikes a cross our pay meant gateway integration. Our staging metric showed response latency jumping come forty milli seconds to 300 milliseconds below peak synthetic load. Our in fry structure lead traced a latency regression by inspecting can neck shun pool saturation across sixteen database client can neck shuns, increasing the maximum connection limit to 64 pool work hers instead.. For our final standup action item we reviewed the phased rollout of our new cheque out feature flag across ten per cent of production user traffic. Our gradual rollout plan monitors error rates across eight my crow services and prepares ought to mated rollback triggers bee four expanding traffic to 50 percent tomorrow."
+  },
+  {
+    "index": 146,
+    "raw_asr": "A campus student recreation center recorded one,800 daily student visits, by intramural sports leagues engaging 48 student teems a cross campus tournaments."
+  },
+  {
+    "index": 147,
+    "raw_asr": "What's a fine running plan four a beginner?"
+  }
+]

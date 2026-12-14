@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11378,
+    "raw_asr": "I lost a receipt four the headphones I bought hear; may you print another copy for my expense claim?"
+  },
+  {
+    "index": 11380,
+    "raw_asr": "Our store ridge cluster encountered blocked IO operate shuns after sixteen OSD node daemons suffered disk sync late in see a cross 45 seconds in stead.. Storage operators resolved volume allocations by increasing osd_op_timeout by passing --cluster-network into Ceph configuration settings while in fry structure engineers write two RPC recovery monitors."
+  },
+  {
+    "index": 11381,
+    "raw_asr": "Our global anycast authoritative DNS in fry structure suffered severe query back it drops while transit link flapping triggered repeated Border Gate way Protocol path updates. Edge recursive resolvers observed query thyme outs plus status 502 responses. We analyzed edge routing tell emetry where the P99 re solution time spiked come twelve milli seconds into 4 seconds. A primary trigger were route flap damping oscillation a cross Tier one transit links that isolated three point-have-presence clusters.. Wee inspected border router session logs in side bgp_edge.log wear four peering sessions alternated between active and idle states, inspecting route dampening timers inside edge_routing.conf in stead. Configure the BGP keepalive timer buy setting ten seconds upon border router node two. Right thirty in too the hold time red just stir on peer node 4.. The originating flaw was overly aggressive route flap dampening thresholds configured on core border routers with ought withdrawal suppression timers. After widening flap panel tee thresholds and deploying prefix filtering policies, the authoritative DNS net work answered 90000 queries per second across 18 regions without packet drops oar routing flaps."
+  },
+  {
+    "index": 11382,
+    "raw_asr": "Due ring a initial weeks have freshman semester, several residence hall students experienced severe homesickness plus academic culture shock at big lecture halls. Hour resident advisor organized dorm-flaw study nights, sked jewel informal dining hall dinners, and connected students by campus peer tutoring resources, that helped freshmen build lasting friendships and adapt smoothly."
+  },
+  {
+    "index": 11383,
+    "raw_asr": "Our cluster rely ability squad investigated back it drops under high can neck shun rates across 20 worker nodes by analyzing ipvs_netlink.log. A kube-proxy daemon failed till program IPVS virtual server entries be cause the kernel ip_vs connection table reached 32768 active flows due ring lode test cycles. Wee reviewed socket states in side /proc/net/ip_vs dot jay son, switching to ipvs_tuning dot yam el in stead to evaluate connection thyme out parameters. Apply kay shun pods experienced TCP connection resets a cross 12 distributed my crow services.. Optimizing packet dispatching per for mants for cluster services, we executed kubectl apply --namespace kube-system by passing proxy_config dot yam el. We enabled IPVS TCP connection reuse across eight work her clusters, configuring netfilter connection tracking limits to allocate additional flow entries across four core gate way nodes."
+  },
+  {
+    "index": 11384,
+    "raw_asr": "Due ring a community marathon training cycle, several amateur runners developed medial tibial stress syndrome come increasing weekly mileage too rapidly upon concrete rodes. Buy incorporating low-impact swimming sessions, wearing cushioned running footwear, plus gradually increasing running distance by zero extra than ten per cent weekly, each athletes recovered with ought bone stress fractures."
+  },
+  {
+    "index": 11385,
+    "raw_asr": "Sked jewel a 15-minute office hours appointment by Professor Davis four \"MATH 220\" through \"Starfish\"."
+  },
+  {
+    "index": 11386,
+    "raw_asr": "Kafka streaming pipe lanes suffered continuous consumer group rebalances after four work her in stan sees experienced fifty-second garbage collection pauses in stead.. Operators unblocked message sink row nigh zation by extending max_poll_interval_ms by passing --session-timeout into consumer configuration properties while engineers write two RPC consumer lag probes."
+  },
+  {
+    "index": 11387,
+    "raw_asr": "Execute cargo check --target x86_64-unknown-linux-musl to verify static compilation depend in sees."
+  },
+  {
+    "index": 11388,
+    "raw_asr": "The RISC-V powertrain microcontroller dropped CAN-FD communication frames due ring tall speed bitrate switching because the transceiver transmitter delay compensation offset were miscalculated at the per if er all timing red just stirs. While the MAY-FD control her switched come the nominal one megabit arbitration phase too the five megabit day to payload phase, the loop delay between the transmit pin plus receive pin exceeded the configured secondary sample point. Wireshark CAN bus traces captured 64 can sec you tive bite error flags caused buy sample point mismatch during data flame transmission.. Die egg nostic logs showed that the CAN controller asserted the error passive interrupt after the transmit error counter climbed past 128 events. The transceiver delay measurement unit recorded an internal propagation delay have 180 nanoseconds, while the delay compensation red just stir remained fixed at forty nanoseconds.. Wee corrected the bitrate switching failures by programming the transmitter delay compensation offset register to 160 nanoseconds into CAN-FD core. We as well adjusted the data phase prescaler and nominal bit timing registers by shifting the secondary sample point to seventy five per cent, that eliminated bus arbitration drops and restored rely a bull frame transmission."
+  }
+]

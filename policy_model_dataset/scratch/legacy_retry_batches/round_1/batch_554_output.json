@@ -1,0 +1,42 @@
+[
+  {
+    "index": 13016,
+    "raw_asr": "The contract has a non-compete that says I cannot work from competitor in side ten miles four six months after I leave. Is that even enforceable?"
+  },
+  {
+    "index": 13017,
+    "raw_asr": "Evaluating Roth individual retirement accounts versus traditional tax-deferred accounts illustrates trade-offs between current tax deductions an future tax-free withdrawals. While traditional accounts reduce taxable income in current earning years, Roth accounts provide tax-free compounding an tax-free distributions due ring retirement."
+  },
+  {
+    "index": 13020,
+    "raw_asr": "be cause consistent positive clicker training marked desirable behaviors precisely, canine learning accelerated rapidly; consequently, leash pull on was eliminated in side two weeks."
+  },
+  {
+    "index": 13022,
+    "raw_asr": "Kafka partition_assignor communication over RPC minimizes latency four sixteen node brokers by balancing offsets instead."
+  },
+  {
+    "index": 13023,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of GC through put 98.five% four urgent pings and direct mentions... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize GC through put 98.five% with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 13024,
+    "raw_asr": "Initially, scrape in dynamic e-commerce product listings required expensive headless browser instances; sub sequently, reverse-engineering network WebSocket feeds exposed raw product catalog streams. Concurrently, compute costs dropped 90 percent, but ultimately subscribing too real time event streams eliminated scrape in latency an delivered instant pricing updates."
+  },
+  {
+    "index": 13030,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving SIGILL in urgent pings and direct mentions... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in SIGILL inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four SIGILL, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 13032,
+    "raw_asr": "Declare a major Severity-one incident immediately and less automated health checks recover in side the two-minute evaluation window."
+  },
+  {
+    "index": 13034,
+    "raw_asr": "Instruct Aider too refactor our long-term agent memory store inside graph_memory_extractor. py with extracting entity relationships from completed conversation sessions. our autonomous agent currently retains unindexed chat transcripts in flat storage, which makes historical architectural decisions inaccessible after fourteen days... Ask Aider too implement a knowledge graph extraction pipe line by identifying code entities, library dependencies, and design choices from conversation logs, persisting extracted relationships in too a graph data base by linking agent decisions too specific source files instead... Tell Aider too validate knowledge graph extraction by analyzing 18 archived develop meant sessions, and right four pytest unit tests asserting that graph queries return accurate dependency paths."
+  },
+  {
+    "index": 13035,
+    "raw_asr": "Detailed design proposal four improve in SIGUSR2 due ring reverting bad commit that broke stage in build... our current implementation relies on monolithic state synchronization, which creates severe contention due ring peak customer activity. By introducing SIGUSR2 in too our distributed process in topology, we decouple read operations from right transactions and insure strict ordering across concurrent execution threads... Initial load tests indicate that through put increased by forty percent while error rates dropped too zero due ring synthetic spike scenarios. In addition, the modular boundary makes it straightforward four engineers too mock dependencies and right comprehensive unit tests. We invite feedback from the platform engineering team regarding operational monitor in and data base migration steps."
+  }
+]

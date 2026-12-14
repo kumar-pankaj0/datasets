@@ -1,0 +1,42 @@
+[
+  {
+    "index": 261,
+    "raw_asr": "A sofa I ordered at charcoal arrived at beige. A the live tree team already left, plus the label upon the box says charcoal, so I believe the warehouse packed the wrong won. I would like a correct colour delivered plus the beige won collected."
+  },
+  {
+    "index": 262,
+    "raw_asr": "Request Cursor till optimize the slow Postgres order fulfillment query which takes 5000 milliseconds to execute throughout 400000 orders at the fulfillment ledger. A query plan generated via EXPLAIN ANALYZE shows which Postgres performs two sequential scans upon the shipments index by filtering on status pending plus updated at timestamp without an index. Request Cursor till refactor a slow query by replacing the correlated subquery by a common index expression which joins the customer accounts table by customer ID plus calculates total item counts by employing window functions. Generate an Alembic day to base migration script adding the composite B-tree index upon status plus updated at columns. Create which the partial index where status equals pending to minimize index storage footprint by forty%. Inform Cursor to verify which Postgres switches from sequential scan to bitmap index scan via logging six pytest query test cases asserting execution duration drops under forty milliseconds."
+  },
+  {
+    "index": 263,
+    "raw_asr": "The AI quality assurance team established an ought to mated prompt benchmarking harness throughout 48 candidate sis them prompts via implementing pairwise LLM-as-the-judge scoring. The prompt development cycle previously suffered come substantial ee val you a shun late in see plus position bias, because human evaluations took days till grade multi-turn conversations while naive model judges favored whichever response appeared initial at the prompt. A automated evaluation harness jogs pairwise comparisons throughout 80 multi-turn benchmark questions via evaluating answer quality employing bidirectional position swapping. While a evaluator model grades candidate outputs, a harness averages scores throughout both presentation orders via eliminating position bias, while asserting inter-annotator agree meant employing Cohen kappa coefficients. Validation metrics throughout 24 release waves confirmed which automated pairwise evaluation caught 36 prompt regression defects, while compressing the prompt iteration lifecycle from five days down inside four hours."
+  },
+  {
+    "index": 264,
+    "raw_asr": "I paired by a storage engineer till diagnose write stalls into storage_engine dot pie. The embedded RocksDB database halted incoming telemetry ingestion while background level zero compactions failed till retain pace by burst writes by driving write amplification beyond forty times normal levels, mentoring the engineer to boost write buffer size come 64 megabytes up inside 256 megabytes by averting early memtable stalls instead. We also evaluated dynamic compaction leveling via adjusting a target file size multiplier throughout four storage tiers. Guide a mentee till configure eight background compaction threads via isolating flush jobs from compaction jobs. Lastly, write four fetch tests into engine_test dot pie simulating 30000 sequential writes per moment. Verify that write latency percentiles remain under 10 milliseconds throughout sixteen worker routines."
+  },
+  {
+    "index": 268,
+    "raw_asr": "This database infrastructure RFC mandates transaction pooling mode at PgBouncer instead of says shun pooling towards the core API sir vices. Transaction pooling reallocates backend server connections immediately following every transaction flock finishes. This design limits total active can neck shuns till Postgres at 200 while serving across 3000 client connections."
+  },
+  {
+    "index": 269,
+    "raw_asr": "Detailed design proposal towards enhancing k8s MutatingWebhookConfiguration due ring closed bug ticket upon auth token refresh. The current implementation relies upon monolithic condition synchronization, that creates severe contention during peak customer activity. Via introducing k8s MutatingWebhookConfiguration inside our distributed processing topology, we decouple read operations from write transactions plus guarantee rigid ordering throughout concurrent execution threads. Starting fetch tests indicate which throughput increased by forty percent while fault rates dropped to none during synthetic spike scenarios. In addition, a modular boundary makes it straightforward towards engineers till mock dependencies plus write comprehensive unit tests. We invite feedback come a platform engineering team regarding operational monitoring plus day to base migration steps."
+  },
+  {
+    "index": 272,
+    "raw_asr": "Configure the sprint backlog via passing --thyme out till the RPC gateway team."
+  },
+  {
+    "index": 274,
+    "raw_asr": "Terminate the endpoint trans fur sequence via logging 0x0f instead inside the memory timing register. The UART interface reports diagnostic metrics via streaming four DMA status back its."
+  },
+  {
+    "index": 275,
+    "raw_asr": "Comprehensive technical audit of k8s NetworkPolicy egress rule throughout the day lee standup updates sir vices. Across the passed quarter, several microservices reported intermittent deadlock conditions when handling batch imports below tall concurrency. Profound profiling employing performance analysis tools proved that competing thread locks around k8s NetworkPolicy egress rule triggered excessive setting switching plus cpu starvation. We refactored the critical path till utilize non-blocking data structures plus explicit loch ordering, effectively eliminating threat starvation. Fetch verification throughout sixty worker instances confirmed that batch processing finalized thirty percent faster with none thread deadlocks. Each corresponding integration test suites plus monitoring dashboards possess been updated."
+  },
+  {
+    "index": 280,
+    "raw_asr": "This data sink row nigh zation RFC details the transactional outbox pattern via logging event payloads directly till an outbox index at Postgres during the primary right transaction. Debezium captures write-ahead log shifts by publishing each record till Kafka inside fifty milliseconds, which eliminates distributed two faze commit overhead."
+  }
+]

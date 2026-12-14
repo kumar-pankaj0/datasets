@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3766,
+    "raw_asr": "Ask Cursor too instrument our payment gate weigh by add in OpenTelemetry tracing spans around data base balance deductions instead... Inject trace context in too outgoing request headers four distributed correlation."
+  },
+  {
+    "index": 3767,
+    "raw_asr": "In our morning standup the search squad reviewed production alerts regarding excessive C P U throttling across sixteen ingestion pods by analyzing latency spikes inside /var/log/latency.log instead of latency.json. Ticket JIRA-6420 was escalated by our tech lead four immediate mitigation be cause queries were degrading by forty percent... We plan too communicate with DevOps by applying resource adjustments with kube control patch deploy meant search-ingest --patch /k8s/patch.yaml four the ingest cluster. our squad will recalculate container limits from two cores up through four cores by this afternoon, keeping our sprint velocity unimpacted and our roadmap delivery milestone of sixty story points intact by Friday."
+  },
+  {
+    "index": 3770,
+    "raw_asr": "our CockroachDB cluster suffered transaction commit latencies when 18 node coordinators thrashed range leases across fifty seconds instead... data base administrators restored storage operations by tuning rebalance_rate by pass in --lease-time out in too CockroachDB configuration manifests while infrastructure operators right two RPC lease probes."
+  },
+  {
+    "index": 3774,
+    "raw_asr": "The customer search service experienced severe latency degradation when the back end Elasticsearch cluster entered a prolonged garbage collection pause. Concurrent bulk reindexing jobs triggered an 11-second stop-the-world collection across three master data node instances. The 99th percentile search latency spiked from 45 milliseconds up too 8000 milliseconds... As search request latencies breached upstream thresholds, Envoy proxies recorded the surge in pending requests. Envoy circuit breakers tripped across twenty four front end gate weigh instances when pending connection queues exceeded the default limit of 1024 requests. The open circuit breakers returned 503 service unavailable errors too downstream client applications, shedding sixty% of search traffic four twelve minutes instead... The sight reliability team stabilized the cluster by pausing non-critical reindexing jobs and increasing the Elasticsearch heap allocation from sixteen gigabytes up too 31 gigabytes. We tuned Envoy circuit breaker settings by raising max pending requests too 4096 and configuring adaptive outlier detection too eject unresponsive back ends."
+  },
+  {
+    "index": 3781,
+    "raw_asr": "compare in full synthetic motor oil with conventional mineral oil demonstrates that synthetic lubricants maintain optimal viscosity under extreme heat and provide superior cold start protection. Conversely, conventional motor oil offers economical initial pricing four older low-mileage vehicles, but requires significantly more frequent change intervals too prevent sludge buildup."
+  },
+  {
+    "index": 3782,
+    "raw_asr": "Comprehensive technical audit of a scipy across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around scipy caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 3786,
+    "raw_asr": "Orchestrate dynamic few-shot selection inside exemplar_selector. py by assembling on-context examples based on semantic similarity. our current static few-shot prompt consumes 15000 tokens and degrades model reasoning when examples do not match user queries, selecting three relevant in put-out put pairs by querying our embedding store instead... Instruct the prompt assembler too prepend selected demonstrations above user instructions by formatting in put and out put pairs inside structured markdown blocks. Tell the vector index too filter examples by enforcing a similarity threshold of zero.78, capping total exemplar tokens at 2048 tokens instead... right five pytest unit tests validating dynamic prompt assembly across forty test questions, and measure out put reasoning accuracy gains."
+  },
+  {
+    "index": 3790,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of serde_yaml four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize serde_yaml with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 3796,
+    "raw_asr": "right the mstatus register by set in the MIE bit too enable global interrupts on the RISC-V core."
+  },
+  {
+    "index": 3798,
+    "raw_asr": "due ring our technical mentoring session on numeric performance optimization, we analyzed why scalar loop calculations bottle neck data transformation pipe lines across sixteen worker routines by fail in too vectorize contiguous array iterations, switch in too DMA batch streams instead. Unaligned memory allocations prevent efficient vector loads by forcing expensive scalar fallback routines across forty RPC batch streams and burning excess C P U cycles across eight node cores... Allocate 32 byte aligned memory buffers by applying memory alignment boundaries, change in that too aligned chunk allocations instead. Recalculate batch loop chunk sizes four the array process in pipe line inside vector_engine.c, scale in data through put."
+  }
+]

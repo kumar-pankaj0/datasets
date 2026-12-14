@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4751,
+    "raw_asr": "Erasure coding supplies peak preserve ridge space efficiency by minimal raw disk overhead; however, replication delivers superior small-block random read-write true put towards transactional workloads."
+  },
+  {
+    "index": 4752,
+    "raw_asr": "During a live acoustic drum recording says shun, faze cancellation among a top plus bottom snare drum microphones caused a thin weak drum tone. A recording engine near engaged the faze inversion switch on the bottom microphone preamplifier, aligning acoustic wavefronts plus immediately restoring punchy low-end body till the recorded snare."
+  },
+  {
+    "index": 4753,
+    "raw_asr": "the core in fry structure platform RFC evaluated dis trib you ted lock implementations towards orchestrating batch settlement jobs throughout forty worker in stan sees. Our starting deployment utilized Redis Redlock by five-moment time till live leases. During tall-fetch periods, JVM full garbage collection pauses halted worker threads towards six moments, exceeding a lease expiration threshold. a paused worker awakened plus executed preserve ridge mutations concurrently by the newly elected lock owner, producing severe day to base record corruption. The RFC granted re place sing Redlock with etcd distributed leases coupled with monotonic fencing tokens. A etcd lock provider troubles an incrementing 64-bit integer counter alongside every granted lease. Target Postgres day to base tables validate the fencing token by verifying that the incoming lease value are greater than the final recorded trans act shun counter. During 24-hour chaos testing with synthetic thread freeze events, the store ridge validation reasoning rejected 18 stale write attempts with ought incurring data corruption throughout 50000 monetary trans act shuns."
+  },
+  {
+    "index": 4754,
+    "raw_asr": "Deliver today's standup progress update on a authentication our crow service refactoring below ticket AUTH-330. Yes stir day, we finalized the migration of JSON Web Token validation pipe lanes from legacy monolith nodes inside the dedicated auth sir vice. via eliminating redundant database lookups on authenticated wreck wests, we reduced token verification late at observe by fifty percent throughout 500 concurrent wreck wests per moment. Unblock a mobile platform squad via publishing updated token verification client libraries on PR-512. Today, I will address 2 remaining review comments regarding cryptographic key rotation thyme outs bee four requesting final a pro val from our security lead plus scheduling pro duck shun deployment towards tomorrow afternoon."
+  },
+  {
+    "index": 4755,
+    "raw_asr": "a PostgreSQL StatefulSet pod \"postgres-zero\" hit 95% disk cap pass city on its persistent volume claim. Edit the PVC preserve ridge wreck west come 100Gi till 200Gi, at sure the StorageClass has \"allowVolumeExpansion\" assign to true, plus monitor the filesystem resizing progress."
+  },
+  {
+    "index": 4756,
+    "raw_asr": "In grease late in see spiked via jumping from twenty milliseconds up to 800 milliseconds during morning peak flow. a authentication sir vice experienced thread pool exhaustion by blocking on remote token validation calls, that triggered 504 gateway thyme outs throughout edge proxies."
+  },
+  {
+    "index": 4759,
+    "raw_asr": "Rarely leave retail cash red just stir drawers unlatched or unattended during preserve hours, or opportunistic shoplifters will cause immediate monetary inventory shrinkage."
+  },
+  {
+    "index": 4760,
+    "raw_asr": "A licensing contract failed till define governing jurisdiction at a event of cross-border copyright infringement. We added an explicit choice-of-law clause establishing Delaware state jurisdiction plus binding commercial mediation."
+  },
+  {
+    "index": 4762,
+    "raw_asr": "A controller area network bus node ceased sending sensor mess edges because a transmit mailbox encountered an unhandled mediation loss. When higher priority identifiers won bus access during peak flow, the hardware failed to purge the transmit fault counter bee four the next frame wreck west arrived. The per if er all driver entered a passive fault state plus rejected all sub sequence outbound frames from the apply kay shun task. Inspection of the status red simply stir confirmed that the transmit fault counter exceeded 128 while the mailbox wreck west bit remained asserted. We corrected a trouble by enabling the automatic retransmission abort feature in the master control red just stir. The firmware currently aborts blocked mailboxes following three can sec you tive mediation fail yours and flushes the software transmit queue upon detecting passive error status."
+  },
+  {
+    "index": 4763,
+    "raw_asr": "Triton inference sir fur replicas hung during model warm-up do till concurrent TensorRT engine builds. We pre-compiled TensorRT plan files during may tain her picture build to eliminate dynamic compilation delays."
+  }
+]

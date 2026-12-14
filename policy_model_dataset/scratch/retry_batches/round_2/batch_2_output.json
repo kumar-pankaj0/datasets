@@ -1,0 +1,42 @@
+[
+  {
+    "index": 28,
+    "raw_asr": "Towards sprint planning the team estimated ticket JIRA-5208 instead via reviewing telemetry queue backpressure throughout eight consumers. We agreed till allocate five story points via passing --workers=four inside /app/worker dot pie, synchronizing consumer group offsets towards tomorrow release."
+  },
+  {
+    "index": 29,
+    "raw_asr": "A nRF52 firmware update failed via a hard fault ex sip shun during tall speed UART bootloader transmission because a EasyDMA controller encountered an invalid memory address configuration. A bootloader driver each low kay ted a receive staging area at flash memory instead of internal RAM, causing the EasyDMA engine till trigger a memory protection violation upon receiving the starting binary picture block. while the DMA write failed, the UART hardware asserted the staging area overrun fault flag plus dropped 32 may sec you tive payload back its. Cereal console traces confirmed that a fault occurred at address 0x20000, wear flash write access are strictly prohibited via hardware. We resolved the firmware update fail your by all low kay ting a dedicated receive staging buffer of 256 bytes in internal static RAM. We as well updated the UART driver by checking staging area pointer alignment bee four starting DMA transfers and clearing the error status red simply stir upon initialization."
+  },
+  {
+    "index": 30,
+    "raw_asr": "Because cramming bee four examinations produced rapid memory decay, we adopted spaced retrieval practice; may sequence lee, retention scores improved forty percent on a final test."
+  },
+  {
+    "index": 31,
+    "raw_asr": "Utilize std::mem::forget on the socket handle to avert closing the underlying file the scripter."
+  },
+  {
+    "index": 32,
+    "raw_asr": "Inform Windsurf to can figure our MCP sir fur dispatcher inside mcp_dispatcher dot pie by executing tool calls throughout local stdio subprocess pipes, terminating stalled process streams by enforcing a hard thyme out of five moments instead. Write 6 unit tests verifying graceful worker restarts after subprocess ex sip shuns."
+  },
+  {
+    "index": 33,
+    "raw_asr": "When debugging a HardFault ex sip shun on a STM32, the fault handler must extract the stacked program counter plus link red simply stir come the current stack frame, whether process stack or main stack. Looking at a configurable fault status red just stir at address 0xe000ed28, bit one of the BusFault byte indicates a precise data bus fault. This specific flag means that a CPU attempted an invalid memory access during a preserve operate shun, plus the exact address were captured inside the bus fault address red just stir. The captured address was 0x2001fffc, that lies beyond the physical SRAM bound a rye. Write the fault handler reasoning till inspect the stacked ex sip shun frame, print the red just stir dump across serial, plus route the system to a controlled die egg nostic halt."
+  },
+  {
+    "index": 34,
+    "raw_asr": "Direct Windsurf to initialize a token bucket rate rim it door with twenty capacity and five refill tokens."
+  },
+  {
+    "index": 35,
+    "raw_asr": "Never invest crisis savings into volatile equity trading floors or cryptocurrency exchanges, or a trading downturn could force liquidation during monetary crises."
+  },
+  {
+    "index": 36,
+    "raw_asr": "Downstream my crow services are losing W3C traceparent setting headers throughout the a sink cronus Kafka consumer boundary, causing distributed traces to split into orphaned spans in Jaeger. Update the OpenTelemetry tracer configuration in cheque out-sir vice to enable Kafka header propagation, plus assign the trace sampling ratio to 0.1 towards pro duck shun flow."
+  },
+  {
+    "index": 38,
+    "raw_asr": "During a core eye dentity provider outage, authentication services failed globally throughout each consumer mobile apply kay shuns plus web storefronts. The in see dent commander assembled an crisis triage bridge via day to base and security teams, identified a corrupted TLS says shun cache on the authentication gateways, and purged the cache, restoring global logins within eight minutes."
+  }
+]

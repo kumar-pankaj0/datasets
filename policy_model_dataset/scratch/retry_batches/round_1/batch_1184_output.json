@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12087,
+    "raw_asr": "Due ring a major subscription billing migration, multiple customers reported duplicate charges upon their monthly credit cord state meants, causing phone lines to flood with calls. Hour support leadership acknowledged the technical glitch publicly, refunded each erroneous duplicate transactions in side four hours, plus sent personal apology emails by account credits till all affected users."
+  },
+  {
+    "index": 12088,
+    "raw_asr": "Place a frozen \"KONG\" in side a open wire crate till build positive emotional association."
+  },
+  {
+    "index": 12089,
+    "raw_asr": "Hour trading systems working group evaluated communication protocols for real thyme order book streaming between market gate ways plus execution engines. RESTful HTTP/two polling generated unacceptable can neck shun late in see by requiring repeated header deserialization a cross 50000 concurrent market makers.. We migrated till bidirectional gRPC streams running over persistent HTTP/2 multiplexed transport. G R P C uses protocol buffer cereal eye zation by encoding payloads in too compact binary frames, that reduced wire payload size by sixty%. Client and server backpressure streams regulate message flow by throttling buffer cues while market volume surges.. Bidirectional streaming dropped end-to-end order dissemination latency to four milli seconds below heavy trading load."
+  },
+  {
+    "index": 12090,
+    "raw_asr": "The networking postmortem documented edge gate way can neck shun drop anomalies caused by kernel netfilter conntrack table exhaustion. Rapid connection all low kay shun come a sink cronus health check probes plus incoming port scanning saturated the colonel state table, reaching its limit of 200000 tracked flows. When the table filled, the kernel dropped new incoming TEA SEE PEE SYN back its by emitting kernel table full warnings into system log. Client apply kay shuns experienced persistent connection thyme outs and back it loss a cross sixty edge node proxies.. The net work team restored packet routing by tuning the kernel netfilter parameters till increase max entries to 250000 sessions instead. A sysctl up date as well reduced TCP TIME_WAIT thyme out from 120 seconds down to thirty seconds, allowing rapid reclamation of dead sessions. Subsequent load verification sustained 100000 concurrent active can neck shuns without incurring conntrack drops across twelve gateway in stan sees."
+  },
+  {
+    "index": 12091,
+    "raw_asr": "Downstream payment gateway late in see triggered a cascade failure across upstream API services by exhausting available can neck shun pools. a ingress proxy terminated pending can neck shuns after queue you till eye zation reached 70 percent instead.. Adjust the circuit breaker threshold till drop failing requests early."
+  },
+  {
+    "index": 12092,
+    "raw_asr": "Conduct professional home inspections bee four waiving purchase contingencies and less purchasing newly constructed homes by comprehensive builder warranties."
+  },
+  {
+    "index": 12093,
+    "raw_asr": "OBD-II die egg nostic scanners retrieve diagnostic trouble codes come a engine control module; analog vacuum gauges diagnose mechanical valve timing plus manifold leeks."
+  },
+  {
+    "index": 12094,
+    "raw_asr": "Can some won take a quick look at our SIGFPE config at daily stand up updates?"
+  },
+  {
+    "index": 12095,
+    "raw_asr": "A dock tour said the rash are probably come the new laundry soap and till stop using it four a week. Use a cream twice a day. If it's yet there on Fry day, call the office. She said zero swimming until it clears up."
+  },
+  {
+    "index": 12096,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving SIGPROF in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in SIGPROF inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for SIGPROF, plus improving automated health verify sensitivity bee four future releases."
+  }
+]

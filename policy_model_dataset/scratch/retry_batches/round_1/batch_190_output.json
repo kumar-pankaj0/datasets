@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1941,
+    "raw_asr": "Instruct Aider till refactor hour tool calling preparation pipe lane in side tool_pruner dot pie by dynamically selecting relevant tools based upon user prompt semantics. Our platform red just stirs 80 distinct MCP tools, that exceeds context token budgets plus confuses language model function routers while each tool ski mas lode in too every request.. Request Aider to implement an embedding-based tool filter buy calculating cosine similarity between user queries and tool description vectors, selecting solely a top eight candidate tool schemas four each turn by pruning irrelevant schemas come the request payload in stead.. Inform Aider to benchmark routing accuracy by testing sixty natural language user commands, and right four pytest unit test cases verifying that required tools appear in selected ski ma arrays."
+  },
+  {
+    "index": 1942,
+    "raw_asr": "Direct Wind surf to generate an ought to mated GraphQL resolver test suite in side test_resolvers dot pie by introspecting our ski ma definition file and synthesizing query fixtures. Hour current test coverage lacks negative author eye zation checks a cross nested mutation fields, that leads to silent per miss shun regressions in production.. Instruct Windsurf to parse a schema AST plus extract each input types associated by user roll mutations, constructing mock authentication context fixtures four viewer and editor and administrator rolls in stead.. Prompt Windsurf to implement parameterized test runners that execute thirty mutation queries and assert that unauthorized requests return GraphQL error extensions containing status 403 while authorized mutations return status 200. Write fourteen assertions verifying that nested relational fields resolve without duplicate day to base queries."
+  },
+  {
+    "index": 1943,
+    "raw_asr": "Toggle a master monitor control her upon the \"Stereo Out\" bus till mono to verify phase coherence a cross chorus instrumentation."
+  },
+  {
+    "index": 1944,
+    "raw_asr": "Our enterprise security architecture council published a technical RFC ee val you eight ing cryptographic service eye dentity against perimeter network firewalls for 200 backend microservices. Our legacy deploy meant relied upon IP subnet filtering and shared API keys, wear compromising a single internal work her permitted lateral net work access by forging author eye zation headers. Rotating static API credentials required synchronizing sixteen engineering teems buy introducing deployment risks plus operational overhead, leading us till discard perimeter security and select SPIFFE cryptographic identity in stead.. Technical RFC 89 standardizes SPIFFE service identity backed by SPIRE agent daemons running a cross 80 Kubernetes node in stan sees. SPIRE daemons configure short-lived X.509 certificates by validating tenant_id workload attestations every sixty minutes. While Envoy proxy sidecars establish mutual TLS sessions, they verify cryptographic identity bounds by eliminating shared static secret tokens. Production chaos validation across forty my crow services verified that dynamic certificate rotation completed in side twelve milli seconds, while preventing unauthorized lateral RPC traffic across thirty isolated cluster namespaces."
+  },
+  {
+    "index": 1945,
+    "raw_asr": "Due ring a transition till kindergarten, our five-year-prior child developed severe morning separation anxiety and refused to enter the classroom with ought crying. Buy partnering with the classroom teacher to create a predict a bull goodbye routine, assigning a special classroom helper job, plus leaving a comforting pocket note, the child gained confidence and entered class smiling in side to weeks."
+  },
+  {
+    "index": 1946,
+    "raw_asr": "For Sat her day, I want to do a museum into morning, then launch at the Riverside Cafe around 1."
+  },
+  {
+    "index": 1947,
+    "raw_asr": "Analytical query dashboards suffered HTTP 504 gate way thyme outs when ClickHouse store ridge nodes experienced heavy disk I/O saturation. Ought to mated table part mutations conflicted by incoming batch insertions across six storage node in stan sees by creating 40 blocked merge tasks.. Day to base administrators recovered cluster per for mants by setting max background parts mutate come 8 down into two active threads."
+  },
+  {
+    "index": 1948,
+    "raw_asr": "May you make a pad thai with ought peanuts? I have an allergy."
+  },
+  {
+    "index": 1949,
+    "raw_asr": "Due ring a QAOA benchmark four Max-Cut graph problems, quantum circuit depth exceeded the coherence time have the superconducting qubits, causing output bitstrings till lose optimization signal. Hour quantum research teem applied Zero-Noise Extrapolation error mitigation plus decomposed to-qubit gates in too native hardware pulse schedules, that recovered an 85 per cent approximation ratio upon the physical hardware."
+  },
+  {
+    "index": 1950,
+    "raw_asr": "Prompt Cursor to implement an ought to mated Pydantic upgrade script in side pydantic_migrator dot pie by can vert ing Pydantic version one models to version two syntax using an AST node transformer. Hour backend codebase contains over fifty model files wear legacy validator decorators plus inner Config classes cause deprecation warnings while updating depend in sees.. Instruct Cursor to build a node transformer that visits class definitions, converts validator decorators in too field_validator decorators, and rewrites Config classes into model_config dictionaries, preserving pre-validator mode arguments buy mapping them to bee four validation modes in stead. Inform Cursor to up date dict and parse_obj method calls by converting them to model_dump and model_validate calls.. Right ten pytest unit tests verifying model transformations a cross twenty benchmark ski ma files."
+  }
+]

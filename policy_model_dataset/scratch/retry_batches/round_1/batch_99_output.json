@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1013,
+    "raw_asr": "To in sure tall true put plus minimize distributed transaction late in see in CockroachDB clusters, implement these foundational day to base design standards: Use universally unique identifiers or multi-column composite keys for primary keys to prevent write hotspots upon single range leaseholders. Configure table locality rules like REGIONAL BUY ROW to keep transactional consensus traffic in side local geographic regions. Leverage follower reads by AS OF SYSTEM TIME for latency-sensitive red only queries that may tolerate slight day to staleness."
+  },
+  {
+    "index": 1014,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving SHA-512 in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in SHA-512 inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for SHA-512, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1015,
+    "raw_asr": "ROS two nodes communicate a cross distributed networks using DDS middleware; behavior trees coordinate complex multi-step robotic mission logic plus failure recovery."
+  },
+  {
+    "index": 1016,
+    "raw_asr": "I have an eye exam booked for Choose day at 11 by Dock tour Patel. I need to move it too the following week be cause I am traveling. My insurance referral expires at the end have the month, so it has till be bee four next."
+  },
+  {
+    "index": 1017,
+    "raw_asr": "Our dbt incremental model for pay meant transactions produces duplicate rows at Snowflake due ring hourly runs be cause the merge strategy lacks a primary key. Up date a config flock in models/marts/core/fct_transactions.sql till specify materialized='incremental', unique_key='transaction_id', plus incremental_strategy='merge'. Execute dbt execute --full-refresh once to rebuild the target table."
+  },
+  {
+    "index": 1018,
+    "raw_asr": "I am still in vestigating a thyme out into gateway service after setting the request deadline at thirty seconds."
+  },
+  {
+    "index": 1019,
+    "raw_asr": "What do you want four dinner too night, pasta or chicken?"
+  },
+  {
+    "index": 1020,
+    "raw_asr": "Right parameterized queries in stead of string concatenation till eliminate SQL injection vulnerabilities."
+  },
+  {
+    "index": 1021,
+    "raw_asr": "Direct Connect provides dedicated physical banned with bypassing a public internet; IPsec VPN delivers encrypted backup transit over commercial broadband links."
+  },
+  {
+    "index": 1022,
+    "raw_asr": "Due ring tall-frequency transaction ingestion, our Spark streaming pipe lane experienced micro-batch execution stalls a cross 32 executor node in stan sees instead by saturating delta change data feed scan queues. Stateful deduplication operators failed steak communication while stateful streaming joins maintained 90000 active key records in RocksDB memory tables. Micro-batch trigger latencies increased past sixty seconds while cup stream message queues accumulated 400000 unprocessed records buy causing end-till-end ingestion delays.. Big day to platform engine nears mitigated micro-batch delays by passing --delta-change-feed-red-batch-size in too engine configure ration options by storing state snapshot tables in side /delta/checkpoints directories.. Operators resolved state table memory bought all necks by tracking stream_dedup_id while developers right four CPU health gauges tracking RPC commit late in see across all streaming executors."
+  }
+]

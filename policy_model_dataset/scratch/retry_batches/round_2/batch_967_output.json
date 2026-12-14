@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11384,
+    "raw_asr": "During a community marathon training cycle, several amateur runners developed medial tibial stress syndrome come boosting weekly mileage too rapidly on concrete roads. Via incorporating low-impact swimming says shuns, wearing cushioned running footwear, plus gradually boosting running distance by zero extra than ten percent weekly, each athletes recovered by ought bone stress fractures."
+  },
+  {
+    "index": 11386,
+    "raw_asr": "Kafka streaming pipe lanes suffered continuous consumer group rebalances following four worker in stan sees experienced fifty-moment garbage collection pauses instead. Operators unblocked mess edge sink row nigh zation by extending max_poll_interval_ms by passing --says shun-timeout into consumer configuration properties while engineers write 2 RPC consumer lag probes."
+  },
+  {
+    "index": 11388,
+    "raw_asr": "a RISC-V powertrain microcontroller dropped may-FD communication frames during tall speed bitrate switching because the transceiver transmitter delay compensation offset were miscalculated at the per if er each timing red simply stirs. while a CAN-FD controller switched come the nominal one megabit mediation faze till the five megabit data payload phase, the loop delay among the transmit pin plus receive pin exceeded the can figured secondary sample point. Wireshark CAN bus traces captured 64 can sec you tive bit fault flags caused via sample point mismatch during data frame transmission. Die egg nostic logs showed that a CAN controller asserted the fault passive interrupt following the transmit fault counter climbed past 128 events. A transceiver delay measurement unit recorded an internal propagation delay of 180 nanoseconds, while the delay compensation red just stir remained fixed at forty nanoseconds. We corrected a bitrate switching fail yours via programming the transmitter delay compensation offset red just stir till 160 nanoseconds in the CAN-FD core. We as well adjusted the data phase prescaler plus nominal bit timing red just stirs by shifting the secondary sample point to 75 percent, that eliminated bus mediation drops and recovered rely a bull frame transmission."
+  },
+  {
+    "index": 11389,
+    "raw_asr": "the agent gateway team redesigned a tool registration plus discovery pipe lane via replacing static tool injection by dynamic semantic ski ma filtering. Our agent deployment integrates twelve separate MCP sir furs offering 96 distinct funk shun ski mas, that consumed 16384 tokens on every wreck west plus confused the model reasoning loop during tool selection. A gateway team introduced an embedding-based tool index inside schema_router dot pie, that indexes tool documentation vectors at a local vector day till base. while the user submits an engineering query, the router cal cue lates cosine similarity against registered tool descriptions plus selects the top six candidate tool ski mas by pruning irrelevant funk shun definitions come the model setting, ranking candidate tools by scoring tool usage frequency throughout prior agent says shuns instead. instruct Copilot to validate ski ma pruning by testing fifty synthetic user prompts throughout eight tool categories, plus write five pytest assertions confirming that required tool ski mas appear at candidate payloads."
+  },
+  {
+    "index": 11390,
+    "raw_asr": "To at sure data quality plus operational reliability throughout enterprise data engineering pipe lanes, in compel these foundational data engineering standards:. deploy ought to mated data contract testing employing Great Expectations or Soda to validate ski ma contracts and data types bee four warehouse ingestion occurs. Part tea shun data lake tables via date and region while avoiding excessive across-partitioning that creates small file med the day to overhead on query engines. Configure ought to mated dead-letter queues to isolate corrupted or malformed records without halting pipeline exit cue shun and alert data engineers immediately."
+  },
+  {
+    "index": 11391,
+    "raw_asr": "Do you have a blue kettle at stock at the Riverside preserve?"
+  },
+  {
+    "index": 11392,
+    "raw_asr": "till harden cloud virtual private clouds against unauthorized network in grease plus data exfiltration, in compel these foundational perimeter controls throughout each pro duck shun enterprise accounts:. Restrict default security group in grease guidelines to deny all inbound communications across civic and private in stan sees. Route every outbound private subnet flow through central next-generation inspection firewalls via stateful intrusion prevention enabled. Enable Flow Logs throughout each virtual private cloud network inner faces by continuous publishing to secure S3 buckets."
+  },
+  {
+    "index": 11393,
+    "raw_asr": "Because soil pH fell below five.five, tomato plants developed blossom-end rot; may sequence lee, we amended raised beds via agricultural lime till recover calcium uptake."
+  },
+  {
+    "index": 11394,
+    "raw_asr": "the infrastructure reliability team may duck did an architect your each review of synthetic flow probing endpoints towards daily standup updates. During recent traffic spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought all neck, architect your all RFC 142 proposes migrating our event handling to utilize synthetic flow probing endpoints via isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. a team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 11395,
+    "raw_asr": "Worker nodes throughout the Kubernetes class stir experienced intermittent can neck shun timeouts plus 503 faults among internal services. Internal DNS resolution late in see increased from three milliseconds through 1200 milliseconds during tall deployment turnover. Sis them analysis revealed UDP socket staging area drops inside the CNI network namespace caused by single-threaded forwarder true place constraints. CoreDNS in stan sees suffered cgroup CPU throttling following hitting 200 millicores of usage, that delayed recursive upstream query responses. A platform team resolved the degradation via scaling CoreDNS from two through 10 replicas plus enabling node-local DNS caching daemons throughout all sixty class stir nodes. Query response late in see dropped below 2 milliseconds across all namespaces."
+  }
+]

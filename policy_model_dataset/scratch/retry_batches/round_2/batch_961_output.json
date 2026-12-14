@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11316,
+    "raw_asr": "Live chat supplies immediate answers towards simple account questions; however, email support allows comprehensive troubleshooting towards intricate technical billing investigations."
+  },
+  {
+    "index": 11317,
+    "raw_asr": "A farm-till-index bistro served 600 covers this weak end, by average guest table turnaround holding at 65 minutes throughout dining room seating."
+  },
+  {
+    "index": 11318,
+    "raw_asr": "The federated GraphQL gateway processed 25,000 operations per second, by query planning and subgraph exit cue shun late at observe averaging eight.4 milliseconds."
+  },
+  {
+    "index": 11319,
+    "raw_asr": "The distributed object preserve processed 65,000 S3 operate shuns per second, with average GET late in see holding steady at 6 milliseconds throughout all store ridge racks."
+  },
+  {
+    "index": 11320,
+    "raw_asr": "Enable idempotent producer configuration on a Kafka broker to avert duplicate message the live tree."
+  },
+  {
+    "index": 11321,
+    "raw_asr": "the distributed database class stir suffered elevated query late at observe while range leaseholder thrashing occurred throughout twelve CockroachDB node hosts. Rapid range splits triggered 600 unexpected lease transfers via exhausting Raft coordination threads. Day till base administrators stabilized class stir consensus via temporarily disabling automatic lease rebalancing across sixteen hot ranges while engine nears inspect a leaseholder scheduler."
+  },
+  {
+    "index": 11322,
+    "raw_asr": "Setup kubelet liveness probe frequencies via updating probe_interval on gateway node at stan sees instead."
+  },
+  {
+    "index": 11323,
+    "raw_asr": "Our infrastructure rely ability team may duck did an architectural review of eyes on this towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought each neck, architect your all RFC 142 proposes migrating our event hand ring to utilize eyes on this by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. a team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 11324,
+    "raw_asr": "Sked jewel deep focus task bee four midday unless urgent client meetings require afternoon calendar adjustments."
+  },
+  {
+    "index": 11325,
+    "raw_asr": "Our edge networking engineers resolved in grease gateway fail yours inside ingress_proxy dot pie by inspecting reverse proxy can neck shun logs during midday flow surges. Previously the NGINX in grease controller emitted 4200 Bad Gateway faults per minute throughout 14 proxy in stan sees when backend services closed idle can neck shuns unexpectedly. The networking engineers used Wireshark to analyze TCP can neck shun resets, discovering that upstream can tain hers closed idle sockets following sixty moments while proxy workers reused can neck shuns after 65 seconds. Align idle socket timers by configuring keepalive thyme outs at fifty moments inside upstream profiles throughout eight backend pools instead. A team eliminated gateway resets by enabling automatic can neck shun retries upon TCP socket close events. Request the edge team to execute fetch tests by 10000 persistent HTTP can neck shuns, and write 5 unit tests verifying zero gateway faults during socket reuse."
+  }
+]

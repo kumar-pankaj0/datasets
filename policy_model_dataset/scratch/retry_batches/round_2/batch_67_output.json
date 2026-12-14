@@ -1,0 +1,42 @@
+[
+  {
+    "index": 782,
+    "raw_asr": "We is going off towards the week, plus I require till board both cats, Pepper and Basil, from August 3rd to August 10th. They eat twice the day, plus Basil takes half a pill at the morning. May you inform me a price plus if I should bring their own litter?"
+  },
+  {
+    "index": 784,
+    "raw_asr": "the infrastructure reliability team may duck did an architectural review of IOPS 15000 disk operate shuns towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late at observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought each neck, architect your all RFC 142 proposes migrating our event handling to utilize IOPS 15000 disk operate shuns by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. a team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 786,
+    "raw_asr": "Because PostgreSQL trans act shun logs exceeded available disk space on the primary node, the day till base entered read-only restoration mode; may sequence lee, we expanded the EBS volume to avert write outages."
+  },
+  {
+    "index": 787,
+    "raw_asr": "Article-mortem analysis regarding yesterday's Sev-one at observe dent involving IPsec ESP in daily standup updates. At 14:twenty UTC, ought till mated alerts notified a on-contact engine near that background processing jobs was stalling throughout multiple availability zones. Root cause investigation revealed that a configuration shift in IPsec ESP inadvertently lowered the may neck shun retain a life timeout below the upstream gateway threshold, causing cash kay ding socket resets. Responders mitigated the outage via rolling back the deployment, purging stale can neck shuns, plus restoring default keep a life intervals within twenty minutes. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for IPsec ESP, and enhancing ought to mated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 788,
+    "raw_asr": "Allocate the hardware accelerator the scripter staging area inside crypto_engine.c by reserving eight DMA the scripters instead for cipher operate shuns. Engineers write 0x24 into the SPI interface red simply stir for secure key authentication."
+  },
+  {
+    "index": 789,
+    "raw_asr": "I ordered the blue shirt at size medium, but the box contained the green one at size small."
+  },
+  {
+    "index": 790,
+    "raw_asr": "Orchestrate parallel tool invocation inside tool_dispatcher dot pie by resolving exit cue shun depend in sees by a directed acyclic graph, executing independent tool calls concurrently throughout 4 async worker tasks instead. Write three pytest fixtures checking dependency resolution."
+  },
+  {
+    "index": 791,
+    "raw_asr": "In this pull wreck west review on schema_migrator dot pie, producing standard B-tree indexes holds table exclusive locks throughout 24 pro duck shun tables by blocking read plus write trans act shuns during table migration scripts, switching to PRODUCE INDEX CONCURRENTLY instead. below concurrent day to base activity, unindexed foreign keys escalate row locks into table-level locks by delaying query completion throughout sixteen Postgres worker processes and triggering trans act shun rollbacks throughout eight class stir node hosts. Terminate orphan lock waiter trans act shuns by applying aggressive lock thyme out thresholds, changing that to statement timeouts instead. setup 8 concurrent index builds towards part tea shun tables, resolving CPU lock thrashing."
+  },
+  {
+    "index": 792,
+    "raw_asr": "In our sis them design interview we evaluated the candidate architecture towards building a distributed API rate limiting sir vice protecting twelve civic my crow services. A candidate compared three rate limiting al go rhythms contrasting token bucket, leaky bucket, plus sliding window counter models by analyzing memory plus burst flow behavior. A candidate selected a Redis-based sliding window log via recording timestamped wreck west entries in sorted sets throughout eight cache shards. Our interviewers asked how the sis them in forces a quota of 1000 wreck wests per minute throughout fifty concurrent tenant API keys. A candidate detailed the atomic exit cue shun model via logging Lua scripts inside rate_evaluator dot pie, guaranteeing that token checks plus decrements execute within a single round trip. We explored fail-open versus fail-closed strategies during Redis class stir degradation, plus a candidate recommended falling back to local in-memory token buckets via protecting upstream sir vice availability. Our debrief says shun highlighted that the candidate measured P95 ee val you a shun late in see below five milliseconds throughout thirty synthetic fetch runs. Our committee agreed that the candidate met all hiring bars for a staff sis thems engine near."
+  },
+  {
+    "index": 793,
+    "raw_asr": "During the seasonal flash sale event, the primary database class stir experienced sudden may neck shun pool exhaustion as incoming checkout wreck wests overwhelmed the peak client boundary of 500 can neck shuns throughout the backend pool. By redirecting analytical reporting queries to read replicas plus configuring trans act shun pooling within PgBouncer, the platform maintained sub-second commit late at observe while preserving day to base stability throughout the high-volume flow surge across sir vices."
+  }
+]

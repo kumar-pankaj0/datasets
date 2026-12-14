@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11016,
+    "raw_asr": "Comprehensive technical audit of gRPC FAILED_PRECONDITION (9) a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around gRPC FAILED_PRECONDITION (nine) caused excessive context switching plus cpu starvation.. We refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 11017,
+    "raw_asr": "Calico border gate way routing sessions flapped repeatedly while route reflector daemons encountered memory leaks a cross 24 routers in stead by disrupting pod net work sink row nigh zation across three Kubernetes clusters.. Network engine nears restored stable route propagation by deploying updated daemon binaries in too /opt/calico while developers write two routing health checks for every peer."
+  },
+  {
+    "index": 11018,
+    "raw_asr": "while sourdough bread crust turns dark brown bee four the internal crumb cooks through, examine oven baking temp per a sures. If bottom heat are too intense, lower a oven temp per a sure by 25 degrees plus place an empty sheet pan upon the bottom rack till deflect direct heat."
+  },
+  {
+    "index": 11019,
+    "raw_asr": "Live chat provides immediate answers four simple account questions; however, email support allows comprehensive troubleshooting four complex technical billing investigations."
+  },
+  {
+    "index": 11020,
+    "raw_asr": "What were a asking price upon the house on Oak Ave?"
+  },
+  {
+    "index": 11021,
+    "raw_asr": "Prompt Wind surf till configure an MCP tool ski ma by exposing SQLite query execution capabilities."
+  },
+  {
+    "index": 11022,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of heap usage 14 gigabytes for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize heap usage 14 gigabytes by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 11023,
+    "raw_asr": "Allocate a ping-pong DMA audio buffer for a I2S per if er all by reserving 2048 words at memory. Route the output stream buy configuring the DMA transfer count till 2048 samples.. The DMA control her triggers a half-transfer interrupt while 1024 samples finish transmission."
+  },
+  {
+    "index": 11024,
+    "raw_asr": "Direct Wind surf to implement a distributed token bucket rate rim it door package in Go backed by Redis store ridge for protecting our payment gateway endpoints. Hour existing local sliding window limiter cannot synchronize steak a cross eight API node replicas, causing users till exceed tier quotas buy exploiting sink row nigh zation delays.. Request Windsurf to right a threat-safe rate limiter struct storing bucket parameters at Redis using a hash key that tracks final refill timestamp plus remaining token balance float values. Implement token consumption by executing an atomic Redis Lua script that calculates token refill based upon elapsed milli seconds. Set default bucket capacity to 200 tokens by a replenishment rate have forty tokens per second.. Inform Windsurf to write twelve unit test cases validating burst allowance behavior, fractional replenishment calculate shuns, and boundary rejections while available tokens drop to zero."
+  },
+  {
+    "index": 11025,
+    "raw_asr": "Till export a Linux build at Godot four.three, open the Export menu, add a Linux x86 preset, plus enable the embedded PCK. Next set the export path to builds/game.x86_64 and click Export Project."
+  }
+]

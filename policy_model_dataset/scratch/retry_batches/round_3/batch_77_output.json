@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1580,
+    "raw_asr": "At the morning standup the billing squad escalated an urgent blocker upon ticket JIRA-8905 instead of ticket JIRA-8900 regarding mem a rye exhaustion into the async worker pull. Thirty-two background workers crashed during a monthly invoice execute via consuming six gigabytes per process. Our team will transmit the trouble throughout squads by opening an incident report into /docs/incidents.md. We will configure queue throttling via passing --concurrency=four to a worker process into /app/billing dot pie. The engineers plan till terminate idle connections via midday, averting memory spikes throughout 75000 custom her accounts, keeping our remaining sprint velocity of 38 story points realistic by next Choose day."
+  },
+  {
+    "index": 1581,
+    "raw_asr": "At technical RFC 72, we compare Meilisearch against Elasticsearch towards product cat a log indexing. Meilisearch supplies sub-fifty millisecond search late in see while consuming less than 500 megabytes of RAM upon a primary search note."
+  },
+  {
+    "index": 1582,
+    "raw_asr": "Recalculate sprint capacity via five story points towards the CPU profiling investigation."
+  },
+  {
+    "index": 1587,
+    "raw_asr": "Till diagnose Apple Push Notification sir vice APNs delivery fail yours, certificate expiration drops, plus persistent HTTP/too protocol disconnects upon production iOS client devices, follow this systematic debugging procedure throughout your architecture:. Verify which your backend push delivery sir vice establishes persistent HTTP/two can neck shuns against a production gait way endpoint \"https://api.push.apple.com/three/device\" employing secure TLS version one.three plus valid cryptographic team certificates. Confirm which every outbound notification request payload incorporates a mandatory apns-topic headline assign strictly till your designated apply kay shun bundle identifier \"com.example.mobile.messenger\" along via valid expiration timestamps. Refresh device registration tokens into a iOS client delegate by triggering registerForRemoteNotifications upon all then tick kay shun, plus update CocoaPods depend in sees by pod install till ee limb in eight stale APNs networking libraries. Execute die egg nostic test APNs push wreck wests employing curl -v --http2 by your signed JWT bearer token till inspect raw APNs response status codes such as 400 DeviceTokenNotForTopic or 410 Unregistered bee fore route king bulk notifications."
+  },
+  {
+    "index": 1588,
+    "raw_asr": "Route a nRF52 radio EVENTS_READY signal directly to the TASKS_START register employing PPI track zero. Enable track zero in a NRF_PPI to CHEN bitmask via logging bit 0 to automate radio transmission without processor overhead."
+  },
+  {
+    "index": 1589,
+    "raw_asr": "Publish an async engineering handoff update regarding production incident INC-409 into the global operate shuns track. A in grease gait way proxy experienced progressive memory leeks, triggering out-of-memory container kills whenever client can neck shuns reached 85 percent capacity. We stabilized class stir operate shuns via executing rolling restarts: restart twelve worker pods throughout regional availability zones, mitigating immediate latency degradation. Document active follow-up action items towards a incoming APAC engineering squad via assigning four article-incident remediation tasks. The primary focus are till right unit assertions validating buffer releases during truncated client requests, plus scheduling the detailed retrospective meeting tomorrow morning at 900 hours."
+  },
+  {
+    "index": 1590,
+    "raw_asr": "Walk a mentee across implementing a circuit breaker into rpc_client dot pie, configuring fault threshold at fifty percent instead. Write three unit tests verifying which tripped circuits reject incoming calls throughout ten client threads."
+  },
+  {
+    "index": 1593,
+    "raw_asr": "The event streaming class stir were running out of local NVMe disk space throughout twelve BookKeeper storage notes because historical topic backlogs grew unconstrained. A active BookKeeper bookie disks exceeded 85 percent cap pass city throughout 24 bookie journals because mess edge retention kept raw ledgers indefinitely. We configured automated tiered storage offloading into storage_offload dot pie via setting ledger offload thresholds till fifty gigabytes throughout 32 topic namespaces. Furthermore we assign historical ledger deletion policies via purging local BookKeeper ledgers following six hours instead by guaranteeing reliable secondary storage persistence at object storage. Inspect bookie disk utilization via monitoring storage metrics throughout twelve storage nodes where local disk usage dropped come 85 percent down across thirty percent. Right two regression tests validating tiered storage offload."
+  },
+  {
+    "index": 1595,
+    "raw_asr": "Article-mortem analysis regarding yesterday's Sev-one incident involving slow query log threshold one hundred milliseconds at day lee standup updates. At 14:twenty UTC, automated alerts notified a on-contact engineer which background processing jobs were stalling throughout multiple availability zones. Root trigger investigation revealed which the configuration shift in slow query log threshold 100 milliseconds inadvertently reduced the connection retain-alive timeout under our upstream gateway threshold, causing cascading socket resets. Responders mitigated the outage via rolling back the deployment, purging stale connections, plus restoring default retain-alive intervals inside twenty moments. Preventative action items include adding synthetic integration tests towards socket thyme outs, updating documentation for slow query log threshold one hundred milliseconds, plus enhancing automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 1596,
+    "raw_asr": "Optimize cross-encoder dock you meant reranking into rerank_filter dot pie via scoring document relevance throughout 32 retrieved passages instead by filtering irrelevant setting flocks. Prune candidate chunks via dropping passages under fifty percent cross-attention similarity. Right five unit tests confirming reranker scoring accuracy."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9437,
+    "raw_asr": "Due ring a flash marketing notification campaign our central order checkout service suffered widespread thread pool starvation plus upstream day to base can neck shun pool exhaustion. The cheque out API apply kay shun utilizes a fixed size thread pool of one hundred work her threads to handle incoming checkout requests. while third party pay meant processor late in see climbed come 200 milli seconds to five seconds each 100 worker threads blocked simultaneously by waiting for net work socket read responses.. Be cause every worker thread was stalled awaiting payment processor replies the application server could never accept recent incoming HTTP can neck shuns from edge in grease proxies. Incoming requests queued up in side a operating system socket backlog until the cue limit have 500 in stead were breached causing edge proxies to drop connections by returning HTTP status 503 service unavailable to customers.. Wee resolved the threat pool starvation by refactoring the synchronous payment client to use a sink cronus non blocking event driven I/O by decoupled worker execution loops. We as well tuned the connection pool by setting an explicit client thyme out of two seconds and configuring circuit break hers to fail fast when drown stream payment gate ways degrade."
+  },
+  {
+    "index": 9438,
+    "raw_asr": "Orchestrate hour hybrid retrieval pipe lane in side document_search dot pie by combining dense vector embeddings by sparse keyword search. Our legacy RAG implementation relies purely upon semantic similarity, that misses exact identifier matches plus version numbers, implementing reciprocal rank fusion by weighting dense and sparse search rankings equally in stead.. Instruct a dock you meant splitter till partition raw markdown texts in too 512 token chunks with fifty token overlaps by calculating token boundaries with tiktoken. Inform the vector retriever to query our embedding index by retrieving the top thirty passages, filtering out dock you meants with similarity scores be low zero.72 instead.. Right eight pytest unit tests verifying rank aggregation a cross sixty benchmark search queries, and measure recall improvements on technical documentation."
+  },
+  {
+    "index": 9439,
+    "raw_asr": "A security operate shuns center ingested 80,000 security events per second a cross ten,000 enterprise endpoints, by mean time till triage holding at 4.5 minutes."
+  },
+  {
+    "index": 9440,
+    "raw_asr": "Allocate token budgets four agent sessions in side memory_compactor dot pie buy implementing adaptive context pruning. Hour customer service agent suffers late in see degradation while conversation turns accumulate beyond 24000 tokens, compressing older dialogue turns in too an episodic summary when context reaches 32768 tokens in stead.. Instruct a compaction work her till summarize the initial twenty user interactions by extracting resolved problem states plus key user entities. Inform the context assembler to retain the immutable system prompt and the five most recent dialogue turns in raw format, appending the generated summary between the persona in struct shuns and active turns instead.. Right seven pytest in tegration tests simulating fifty multi-turn support workflows, and verify that prompt token counts stay in side 24000 tokens."
+  },
+  {
+    "index": 9441,
+    "raw_asr": "Detailed design proposal four improving git status -s due ring closed bug ticket upon auth token refresh.. Hour current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing git status -s in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 9442,
+    "raw_asr": "Due ring sprint planning our notification squad committed 38 story points a cross six backlog items for sprint 56, adjusting team veil loss city by accounting for two engine near training sessions in stead.. Allocate eight story points for ticket JIRA-5410 covering async push token sync in side push_dispatcher dot pie across 14 regional clusters."
+  },
+  {
+    "index": 9443,
+    "raw_asr": "Check a logs for grub-install /dev/nvme0n1 to see why the can neck shun dropped earlier two day."
+  },
+  {
+    "index": 9444,
+    "raw_asr": "Technical RFC 98 compares static cache expiration against async pub-sub cache sink row nigh zation, choosing async pub-sub synchronization in stead.. Redis pub-sub broadcasts invalidate messages through cache_sync channels a cross twelve CPU work her in stan sees by maintaining catalog cache consistency."
+  },
+  {
+    "index": 9445,
+    "raw_asr": "A migration script at ledger_migration dot pie introduces an exclusive table lock upon the transactions table buy executing create index with ought the concurrent flag. This table contains 12000000 records, plus the lock flocks active pay meant writes a cross 32 apply kay shun server parts, instructing the contributor till execute create index concurrently in side a standalone transaction block in stead.. The migration as well alters the balance column type come 32-bit integer towards 64-bit integer by triggering an entire table rewrite on disk. Inform the author to perform column expansion by adding a recent column and synchronizing values using an a sink cronus backfill work her.. Lastly, write two validation scripts checking that migration lock duration stays below one hundred milli seconds. Verify that ledger write late in see remains below 50 milliseconds across twenty concurrent day to base connections during migration execution."
+  },
+  {
+    "index": 9446,
+    "raw_asr": "Our order fulfillment engineering committee published a technical RFC selecting a sink cronus event streaming over synchronous RESTful HTTP for inter-service order fulfillment a cross eight backend my crow services. Our previous synchronous architecture chained seven sequential HTTP calls across cheque out, inventory, plus shipping services, where transient late in see spikes upon any won single service caused cash kay ding thyme outs and transaction failures. This tight temporal coupling resulted in 8 per cent order submission error rates whenever drown stream warehouse inventory lookups exceeded 500 milli seconds.. The RFC mandated he vent driven communication through Kafka topics by publishing immutable domain events by Apache Avro ski mas managed in side a centralized ski ma registry. While the checkout service accepts an order, it publishes an order created event directly too the partition log wear downstream fulfillment work hers consume messages at there own pace. Staging chaos validation below thirty percent simulated net work back it latency confirmed zero lost order transactions while decoupling service depend in sees across 20000 concurrent customer checkout workflows."
+  }
+]

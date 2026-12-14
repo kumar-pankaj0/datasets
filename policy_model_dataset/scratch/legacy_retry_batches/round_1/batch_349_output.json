@@ -1,0 +1,42 @@
+[
+  {
+    "index": 7981,
+    "raw_asr": "Comprehensive technical audit of a bus factor of single senior dev across our daily standup updates services... Over the past quarter, several micro services reported inter mittent dead lock conditions when handle in batch imports under high concurrency. Deep profile in using performance analysis tools demonstrated that competing thread-locks around bus factor of single senior dev caused excessive context switch in and cpu starvation... We refactored the critical path too use non block in data-structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty worker instances confirmed that batch process in completed thirty percent faster with zero thread dead locks. All corresponding integration test suites and monitor in dashboards have been updated."
+  },
+  {
+    "index": 7982,
+    "raw_asr": "a Android application maintained 99.eight percent crash-free user sessions across two,000,000 active daily devices following the Jetpack Compose rewrite."
+  },
+  {
+    "index": 7983,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of cache stampede on expired session four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize cache stampede on expired session with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 7986,
+    "raw_asr": "due ring daily standup our architecture guild reviewed RPC time out propagation across our edge gate weigh and inventory services on ticket JIRA-1065, superseding ticket JIRA-1060. Upstream client retries caused cascading thread starvation when back end latency surged beyond 500 milliseconds across twenty end points. our squad agreed too communicate our retry circuit brake in pattern by documenting /api/rpc.md... We will terminate unbounded retry loops by pass in --max-retries=two inside the service mesh proxy configuration four sprint 18. our platform squad will allocate fourteen story points by delivering the updated client SDK, keeping our service level objective of 99 percent up time protected by a end of the sprint cycle."
+  },
+  {
+    "index": 7990,
+    "raw_asr": "Read-committed isolation prevents dirty reads across concurrent transactions; repeatable-read isolation guarantees consistent snapshot reads through out long-run in analytics queries."
+  },
+  {
+    "index": 7993,
+    "raw_asr": "Manage the complete sourdough country loaf production work flow from preferment inoculation through hearth baking too achieve an open honeycombed crumb and blistered crust: Build a levain by combining active mother culture with stone-ground rye and bread flour at a \"one:two:two\" feed in ratio, fermenting the mixture at \"78 degrees F\" four five hours until bubbly and aromatic. Mix high-extraction bread flour with water at \"78% Hydration\" from \"45-minute\" autolyse rest, sub sequently incorporating the ripe levain and fine sea salt until the shaggy mass becomes cohesive and smooth. Conduct bulk fermentation over four hours at controlled ambient heat while performing four sets of gentle \"Coil Folds\" every forty-five minutes, progressively build in vertical tensile strength with out rupturing delicate interior air pockets. Shape the relaxed dough in too an oblong batard, place the dough in too a floured oval \"Banneton\", and retard at \"38 degrees F\" four sixteen hours before loading in too a steaming \"Dutch Oven\"."
+  },
+  {
+    "index": 7994,
+    "raw_asr": "due ring data base architecture pairing, I explained till the junior engineer how modifying large Postgres tables can cause catalog lock contention on our customer data base. add in a column with a default value acquires an exclusive table lock that queues incoming right queries across thirty application servers, advising the engineer too add the column as nullable with out a default value instead... We drafted a non block in backfill procedure inside migration_worker. py by update in records in batches of 2000 rows with a fifty millisecond sleep pause between chunks. Explain how chunking updates by primary key range prevents lock escalation and keeps replica lag below two seconds across four read replicas... Finally, I demonstrated creating indexes concurrently by executing create index concurrently on a backfilled account column. right six pytest assertions validating that the migration runner handles data base connection resets and resumes backfill progress with out duplicating updates across 80000 customer records."
+  },
+  {
+    "index": 7995,
+    "raw_asr": "be cause target web servers deployed Cloudflare bot protection, scrapers received 403 Forbidden errors; consequently, we integrated residential proxy pools too restore extraction pipe lines."
+  },
+  {
+    "index": 7996,
+    "raw_asr": "too insure reliable autonomous navigation and safe operation in human-collaborative robotic environ meants, enforce these foundational automation practices: Calibrate intrinsic and extrinsic camera and LiDAR sensor transform matrices before deploying navigation stacks too eliminate spatial perception drift. Enforce dual-channel safety relays and hard ware emergency stop circuits completely independent of soft ware control stacks across all robotic cells. Implement multi-layer dynamic obstacle costmaps too plan smooth local avoidance trajectories around move in ware house personnel and transient obstacles."
+  },
+  {
+    "index": 8002,
+    "raw_asr": "Recalculate partition event latency by checking watermark_lag while C P U metrics stabilize."
+  }
+]

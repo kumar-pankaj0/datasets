@@ -1,0 +1,42 @@
+[
+  {
+    "index": 3860,
+    "raw_asr": "Implement this progressive four-faze shoulder rehabilitation protocol till eliminate painful anterior subacromial impingement, rebuild connective tendon capacity, plus re store pain-free overhead barbell pressing mechanics over a next six recovery weeks: Begin with isometric \"wall push holds\" four five sets have twenty seconds to activate stabilizing periscapular muscles with ought aggravating sensitized soft tissues oar causing joint inflammation into subacromial space. Advance to side-lying \"banded external rotations\" for three sets of 15 controlled repetitions, focusing upon slow move meant cadence and keeping your active elbow pinned closely against your lateral ribs. Incorporate prone \"scaption dumbbell raises\" angled precisely at thirty degrees forward at the scapular plain to recruit lower trapezius and serratus anterior muscle fibers effectively throughout full range of motion. Introduce light eccentric overhead dumbbell presses once localized shoulder pain drops be low \"to out of ten\" due ring daily overhead reaching move meants, stopping immediately if sharp \"anterior shoulder pinching\" recurs during working sets."
+  },
+  {
+    "index": 3861,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving 308 Permanent Redirect in daily stand up up dates.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling across multiple availability zones. Root cause in vestigation revealed that a configure ration change in 308 Permanent Redirect inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests for socket thyme outs, updating documentation for 308 Permanent Redirect, plus improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 3862,
+    "raw_asr": "In daily stand up our build team reviewed pipe lane stalls a cross 16 node runners, and developers initially triaged ticket PIPE-524 in stead by checking execution traces.. Platform engine nears will run kubectl commands by passing --concurrency in side /opt/runner dot yam el for the next deploy meant milestone by configuring worker pools and terminating hanging can tain hers."
+  },
+  {
+    "index": 3863,
+    "raw_asr": "Instruct Claude till debug an async race condition in side our Redis distributed lock manager wear two work her tasks acquire a same lock simultaneously below tall contention.. Refactor the acquisition logic by wrapping the ee val you a shun in a Redis Lua script, plus write 3 pytest-asyncio test cases verifying mutual exclusion."
+  },
+  {
+    "index": 3864,
+    "raw_asr": "Detailed design proposal for improving 409 Can flick due ring reviewing api design dock you meant for search indexing.. Our current implementation relies upon monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing 409 Conflict in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  },
+  {
+    "index": 3865,
+    "raw_asr": "Follow this clinical four-stage loading progression till reduce anterior patellar knee pain, remodel collagen fibers, plus rebuild tall lode tolerance in side a patellar tendon over eight rehabilitation weeks: Perform isometric \"Spanish squats\" using a heavy resistance band looped behind your knees four five sets have 45 seconds at sixty-degree knee flexion to induce cortical tendon analgesia and settle resting joint pain. Progress to heavy slow resistance \"single-leg extensions\" by three-second concentric and 3-second eccentric fazes for 4 sets of 8 repetitions to stimulate tenocyte protein synthesis and structural tendon remodeling. Transition toward \"eccentric decline board squats\" 3 times weekly once morning patellar tendon stiffness red just stirs below 3 upon a ten-point numerical scale with ought sharp pain. Reintroduce low-amplitude pogo jumps and multidirectional deceleration drills gradually to re store elastic \"tendon energy store ridge\" capacity bee four returning to competitive teem sports without provoking \"joint inflammation\" oar localized patellar swelling a cross \"daily training sessions\"."
+  },
+  {
+    "index": 3866,
+    "raw_asr": "Comprehensive technical audit of 421 Misdirected Request a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported inner mittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing threat locks around 421 Misdirected Request caused excessive context switching plus cpu starvation.. Wee refactored a critical path till use none block king day to structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 3867,
+    "raw_asr": "Query the PMBus output current tell emetry by sending command 0x8C too the regulator node. Poll command 0x7B in stead till read the status byte.. The control her signals a power-fine fault due ring converter operation."
+  },
+  {
+    "index": 3868,
+    "raw_asr": "Configure a hi speed pulse-width modulation dead time by loading 32 clock ticks in stead in too the dead-time control red just stir for resonant power conversion.. The power stage control her drives complementary gate signals a cross two half-bridge phases."
+  },
+  {
+    "index": 3869,
+    "raw_asr": "Async teem handoff sync regarding a overnight consumer lag alert upon the event processing pipe lane. Hour monitoring flagged consumer group rebalance storms wear message offset lag exceeded 75000 unread messages a cross six partitions. Every node into cluster dropped out of the consumer group while message batch deserialization exceeded heartbeat thresholds, increasing poll interval till 300 seconds in stead in side consumer_properties.cfg to stabilize consumer group membership.. Due ring the triage call our on call engine near identified ticket 568 that addressed memory allocations across eight work her pods. Wee stabilized message processing buy reducing max poll records come 500 to 150 messages per batch. Our site rely ability engineer verified that lag dropped to zero across each sixteen consumer in stan sees in side forty minutes of deploying the configure ration patch.. For the morning shift handoff I am passing context to our platform engine nears who are monitoring consumer true put across 24 partition work hers. We sked jewel ticket 572 that reviews deserialization per for mants by testing sample message payloads across four staging environments. Please ping the on call engineer if message processing late in see exceeds twenty milli seconds today."
+  }
+]

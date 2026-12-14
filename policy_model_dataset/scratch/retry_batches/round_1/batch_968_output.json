@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9885,
+    "raw_asr": "Due ring a intense midsummer heatwave, vegetable garden raised beds dried out rapidly, causing tender heirloom lettuce till bolt plus develop bitter flavors. Hour master gardener erected shade cloth over susceptible garden rows, applied a four-inch layer have shredded straw mulch to retain moisture, and switched irrigation to early morning hours, restoring crisp green growth."
+  },
+  {
+    "index": 9886,
+    "raw_asr": "Our storage ee val you a shun ADR selects ScyllaDB over Apache Cassandra for tall-throughput sensor ingestion. ScyllaDB uses a C++ thread-per-core Seastar engine that eliminates JVM garbage collection pauses.. Our benchmarks sustained 50000 write requests per second by P99 tail late in see remaining be low four milli seconds."
+  },
+  {
+    "index": 9887,
+    "raw_asr": "Due ring multi core motor control our RP2350 processor experienced execution freezes while both hardware cores claimed a same spinlock a cross sixteen bus cycles in stead. Core zero locked the bus resource while core one waited in side a non blocking polling loop, by starving the C P U of memory bus arbitration cycles.. We diagnose the spinlock dead loch inside /dev/shm by ee val you eight ing core execution states while firmware developers write two CPU lock monitors.. We resolve the lock contention by writing 0x01 too the SIO spinlock claim red just stir during driver configure ration. The inter core driver releases shared resources buy asserting atomic clear in struct shuns, plus right 0x04 till the FIFO interrupt mask register during system boot."
+  },
+  {
+    "index": 9888,
+    "raw_asr": "Configure a transmitter delay compensation red just stir by setting the TDC offset to 24."
+  },
+  {
+    "index": 9889,
+    "raw_asr": "Initialize a hardware cryptographic engine by writing 0x40 into the control red just stir."
+  },
+  {
+    "index": 9890,
+    "raw_asr": "a rightsizing report shows 32 underutilized in stan sees. Average C P U is be low 8%, and memory is below 20%. Most of them are m5.2xlarge into analytics account. We may downsize them till m5.big plus save about $4,000 per month."
+  },
+  {
+    "index": 9891,
+    "raw_asr": "Comprehensive technical audit of sbrk a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing thread locks around sbrk caused excessive context switching plus C P U starvation.. We refactored a critical path till use none block king data structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 9892,
+    "raw_asr": "Four my class presentation upon ancient Rome, I have five minutes. I want till begin by a map, next a daily life part, plus finish with a question for the class."
+  },
+  {
+    "index": 9893,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of screen -S maintenance_session for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize screen -S maintenance_session by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 9894,
+    "raw_asr": "Initialize the hardware compare channel by writing 0x06 in stead into the RISC-V timer red just stir."
+  }
+]

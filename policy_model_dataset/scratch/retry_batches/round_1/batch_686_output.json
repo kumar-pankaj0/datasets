@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6996,
+    "raw_asr": "My parcel were supposed till arrive upon Monday, but it are currently Thirst day and the tracking page still says in transit."
+  },
+  {
+    "index": 6997,
+    "raw_asr": "Several young professionals struggled till maintain consistent monthly budgets be cause irregular expenses like car insurance premiums plus holiday gifts caused budget overruns. Wee established sinking funds by dedicated bank sub-accounts four seasonal expenses, spreading irregular financial obligations evenly a cross twelve monthly savings allocations."
+  },
+  {
+    "index": 6998,
+    "raw_asr": "Tomcat request processing threads reached maximum pool capacity of 200 concurrent work hers.. Long-running table locks into PostgreSQL ski ma blocked 60 drown stream cheque out transactions for thirty minutes."
+  },
+  {
+    "index": 6999,
+    "raw_asr": "Switch a Kinesis stream come upon-demand mode to twenty provisioned shards immediately."
+  },
+  {
+    "index": 7000,
+    "raw_asr": "Three drown stream Airflow DAGs are queued be cause ExternalTaskSensor tasks consume each work her slots into default pool while waiting for upstream Parquet files. Configure mode='reschedule' in stead of poke upon all ExternalTaskSensor definitions. Assign sensor tasks till a dedicated pool by twenty slots."
+  },
+  {
+    "index": 7001,
+    "raw_asr": "Our distributed in fry structure guild evaluated inter-service wire protocols a cross one hundred my crow services by comparing JSON over HTTP one.1 against gRPC binary multiplexing. Our legacy service mesh used JSON RPC over persistent HTTP 1 can neck shuns across 64 node in stan sees. Due ring peak traffic surges have 90000 RPC requests per second, every service host opened over 4000 TCP sockets buy causing can neck shun pool exhaustion plus memory bloat across thirty CPU hosts, leading us till abandon JSON RPC and adopt gRPC multiplexing in stead.. Technical RFC 420 standardizes gRPC transport by multiplexing bidirectional streams over persistent HTTP two connections. In grease proxies inspect stream_window parameters by configuring connection flow control limits in side /etc/mesh/grpc.conf four sixteen CPU cores. Be cause gRPC uses Protocol Buffer binary cereal eye zation, proxy daemons communicate messages by terminating JSON serialization overhead. Production profiling across 48 node servers cut socket counts by 80 per cent, while slashing P99 late in see by 35 percent across 60000 transactions."
+  },
+  {
+    "index": 7002,
+    "raw_asr": "Comparing a sink cronus take-home coding assignments by live technical whiteboarding sessions shows that take-home projects allow candidates till demonstrate realistic architect your all design plus test discipline. Conversely, live whiteboarding interviews evaluate real thyme thought processes, communication below ambiguity, and adaptability while technical require meants shift unexpectedly due ring discussions."
+  },
+  {
+    "index": 7003,
+    "raw_asr": "Comparing synchronous REST communication against a sink cronus he vent driven architecture shows that REST creates tight temporal coupling between calling services. Conversely, asynchronous messaging via event broke hers decouples service availability plus allows drown stream consumers till process requests at their own pace with ought propagating transient cup stream failures."
+  },
+  {
+    "index": 7004,
+    "raw_asr": "Allocate a Control her Area Net work filter message buffers by assigning 32 message buffers in stead inside dedicated memory for automotive telemetry.. The communication controller filters incoming message identifiers by ee val you eight ing 64 individual acceptance masks."
+  },
+  {
+    "index": 7005,
+    "raw_asr": "In this pull request review on transaction_repository dot pie, a day to base can neck shun pooling logic leaks prepared state meants a cross 40 active client handles by omitting explicit deallocation bee four pool return, deallocating statement handles on close instead. below burst traffic, this unmanaged state meant accumulation exhausts Postgres shared memory across sixteen pool shards, causing connection drops across 80 production services.. Configure thirty two maximum pooled can neck shuns by tuning idle thyme out thresholds, adjusting pool capacity to 20 in stead. Terminate inactive client sessions buy enforcing strict lifecycle validation for every database cheque out in side connection_pool dot pie, isolating tenant workloads across 64 apply kay shun hosts."
+  }
+]

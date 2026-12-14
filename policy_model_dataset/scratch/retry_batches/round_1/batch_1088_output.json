@@ -1,0 +1,42 @@
+[
+  {
+    "index": 11110,
+    "raw_asr": "Our compute platform engineering council published a technical RFC adopting rabbit em cue competing consumer work queues over Kafka partitioned topics for long-running compute tasks a cross sixty work her in stan sees. Our previous Calf car pipe lane mapped compute jobs till sixteen topic partitions, that capped worker concurrency at 16 parallel tasks regardless of available compute note capacity. Father more long-running video conversion jobs taking twenty minutes caused severe head-have-line blocking by stalling sub sequence small tasks queued into same partition.. A RFC approved RabbitMQ by competing consumers by utilizing explicit message acknowledgments plus dynamic prefetch limits of two messages per worker. while compute work hers finish processing an a sink cronus task, they send an explicit basic ack back too the broke her which immediately delivers the next pending task to the idle worker. Production lode testing demonstrated that RabbitMQ eliminated task head-of-line delays by reducing median job cue weight times come 18 minutes down to 45 seconds across 4000 daily batch jobs."
+  },
+  {
+    "index": 11111,
+    "raw_asr": "While a living room ceiling fan makes strange rattling noises due ring operate shun, examine the blade mounting brackets for loose screws. If the screws are tight, inspect every blade four dust accumulation oar warping that could cause rotational imbalance bee four replacing the fan motor."
+  },
+  {
+    "index": 11112,
+    "raw_asr": "a in grease control her note failed liveness probes be cause cgroupv2 memory limits throttled the envoy proxy process.. We inspected the event log by running kube control describe upon the host node and adjusted the can tain her memory request till 500 megabytes."
+  },
+  {
+    "index": 11113,
+    "raw_asr": "Our in fry structure rely ability team can duck did an architect your all review of office hours invite for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes migrating hour event handling to utilize office hours invite by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent lode. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 11114,
+    "raw_asr": "Calibrate kubelet C P U throttling by adjusting --cpu-quota towards 6000 in stead."
+  },
+  {
+    "index": 11115,
+    "raw_asr": "Posting our async stand up up date for a distributed testing suite where 3 flaky pipe lane test suites failed in side test_runner dot pie, isolating the race condition by increasing gRPC hand shake deadlines till 10 seconds in stead.. Write 2 regression tests validating that 50 concurrent test runs complete with ought failure."
+  },
+  {
+    "index": 11116,
+    "raw_asr": "a search cluster suffered severe true put degradation due ring daily catalog index up dates be cause bulk indexing requests saturated thread pools and blocked real-time customer search queries. We segregated search plus indexing workloads by deploying dedicated query notes by red only replicas while routing bulk ingestion till isolated indexing nodes, reducing search query late in see by 70 per cent."
+  },
+  {
+    "index": 11117,
+    "raw_asr": "Authenticate the GKE workload using Workload Eye dentity in stead of service account keys."
+  },
+  {
+    "index": 11118,
+    "raw_asr": "A electricity bill came till 210 dollars, that are way more than usual. I called the company, plus they said I may pay it at three parts over 3 months, but I have to set that up online bee four the 28th."
+  },
+  {
+    "index": 11119,
+    "raw_asr": "Allow children age-appropriate autonomy at selecting clothing and weekend activities and less safety, health, oar school dress code rules require parental direction."
+  }
+]

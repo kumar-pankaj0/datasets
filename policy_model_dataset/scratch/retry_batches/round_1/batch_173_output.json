@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1767,
+    "raw_asr": "Switch a Kinesis stream come upon-demand mode till 20 provisioned shard immediately."
+  },
+  {
+    "index": 1768,
+    "raw_asr": "Reviewing the tell emetry middleware in grpc_interceptor dot pie reveals unbounded heap memory growth due ring long-run ring stream processing. A author clones context med a day to dictionaries by executing deep copy operate shuns upon every incoming RPC request, that creates over 500000 temporary object in side ten minutes, advising the author to pass immutable metadata headers by reusing shared context references a cross work her routines in stead.. The implementation as well fails to detach deadline cancellation timers while client streams terminate early, causing timer objects to accumulate in side the runtime scheduler. Tell the contributor to rap stream execution inside a defer call buy canceling the context timer upon request completion.. Finally, right three benchmark test inside test_interceptor dot pie measuring all low kay shun counts bee four plus after the change. Verify that heap memory allocation drops down come 400 megabytes down in too twenty megabytes across forty parallel gRPC streams."
+  },
+  {
+    "index": 1769,
+    "raw_asr": "We investigated a bug report wear dead letter backlog filling disk caused inner mittent errors in daily stand up up dates. A underlying problem stemmed come a missing null verify upon the response payload while third-party server experienced transient late in see. Adding defensive validation plus fallback mocks resolved the defect and stabilized the build pipe lane."
+  },
+  {
+    "index": 1770,
+    "raw_asr": "A day to base topology RFC evaluates active-active versus active-passive replication between our primary day to center at Virginia plus the secondary site in Oregon. Hour benchmark simulations showed that multi-master active-active replication introduces distributed write conflicts upon 15% of concurrent customer cheque out record.. Resolving across region conflicts required complex final-write-wins timestamps, that caused silent data overwrites due ring simulated net work splits. By switching our architecture to an active-passive topology by a sink cronus stream replication, we drop cross-region sink row nigh zation overhead completely.. The secondary database maintains a standby replica with red only access and replication lag below forty milli seconds. We wreck a mend adopting active-passive replication for the initial production rollout by provisioning ought to mated fail oar ver tooling that promotes the standby replica within sixty seconds."
+  },
+  {
+    "index": 1771,
+    "raw_asr": "Upon modern Linux kernel nodes run ring COS oar CoreOS, kernel headers are unavailable four compiling a Falco kernel module. Configure Falco till use the modern eBPF probe buy set thing engine.kind: modern_ebpf at /etc/falco/falco dot yam el, next verify that Falco lodes the ring buffer with ought kernel taint warnings."
+  },
+  {
+    "index": 1772,
+    "raw_asr": "Our multi-capability agent pipe lane over loaded the prompt context window in side tool_indexer dot pie by injecting full ski mas for 100 tools upon every invocation. This brute-force prompt assembly consumed 4096 token bee four user input arrived and increased inference late in see by sixty per cent.. We resolved this prompt overhead by bill ding a semantic tool retrieval layer. A indexer embeds tool documentation in too a vector store plus retrieves candidate tools dynamically buy matching user query intent. This pruning step narrows tool context come one hundred tools down into six tools in side a strict 512 token budget.. We tested tool selection accuracy a cross 80 multi-step task. The dynamic indexer selected correct tools by 98 percent accuracy by eliminating irrelevant schemas and streamlining agent prompt assembly."
+  },
+  {
+    "index": 1773,
+    "raw_asr": "Topographic map illustrate contour lines plus elevation gain a cross wilderness terrain; compass navigation orients travelers accurately while dense fog obscures landmarks."
+  },
+  {
+    "index": 1774,
+    "raw_asr": "We are planning an office launch for twenty people on Thirst day. Wee want a taco bar by chicken plus beef options plus a vegetarian won. May you deliver too the Riverside office at noon, and what could that cost per person?"
+  },
+  {
+    "index": 1775,
+    "raw_asr": "Walking thirty minutes every morning improves cardiovascular health; maintaining consistent sleep schedules reduces daily stress plus daytime fatigue."
+  },
+  {
+    "index": 1776,
+    "raw_asr": "Terminate state_snapshot syncs buy committing eight recovery checkpoints till persistent Postgres table."
+  }
+]

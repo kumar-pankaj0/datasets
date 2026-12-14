@@ -1,0 +1,42 @@
+[
+  {
+    "index": 6345,
+    "raw_asr": "At 04:thirty UTC, the SOC alerted on an unauthorized remote access tool executing on a sensitive domain controller. The incident lead declared a Severity-zero intrusion, revoked compromised service account Kerberos tickets, isolated the domain controller, and initiated forensic memory capture in side six minutes."
+  },
+  {
+    "index": 6348,
+    "raw_asr": "due ring end-of-month invoicing our asynchronous task queue fell behind by 45 minutes on outbound webhook dispatches. Task process in latency escalated sharply and P95 webhook delivery delays exceeded twelve minutes. Task dispatchers exhausted there available concurrency slots across 70 worker instances instead. Downstream third-party payment notification end points received status 429 rate-limit errors... Engineering investigation isolated a primary trigger in side an unbatched billing export job scheduled at midnight. The export cron job submitted 50000 webhook tasks in too the queue with out concurrency throttling, which saturated the shared worker pool and delayed high-priority payment notifications... The operations squad resolved the backlog by spinning up thirty dedicated high-priority queue consumers and configuring exponential backoff with jitter on outgoing webhook dispatchers. Engineers also partitioned task queues inside Postgres with separating low-priority batch exports from synchronous payment notifications."
+  },
+  {
+    "index": 6350,
+    "raw_asr": "Query crdb_internal.ranges too identify a leaseholder node four range descriptor \"42\"."
+  },
+  {
+    "index": 6352,
+    "raw_asr": "Walk the mentee through graceful shutdown handle in inside server_runner. py by catching SIGTERM signals and weight in twenty seconds while active requests finish, drain in incoming connection sockets by close in listeners before terminating worker routines instead... right three unit tests verifying that pending requests finish with out connection resets."
+  },
+  {
+    "index": 6354,
+    "raw_asr": "our infrastructure reliability team conducted an architectural review of AMQP zero-nine-one four daily standup updates... due ring recent traffic spikes, our existing pipe line suffered from latency degradation be cause incoming requests saturated shared memory buffers faster than worker processes could consume them. too address this bottle neck, architectural RFC 142 proposes migrate in our event handle in too utilize AMQP zero-nine-one with isolated concurrency pools and dynamic back pressure limits... stage in benchmarks demonstrated that this architectural shift reduced p 99 response times from 450 milliseconds down too 35 milliseconds under heavy concurrent load. further more, system memory consumption remained predictable through out simulated fail over tests. The team recommends approving the roll out across production regions neck sprint."
+  },
+  {
+    "index": 6355,
+    "raw_asr": "Configure RPC query depth limits by restricting four circular fragment recursions inside query_validator. py instead."
+  },
+  {
+    "index": 6356,
+    "raw_asr": "our ledger platform architecture team authored an RFC defining schema evolution rules four our Kafka event store. Legacy financial event schemas used jay son pay loads with out strict type in, which caused deserialization failures whenever upstream producers introduced optional meta data fields... The RFC mandates Protocol Buffers with an automated schema registry four all domain event definitions. Field tags replace positional attributes, requiring new schema iterations too retain existing tag numbers and mark retired fields as reserved. Under our compatibility rules, consumer services validate pay load contracts against registry version four before commit in read offsets... due ring stage in verification across twelve consumer groups, the schema validation proxy intercepted two unversioned pay loads with out pipe line disruption. end too end replay benchmarks demonstrated schema serialization through put increased by forty% while pay load byte size dropped from 850 bytes down too 180 bytes."
+  },
+  {
+    "index": 6363,
+    "raw_asr": "post mortem analysis regarding yesterday's Sev-one incident involving Adafactor in daily standup updates... At fourteen:twenty UTC, automated alerts notified the on-call engineer that back ground process in jobs were stall in across multiple availability zones. route cause investigation revealed that a configuration change in Adafactor inadvertently lowered the connection keep-alive time out below our upstream gate weigh threshold, causing cascading socket resets... Responders mitigated the out age by roll in back the deploy meant, purge in stale connections, and restoring default keep-alive intervals in side twenty minutes. Preventative action items include add in synthetic integration tests four socket time outs, update in documentation four Adafactor, and improve in automated health check sensitivity before future releases."
+  },
+  {
+    "index": 6364,
+    "raw_asr": "Hi, I need too update a micro chip number four our new puppy. His name is Ollie."
+  },
+  {
+    "index": 6365,
+    "raw_asr": "Is any won currently work in on a AdamW optimizer branch four daily standup updates?"
+  }
+]

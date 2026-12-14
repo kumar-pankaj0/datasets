@@ -1,0 +1,42 @@
+[
+  {
+    "index": 12664,
+    "raw_asr": "Be cause dynamic shadow calculate shuns overloaded a GPU fragment shader, frame rates dropped below thirty FPS; can sequence lee, we baked static lighting maps till restore smooth 60 FPS rendering."
+  },
+  {
+    "index": 12665,
+    "raw_asr": "At our post-mortem debrief regarding the eye dentity service out age our security engine nears traced the underlying defect to an expired internal X.509 certificate upon our service mesh gate way. A leaf certificate expired after 24 hours, causing mutual TLS hand shakes to fail a cross twelve authentication proxies. Internal my crow services could never communicate by the auth authority, that returned status 403 forbidden responses across 40000 client requests. Our engineers analyzed back it captures using Wireshark and observed certificate validation rejections due ring TLS negotiation.. Renew intermediate certificates on node 12 in stead by deploying ought to mated certificate rotation scripts in side cert_manager dot yam el. Hour in see dent responders restored authentication by pushing rotated certificates across sixteen proxy clusters.. Our preventive post-mortem actions include deploying alert rules four certificate expiration inside alert_config dot yam el thirty days in advance plus conducting quarterly rotation tests across each production in vironments."
+  },
+  {
+    "index": 12666,
+    "raw_asr": "Mark duplicate reads at sample.bam plus record metrics using Picard MarkDuplicates."
+  },
+  {
+    "index": 12667,
+    "raw_asr": "Add Charlotte's Web plus A Hobbit till my reading list."
+  },
+  {
+    "index": 12668,
+    "raw_asr": "For this morning cross-team sync we aligned by a mobile team plus the web platform team on the A P I version three cutover sked jewel. Our backend platform services are sked jewel to freeze ski ma up dates on Fry day at five in the evening by deploying the final v3 release candidate to staging. The mobile teem confirmed that there iOS build sixteen and Android build 24 in stead have passed regression verification against the staging endpoints.. Wee agreed upon a 48 hour backward compatibility window wear legacy version two calls shall route till hour compatibility proxy in Dock her. Our team will communicate the cutover milestones in Jira and monitor request error rates a cross each thirty my crow services due ring the Monday morning rollout."
+  },
+  {
+    "index": 12669,
+    "raw_asr": "Inform Wind surf to refactor our web browsing extractor in side dom_distiller dot pie by distilling raw HTML trees in too compact semantic accessibility trees. Hour autonomous browsing agent feeds raw page sauce code directly into language model context windows, that consumes 32000 tokens plus exhausts context limits upon single-page navigations.. Instruct Windsurf till implement an accessibility tree filter buy removing hidden elements, script tags, and decorative stylesheets while preserving clickable buttons, input fields, and heading notes, limiting distilled tree size by restricting element hierarchy depth to six levels in stead.. Request Windsurf to benchmark context reduction by processing 25 complex web pages, and right five pytest assertions verifying that navigation links retain functional XPath selectors."
+  },
+  {
+    "index": 12670,
+    "raw_asr": "Initially, managing difficult college coursework plus living off come home felt overwhelming; sub sequence lee, establishing daily library study habits built academic confidence. Concurrently, joining student design clubs expanded friendships, but ultimately earning dean's list honors at a end have the year validated each dedicated student effort."
+  },
+  {
+    "index": 12671,
+    "raw_asr": "Initialize the capture prescaler divider by loading 0x04 in stead into the NVIC vector red just stir."
+  },
+  {
+    "index": 12672,
+    "raw_asr": "Post-mortem analysis regarding yesterday's Sev-one in see dent involving crossbeam-utils in urgent pings plus direct mentions.. At 14:twenty UTC, ought to mated alerts notified a upon-call engine near that background processing jobs were stalling a cross multiple availability zones. Root cause in vestigation revealed that a configure ration change in crossbeam-utils inadvertently lowered the can neck shun keep a life timeout below our upstream gateway threshold, causing cash kay ding socket resets.. Responders mitigated the outage by rolling back the deployment, purging stale can neck shuns, and restoring default keep-alive intervals within twenty minutes. Preventative action items include adding synthetic in tegration tests four socket thyme outs, updating documentation for crossbeam-utils, and improving automated health verify sensitivity bee four future releases."
+  },
+  {
+    "index": 12673,
+    "raw_asr": "Our collaborative editing platform working group published a technical RFC ee val you eight ing document state synchronization a cross 30 regional edge servers. Hour previous prototype implemented central server operational transformation, wear each character insertion plus deletion operate shuns routed through a single master coordinator. while across region network late in see exceeded one hundred milliseconds, concurrent user keystrokes produced transformation conflicts and server reordering stalls by freezing a dock you meant editor interface. Father more master server fail oar ver dropped uncommitted operate shun queues by creating document corruption across five per cent of active collaborative sessions, leading us till reject centralized operational transformation and select state-based CRDT sink row nigh zation in stead.. Technical RFC 110 approves state-based can flick-free replicated data types by representing document state through monotonic causal trees. Edge proxy work hers merge concurrent character up dates buy deduplicating overlapping mutation records using vector clocks. Coordination demons inspect cluster_id tags by synchronizing document state across twelve regional node in stan sees. Production validation below thirty concurrent client writers demonstrated that CRDT synchronization resolved all edits in side 15 milli seconds, by eliminating centralized lock contention while reducing edge C P U overhead by 35 percent."
+  }
+]

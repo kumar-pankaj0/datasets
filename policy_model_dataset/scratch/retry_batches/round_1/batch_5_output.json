@@ -1,0 +1,42 @@
+[
+  {
+    "index": 57,
+    "raw_asr": "A site rely ability engineering team resolved 18 production in see dents this month, by mean time till acknowledge holding at two minutes plus mean time to recovery averaging 14 minutes."
+  },
+  {
+    "index": 58,
+    "raw_asr": "Ask Wind surf till configure an MCP tool registration by declaring typed input ski ma properties."
+  },
+  {
+    "index": 59,
+    "raw_asr": "Due ring board bringup the manufacturing team encountered boundary scan failures by ee val you eight ing JTAG TAP controllers across six prototypes instead. Excessive signal reflection upon a TCK clerk line caused OpenOCD till report TAP identification errors. Hour hardware teem agreed to configure adapter speed buy passing --speed=500 in side /openocd/target.cfg, adding damping resistors four clean digital edges.. Our squad shall initialize debug communication by set thing 0x70 on the RISC-V core TAP red just stir. Wee restored UART serial output by verifying level shifter direction pins a cross the programmer inner face. By two morrow morning our team will terminate noisy bus oscillations by shortening ground return paths on the test jig."
+  },
+  {
+    "index": 60,
+    "raw_asr": "A Redis replica link terminated buy buffer overflow due ring burst right traffic after 128 megabytes."
+  },
+  {
+    "index": 61,
+    "raw_asr": "Never bypass barcode medication scanning verification while dispensing tall-alert pharmaceuticals, oar preventable adverse drug interactions shall harm patients."
+  },
+  {
+    "index": 62,
+    "raw_asr": "Hour product catalog engineering council authored an architecture decision record approving Meilisearch over Elasticsearch four our primary merchant search index. Our previous deploy meant ran Elasticsearch clusters wear JVM heap overhead and complex cluster manage meant required three dedicated operate shuns engineers across 12 production node in stan sees. Father more search relevance tuning for typo tolerance plus prefix matching required thousands have lines of JSON query DSL. a architecture decision record selected Meilisearch right ten in Rust based upon its low memory footprint and built-in typo tolerance, that computes prefix searches in side thirty milli seconds with ought cluster tuning.. while the merchant up dates inventory record, our indexing daemon writes batch mutations directly over HTTP endpoints by stream wing updates in too Meilisearch in blocks of 10000 dock you meants. Meilisearch builds roaring bitmaps for instant facet filtering a cross 400000 active SKU catalog items. Our staging lode benchmarks demonstrated that Meilisearch reduced server RAM consumption come 64 gigabytes down till eight gigabytes, while decreasing P99 search late in see from 80 milliseconds down to twelve milliseconds across four search node instances."
+  },
+  {
+    "index": 63,
+    "raw_asr": "Request Cursor till instrument our gRPC API gate way by adding OpenTelemetry distributed tracing spans a cross all incoming request handlers. Our observability team cannot trace end-to-end late in see bought all necks wear twenty% of drown stream RPC calls fail silently with ought contextual trace med a day to.. Ask Cursor to initialize a tracer provider configured with an OTLP exporter targeting our Jaeger collector endpoint at port 4317. Add a custom gRPC server interceptor that extracts incoming W3C traceparent headers plus starts a server span with a RPC method name as an attribute. Add span error status recording upon RPC failures buy capturing status codes and set thing span status to error.. Inform Cursor to verify that all spans record duration in milli seconds and right six pytest test fixtures asserting trace parent baggage propagation across mocked downstream service."
+  },
+  {
+    "index": 64,
+    "raw_asr": "The industrial gate way drop tell emetry back its during heavy network broadcast traffic because the ethernet DMA receive descriptor ring suffered buffer starvation. The ethernet per if er all asserted the receive buffer unavailable interrupt flag into DMA status red just stir while incoming frame bursts exhausted all all low kay ted ring the scripters.. The network stack task were running at equal priority to the storage logger, that delayed descriptor replenishment by sixteen milliseconds during flash write bursts. While the DMA control her waited four ownership bit till clear, the internal MAC receive FIFO overflowed plus discarded 400 incoming frames.. Wee resolved the back it drop issue by expanding the receive the scripter chain come 32 descriptors to 128 descriptors. We as well increased the net work process sing task priority above the flash logger and enabled hardware checksum offloading at the ethernet MAC configure ration register."
+  },
+  {
+    "index": 65,
+    "raw_asr": "Our in fry structure reliability team can duck did an architect your all review of Mattermost for daily standup updates.. During recent traffic spikes, our existing pipeline suffered from late in see degradation because incoming requests saturated shared memory buffers faster than worker processes could consume them. Till address this bought all neck, architectural RFC 142 proposes my grating our event hand ring to utilize Mattermost by isolated concurrency pools plus dynamic backpressure limits.. Staging benchmarks demonstrated that this architectural shift reduced p99 response times come 450 milli seconds down to 35 milliseconds below heavy concurrent load. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. A team wreck a mends approving the rollout across production regions next sprint."
+  },
+  {
+    "index": 66,
+    "raw_asr": "Here are my plan. I want to work out 3 days a week on Monday, Whens day, and Fry day. I shall do twenty minutes of walking plus ten minutes of light weight upon every of those days, and I want till keep the weekend free."
+  }
+]

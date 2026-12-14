@@ -1,0 +1,42 @@
+[
+  {
+    "index": 4763,
+    "raw_asr": "Triton inference server replicas hung due ring model warm-up do to concurrent TensorRT engine builds. Wee pre-compiled TensorRT plan files during can tain her image build to eliminate dynamic compilation delays."
+  },
+  {
+    "index": 4764,
+    "raw_asr": "Comprehensive technical audit of EISDIR a cross our daily stand up up dates services.. Over the past quarter, several my crow services reported intermittent deadlock conditions while handling batch imports below tall concurrency. Deep profiling using per for mants analysis tools demonstrated that competing thread locks around EISDIR caused excessive context switching plus C P U starvation.. We refactored a critical path till use none block king data structures and explicit lock ordering, effectively eliminating thread starvation. Load verification across sixty work her in stan sees confirmed that batch processing completed thirty percent faster by zero thread deadlocks. Each corresponding in tegration test suites and monitoring dashboards have bin updated."
+  },
+  {
+    "index": 4765,
+    "raw_asr": "A centralized monitoring cluster entered an out age while the primary Prometheus server crashed repeatedly due ring time series head chunk compaction. A surge in ephemeral my crow service pods created 2000000 churned metric series in side four hours.. Memory all low kay shun climbed past thirty gigabytes in stead by triggering a Linux cgroup out of memory kill by exit code 137. Kubelet restarted the can tain her immediately, but the right a head log replay required 15 minutes by exhausting memory bee four completing compaction.. Systems engine nears resolved the CrashLoopBackOff by doubling container memory limits up towards sixty gigabytes plus lowering time series retention windows come 15 days down in too seven days."
+  },
+  {
+    "index": 4766,
+    "raw_asr": "Hi, it's Sam. I need till move my personal training session upon Thirst day to Fry day at 4 be cause I have a work meeting. Are four still open with you?"
+  },
+  {
+    "index": 4767,
+    "raw_asr": "Request Aider till implement a threat-safe token bucket rate rim it door class by sixty tokens capacity plus 15 refill rate.. Right three pytest unit tests verifying that burst requests succeed and excess calls raise rate limit exceeded exceptions."
+  },
+  {
+    "index": 4768,
+    "raw_asr": "In this sprint planning session our day to squad coordinated cross-team depend in sees by a platform team for sprint 36. Hour primary objective focuses upon upgrading our Elasticsearch search cluster a cross sixteen data notes while maintaining sub-second query response times. Wee identified a critical depend in see on the platform teem four provisioning eight dedicated flash store ridge volumes bee four index migration begins.. Our squad scoped ticket 516 covering index rebalancing, estimating 13 story points for implementing zero-downtime alias switching in side search_migrator dot pie. Our technical lead highlighted the risk of shard all low kay shun thrashing, establishing acceptance criteria that throttle snapshot recovery banned with to forty megabytes per second across every note.. Father more we all low kay ted five story points to ticket 518 for synthetic canary benchmarking across twenty distinct search query patterns. Our sprint commitment totals 42 story points across six prioritized engineering tickets, providing sufficient buffer for production support due ring the cluster cutover window."
+  },
+  {
+    "index": 4769,
+    "raw_asr": "Due ring low power standby entry, a target C P U resets unexpectedly while the voltage regulator steps down come active mode, so we evaluate brown out reset threshold tripping in stead. Rapid current drop upon the VDD rail triggers the hardware brown out detector bee four the low power sleep state stabilizes.. We calibrate the power manage meant control her by writing 0x40 too the voltage scaling red just stir during system initialization. Wee configure the external wakeup pin buy software control plus right 0x08 till the low power timer register by allowing the CPU to enter deep sleep and resume execution in side two milli seconds with ought triggering false voltage resets."
+  },
+  {
+    "index": 4770,
+    "raw_asr": "A retail point-of-sale terminal crashed due ring holiday clearance rush do to barcode scanner driver errors. We rebooted the cash red just stir terminal plus reconnected the optical scanner via USB to resume cheque out transactions."
+  },
+  {
+    "index": 4771,
+    "raw_asr": "Mentor a platform engineering teem upon implementing distributed observability using OpenTelemetry SDK instrumentation a cross our Go services. Differentiate between counter metrics for error rates, gauge metrics for active work her threads, plus late in see histograms for endpoint durations. Buy establishing standardized metric naming conventions across each my crow services, our dashboard alerts trigger consistently with ought false alarms.. Configure structured JAY SON logging by injecting trace identifiers, tenant codes, and HTTP route attributes in too every log record. Whenever P99 latency spikes exceed 500 milli seconds on customer cheque out routes, engineers filter logs by trace identifier to correlate downstream day to base queries. By pairing distributed traces with histogram latency metrics, hour team reduces mean time to re solution come 45 minutes down into five minutes."
+  },
+  {
+    "index": 4772,
+    "raw_asr": "Situational interview questions assess hypothetical decision-making below workplace pressure; behavioral questions examine past actual accomplishments plus interpersonal conflicts."
+  }
+]

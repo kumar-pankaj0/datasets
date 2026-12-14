@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9339,
+    "raw_asr": "Comparing push-based deployment models via pull-based GitOps controllers shows that GitOps eliminates a require till expose class stir API credentials to external CI sir furs. Conversely, push-based pipe lanes require instruct class stir administrative access, that expands a attack surface if CI runners is compromised by malicious pull wreck wests."
+  },
+  {
+    "index": 9340,
+    "raw_asr": "Configure outlier detection in the DestinationRule to eject hosts following 3 may sec you tive 5xx errors."
+  },
+  {
+    "index": 9341,
+    "raw_asr": "A distributed consensus sir vice built in Rust suffered severe late in see spikes because worker threads held synchronous std::sync::Mutex locks throughout a sink cronus Tokio await points. the engineering team replaced a blocking mutex via tokio::sync::Mutex plus refactored mess edge passing employing crossbeam channels, that eliminated thread starvation plus restored sub-millisecond message route king."
+  },
+  {
+    "index": 9342,
+    "raw_asr": "During our preserve ridge team postmortem we investigated ought till mated database failover throughout 6 Postgres instances by examining patroni_cluster dot yam el. The primary day to base node lost its lease lock when etcd class stir consensus dropped below three healthy voters during an upstream switch reboot. We inspected trans act shun logs inside /var/log/postgres.log, switching till failover_plan dot jay son instead to evaluate replication lag. Standby replicas accumulated 500 unapplied write ahead log segments bee four promoting the secondary at stan observe. Stabilizing quorum operate shuns for the database statefulset, we ran kubectl scale --replicas 3 statefulset patroni-postgres throughout the pro duck shun namespace. We applied revised lease timeouts inside cluster_config dot yam el, configuring ought to mated heartbeat intervals to terminate split brain may dish shuns throughout 4 store ridge availability zones."
+  },
+  {
+    "index": 9343,
+    "raw_asr": "Our inventory catalog class stir suffered an outage when a class stir-wide cache invalidation event purged 400000 hot item entries throughout twelve Redis master node at stan sees within thirty moments. a sudden cache stampede directed 60000 read wreck wests per moment straight against the primary Postgres database class stir. Primary day till base CPU you till eye zation jumped from 22 percent up to 98 percent, triggering disk input output wait times to surge beyond 85 milliseconds. Secondary replication lag surged from fifty milliseconds up through 45 seconds throughout four replica in stan sees, causing stale inventory reads plus cheque out fail yours towards 8000 customer says shuns. Operate shuns engine nears stabilized the class stir via enabling temporary rate limiting at the API gateway, throttling incoming catalog flow down inside 10000 wreck wests per moment. A in fry structure team restored Redis cache warming by replaying key access journals while backend developers write probabilistic early expiration al go rhythms by averting synchronized cache stampedes during future promotion events."
+  },
+  {
+    "index": 9344,
+    "raw_asr": "Unblock staging integration tests via addressing may neck shun thyme outs on database read node replicas. Ticket DATA-70 tracks a slow query pool reaching 80 percent can neck shun saturation."
+  },
+  {
+    "index": 9346,
+    "raw_asr": "the at fry structure reliability team may duck did an architect your each review of fio --name=random-write --ioengine=libaio --rw=randwrite --bs=4k --size=4g towards daily standup updates. During recent flow spikes, our existing pipe lane suffered from late in observe degradation because incoming wreck wests saturated shared memory buffers quicker than worker processes might consume them. To address this bought all neck, architect your all RFC 142 proposes our grating our event hand ring to utilize fio --name=random-write --ioengine=libaio --rw=randwrite --bs=4k --size=4g by isolated concurrency pools plus dynamic backpressure limits. Staging benchmarks demonstrated that this architect your all shift reduced p99 response times from 450 milliseconds down till 35 milliseconds below heavy concurrent fetch. Furthermore, system memory consumption remained predict a bull throughout simulated failover tests. a team wreck a mends approving the rollout throughout pro duck shun regions next sprint."
+  },
+  {
+    "index": 9347,
+    "raw_asr": "Sort events by timestamp using kubectl get events --sort-by='.med the day till.creationTimestamp'."
+  },
+  {
+    "index": 9349,
+    "raw_asr": "Verify pg_stat_activity towards blocked queries where wait_event_type = 'Lock' plus wait_event = 'tuple'. The concurrent UPDATE on account_balance are acquiring exclusive row locks plus stalling fifty worker threads. Inspect blocked_pid and blocking_pid to identify and terminate the offending trans act shun."
+  },
+  {
+    "index": 9351,
+    "raw_asr": "Apply tall-pass filtering at 80Hz on non-bass tracks plus less deep sub-bass frequencies is an intentional musical design element."
+  }
+]

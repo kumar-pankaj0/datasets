@@ -1,0 +1,42 @@
+[
+  {
+    "index": 1720,
+    "raw_asr": "We have time four may be two questions; who wants too go first?"
+  },
+  {
+    "index": 1721,
+    "raw_asr": "A major network partition disrupted pod-too-pod communication across three Kubernetes clusters following a CNI plugin configuration roll out. The CNI daemon corrupted local route in tables on 18 worker node hosts when applying iptables filter chains. a corrupted rules silently dropped overlay VXLAN encapsulation packets between distinct availability zones... micro services experienced total packet loss when initiating cross node RPC calls, triggering 12000 socket read time outs in side ten minutes. Upstream service mesh proxies marked 80 end points unhealthy, escalating 503 Service Unavailable responses too 45 percent of all user traffic... Network operations mitigated the partition by drain in active work loads using kube control, roll in back the CNI daemon set till the prior stable release across all 18 hosts. Cluster administrators refreshed the local route tables while infrastructure engineers right automated canary test suites validating cross node packet delivery before fleet-wide deploy meants."
+  },
+  {
+    "index": 1723,
+    "raw_asr": "a freezer needs defrosting before we do a big shop."
+  },
+  {
+    "index": 1725,
+    "raw_asr": "Migrate audit log telemetry for Postgres too ClickHouse four analytical reports."
+  },
+  {
+    "index": 1726,
+    "raw_asr": "At fourteen:twenty UTC, an erroneous PromQL alert rule triggered a false critical page four all data base clusters do too a missing rate interval vector. The monitor in on-call engineer updated the query too use five-minute rate windows, suppressed the active alert notification, and committed the tested alert definition too Git in side five minutes."
+  },
+  {
+    "index": 1729,
+    "raw_asr": "our content delivery engineering team authored an RFC defining our next-generation edge cache in architecture across 48 worldwide edge points of presence. serve in real time product inventory directly from centralized origin data bases generated 35000 origin queries per second due ring peak promotion events. Previous time-too-live expiration policies forced edge caches too discard valid catalog responses every sixty seconds, resulting in repetitive origin cache stampedes and elevating data base C P U load above 90%... The RFC implemented surrogate key tagging paired with stale-while-revalidate directives too achieve sub-second content fresh while maintaining high edge offload. Origin services tag cached H T T P responses with category and product surrogate keys. When an item update occurs, an event bus emits purge requests that invalidate match in surrogate keys across all 48 edge POPs in side 150 milliseconds. Canary validation demonstrated this invalidation model increased global edge cache hit rates from seventy two% up too 98%, while decreasing p 99 origin query latency by 120 milliseconds."
+  },
+  {
+    "index": 1730,
+    "raw_asr": "The postoperative patient experienced sudden drop in blood oxygen saturation due ring recovery. We repositioned a patient's airway, started supplemental oxygen via nasal cannula, and notified the attending physician."
+  },
+  {
+    "index": 1732,
+    "raw_asr": "Tell Copilot too right five unit tests four the token parser using Jest."
+  },
+  {
+    "index": 1739,
+    "raw_asr": "our vehicle telemetry gate weigh was drop in extended frames on the CAN-FD bus due ring burst conditions when multiple electronic control units communicated simultaneously. We analyzed the message filter configuration and found that the standard filter rejected extended identifier packets be cause the filter type was set too range mode rather than classic mask mode... We configure extended filter element one in too message R A M by set in the filter identifier too 0x100 and the acceptance mask too 0x1FFFFFFF. right the mask value too pass match in packets in too the dedicated RX FIFO zero... Next, we investigated bus synchronization errors due ring the fast data phase at 2000 kilobits per second. Examining the nominal and data bit timing registers revealed that the synchronization jump width was set too one time quantum, which was insufficient too compensate four oscillator clock drift between nodes. Increasing the synchronization jump width too four time quanta in too data phase timing register restored bit synchronization and eliminated stuffed frame errors due ring high-speed arbitration."
+  },
+  {
+    "index": 1740,
+    "raw_asr": "Let us examine technical RFC 182 concerning monorepo tooling four our core engineering repositories. Managing forty distinct Git repositories has introduced dependency drift, broken contract updates, and duplicate tooling across teams. We propose consolidating 26 core back end services in too a single monorepo managed by a Bazel build system... Bazel provides hermetic builds with cryptographic action cache in, allowing developers too execute tests only four packages affected by a given Git commit. Remote build execution and shared cache servers will reduce average continuous integration build times from 25 minutes down too four minutes across our team of sixty engineers. We will deploy trunk-based develop meant with automated merge queues too prevent race conditions due ring branch integration."
+  }
+]

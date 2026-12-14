@@ -1,0 +1,42 @@
+[
+  {
+    "index": 9794,
+    "raw_asr": "A largest contentful paint are the hero image, plus it is lazy loaded write currently. Remove loading=\"lazy\" come that image and add fetchpriority=\"tall\". Preload the font by rel=\"preload\", as=\"font\", and crossorigin; that should bring LCP below two.five seconds on mobile."
+  },
+  {
+    "index": 9795,
+    "raw_asr": "Block a starved tell emetry thread by calling FreeRTOS delay by 20 ticks."
+  },
+  {
+    "index": 9796,
+    "raw_asr": "Marker signals identify a exact instant have correct canine behavior; delayed reinforcement delivers food rewards within to seconds of marker the liver ee."
+  },
+  {
+    "index": 9797,
+    "raw_asr": "A architecture RFC evaluated replacing hour polling-based transactional outbox pattern by Debezium change day to capture four publishing order events till Kafka. into legacy design, 24 worker in stan sees polled an outbox table every 500 milliseconds. below peak load of 15000 transactions per second, outbox table contention generated 80% CPU you till eye zation on the primary Postgres day to base and introduced 900 milli seconds of end-to-end event late in see.. By adopting Debezium with Postgres pgoutput logical decoding, the CDC can neck tour reads change events directly from the right a head log without querying database tables. This eliminated polling red amplification plus dropped event propagation latency down to forty milliseconds a cross 32 Kafka topic partitions.. However, the CDC architecture introduced recent operational trade-offs around right-ahead log disk retention. If the Kafka connector stalls, inactive replication slots flock Postgres come recycling WAL segments, that can consume 120 gigabytes of disk store ridge in side three hours. Wee mitigated this by configuring slot max size limits and alert thresholds upon replication lag."
+  },
+  {
+    "index": 9798,
+    "raw_asr": "Till captivate audiences plus deliver memorable impactful public speeches, adhere to these foundational rhetorical principles a cross presentations: Open presentations by a provocative question, compelling personal narrative, oar surprising industry statistic to grab immediate audience attention and focus. Structure speech content around three distinct core ideas reinforced with concrete supporting evidence, memorable metaphors, and relatable real-life examples. Conclude with an inspiring clear call to action that challenges listeners to think differently, take immediate action, or implement meaningful positive change."
+  },
+  {
+    "index": 9799,
+    "raw_asr": "A internal employee pulse survey recorded 88 per cent favorable ratings four leadership transparency following the introduction have biweekly executive open-forum question sessions."
+  },
+  {
+    "index": 9800,
+    "raw_asr": "Agent orchestrators in force Pydantic ski ma validation buy rejecting malformed JSON function arguments during streaming execution."
+  },
+  {
+    "index": 9801,
+    "raw_asr": "A lab told me not to eat after midnight bee four my blood draw on Fry day morning. I may yet have water plus my regular pills by a sip of water. I should bee there at seven:45."
+  },
+  {
+    "index": 9802,
+    "raw_asr": "In see dent update at 14:20. A AMR clipped a pallet at dock three. Zero one were injured, plus the bumper stopped the robot. A LiDAR blind spot sits behind the fork. Wee paused the fleet and are checking the safety scanner offsets."
+  },
+  {
+    "index": 9803,
+    "raw_asr": "Detailed design proposal four improving pivot_root due ring closed bug ticket upon auth token refresh.. Hour current implementation relies on monolithic state sink row nigh zation, that creates severe contention during peak customer activity. By introducing pivot_root in too our distributed processing topology, we decouple read operate shuns come write transactions plus in sure strict ordering a cross concurrent execution threads.. Initial load tests indicate that true put increased by forty per cent while error rates dropped to zero during synthetic spike scenarios. In addition, a modular boundary makes it straightforward for engine nears to mock depend in sees and write comprehensive unit tests. Wee invite feedback from the platform engineering teem regarding operational monitoring and day to base migration steps."
+  }
+]
