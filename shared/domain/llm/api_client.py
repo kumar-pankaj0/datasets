@@ -1,131 +1,55 @@
-import json
 import os
 
-from openai import OpenAI, OpenAIError
+from openai import OpenAI
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 # Change if your key lists another name.
 DEFAULT_MODEL = "gemini-4-hydrogen"
 
-# Keep same counts as domain_prompts.py.
-TECH_DOMAIN_RANGE = (8, 12)
-EVERYDAY_DOMAIN_RANGE = (4, 6)
-SUBDOMAIN_RANGE = (8, 12)
 
+class APIClient:
+    def __init__(self, model: str | None = None, base_url: str | None = None, api_key: str | None = None):
+        api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "No API key. Pass --api-key, or set the GEMINI_API_KEY environment variable."
+            )
+        self.client = OpenAI(api_key=api_key, base_url=base_url or GEMINI_BASE_URL)
+        self.model = model or DEFAULT_MODEL
 
-def load_json(text: str) -> dict:
-    text = (text or "").strip()
-    if not text:
-        raise ValueError("Model returned empty output.")
+    def generate(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float,
+        top_p: float,
+        max_tokens: int,
+        seed: int | None = None,
+        json_schema: dict | None = None,
+    ) -> tuple[str, str | None]:
+        """Run one chat completion and return (raw_text, finish_reason)."""
+        response_format = None
+        if json_schema is not None:
+            # Not strict: domain names are free text.
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "domain",
+                    "strict": False,
+                    "schema": json_schema,
+                },
+            }
 
-    if text.startswith("```"):
-        lines = text.splitlines()[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-        text = "\n".join(lines).strip()
-
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as err:
-        raise ValueError(f"Invalid JSON: {err}") from err
-
-    if not isinstance(data, dict):
-        raise ValueError(f"Expected a JSON object, got {type(data).__name__}.")
-    return data
-
-
-def get_client(api_key: str | None = None, base_url: str | None = None) -> OpenAI:
-    api_key = api_key or os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "No API key. Pass api_key, or set the GEMINI_API_KEY environment variable."
-        )
-    return OpenAI(api_key=api_key, base_url=base_url or GEMINI_BASE_URL)
-
-
-def build_domain_schema() -> dict:
-    str_list = {
-        "type": "array",
-        "items": {"type": "string"},
-        "minItems": SUBDOMAIN_RANGE[0],
-        "maxItems": SUBDOMAIN_RANGE[1],
-    }
-    return {
-        "type": "object",
-        "properties": {
-            "technical": {
-                "type": "object",
-                "additionalProperties": str_list,
-                "minProperties": TECH_DOMAIN_RANGE[0],
-                "maxProperties": TECH_DOMAIN_RANGE[1],
-            },
-            "everyday": {
-                "type": "object",
-                "additionalProperties": str_list,
-                "minProperties": EVERYDAY_DOMAIN_RANGE[0],
-                "maxProperties": EVERYDAY_DOMAIN_RANGE[1],
-            },
-        },
-        "required": ["technical", "everyday"],
-        "additionalProperties": False,
-    }
-
-
-def generate(
-    message: list[dict[str, str]],
-    base_url: str | None = None,
-    max_retry: int = 3,
-    retry_no: int = 0,
-    *,
-    api_key: str | None = None,
-    model: str = DEFAULT_MODEL,
-    json_schema: dict | None = None,
-    temperature: float = 0.4,
-    max_tokens: int = 8192,
-) -> dict:
-    if max_retry < 1:
-        raise ValueError("max_retry must be at least 1.")
-
-    client = get_client(api_key=api_key, base_url=base_url)
-    schema = json_schema if json_schema is not None else build_domain_schema()
-    # Not strict: domain names are free text.
-    response_format = {
-        "type": "json_schema",
-        "json_schema": {"name": "domain", "strict": False, "schema": schema},
-    }
-
-    messages = list(message)
-    last_error: Exception | None = None
-
-    for _ in range(retry_no, max_retry):
-        response = client.chat.completions.create(
-            model=model,
+        completion = self.client.chat.completions.create(
+            model=self.model,
             messages=messages,
             response_format=response_format,
             temperature=temperature,
+            top_p=top_p,
             max_tokens=max_tokens,
         )
+        if not completion.choices:
+            return "", None
 
-        text = response.choices[0].message.content if response.choices else ""
-        try:
-            return load_json(text)
-        except ValueError as err:
-            last_error = err
-            # Last try failed: no retry follows.
-            if _ == max_retry - 1:
-                break
-            messages.append(
-                {
-                    "role": "user",
-                    "content": (
-                        "Your last reply was not valid JSON. Error: "
-                        f"{err}. Output ONLY valid JSON with top-level "
-                        'keys "technical" and "everyday".'
-                    ),
-                }
-            )
-
-    raise OpenAIError(
-        f"Model did not return valid JSON after {max_retry} tries: {last_error}"
-    ) from last_error
+        choice = completion.choices[0]
+        return choice.message.content or "", choice.finish_reason

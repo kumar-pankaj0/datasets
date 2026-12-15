@@ -20,7 +20,7 @@ from domain_prompts import (
     TECH_DOMAIN_RANGE,
     USER_PROMPT,
 )
-from vllm_client import build_domain_schema, build_llm, generate
+from llm.factory import build_client, build_domain_schema
 
 
 def log_banner(content: str) -> None:
@@ -130,51 +130,70 @@ def save_in_file(output_path: Path, domain_data: dict) -> None:
 
 
 def main() -> int:
+    def add_common_args(command_parser) -> None:
+        command_parser.add_argument(
+            "--output",
+            type=Path,
+            default=DOMAIN_DIR / "domain.json",
+        )
+        command_parser.add_argument("--temperature", type=float, default=0.4)
+        command_parser.add_argument("--top-p", type=float, default=0.95)
+        command_parser.add_argument("--max-tokens", type=int, default=6500)
+        command_parser.add_argument("--retries", type=int, default=3)
+
     parser = argparse.ArgumentParser(
-        description="Generate shared/domain/domain.json using a 7B model via vLLM."
+        description="Generate shared/domain/domain.json via the API or a local vLLM model."
     )
-    parser.add_argument(
+    subparser = parser.add_subparsers(dest="service", required=True)
+
+    api_parser = subparser.add_parser(
+        "api", help="Generate through an OpenAI-compatible API."
+    )
+    api_parser.add_argument(
+        "--model",
+        default=None,
+        help="API model name (uses the client default when omitted).",
+    )
+    api_parser.add_argument(
+        "--base-url",
+        default=None,
+        help="API base URL (uses the client default when omitted).",
+    )
+    api_parser.add_argument(
+        "--api-key",
+        default=None,
+        help="API key (falls back to the GEMINI_API_KEY environment variable).",
+    )
+    add_common_args(api_parser)
+
+    vllm_parser = subparser.add_parser(
+        "vllm", help="Generate with a local vLLM model."
+    )
+    vllm_parser.add_argument(
         "--model",
         default="Qwen/Qwen3-8B-AWQ",
         help="Hugging Face model ID for the 7B model (or AWQ/GPTQ variant).",
     )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path(__file__).resolve().parent / "domain.json",
-    )
-    parser.add_argument("--temperature", type=float, default=0.4)
-    parser.add_argument("--top-p", type=float, default=0.95)
-    parser.add_argument("--cpu_kv_cache_gb", type=float, default=4.0)
-    parser.add_argument("--max-tokens", type=int, default=6500)
-    parser.add_argument("--tensor-parallel-size", type=int, default=1)
-    parser.add_argument("--max-model-len", type=int, default=8192)
-    parser.add_argument("--gpu-memory-utilization", type=float, default=0.80)
-    parser.add_argument(
+    vllm_parser.add_argument("--cpu_kv_cache_gb", type=float, default=4.0)
+    vllm_parser.add_argument("--tensor-parallel-size", type=int, default=1)
+    vllm_parser.add_argument("--max-model-len", type=int, default=8192)
+    vllm_parser.add_argument("--gpu-memory-utilization", type=float, default=0.80)
+    vllm_parser.add_argument(
         "--dtype", default="half", help="half (T4/V100) or bfloat16 (L4/A100)"
     )
-    parser.add_argument(
+    vllm_parser.add_argument(
         "--quantization", default="awq", help="Optional: awq, gptq, bitsandbytes, none"
     )
-    parser.add_argument(
+    vllm_parser.add_argument(
         "--enforce-eager",
         action=argparse.BooleanOptionalAction,
         default=True,
         help="Skip torch.compile and CUDA graph capture to save CPU RAM and startup time.",
     )
-    parser.add_argument("--retries", type=int, default=3)
-    args = parser.parse_args()
+    add_common_args(vllm_parser)
 
-    llm = build_llm(
-        model=args.model,
-        dtype=args.dtype,
-        tensor_parallel_size=args.tensor_parallel_size,
-        max_model_len=args.max_model_len,
-        gpu_memory_utilization=args.gpu_memory_utilization,
-        quantization=args.quantization,
-        enforce_eager=args.enforce_eager,
-        cpu_kv_cache_gb=args.cpu_kv_cache_gb,
-    )
+    args = parser.parse_args()
+    llm = build_client(args.service, args)
 
     domain_schema = build_domain_schema()
     past_errors: list[str] = []
@@ -199,8 +218,7 @@ def main() -> int:
         ]
 
         sos = time.perf_counter()
-        raw_domain, finish_reason = generate(
-            llm=llm,
+        raw_domain, finish_reason = llm.generate(
             messages=messages,
             temperature=args.temperature,
             top_p=args.top_p,
