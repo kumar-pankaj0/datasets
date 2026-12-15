@@ -55,14 +55,14 @@ class vLLMClient:
 
     def generate(
         self,
-        messages: list[dict[str, str]],
+        conversations: list[list[dict[str, str]]],
         temperature: float,
         top_p: float,
         max_tokens: int,
         seed: int,
         json_schema: dict | None = None,
-    ) -> tuple[str, str | None]:
-        """Run one chat generation turn and return (raw_text, finish_reason)."""
+    ) -> list[tuple[str, str | None]]:
+        """Run one chat completion per conversation and return (raw_text, finish_reason) list."""
         sampling_kwargs = {
             "temperature": temperature,
             "top_p": top_p,
@@ -80,9 +80,15 @@ class vLLMClient:
                 )
         sampling_params = SamplingParams(**sampling_kwargs)
         outputs = self.llm.chat(
-            messages=[messages],
+            messages=conversations,
             sampling_params=sampling_params,
             chat_template_kwargs={"enable_thinking": False},
         )
-        completion = outputs[0].outputs[0]
-        return completion.text, completion.finish_reason
+        results: list[tuple[str, str | None]] = []
+        for item in outputs:
+            if not item.outputs:
+                results.append(("", None))
+                continue
+            completion = item.outputs[0]
+            results.append((completion.text, completion.finish_reason))
+        return results

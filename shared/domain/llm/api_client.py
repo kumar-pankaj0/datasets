@@ -20,14 +20,14 @@ class APIClient:
 
     def generate(
         self,
-        messages: list[dict[str, str]],
+        conversations: list[list[dict[str, str]]],
         temperature: float,
         top_p: float,
         max_tokens: int,
         seed: int | None = None,
         json_schema: dict | None = None,
-    ) -> tuple[str, str | None]:
-        """Run one chat completion and return (raw_text, finish_reason)."""
+    ) -> list[tuple[str, str | None]]:
+        """Run one chat completion per conversation and return (raw_text, finish_reason) list."""
         response_format = None
         if json_schema is not None:
             # Not strict: domain names are free text.
@@ -40,16 +40,20 @@ class APIClient:
                 },
             }
 
-        completion = self.client.chat.completions.create(
-            model=self.model,
-            messages=messages,
-            response_format=response_format,
-            temperature=temperature,
-            top_p=top_p,
-            max_tokens=max_tokens,
-        )
-        if not completion.choices:
-            return "", None
+        results: list[tuple[str, str | None]] = []
+        for messages in conversations:
+            completion = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                response_format=response_format,
+                temperature=temperature,
+                top_p=top_p,
+                max_tokens=max_tokens,
+            )
+            if not completion.choices:
+                results.append(("", None))
+                continue
 
-        choice = completion.choices[0]
-        return choice.message.content or "", choice.finish_reason
+            choice = completion.choices[0]
+            results.append((choice.message.content or "", choice.finish_reason))
+        return results

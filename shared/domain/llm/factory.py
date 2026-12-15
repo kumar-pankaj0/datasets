@@ -5,32 +5,41 @@ from domain_prompts import (
 )
 
 
-def build_domain_schema() -> dict:
-    """Build JSON Schema enforcing Variant 2 structure and domain/subdomain ranges."""
-    min_sub, max_sub = SUBDOMAIN_RANGE
-    subdomain_list_schema = {
-        "type": "array",
-        "items": {"type": "string"},
-        "minItems": min_sub,
-        "maxItems": max_sub,
-    }
+def build_domain_schema(phase: str) -> dict:
+    """Build the JSON schema for the active generation phase."""
+    if phase == "domain-generation":
+        return {
+            "type": "object",
+            "properties": {
+                "technical": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": TECH_DOMAIN_RANGE[0],
+                    "maxItems": TECH_DOMAIN_RANGE[1],
+                },
+                "everyday": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": EVERYDAY_DOMAIN_RANGE[0],
+                    "maxItems": EVERYDAY_DOMAIN_RANGE[1],
+                },
+            },
+            "required": ["technical", "everyday"],
+            "additionalProperties": False,
+        }
+
     return {
         "type": "object",
         "properties": {
-            "technical": {
-                "type": "object",
-                "additionalProperties": subdomain_list_schema,
-                "minProperties": TECH_DOMAIN_RANGE[0],
-                "maxProperties": TECH_DOMAIN_RANGE[1],
-            },
-            "everyday": {
-                "type": "object",
-                "additionalProperties": subdomain_list_schema,
-                "minProperties": EVERYDAY_DOMAIN_RANGE[0],
-                "maxProperties": EVERYDAY_DOMAIN_RANGE[1],
+            "domain": {"type": "string"},
+            "subdomains": {
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": SUBDOMAIN_RANGE[0],
+                "maxItems": SUBDOMAIN_RANGE[1],
             },
         },
-        "required": ["technical", "everyday"],
+        "required": ["domain", "subdomains"],
         "additionalProperties": False,
     }
 
