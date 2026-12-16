@@ -398,7 +398,7 @@ def build_parser() -> argparse.ArgumentParser:
     api_parser.add_argument(
         "--api-key",
         default=None,
-        help="API key (falls back to the GEMINI_API_KEY environment variable).",
+        help="API key (falls back to the OPENROUTER_API_KEY environment variable).",
     )
     add_common_args(api_parser)
 
