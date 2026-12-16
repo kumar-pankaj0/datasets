@@ -1,0 +1,15 @@
+{
+  "domain": "devops",
+  "subdomains": [
+    "site reliability engineer debugging a Kubernetes pod crashloop after a Helm chart upgrade during peak traffic hours",
+    "DevOps lead explaining a CI/CD pipeline failure due to a Docker image push timeout in a standup meeting",
+    "person troubleshooting a false alert from Prometheus after a recent Kubernetes autoscaling policy change during off-hours",
+    "cloud engineer running a Terraform apply to fix infrastructure drift after an accidental AWS security group deletion",
+    "on-call SRE responding to a latency spike caused by a misconfigured Nginx ingress rule during a product launch",
+    "person automating a repetitive deployment script with GitHub Actions after noticing manual release errors last week",
+    "DevOps team coordinating a blue-green deployment strategy to roll back a faulty feature flag without downtime",
+    "person debugging a failed Jenkins job due to a missing environment variable in a pull request merge pipeline",
+    "site reliability engineer checking log aggregation in ELK stack after a sudden spike in 504 errors across services",
+    "person initiating a rollback of a Kubernetes deployment after detecting a database migration error during peak user traffic"
+  ]
+}

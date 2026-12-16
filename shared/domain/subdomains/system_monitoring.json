@@ -1,0 +1,15 @@
+{
+  "domain": "system-monitoring",
+  "subdomains": [
+    "on-call engineer muttering why CPU spiked to 98% during nightly batch processing on Dell PowerEdge R740",
+    "devops specialist receiving Slack alert about disk I O latency exceeding 500ms on PostgreSQL replica in us-east-1",
+    "network admin describing packet loss spikes to 12% during video conference while troubleshooting Cisco firewall rules",
+    "SRE logging incident after automated health check failed to renew TLS certificate on load balancer before peak traffic",
+    "system admin whispering concern about memory leak in Java process consuming 4GB RAM over 72 hours",
+    "cloud engineer noting increased latency on AWS CloudWatch dashboards after deploying new microservice version to ECS cluster",
+    "technician reporting intermittent SNMP timeout errors from unmanaged switches while rerouting traffic through backup router",
+    "product manager asking why error rate jumped to 4.5% during morning demo after recent feature flag rollout",
+    "intern ops trainee checking Grafana alerts for unusual disk usage patterns on dev environment before lunch break",
+    "cybersecurity analyst flagging suspicious outbound traffic from monitoring agent to unknown IP during routine threat hunt"
+  ]
+}

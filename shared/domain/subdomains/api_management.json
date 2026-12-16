@@ -1,0 +1,15 @@
+{
+  "domain": "api-management",
+  "subdomains": [
+    "senior dev explaining in team meeting why API gateway returned 429 too many requests after traffic spike",
+    "ops engineer troubleshooting intermittent 504 gateway timeout on production REST endpoints during peak hours",
+    "product manager dictating quick changelog note about deprecated v1 authentication endpoints effective next month",
+    "dev ops engineer setting up rate limiting rules in Kong dashboard to block IP patterns from scraping bots",
+    "support agent guiding frustrated user through API key rotation steps after suspected credential leakage in logs",
+    "architect describing microservice communication failures caused by mismatched OpenAPI spec versions across teams",
+    "QA tester reporting inconsistent response formats from staging environment after latest deployment pipeline change",
+    "security analyst reviewing audit logs for unusual API endpoint access patterns indicating potential data exfiltration attempt",
+    "technical writer publishing updated developer docs for new GraphQL endpoint with authentication requirements",
+    "site reliability engineer configuring circuit breaker policies in Envoy proxy to prevent cascade failures"
+  ]
+}

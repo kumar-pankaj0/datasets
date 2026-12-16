@@ -1,0 +1,15 @@
+{
+  "domain": "database-systems",
+  "subdomains": [
+    "DBA troubleshooting slow query performance on a PostgreSQL production cluster after a schema migration altered index usage patterns",
+    "Network engineer restoring replication lag in MySQL Galera cluster after disk I/O bottleneck desynchronized write nodes",
+    "DevOps engineer debugging connection pool exhaustion in Java Spring app after overnight traffic spike overwhelmed HikariCP maxPoolSize settings",
+    "Data analyst querying partitioned fact tables in Snowflake to diagnose unexpected query cost spikes during monthly billing cycle",
+    "Database admin performing emergency point-in-time recovery on Oracle 19c after accidental DROP TABLE cascade deleted critical reference data",
+    "Systems architect designing sharding strategy for multi-tenant SaaS platform balancing query latency across PostgreSQL instances per tenant",
+    "Junior DBA monitoring replication seconds-behind on MongoDB replica set after network partition resolved but oplog window expired",
+    "Cloud ops applying index recommendations from Azure Cosmos DB query analyzer reducing read request units by 40 percent",
+    "Database developer explaining ER diagram changes to stakeholders after refactoring normalized schema to support new feature flag rollout",
+    "Sysadmin verifying backup integrity on encrypted MySQL dump after failed restore test revealed corrupted InnoDB tablespace files"
+  ]
+}

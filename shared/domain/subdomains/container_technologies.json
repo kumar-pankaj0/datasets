@@ -1,0 +1,15 @@
+{
+  "domain": "container-technologies",
+  "subdomains": [
+    "devops engineer debugging why a pod crashed with ImagePullBackOff after updating the container registry during lunch break",
+    "site reliability engineer troubleshooting intermittent 502 errors after deploying a new microservice version via Helm chart rollout",
+    "developer running docker compose up on laptop to locally test API changes before pushing to remote Kubernetes cluster",
+    "cloud engineer scaling node pool size in GKE after noticing CPU throttling during peak user traffic hours",
+    "product manager explaining container security policy compliance requirements to non-technical stakeholders during board meeting",
+    "qa tester debugging containerized application logs using stern to find root cause of random segfault crashes",
+    "sysadmin restarting failed containerd runtime service after host reboot to restore application availability",
+    "security researcher scanning container images for CVEs using trivy before promoting to production registry",
+    "developer optimizing Dockerfile multi-stage build to reduce image size from 1.2GB to 250MB for faster deployment",
+    "team lead coordinating blue-green deployment strategy across staging and production environments to zero-downtime release"
+  ]
+}

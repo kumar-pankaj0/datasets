@@ -1,0 +1,14 @@
+{
+  "domain": "continuous-integration",
+  "subdomains": [
+    "engineer debugging why the CI build broke after adding a new Docker image to the pipeline",
+    "qa analyst triggering a manual CI run to verify the fix before the weekend deployment freeze",
+    "devops specialist observing the GitHub Actions CI workflow turn red due to a timeout in the integration tests",
+    "product manager asking why the CI artifact size grew after upgrading the build compiler version",
+    "junior developer explaining the CI test failure caused by a flaky network connection during the automated linting step",
+    "system architect reviewing CI pipeline metrics to decide if the build caching strategy needs refactoring",
+    "team lead announcing the CI pipeline migration from Travis CI to GitLab CI during the sprint planning meeting",
+    "security engineer checking the CI pipeline for unauthorized container image pushes after the recent breach alert",
+    "project manager dictating a quick CI status update while rushing to catch the train for the client demo"
+  ]
+}
