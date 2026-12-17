@@ -23,6 +23,7 @@ from prompt.prompts import (
 BATCH_SIZE = 10
 NUM_RETRIES = 3
 MAX_TOKENS = 16384
+QUICK_TEST_BATCHES = 3
 
 TAXONOMY_FILE = PROJECT_DIR / "taxonomy" / "taxonomy.json"
 RAW_ASR_FILE = PROJECT_DIR / "data" / "generated_raw_asr.jsonl"
@@ -217,12 +218,18 @@ def build_sft_dataset() -> None:
 
 
 def _add_generation_args(parser: argparse.ArgumentParser) -> None:
-    """Add model, api key, batch size, retries, and max tokens flags to a generation subcommand."""
+    """Add model, api key, batch size, retries, max tokens, and quick_test flags."""
     parser.add_argument("--api-key", type=str, default=None, help="API key for APIClient.")
     parser.add_argument("--model", type=str, default=None, help="Model name for APIClient.")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     parser.add_argument("--retries", type=int, default=NUM_RETRIES)
     parser.add_argument("--max-tokens", type=int, default=MAX_TOKENS)
+    parser.add_argument(
+        "--quick_test",
+        "--quick-test",
+        action="store_true",
+        help="Stop after 3 batches to check sample quality.",
+    )
 
 
 def parse_args() -> argparse.Namespace:
@@ -263,7 +270,11 @@ async def main() -> None:
     samples = load_samples(args.command)
     llm = APIClient(model=args.model, api_key=args.api_key)
 
-    for start in range(0, len(samples), args.batch_size):
+    for batch_number, start in enumerate(
+        range(0, len(samples), args.batch_size), start=1
+    ):
+        if args.quick_test and batch_number > QUICK_TEST_BATCHES:
+            break
         batch = samples[start : start + args.batch_size]
         user_prompts = make_user_prompts(batch, args.command)
         conversation = create_base_message(args.command, user_prompts)
