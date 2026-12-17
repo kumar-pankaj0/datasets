@@ -31,6 +31,11 @@ REFINED_TEXT_FILE = PROJECT_DIR / "data" / "generated_refined_text.jsonl"
 FINAL_DATASET_FILE = PROJECT_DIR / "data" / "generated_sft_dataset.json"
 
 
+def get_output_file(command):
+    """Return the output JSONL file for given command"""
+    return RAW_ASR_FILE if command == "raw-asr" else REFINED_TEXT_FILE
+
+
 def load_samples(command: str) -> list[dict[str, Any]]:
     """Read and return input samples for command using these steps:
 
@@ -60,9 +65,7 @@ def create_base_message(
     - Return the list of two-message conversations.
     """
     system_prompt = (
-        RAW_ASR_SYSTEM_PROMPT
-        if command == "raw-asr"
-        else REFINED_TEXT_SYSTEM_PROMPT
+        RAW_ASR_SYSTEM_PROMPT if command == "raw-asr" else REFINED_TEXT_SYSTEM_PROMPT
     )
     return [
         [
@@ -105,7 +108,7 @@ def _check_one_sample(
                 refined_text = data["refined_text"].strip()
             else:
                 refined_text = output
-        except (json.JSONDecodeError, KeyError, AttributeError):
+        except json.JSONDecodeError, KeyError, AttributeError:
             refined_text = output
         return {
             "sample_id": sample["sample_id"],
@@ -183,7 +186,7 @@ def save_in_file(passed: list[dict[str, Any]], command: str) -> None:
     """Append passed samples to the output JSONL file for command."""
     if not passed:
         return
-    output_file = RAW_ASR_FILE if command == "raw-asr" else REFINED_TEXT_FILE
+    output_file = get_output_file(command)
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with output_file.open("a", encoding="utf-8") as file:
         for item in passed:
@@ -219,8 +222,12 @@ def build_sft_dataset() -> None:
 
 def _add_generation_args(parser: argparse.ArgumentParser) -> None:
     """Add model, api key, batch size, retries, max tokens, reasoning, and quick_test flags."""
-    parser.add_argument("--api-key", type=str, default=None, help="API key for APIClient.")
-    parser.add_argument("--model", type=str, default=None, help="Model name for APIClient.")
+    parser.add_argument(
+        "--api-key", type=str, default=None, help="API key for APIClient."
+    )
+    parser.add_argument(
+        "--model", type=str, default=None, help="Model name for APIClient."
+    )
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--max-tokens", type=int, default=16384)
@@ -250,7 +257,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Linear SFT data generation pipeline.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    raw_parser = subparsers.add_parser("raw-asr", help="Generate raw_asr from taxonomy.")
+    raw_parser = subparsers.add_parser(
+        "raw-asr", help="Generate raw_asr from taxonomy."
+    )
     _add_generation_args(raw_parser)
 
     refined_parser = subparsers.add_parser(
@@ -258,7 +267,9 @@ def parse_args() -> argparse.Namespace:
     )
     _add_generation_args(refined_parser)
 
-    subparsers.add_parser("build", help="Join raw_asr and refined_text into final JSON.")
+    subparsers.add_parser(
+        "build", help="Join raw_asr and refined_text into final JSON."
+    )
     return parser.parse_args()
 
 
@@ -280,6 +291,7 @@ async def main() -> None:
         return
 
     samples = load_samples(args.command)
+    get_output_file(args.command).unlink(missing_ok=True)
     llm = APIClient(
         model=args.model,
         api_key=args.api_key,

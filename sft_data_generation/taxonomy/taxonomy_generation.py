@@ -10,6 +10,7 @@ OUTPUT_FILE = Path(__file__).resolve().parent / "taxonomy.json"
 
 TOTAL_SAMPLES = 9000
 RANDOM_SEED = 42
+CLEAN_SHARE = 0.08
 
 SIZE_SHARES = {
     "short": 0.30,
@@ -20,9 +21,9 @@ SIZE_SHARES = {
 # Each size sets min and max counts for sentences, noise types, and total noises.
 SIZE_RULES: dict[str, dict[str, tuple[int, int]]] = {
     "short": {
-        "sentence_count_range": (1, 1),
-        "noise_type_range": (3, 3),
-        "noise_count_range": (3, 5),
+        "sentence_count_range": (1, 2),
+        "noise_type_range": (2, 3),
+        "noise_count_range": (2, 5),
     },
     "medium": {
         "sentence_count_range": (2, 3),
@@ -203,16 +204,22 @@ def make_samples_for_size(
     min_noises, max_noises = rules["noise_count_range"]
 
     sample_list: list[dict[str, Any]] = []
+    clean_count = round(len(chosen_scenarios) * CLEAN_SHARE)
+    clean_flags = [True] * clean_count + [False] * (len(chosen_scenarios) - clean_count)
+    random_picker.shuffle(clean_flags)
 
-    for scenario_item in chosen_scenarios:
+    for scenario_item, is_clean in zip(chosen_scenarios, clean_flags):
+        if is_clean:
+            noise_list = []
+        else:
+            type_count = random_picker.randint(min_types, max_types)
+            target_noise_count = random_picker.randint(min_noises, max_noises)
+
+            # List of unique noise dicts picked by weight (for example, 3 types for short).
+            picked_noises = pick_weighted_noises(noises, type_count, random_picker)
+            noise_list = split_noise_counts(picked_noises, target_noise_count)
+
         sentence_count = random_picker.randint(min_sentences, max_sentences)
-        type_count = random_picker.randint(min_types, max_types)
-        target_noise_count = random_picker.randint(min_noises, max_noises)
-
-        # List of unique noise dicts picked by weight (for example, 3 types for short).
-        picked_noises = pick_weighted_noises(noises, type_count, random_picker)
-        noise_list = split_noise_counts(picked_noises, target_noise_count)
-
         sample_list.append(
             {
                 "size": size_name,

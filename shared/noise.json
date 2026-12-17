@@ -85,7 +85,7 @@
       "id": "mid_sentence_self_corrections",
       "title": "Speaker Takes Back a Word",
       "weight": 0.04,
-      "gen_rule": "Let the speaker say a wrong value or word, then say a correction word, then say the right value. The wrong form and the right form must both appear in the speech."
+      "gen_rule": "Let the speaker say a wrong value or word, then say a correction word, then say the right value. The wrong word and the right word must sound different when spoken aloud, so never self-correct two words that sound the same. Both forms must appear in the speech."
     },
     {
       "idx": 15,
@@ -106,7 +106,7 @@
       "id": "phantom_broadcast_outros",
       "title": "Made-Up Sign-Off at the End",
       "weight": 0.015,
-      "gen_rule": "Add a short sign-off phrase after the real speech ends. Write it at the end, after a silence point, like normal transcript text. The sign-off is text the speaker did not say."
+      "gen_rule": "Add a short video or broadcast sign-off phrase after the real speech ends. Write it at the end, after a silence point, like normal transcript text. Vary the sign-off across samples instead of repeating 'over and out'. The sign-off is text the speaker did not say."
     },
     {
       "idx": 18,
