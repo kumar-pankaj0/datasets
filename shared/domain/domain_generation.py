@@ -1,4 +1,6 @@
 import argparse
+import asyncio
+import inspect
 import json
 import re
 import sys
@@ -6,12 +8,10 @@ import time
 from pathlib import Path
 
 DOMAIN_DIR = Path(__file__).resolve().parent
-if str(DOMAIN_DIR) not in sys.path:
-    sys.path.insert(0, str(DOMAIN_DIR))
-
-LLM_DIR = DOMAIN_DIR / "llm"
-if str(LLM_DIR) not in sys.path:
-    sys.path.insert(0, str(LLM_DIR))
+DATASETS_DIR = DOMAIN_DIR.parents[1]
+for path_entry in (DOMAIN_DIR, DATASETS_DIR):
+    if str(path_entry) not in sys.path:
+        sys.path.insert(0, str(path_entry))
 
 from domain_prompts import (
     EVERYDAY_DOMAIN_RANGE,
@@ -252,7 +252,7 @@ def generate_batch(
             break
 
         started = time.perf_counter()
-        results = llm.generate(
+        generate_call = llm.generate(
             conversations=[conversation for _, conversation in pending],
             temperature=args.temperature,
             top_p=args.top_p,
@@ -260,20 +260,36 @@ def generate_batch(
             seed=attempt,
             json_schema=schema,
         )
+        results = (
+            asyncio.run(generate_call)
+            if inspect.iscoroutinefunction(llm.generate)
+            else generate_call
+        )
         elapsed = time.perf_counter() - started
         log_banner(
             f"attempt {attempt}/{args.retries} | items={len(pending)} | {elapsed:.1f}s"
         )
 
         next_pending = []
-        for (index, conversation), (text, finish_reason) in zip(pending, results):
-            content, error = check_generation(
-                text,
-                finish_reason,
-                args,
-                expected_domains[index],
-                existing_scenarios,
-            )
+        for (index, conversation), result in zip(pending, results):
+            if isinstance(result, dict):
+                text = result.get("output") or ""
+                finish_reason = result.get("finish_reason")
+                api_error = result.get("error") or ""
+            else:
+                text, finish_reason = result
+                api_error = ""
+
+            if api_error:
+                content, error = None, api_error
+            else:
+                content, error = check_generation(
+                    text,
+                    finish_reason,
+                    args,
+                    expected_domains[index],
+                    existing_scenarios,
+                )
             if content is not None:
                 valid.append((index, content))
                 for scenario in content.get("subdomains", []):

@@ -152,9 +152,9 @@ MAX_SNR_DB = 12.0
 LEAD_SILENCE_SEC = 0.25  # 250ms lead-in so first syllable isn't cut off
 TAIL_SILENCE_SEC = 0.15  # 150ms tail padding
 
-WORDS_PER_EDIT = 18      # Require at least 1 word error per 18 words (min 1)
-MIN_LEN_RATIO = 0.85     # Reject truncated sentences missing >15% of words
-MAX_LEN_RATIO = 1.25     # Reject runaway hallucinations
+WORDS_PER_EDIT = 18  # Require at least 1 word error per 18 words (min 1)
+MIN_LEN_RATIO = 0.85  # Reject truncated sentences missing >15% of words
+MAX_LEN_RATIO = 1.25  # Reject runaway hallucinations
 MAX_WER = 0.42
 MAX_CER = 0.17
 MIN_WORDS = 6
@@ -170,9 +170,9 @@ TARGET_SAMPLE_RATE = 16000
 def load_models(asr_model_name="tiny.en", device=None):
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    is_cuda = (
-        isinstance(device, torch.device) and device.type == "cuda"
-    ) or str(device).startswith("cuda")
+    is_cuda = (isinstance(device, torch.device) and device.type == "cuda") or str(
+        device
+    ).startswith("cuda")
     torch_dtype = torch.float16 if is_cuda else torch.float32
 
     # KPipeline runs Kokoro-82M natively on PyTorch CUDA — no ONNX Runtime needed
@@ -182,10 +182,7 @@ def load_models(asr_model_name="tiny.en", device=None):
     print(f"[load_models] KPipeline device: {device}")
 
     # Map short names (e.g. tiny.en) to HuggingFace model repo
-    if (
-        not asr_model_name.startswith("openai/whisper-")
-        and "/" not in asr_model_name
-    ):
+    if not asr_model_name.startswith("openai/whisper-") and "/" not in asr_model_name:
         hf_model_id = f"openai/whisper-{asr_model_name}"
     else:
         hf_model_id = asr_model_name
@@ -304,9 +301,7 @@ class RandomMicMuffle(BaseWaveformTransform):
         # Smooth frequency roll-off
         high_mask = torch.sigmoid(-(freqs_b - high_cuts) / 250.0)
         low_mask = torch.sigmoid((freqs_b - low_cuts) / 50.0)
-        filtered = torch.fft.irfft(
-            spec * high_mask * low_mask, n=total_samples, dim=-1
-        )
+        filtered = torch.fft.irfft(spec * high_mask * low_mask, n=total_samples, dim=-1)
 
         return ObjectDict(
             samples=filtered,
@@ -388,8 +383,10 @@ def normalize(text):
     return (
         text.lower()
         .replace("-", " ")  # "re-establish" → "re establish"
-        .replace("_", " ")  # "circuit_breaking_exception" → "circuit breaking exception"
-        .replace(",", "")   # "47,312" → "47312"
+        .replace(
+            "_", " "
+        )  # "circuit_breaking_exception" → "circuit breaking exception"
+        .replace(",", "")  # "47,312" → "47312"
         .replace(".", "")
         .replace(":", "")
         .replace(";", "")
@@ -410,9 +407,7 @@ def calculate_metrics(tts_targets, refined_targets, predictions):
 
         # 1. Exact count of word mistakes compared to refined_text
         word_out = jiwer.process_words(norm_ref, norm_pred)
-        word_edits = (
-            word_out.substitutions + word_out.deletions + word_out.insertions
-        )
+        word_edits = word_out.substitutions + word_out.deletions + word_out.insertions
 
         # 2. Scale required edits with paragraph length (1 edit per 18 words, min 1)
         tts_words = len(norm_tts.split())
@@ -425,9 +420,7 @@ def calculate_metrics(tts_targets, refined_targets, predictions):
 
         # 4. Best WER & CER between tts_text and refined_text
         wer = min(jiwer.wer(norm_tts, norm_pred), word_out.wer)
-        cer = min(
-            jiwer.cer(norm_tts, norm_pred), jiwer.cer(norm_ref, norm_pred)
-        )
+        cer = min(jiwer.cer(norm_tts, norm_pred), jiwer.cer(norm_ref, norm_pred))
 
         result.append((word_edits, required_edits, len_ratio, wer, cer))
 
@@ -559,13 +552,9 @@ def gpu_worker(gpu_id: int, start_idx: int, end_idx: int, args):
 
         for text, gt_text in zip(batch_tts_text, batch_ground_truth):
             rand_speed = float(np.random.uniform(1.25, 1.35))
-            voice = np.random.choice(
-                ["af_sarah", "af_bella", "am_adam", "bf_emma"]
-            )
+            voice = np.random.choice(["af_sarah", "af_bella", "am_adam", "bf_emma"])
             chunks = []
-            for _, _, audio_chunk in tts_model(
-                text, voice=voice, speed=rand_speed
-            ):
+            for _, _, audio_chunk in tts_model(text, voice=voice, speed=rand_speed):
                 if isinstance(audio_chunk, torch.Tensor):
                     chunks.append(audio_chunk.detach().cpu().numpy())
                 else:
@@ -583,9 +572,7 @@ def gpu_worker(gpu_id: int, start_idx: int, end_idx: int, args):
             flat_audio = audio_tensor.squeeze()
 
             # ── CHANGE 3: Add 0.25s lead-in padding so first syllable isn't cut off ──
-            flat_audio = F_nn.pad(
-                flat_audio, (lead_samples, tail_samples), value=0.0
-            )
+            flat_audio = F_nn.pad(flat_audio, (lead_samples, tail_samples), value=0.0)
 
             audio_tensors.append(flat_audio)
             audio_lengths.append(flat_audio.shape[0])
@@ -608,9 +595,7 @@ def gpu_worker(gpu_id: int, start_idx: int, end_idx: int, args):
             dtype=torch.float32,
             device=device,
         )
-        for idx, (audio, length) in enumerate(
-            zip(audio_tensors, audio_lengths)
-        ):
+        for idx, (audio, length) in enumerate(zip(audio_tensors, audio_lengths)):
             repeats = (max_len // length) + 1
             batch_audios[idx, 0, :] = audio.repeat(repeats)[:max_len]
 
@@ -649,9 +634,7 @@ def gpu_worker(gpu_id: int, start_idx: int, end_idx: int, args):
             input_features = F_nn.pad(input_features, (0, pad_len), value=0.0)
             attention_mask = F_nn.pad(attention_mask, (0, pad_len), value=0)
 
-        target_dtype = (
-            torch.float16 if torch.cuda.is_available() else torch.float32
-        )
+        target_dtype = torch.float16 if torch.cuda.is_available() else torch.float32
         input_features = input_features.to(device, dtype=target_dtype)
         attention_mask = attention_mask.to(device)
 
@@ -688,9 +671,7 @@ def gpu_worker(gpu_id: int, start_idx: int, end_idx: int, args):
             len_ratio,
             wer,
             cer,
-        ) in zip(
-            noise_transcribe, valid_ground_truth, valid_tts_text, metrics
-        ):
+        ) in zip(noise_transcribe, valid_ground_truth, valid_tts_text, metrics):
             chrf = sentence_chrf(tts_text, raw_asr)
             accepted = (
                 word_edits >= required_edits
@@ -781,9 +762,7 @@ def run_multi_gpu_pipeline(args):
         total_samples = len(tts_texts)
     del tts_texts, ground_truth_texts  # Free memory in parent coordinator
 
-    detected_gpus = (
-        torch.cuda.device_count() if torch.cuda.is_available() else 1
-    )
+    detected_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 1
     num_gpus = (
         min(args.num_gpus, max(1, detected_gpus))
         if args.num_gpus is not None
@@ -865,9 +844,7 @@ def run_multi_gpu_pipeline(args):
 
     print("=================================================================")
     print(f"Done! Accepted: {len(final_noise_dataset)} -> {args.output_path}")
-    print(
-        f"Discarded     : {len(final_discarded_dataset)} -> {args.discarded_path}"
-    )
+    print(f"Discarded     : {len(final_discarded_dataset)} -> {args.discarded_path}")
     print("=================================================================")
 
 
