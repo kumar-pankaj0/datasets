@@ -13,7 +13,7 @@ DEFAULT_MODEL = "z-ai/glm-5.3:free"
 MAX_PARALLEL_CALLS = 8
 MAX_RETRIES = 3
 RETRY_BASE_DELAY_SECONDS = 1.0
-REQUEST_TIMEOUT_SECONDS = 60.0
+REQUEST_TIMEOUT_SECONDS = 300.0
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +39,7 @@ class APIClient:
         base_url: str | None = None,
         api_key: str | None = None,
         max_parallel_calls: int = MAX_PARALLEL_CALLS,
+        timeout_seconds: float = REQUEST_TIMEOUT_SECONDS,
     ):
         api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
         if not api_key:
@@ -46,10 +47,13 @@ class APIClient:
                 "No API key. Pass --api-key, or set the OPENROUTER_API_KEY environment variable."
             )
         self.async_client = AsyncOpenAI(
-            api_key=api_key, base_url=base_url or OPENROUTER_BASE_URL
+            api_key=api_key,
+            base_url=base_url or OPENROUTER_BASE_URL,
+            timeout=timeout_seconds,
         )
         self.model = model or DEFAULT_MODEL
         self.max_parallel_calls = max_parallel_calls
+        self.timeout_seconds = timeout_seconds
         self.total_input_tokens = 0
         self.total_output_tokens = 0
 
@@ -80,7 +84,7 @@ class APIClient:
                 async with semaphore:
                     out = await asyncio.wait_for(
                         self.async_client.chat.completions.create(**request_args),
-                        timeout=REQUEST_TIMEOUT_SECONDS,
+                        timeout=self.timeout_seconds,
                     )
                     if out.usage is not None:
                         self.total_input_tokens += out.usage.prompt_tokens or 0
