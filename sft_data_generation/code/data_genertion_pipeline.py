@@ -22,6 +22,7 @@ from prompt.prompts import (
 
 BATCH_SIZE = 10
 NUM_RETRIES = 3
+MAX_TOKENS = 16384
 
 TAXONOMY_FILE = PROJECT_DIR / "taxonomy" / "taxonomy.json"
 RAW_ASR_FILE = PROJECT_DIR / "data" / "generated_raw_asr.jsonl"
@@ -216,11 +217,12 @@ def build_sft_dataset() -> None:
 
 
 def _add_generation_args(parser: argparse.ArgumentParser) -> None:
-    """Add model, api key, batch size, and retry flags to a generation subcommand."""
+    """Add model, api key, batch size, retries, and max tokens flags to a generation subcommand."""
     parser.add_argument("--api-key", type=str, default=None, help="API key for APIClient.")
     parser.add_argument("--model", type=str, default=None, help="Model name for APIClient.")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     parser.add_argument("--retries", type=int, default=NUM_RETRIES)
+    parser.add_argument("--max-tokens", type=int, default=MAX_TOKENS)
 
 
 def parse_args() -> argparse.Namespace:
@@ -273,7 +275,7 @@ async def main() -> None:
                 conversations=conversation,
                 temperature=0.7,
                 top_p=0.9,
-                max_tokens=1024,
+                max_tokens=args.max_tokens,
             )
             passed, failed = validate_samples(results, batch, args.command)
             batch = remove_index(batch, passed)
