@@ -23,7 +23,7 @@ SIZE_RULES: dict[str, dict[str, tuple[int, int]]] = {
     "short": {
         "sentence_count_range": (1, 2),
         "noise_type_range": (2, 3),
-        "noise_count_range": (2, 5),
+        "noise_count_range": (2, 4),
     },
     "medium": {
         "sentence_count_range": (2, 3),
