@@ -21,9 +21,6 @@ from prompt.prompts import (
     make_user_prompts,
 )
 
-BATCH_SIZE = 10
-NUM_RETRIES = 3
-MAX_TOKENS = 16384
 QUICK_TEST_BATCHES = 1
 
 logger = logging.getLogger(__name__)
@@ -221,12 +218,20 @@ def build_sft_dataset() -> None:
 
 
 def _add_generation_args(parser: argparse.ArgumentParser) -> None:
-    """Add model, api key, batch size, retries, max tokens, and quick_test flags."""
+    """Add model, api key, batch size, retries, max tokens, reasoning, and quick_test flags."""
     parser.add_argument("--api-key", type=str, default=None, help="API key for APIClient.")
     parser.add_argument("--model", type=str, default=None, help="Model name for APIClient.")
-    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
-    parser.add_argument("--retries", type=int, default=NUM_RETRIES)
-    parser.add_argument("--max-tokens", type=int, default=MAX_TOKENS)
+    parser.add_argument("--batch-size", type=int, default=10)
+    parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--max-tokens", type=int, default=16384)
+    parser.add_argument(
+        "--reasoning-effort",
+        "--reasoning_effort",
+        type=str.lower,
+        choices=["none", "low", "medium", "high"],
+        default="low",
+        help="Thinking level for the API model.",
+    )
     parser.add_argument(
         "--quick_test",
         "--quick-test",
@@ -275,7 +280,11 @@ async def main() -> None:
         return
 
     samples = load_samples(args.command)
-    llm = APIClient(model=args.model, api_key=args.api_key)
+    llm = APIClient(
+        model=args.model,
+        api_key=args.api_key,
+        reasoning_effort=args.reasoning_effort,
+    )
 
     for batch_number, start in enumerate(
         range(0, len(samples), args.batch_size), start=1

@@ -10,7 +10,6 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 # Change if your key lists another name.
 DEFAULT_MODEL = "z-ai/glm-5.3:free"
-DEFAULT_REASONING_EFFORT = "low"
 MAX_PARALLEL_CALLS = 8
 MAX_RETRIES = 3
 RETRY_BASE_DELAY_SECONDS = 1.0
@@ -41,7 +40,7 @@ class APIClient:
         api_key: str | None = None,
         max_parallel_calls: int = MAX_PARALLEL_CALLS,
         timeout_seconds: float = REQUEST_TIMEOUT_SECONDS,
-        reasoning_effort: str | None = DEFAULT_REASONING_EFFORT,
+        reasoning_effort: str | None = None,
     ):
         api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
         if not api_key:
