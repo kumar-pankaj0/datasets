@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "sample_00000",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "health-and-appointments",
+    "scenario": "A patient leaves a voice note tracking her daily migraine triggers and morning medication doses carefully.",
+    "raw_asr": "hey siri remind me to log that i took fifty milligrams of my migraine pill at six thirty this mourning and that the pane behind my left eye flared up right after i skipped breakfast"
+  },
+  {
+    "sample_id": "sample_00001",
+    "size": "medium",
+    "sentence_count": 2,
+    "category": "technical",
+    "domain": "software-testing-and-qa",
+    "scenario": "Mobile SDET stabilizing Espresso UI assertions by registering custom IdlingResource hooks for background syncs.",
+    "raw_asr": "um then a background sink is still running my expresso ui assessments keep going red on the device farm, so i i had to tell the framework do hold off [sighs] until the pending count drops back down to zero you know my first pass was my real fix was wrapping each sync in a custom idling resort, hanging little hoops on my sync manager so the runner waits while the count is above zero, and the app only reports idol [keyboard clacking] when every call as done instead off just some of them"
+  },
+  {
+    "sample_id": "sample_00003",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "cooking-and-groceries",
+    "scenario": "A grocery cashier offers to double-bag the heavy glass olive oil bottle and two cans of tomatoes.",
+    "raw_asr": "cause that glass olive oil bottle is real heavy, want me too double-back it or your two cans of tomatoes so nothing breaks in the card on the ride home"
+  },
+  {
+    "sample_id": "sample_00004",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "technical",
+    "domain": "observability-and-logging",
+    "scenario": "A systems programmer switches legacy unstructured printf logs to structured JSON formatting for automated parsing.",
+    "raw_asr": "i finally switched all my legacy printf logs over to a structured json for mat so the automated passer can pull out the knees it needs without any regex"
+  },
+  {
+    "sample_id": "sample_00005",
+    "size": "medium",
+    "sentence_count": 2,
+    "category": "everyday",
+    "domain": "family-and-social-plans",
+    "scenario": "A roommate checks whether anyone minds hosting four coworkers for board games on Wednesday night.",
+    "raw_asr": "hey so i was gonna ask if i could have some of my coworkers over for board games on wednesday night, may be five, i mean, four people, end i promise we will keep it low key it any of you guys mind, we can pick another night, i wanna make sure everyone is cool with it, we would only play for awhile, over and out"
+  },
+  {
+    "sample_id": "sample_00007",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "shopping-and-deliveries",
+    "scenario": "A florist checks ribbon colors and card wording with a caller ordering twelve yellow tulips.",
+    "raw_asr": "okay mister win, i'm just double checking your order for twelve yellow tulips, you wanted the lavender ribbon instead of the yellow, and the five by seven card will read happy birthday fee own a, love always, mom, and i can have that ready for pickup by two p m, over and out"
+  },
+  {
+    "sample_id": "sample_00000",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "health-and-appointments",
+    "scenario": "A patient leaves a voice note tracking her daily migraine triggers and morning medication doses carefully.",
+    "raw_asr": "hey siri set a reminder for my migraine log okay so i took forty milligrams of the medicine at eight a m and i think red whine was my trigger yesterday, the headache came on fast after one glass"
+  },
+  {
+    "sample_id": "sample_00001",
+    "size": "medium",
+    "sentence_count": 2,
+    "category": "technical",
+    "domain": "software-testing-and-qa",
+    "scenario": "Mobile SDET stabilizing Espresso UI assertions by registering custom IdlingResource hooks for background syncs.",
+    "raw_asr": "so i was um, i was trying to stop the test from failing while the app was still fetching data, and [sigh] the trick was to register a custom idling thing, uh, a custom idle resource with the test runner so it waits for the background sink to finish yeah i swapped the small check word in the assertion so it checks the view text but, er, but honestly no, the real fix was telling espresso to wait, [sniff] and now my ui checks pass every time the background sync is done"
+  },
+  {
+    "sample_id": "sample_00002",
+    "size": "large",
+    "sentence_count": 4,
+    "category": "technical",
+    "domain": "edge-and-browser-performance",
+    "scenario": "A web engineer audits unused JavaScript bundles in Lighthouse reports exceeding the 200-kilobyte mobile budget.",
+    "raw_asr": "so i ran the light house report on my mobile page and it flagged the java script at over two hundred k b the main bungle was like four hundred kilo bytes but near half or it was dead code we for got to tree shape out i member tracing it back to low dash and axis, plus one mo ment call we left in side the fenders folder with out any use my plan in to cut the big chuck down to may be two hundred k b, run the odd it again after dropping one view component, an hope the report looks differ this time, yes better than eve before"
+  },
+  {
+    "sample_id": "sample_00003",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "cooking-and-groceries",
+    "scenario": "A grocery cashier offers to double-bag the heavy glass olive oil bottle and two cans of tomatoes.",
+    "raw_asr": "do or want me to double-flag that heave glass live oil bottle end the two fans of tomatoes"
+  },
+  {
+    "sample_id": "sample_00004",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "technical",
+    "domain": "observability-and-logging",
+    "scenario": "A systems programmer switches legacy unstructured printf logs to structured JSON formatting for automated parsing.",
+    "raw_asr": "i finally swapped all those messy print off logs over to structured jason so hour tools can parse them automatically"
+  },
+  {
+    "sample_id": "sample_00005",
+    "size": "medium",
+    "sentence_count": 2,
+    "category": "everyday",
+    "domain": "family-and-social-plans",
+    "scenario": "A roommate checks whether anyone minds hosting four coworkers for board games on Wednesday night.",
+    "raw_asr": "hey do you mind if i wanna have some coworkers over for board games on wednesday night, five i mean four of them i no it's short notice but i'm gonna check with them cause some one or them might cancel to night over and out"
+  },
+  {
+    "sample_id": "sample_00006",
+    "size": "medium",
+    "sentence_count": 3,
+    "category": "technical",
+    "domain": "observability-and-logging",
+    "scenario": "A monitoring engineer debugs OTLP gRPC connection refused errors between an instrumented microservice and Tempo.",
+    "raw_asr": "i keep seeing connect part refused arrows from my instrument microservice when it tries to send trades to the temp oh backend over grip sea the old lp ex porter points at port four three one nine eight on the collect or, but nothing is listening there cause the tem po pod was never once i fix the endpoint the temp oh side should start accepting my data again"
+  },
+  {
+    "sample_id": "sample_00007",
+    "size": "short",
+    "sentence_count": 1,
+    "category": "everyday",
+    "domain": "shopping-and-deliveries",
+    "scenario": "A florist checks ribbon colors and card wording with a caller ordering twelve yellow tulips.",
+    "raw_asr": "so that's twelve yellow tulips with the ribbon in a as in apple green and the card should just say happy anniversary from mr bo kay, and i'll double check that everything is o k before the delivery, alright then cheers now"
+  },
+  {
+    "sample_id": "sample_00008",
+    "size": "medium",
+    "sentence_count": 2,
+    "category": "everyday",
+    "domain": "school-and-study-notes",
+    "scenario": "Two college classmates compare handwritten lecture outlines in the library before their Friday morning economics midterm.",
+    "raw_asr": "hey before our weak turn texture review can i see your silly bus notes because i saved my outline as slash econ slash week five dot p d f on my laptop and i think the profess her said the mid turn covers chapters four through six i meat you hear at eight friday so we can go over the text book chapter on supply and demand [sigh] but there is a lot of red to do before the eggs ham [pages rustling] over and out from the library desk"
+  },
+  {
+    "sample_id": "sample_00009",
+    "size": "medium",
+    "sentence_count": 3,
+    "category": "everyday",
+    "domain": "travel-and-commuting",
+    "scenario": "A daily walker switches to waterproof boots after seeing deep puddles flooding the shortcut behind Oak Station.",
+    "raw_asr": "yesterday, no, this morning, i sore the puddles behind oak station and my old speakers got soaked right threw on my walk the shortcut was flooded so i had to go the long weigh, i mean way, around and i was gonna buy some gum drops with good bread on the bottom instead i got waterproof jellies, i mean wellies, and now i wanna splash threw every puddle, i don't even hafta take the long way anymore, and my rain cat keeps my head dry too"
+  }
+]
