@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import json
+import logging
 import sys
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,8 @@ BATCH_SIZE = 10
 NUM_RETRIES = 3
 MAX_TOKENS = 16384
 QUICK_TEST_BATCHES = 3
+
+logger = logging.getLogger(__name__)
 
 TAXONOMY_FILE = PROJECT_DIR / "taxonomy" / "taxonomy.json"
 RAW_ASR_FILE = PROJECT_DIR / "data" / "generated_raw_asr.jsonl"
@@ -214,7 +217,7 @@ def build_sft_dataset() -> None:
     FINAL_DATASET_FILE.parent.mkdir(parents=True, exist_ok=True)
     with FINAL_DATASET_FILE.open("w", encoding="utf-8") as file:
         json.dump(dataset, file, indent=2, ensure_ascii=False)
-    print(f"Saved {len(dataset)} samples to {FINAL_DATASET_FILE}")
+    logger.info("Saved %d samples to %s", len(dataset), FINAL_DATASET_FILE)
 
 
 def _add_generation_args(parser: argparse.ArgumentParser) -> None:
@@ -262,6 +265,10 @@ async def main() -> None:
     - Split samples into batches, build prompts, and create chat messages.
     - For each retry try, call llm.generate, validate replies, save passed samples, and retry only failed samples.
     """
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+    )
     args = parse_args()
     if args.command == "build":
         build_sft_dataset()
@@ -279,7 +286,7 @@ async def main() -> None:
         user_prompts = make_user_prompts(batch, args.command)
         conversation = create_base_message(args.command, user_prompts)
 
-        for _ in range(args.retries):
+        for retry_number in range(1, args.retries + 1):
             if not conversation:
                 break
             results = await llm.generate(
@@ -291,6 +298,22 @@ async def main() -> None:
             passed, failed = validate_samples(results, batch, args.command)
             batch = remove_index(batch, passed)
             save_in_file(passed, args.command)
+            logger.info(
+                "Batch %d try %d/%d: passed=%d, failed=%d",
+                batch_number,
+                retry_number,
+                args.retries,
+                len(passed),
+                len(failed),
+            )
+            for item in failed:
+                logger.warning(
+                    "Sample %s failed on try %d/%d: %s",
+                    item["sample_id"],
+                    retry_number,
+                    args.retries,
+                    item["reason"],
+                )
 
             if not batch:
                 break

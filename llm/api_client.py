@@ -2,6 +2,7 @@ import json
 import os
 import random
 
+import logging
 import asyncio
 from openai import APIError, AsyncOpenAI
 
@@ -13,6 +14,8 @@ MAX_PARALLEL_CALLS = 8
 MAX_RETRIES = 3
 RETRY_BASE_DELAY_SECONDS = 1.0
 REQUEST_TIMEOUT_SECONDS = 60.0
+
+logger = logging.getLogger(__name__)
 
 
 async def load_json(raw_text: str | None) -> str:
@@ -82,8 +85,10 @@ class APIClient:
                     if out.usage is not None:
                         self.total_input_tokens += out.usage.prompt_tokens or 0
                         self.total_output_tokens += out.usage.completion_tokens or 0
-                        print(
-                            f"[USES] > input token : {out.usage.prompt_tokens} \n output token : {out.usage.completion_tokens}"
+                        logger.info(
+                            "Tokens for call: input=%s, output=%s",
+                            out.usage.prompt_tokens,
+                            out.usage.completion_tokens,
                         )
                 choice = out.choices[0]
                 output = await load_json(choice.message.content)
@@ -93,15 +98,30 @@ class APIClient:
                     "finish_reason": choice.finish_reason,
                 }
             except (APIError, asyncio.TimeoutError) as err:
+                error_text = str(err) or type(err).__name__
                 if attempt == MAX_RETRIES:
+                    logger.warning(
+                        "API call failed after %d tries: %s",
+                        MAX_RETRIES + 1,
+                        error_text,
+                    )
                     return {
                         "output": "",
-                        "error": str(err) or type(err).__name__,
+                        "error": error_text,
                         "finish_reason": "error",
                     }
-                await asyncio.sleep(
-                    RETRY_BASE_DELAY_SECONDS * (2**attempt) + random.uniform(0, 0.5)
+                wait_seconds = RETRY_BASE_DELAY_SECONDS * (2**attempt) + random.uniform(
+                    0, 0.5
                 )
+                logger.warning(
+                    "API call error on try %d/%d (%s). Retrying in %.2fs.",
+                    attempt + 1,
+                    MAX_RETRIES + 1,
+                    error_text,
+                    wait_seconds,
+                )
+
+                await asyncio.sleep(wait_seconds)
 
     async def generate(
         self,
@@ -140,7 +160,9 @@ class APIClient:
         ]
 
         results = list(await asyncio.gather(*tasks))
-        print(
-            f"Tokens used so far: input={self.total_input_tokens}, output={self.total_output_tokens}"
+        logger.info(
+            "Tokens used so far: input=%s, output=%s",
+            self.total_input_tokens,
+            self.total_output_tokens,
         )
         return results
