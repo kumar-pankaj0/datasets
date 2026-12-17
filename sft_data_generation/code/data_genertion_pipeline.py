@@ -24,7 +24,7 @@ from prompt.prompts import (
 BATCH_SIZE = 10
 NUM_RETRIES = 3
 MAX_TOKENS = 16384
-QUICK_TEST_BATCHES = 3
+QUICK_TEST_BATCHES = 1
 
 logger = logging.getLogger(__name__)
 
@@ -231,7 +231,7 @@ def _add_generation_args(parser: argparse.ArgumentParser) -> None:
         "--quick_test",
         "--quick-test",
         action="store_true",
-        help="Stop after 3 batches to check sample quality.",
+        help="Stop after 1 batch to check sample quality.",
     )
 
 
