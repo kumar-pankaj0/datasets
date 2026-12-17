@@ -5,8 +5,8 @@ Reproducible loop from planning to validated export (`2,000` samples).
 ## 1. Verify Gold Calibration & Unit Tests
 
 ```bash
-python3 src/validator.py --gold
-python3 -m unittest discover -s tests -v
+python3 code/validator.py --gold
+python3 -m unittest discover -s scripts -v
 ```
 
 Both commands must report `passed: true` / `OK` before generating batches.
@@ -14,7 +14,7 @@ Both commands must report `passed: true` / `OK` before generating batches.
 ## 2. Generate Stratified Trajectory Plan
 
 ```bash
-python3 src/trajectory_planner.py --count 2000 --batch-size 10 --seed 42
+python3 taxonomy/taxonomy_generation.py --count 2000 --batch-size 10 --seed 42
 ```
 
 Creates `scratch/trajectory_plan.json` with `200` pre-balanced batches. Every
@@ -25,7 +25,7 @@ so hard/short samples are not forced to be acoustic.
 Verify the plan before generating:
 
 ```bash
-python3 src/trajectory_planner.py --count 2000 --batch-size 10 --seed 42
+python3 taxonomy/taxonomy_generation.py --count 2000 --batch-size 10 --seed 42
 ```
 
 The printed `categories` summary must show Category 1 near `26%` of non-clean
@@ -36,7 +36,7 @@ errors, not the old `53%`.
 1. Run the generator workflow on the pilot slice (first `2–3` batches = `20–30` items) with `3` dynamically sampled gold shots from `data/gold_calibration.jsonl` and worker rules in `.agents/skills/grpo-asr-generator/SKILL.md`. Honor `category_counts` exactly.
 2. Merge passed rows and isolate any failures:
    ```bash
-   python3 src/validator.py scratch/batches/batch_0000_output.json \
+   python3 code/validator.py scratch/batches/batch_0000_output.json \
      --merge-passed scratch/verified_records.jsonl \
      --split-failed data/left_samples.json
    ```
@@ -63,7 +63,7 @@ errors, not the old `53%`.
 When any record has `needs_replan: true`:
 
 ```bash
-python3 src/trajectory_planner.py --replan data/left_samples.json \
+python3 taxonomy/taxonomy_generation.py --replan data/left_samples.json \
   --out scratch/replan_plan.json --seed 42
 ```
 
@@ -77,13 +77,13 @@ Repeat steps 5–6 until `data/left_samples.json` is `[]`.
 
 1. Run final full-dataset validation across Gates `1–5`:
    ```bash
-   python3 src/validator.py scratch/verified_records.jsonl
+   python3 code/validator.py scratch/verified_records.jsonl
    ```
    This must pass length, difficulty, domain, category-occurrence, subtype,
    and phrase-presence checks.
 2. Randomly sample `50` records and log human inspection in `docs/spot_check_50.md`.
 3. Export final stripped GRPO dataset and confirm `rl_training.py` input schema:
    ```bash
-   python3 src/export_grpo.py scratch/verified_records.jsonl
+   python3 code/data_generation_pipeline.py scratch/verified_records.jsonl
    ```
 4. Update `README.md` with observed audit metrics and sample previews.

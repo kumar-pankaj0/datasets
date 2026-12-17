@@ -6,7 +6,7 @@ Generate a `raw_asr`-only dataset for RL (GRPO) training inside `~/project/fine_
 
 - **No `refined_text` targets:** The judge model in `~/project/fine_tuning/src/fine_tuning/policy_model_training/rl_training.py` scores policy outputs directly.
 - **Target export format:** Matches `rl_training.py:377-393` nested JSON structure (`data/grpo_train.json`).
-- **Two-stage record lifecycle:** Generators emit internal scratch records with **strict field order `applied_errors` → `raw_asr` → `refined_text`** (planning exact errors first helps the LLM write natural messy `raw_asr` directly, then write `refined_text` for Gate 3 cross-checking). `export_grpo.py` strips metadata to the final schema below after all gates pass.
+- **Two-stage record lifecycle:** Generators emit internal scratch records with **strict field order `applied_errors` → `raw_asr` → `refined_text`** (planning exact errors first helps the LLM write natural messy `raw_asr` directly, then write `refined_text` for Gate 3 cross-checking). `data_generation_pipeline.py` strips metadata to the final schema below after all gates pass.
 - **Explicit category counts:** Every non-clean trajectory locks `category_counts` (exact errors per category). Categories are allocated by a global quota over all samples, independent of difficulty and length, so hard/short samples are not forced to carry acoustic noise.
 - **Closed retry loop:** Failed records store `attempt_count`, `cell_id`, structured `feedback` (measured value, target, action), and `feedback.history`. After `max_attempts_per_index` the record is flagged `needs_replan`, and the planner re-draws a feasible recipe for that index.
 - **No Markdown inside `raw_asr`:** Input must look like raw speech-to-text transcripts (no backticks, bold, bullet lists, headers, or code fences).
@@ -53,23 +53,21 @@ Generate a `raw_asr`-only dataset for RL (GRPO) training inside `~/project/fine_
 
 ```text
 rl_data_generation/
-├── SPEC.md                     # Single source of truth: schema, error map, gates, contracts
-├── config.json                 # Machine-readable counts, weights, thresholds (read by scripts)
-├── README.md                   # Dataset card: observed audit stats, previews, loading snippet
-├── .agents/skills/grpo-asr-generator/
-│   └── SKILL.md                # Worker-only rules & anti-cheat instructions (isolated from validator)
 ├── docs/
+│   ├── SPEC.md                 # Single source of truth: schema, error map, gates, contracts
 │   ├── RUNBOOK.md              # Step-by-step loop: gold -> generate -> validate -> retry -> spot check
 │   └── spot_check_50.md        # 50-sample human audit log before release
+├── taxonomy/
+│   ├── config.json             # Machine-readable counts, weights, thresholds (read by scripts)
+│   └── taxonomy_generation.py  # Assigns balanced pre-locked trajectory tuples per sample
 ├── data/
 │   ├── gold_calibration.jsonl  # 45 gold examples + rejected anti-examples
 │   ├── left_samples.json       # Failed retry queue (must be empty [] on release)
 │   └── grpo_train.json         # Final stripped GRPO training dataset (2,000 samples)
-├── src/
-│   ├── trajectory_planner.py   # Assigns balanced pre-locked trajectory tuples per sample
+├── code/
 │   ├── validator.py            # Black-box 6-gate validator + --merge-passed / --split-failed
-│   └── export_grpo.py          # Strips scratch fields and verifies final consumer schema
-├── tests/
+│   └── data_generation_pipeline.py  # Strips scratch fields and verifies final consumer schema
+├── scripts/
 │   └── test_validator.py       # Unit tests for gates, schema, and anti-shortcut checks
 └── scratch/                    # Gitignored intermediate batch files and retry rounds
 ```
@@ -168,7 +166,7 @@ Assign an explicit trajectory tuple to every sample **before** generation:
 
 ## 7. Step 4 — Validation & Finalization Gates
 
-Every generated sample must pass all 6 gates before `export_grpo.py` writes `data/grpo_train.json`:
+Every generated sample must pass all 6 gates before `data_generation_pipeline.py` writes `data/grpo_train.json`:
 
 | Gate | Check | Pass Criterion |
 | :--- | :--- | :--- |
