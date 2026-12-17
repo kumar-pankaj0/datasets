@@ -99,16 +99,20 @@ def _check_one_sample(
     if command == "refined-text":
         try:
             data = json.loads(output)
-            if isinstance(data, dict):
-                if "sample_id" in data and data["sample_id"] != sample["sample_id"]:
-                    return (
-                        None,
-                        f"Expected sample_id {sample['sample_id']}, got {data['sample_id']}.",
-                    )
-                refined_text = data["refined_text"].strip()
-            else:
-                refined_text = output
-        except json.JSONDecodeError, KeyError, AttributeError:
+        except json.JSONDecodeError:
+            data = None
+
+        if isinstance(data, dict):
+            if "sample_id" in data and data["sample_id"] != sample["sample_id"]:
+                return (
+                    None,
+                    f"Expected sample_id {sample['sample_id']}, got {data['sample_id']}.",
+                )
+            raw_refined = data.get("refined_text")
+            refined_text = (
+                raw_refined.strip() if isinstance(raw_refined, str) else output
+            )
+        else:
             refined_text = output
         return {
             "sample_id": sample["sample_id"],
