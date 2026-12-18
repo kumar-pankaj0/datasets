@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 TAXONOMY_FILE = PROJECT_DIR / "taxonomy" / "taxonomy.json"
 RAW_ASR_FILE = PROJECT_DIR / "data" / "generated_raw_asr.jsonl"
 REFINED_TEXT_FILE = PROJECT_DIR / "data" / "generated_refined_text.jsonl"
-FINAL_DATASET_FILE = PROJECT_DIR / "data" / "generated_sft_dataset.json"
+FINAL_DATASET_FILE = PROJECT_DIR / "data" / "sft_train.json"
 
 
 def get_output_file(command):
